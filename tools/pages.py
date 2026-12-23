@@ -168,6 +168,9 @@ def main():
     validate(data)
     baseline=coverage(data)
     if args.refresh:
+        # Candidate sources are inspected separately from published rosters.
+        from feeds.municipal_lakes import check_layouts
+        check_layouts()
         data=refresh(data)
     metrics=coverage(data)
     compare(metrics,baseline)
