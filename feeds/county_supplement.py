@@ -30,7 +30,79 @@ MOHAVE = 'https://www.mohave.gov/departments/board-of-supervisors/'
 WORTH = 'https://elections.worthcountyiowa.gov/elected_officials/county/'
 CUYAHOGA = 'https://boe.cuyahogacounty.gov/docs/default-source/boe/candidates-page/electioncalendar.pdf'
 PINAL = 'https://explore.pinal.gov/DocumentCenter/View/1782/Leadership-Organizational-Chart-including-Department-Directors-PDF'
+IOWA_BOARDS = {
+    'https://www.marshallcountyia.gov/supervisors/': 3,
+    'https://www.woodburycountyiowa.gov/supervisors/': 5,
+}
+
+
+def _iowa_boards(url, raw, day):
+    """The two county board pages list three and five members respectively."""
+    county = 'Marshall' if IOWA_BOARDS[url] == 3 else 'Woodbury'
+    for photo in raw.split('<img src="/images/staff/')[1:]:
+        header = _plain(photo.split('>', 1)[1].split('Term Expires:', 1)[0])
+        if county == 'Marshall':
+            m = re.fullmatch(r"(.+?)\s*,\s*(Member|Chair|Vice Chair)(?:\s+\d{3}-\d{3}-\d{4})?", header)
+            if not m:
+                continue
+            title = 'Board of Supervisors - ' + m[2]
+        else:
+            m = re.fullmatch(r"(.+?) (?:Vice-Chairperson|Chairperson|Supervisor) -\s*(?:\([A-Z]\) )?([1-5])(?:st|nd|rd|th) District", header)
+            if not m:
+                continue
+            title = 'County Supervisor - District ' + m[2]
+        year = re.search(r'Term Expires:\s*(20\d\d)', _plain(photo[:900]))
+        item = _record('IA', county, m[1], 'governing_board', title, url, day)
+        if year:item['endYear'] = int(year[1])
+        yield item
+
+NE = 'https://revenue.nebraska.gov/sites/default/files/doc/pad/delinquent_real_prop/2026/web_cntytreasurers_phonelist_2026.pdf'
+ARTHUR = 'https://arthurcounty.nebraska.gov/node/13'
+NE_BOARDS = {
+    'https://arthurcounty.nebraska.gov/node/7': 'Arthur',
+    'https://blainecounty.nebraska.gov/board-commissioners': 'Blaine',
+    'https://logancounty.ne.gov/county-board/': 'Logan',
+    'https://mcphersoncounty.ne.gov/county-board/': 'McPherson',
+}
+
+
+def _ne_treasurers(raw, day):
+    pages = _pdf(raw)
+    if 'as of February 12, 2026' not in pages[0]:
+        raise ValueError('Nebraska publication date changed')
+    for page, text in enumerate(pages, 1):
+        for line in text.splitlines():
+            m = re.match(r"^(.+?) (\d{2}) Treasurer (Von Seggern|[A-Za-z'-]+) ([A-Za-z .'-]+) \(", line)
+            if not m:continue
+            county, num, last, first = m.groups()
+            # The state sorts Madison and McPherson in the reverse of FIPS order.
+            fips = {'59':'31119','60':'31117'}.get(num,'31'+str(int(num)*2-1).zfill(3))
+            if _geo()['NE',_norm(county)]!=fips:raise ValueError('NE county mismatch')
+            # The county's own roster and the state DMV agree on the name
+            # for Arthur. The revenue PDF uses a different first name.
+            if county=='Arthur':continue
+            item=_record('NE',county,first+' '+last,'treasurer','County Treasurer',NE+'#page='+str(page),day)
+            item['asOf']='2026-02-12'
+            yield item
+
+
+def _ne_local(url,raw,day):
+    html_text=raw.decode('utf8')
+    tag='strong' if '.nebraska.gov/' in url else 'h2'
+    names=[_plain(s) for s in re.findall(fr'<{tag}\b[^>]*>(.*?)</{tag}>',html_text,re.S)]
+    if len(names)!=(1 if url==ARTHUR else 3):raise ValueError('NE directory changed')
+    if url==ARTHUR:
+        if names!=['Theresa M. Bowlin']:raise ValueError('Treasurer name requires review')
+        yield _record('NE','Arthur',names[0],'treasurer','County Treasurer',url,day)
+        return
+    for entry in names:
+        m=re.fullmatch(r"([A-Za-z .'-]+?)( – Chairperson| Vice Chairman| Chairman)?( District [123])?",entry)
+        if not m or len(m[1].split())<2:raise ValueError('Invalid county commissioner')
+        title='County Commissioner'+(m[3] or '')+(m[2] or '')
+        yield _record('NE',NE_BOARDS[url],m[1],'governing_board',title,url,day)
+
 LOCAL = {
+    **IOWA_BOARDS, ARTHUR: 1, **{url:3 for url in NE_BOARDS},
     GREENLEE: 3, MOHAVE: 5, WORTH: 6, CUYAHOGA: 12, PINAL: 5,
     'https://www.lapaz.gov/231/Board-of-Supervisors': 3,
     'https://www.navajocountyaz.gov/493/Leadership': 11,
@@ -177,6 +249,10 @@ def _county_html(url, raw, day):
 
 
 def _local(url, raw, old, day):
+    if url in IOWA_BOARDS:
+        return list(_iowa_boards(url,raw.decode('utf8'),day)), ''
+    if url==ARTHUR or url in NE_BOARDS:
+        return list(_ne_local(url,raw,day)), ''
     if url in (GREENLEE, MOHAVE, WORTH):
         return list(_county_html(url, raw.decode('utf8'), day)), ''
     # Dated election calendars and organization charts have multiple sections.
@@ -209,6 +285,10 @@ def _read_roster(url, old, previous_digest, day):
     if url.startswith(NM):
         return list(_new_mexico(url[len(NM):], day)), ''
     raw = _read(url)
+    if url==NE:
+        digest=hashlib.sha256(raw).hexdigest()
+        if previous_digest==digest and len(old)==92:return old,digest
+        return list(_ne_treasurers(raw,day)),digest
     if url in LOCAL:
         return _local(url, raw, old, day)
     if url in (ME, WA, MT):
@@ -229,7 +309,7 @@ def _check(items, floor):
         key = (item['id'].split('-')[2], item['role'])
         if item['role'] in ('governing_board', 'recorder'):
             key += (re.sub(r' - Chair$', '', item['title']),)
-        if item['title'] == 'Councilor':
+        if item['title'] == 'Councilor' or item['url'] in NE_BOARDS:
             key += (item['personId'],)
         if key in seats:
             raise ValueError('Conflicting seats')
@@ -244,7 +324,7 @@ def refresh(previous, day):
     previous = previous or {}
     if previous.get('checked') == day and previous.get('rows') and not previous.get('warnings'):
         return previous
-    sources = {ME: 122, KS: 100, AZ: 15, UT: 27, WA: 39, MT: 56}
+    sources = {NE: 92, ME: 122, KS: 100, AZ: 15, UT: 27, WA: 39, MT: 56}
     sources.update(LOCAL)
     sources.update({NM+p: (127 if p == 'commissioner' else 28) for p in NM_OFFICES})
     saved = defaultdict(list)
@@ -273,6 +353,6 @@ def refresh(previous, day):
                 warnings.append(warning)
             checks[url] = check
             for item in items:
-                if item.get('expires', day) >= day:
+                if item.get('expires', day) >= day and int(item.get('endYear') or day[:4])>=int(day[:4]):
                     rows[item['id'].split('-')[2]].append(item)
     return dict(rows=dict(sorted(rows.items())), checked=day, sources=list(sources), warnings=warnings, checks=checks)
