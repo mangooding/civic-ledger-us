@@ -49,6 +49,8 @@ def coverage(data):
     return {'as_of': data['meta']['date'],
             'checked':{**data['meta']['checked'],**{'municipal_'+k:v['checked'] for k,v in data['municipal'].items() if v['checked']}},
             'counts':{'national':len(P.people(data)), 'county_offices':sum(map(len,county.values())),**town},
+            'held_county_states':data['meta'].get('heldCountyStates',[]),
+            'parishes_checked':len(data['municipal']['mayor'].get('parishChecks',{})),
             'stale': sorted(set(data['meta'].get('stale',[]))),
             'review': sorted(set(data['meta'].get('review',[])))}
 

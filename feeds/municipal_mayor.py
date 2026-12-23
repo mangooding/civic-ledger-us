@@ -249,7 +249,9 @@ def refresh(previous,day):
     """
     day=date.fromisoformat(str(day)).isoformat()
     prior=previous or {}
-    if prior.get('checked')==day and prior.get('rows') and not prior.get('warnings') and prior.get('sources')==SOURCES:
+    parish_checks=dict(prior.get('parishChecks',{}))
+    if (prior.get('checked')==day and prior.get('rows') and not prior.get('warnings')
+            and prior.get('sources')==SOURCES and all(str(i) in parish_checks for i in range(2,66))):
         return prior
     directory=Directory(day)
     old=defaultdict(lambda:defaultdict(list))
@@ -260,14 +262,18 @@ def refresh(previous,day):
         if k not in directory.geo:continue
         for r in items:
             code=directory.geo[k]['state']
-            if code=='LA':code=int(r['url'].split('parishId=')[-1])
+            if code=='LA':
+                code=int(r['url'].split('parishId=')[-1])
+                parish_checks.setdefault(str(code),r['checked'])
             if _fresh(r,day):old[code][k].append(r)
     # A weekly rotation balances all 64 public Louisiana parish directories.
     ordinal=date.fromisoformat(day).toordinal()
     revisit=[]
     for i in range(2,66):
-        stale=any(ordinal-date.fromisoformat(row['checked']).toordinal()>=7 for v in old[i].values() for row in v)
-        if not prior or not prior.get('rows') or (ordinal+i)%7==0 or stale:
+        # City records in the national seed don't establish coverage of any parish.
+        # Check unseen parishes immediately, including ones with no matching offices.
+        last=parish_checks.get(str(i))
+        if not last or (last!=day and ((ordinal+i)%7==0 or ordinal-date.fromisoformat(last).toordinal()>=7)):
             revisit.append(i)
         else:
             for k,items in old[i].items():directory.rows[k].extend(items)
@@ -299,6 +305,7 @@ def refresh(previous,day):
                 if n<max({'NJ':50,'IL':1,'NY':1,'PA':8500,'CT':140,'TN':1350}.get(code,0),.75*prior_n):
                     raise ValueError(f'名录异常减少，{prior_n} → {n}')
                 if code in ('PA','CT'):digests[code]=checksum
+                if isinstance(code,int):parish_checks[str(code)]=day
                 successes+=1
             except Exception as exc:
                 warnings.append(f'{code} 读取失败，保留原记录并排除已到期条目 ({type(exc).__name__})')
@@ -307,4 +314,4 @@ def refresh(previous,day):
                 directory.rows=collected
             for k,items in chunk.items():directory.rows[k].extend(items)
     if not successes or not directory.rows:raise ValueError('市镇名录全部未刷新')
-    return _package(directory.rows,day,sorted(warnings),digests)
+    return dict(_package(directory.rows,day,sorted(warnings),digests),parishChecks=parish_checks)
