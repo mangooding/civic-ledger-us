@@ -13,7 +13,7 @@ const pages = {
   settings: ['系统设置','M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11M8 4h4v4H8zM14 10h4v4h-4zM6 16h4v4H6z']
 };
 const groups = {congress:'国会议员',federal:'联邦行政与司法',governors:'地区首长',committees:'国会委员会',votes:'确认表决',county_geo:'县级区域',county_names:'已配中文地名',county_people:'县级任职记录',municipal_geo:'市镇区域',municipal_people:'市镇任职记录'};
-const townFeeds = {municipal_names:'市镇中文地名',municipal_council:'市镇议会名录',municipal_mayor:'市镇首长名录',municipal_al:'地方官网补采',municipal_minutes:'市镇会议记录',municipal_directory:'市镇官员名录',municipal_offices:'市镇公共部门',municipal_states:'州及县政府市镇名录'};
+const townFeeds = {municipal_names:'市镇中文地名',municipal_council:'市镇议会名录',municipal_mayor:'市镇首长名录',municipal_al:'地方官网补采',municipal_minutes:'市镇会议记录',municipal_directory:'市镇官员名录',municipal_offices:'市镇公共部门',municipal_states:'州及县政府市镇名录',municipal_north:'北部各州地方选举及公职名录',municipal_prairie:'中部镇区名录',municipal_midwest:'印第安纳、密歇根及俄亥俄名录',municipal_empire:'纽约州地方公职'};
 const types = {notice:'公告',start:'就任',exit:'离任',renew:'连任',vote:'表决'};
 const parties = {'':'未标注',R:'共和党',D:'民主党',I:'独立人士'};
 const offices = {potus:'总统',vpotus:'副总统',sen:'联邦参议员',rep:'联邦众议员',delegate:'无表决权代表',gov:'州长或领地总督',mayor:'特区市长',chiefjustice:'首席大法官',justice_sc:'最高法院大法官'};
@@ -305,7 +305,7 @@ function countyPayload(data,form,v,url){
 
 let townIndex
 const tf={q:'',county:'',scope:'',state:'',offset:0}
-const townOfficials={mayor:'市长或镇长',chair:'议长或主席',council:'议员',deputy:'副市长或副镇长',board:'委员会成员',supervisor:'镇主管',executive:'行政首长',manager:'行政经理',vicechair:'副主席',clerk:'书记官',treasurer:'司库',clerk_treasurer:'书记官兼司库',fiscal:'财务官',attorney:'法律顾问',judge:'市镇法院法官',finance:'财政主管',works:'公共工程主管',fire_chief:'消防局长',police_chief:'警察局长',assistant_manager:'副行政主管',deputy_clerk:'副书记官',court_clerk:'法院书记官',court_admin:'法院行政主管',engineer:'市镇工程师',planning:'规划主管',hr:'人事主管',development:'社区发展主管',parks:'公园与休闲主管',library:'图书馆馆长',planning_member:'规划委员会委员'}
+const townOfficials={mayor:'市长或镇长',chair:'议长或主席',council:'议员',deputy:'副市长或副镇长',board:'委员会成员',supervisor:'镇主管',executive:'行政首长',manager:'行政经理',vicechair:'副主席',clerk:'书记官',treasurer:'司库',clerk_treasurer:'书记官兼司库',fiscal:'财务官',attorney:'法律顾问',judge:'市镇法院法官',finance:'财政主管',works:'公共工程主管',fire_chief:'消防局长',police_chief:'警察局长',assistant_manager:'副行政主管',deputy_clerk:'副书记官',court_clerk:'法院书记官',court_admin:'法院行政主管',engineer:'市镇工程师',planning:'规划主管',hr:'人事主管',development:'社区发展主管',parks:'公园与休闲主管',library:'图书馆馆长',planning_member:'规划委员会委员',assessor:'评估官',tax_collector:'税务官',highways:'公路主管'}
 const townKinds={city:'市',town:'镇',township:'乡镇',village:'村',borough:'自治市或区',municipality:'自治市镇',plantation:'自治乡',county:'县级市镇'}
 const townScopes={'':'全部市镇',missing:'无人员',leaders:'仅首长',council:'仅议员',pinned:'已修订',conflict:'首长姓名冲突'}
 const townKey=s=>String(s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()

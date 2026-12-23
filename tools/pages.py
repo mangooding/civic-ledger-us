@@ -46,13 +46,26 @@ def public_input(data):
 
 def coverage(data):
     county=data['counties']['people']['rows']
-    town=municipal.stats(data)
+    items=municipal.index(data)
+    town=municipal.stats(data,items)
     nh=data['counties']['people'].get('nhReview',{})
     al=data['municipal']['al']
+    b=data['municipal']
+    shared=municipal.county_leaders(data)
+    def evidence(k,label):
+        return [sum(p.get('evidence')==label for p in municipal.compose(b,c,shared)[0]) for c in b[k]['rows']]
+    election=evidence('north','election')
+    directory=evidence('empire','directory')
     return {'as_of': data['meta']['date'],
             'checked':{**data['meta']['checked'],**{'municipal_'+k:v['checked'] for k,v in data['municipal'].items() if v['checked']}},
             'counts':{'national':len(P.people(data)), 'county_offices':sum(map(len,county.values())),**town},
             'verification':{
+                'towns_without_people_by_state':dict(sorted(Counter(i['state'] for i in items if not i['count']).items())),
+                'towns_with_only_election_or_state_contacts':sum(i['evidenceOnly'] for i in items),
+                'ny_state_contact_records':sum(directory),
+                'towns_without_roster':town['municipal_geo']-town['towns_with_people'],
+                'municipal_election_records':sum(election),
+                'towns_with_election_evidence':sum(bool(n) for n in election),
                 'nh_conventions':{k:nh[k] for k in ('checked','counties','seats','districts','matched','supplemented','expired','duplicates','held') if k in nh},
                 'local_sources_to_retry':[url for url,status in al.get('monitor',{}).items() if status in ('unavailable','check')],
                 'local_sources_reviewed':al.get('reviewed',[]),
@@ -149,7 +162,7 @@ def main():
         # Cached releases predate the new source keys. Bootstrap from the
         # checked-in public rosters before validation and diff the new index
         # independently. Never touch a local editor database.
-        for k in ('states','offices'):
+        for k in ('states','offices',*municipal.REGIONAL):
             if k not in data['municipal']:data['municipal'][k]=municipal.load_part(k)
         print('Loaded the last validated cloud data')
     validate(data)

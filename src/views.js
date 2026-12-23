@@ -154,6 +154,10 @@ function sources(){
   ['municipal_names','Wikidata · P774','https://www.wikidata.org/wiki/Property:P774'],
   ['municipal_people','Council of the District of Columbia','https://dccouncil.gov/councilmembers/'],
   ['municipal_people','Kentucky Department for Local Government','https://kydlgweb.ky.gov/Cities/16_CityHome.cfm'],
+  ['municipal_people','New York · Municipal Profiles','https://www.tax.ny.gov/pit/property/munidataportal.htm'],
+  ['municipal_people','Minnesota · Election Results','https://www.sos.mn.gov/elections-voting/election-results/'],
+  ['municipal_people','Iowa · Township government','https://www.legis.iowa.gov/docs/code/2026/359.html'],
+  ['municipal_people','Indiana Township Association','https://www.ita-in.org/site_page.cfm?pk_association_webpage_menu=10936&pk_association_webpage=29098'],
   ['municipal_people','Municipal Directory','https://www.municipaldirectory.org/positions/'],
   ['municipal_people','CivicPatch · Open Data','https://github.com/CivicPatch/open-data'],
   ['municipal_people','Pennsylvania DCED','https://apps.dced.pa.gov/munstats-public/ReportInformation2.aspx?report=LocalOfficial_Excel'],
@@ -171,7 +175,7 @@ function sources(){
  return `<section class="paper sources">${head('sources')}
  <p>${bi('note')} · ${asof} ET</p>
  ${countyUnits.length?`<p>${t("countyTeam")} · ${countyPeople.length}　${countyUnits.filter(c=>c.members.length).length} / ${countyUnits.length} ${t("countyUnits")}</p><p>${bi("coDisclaimer")}</p>`:""}
- ${townUnits.length?`<p>${bi('townTeam')} · ${townPeople.length}　${townUnits.filter(g=>g.members.length).length} / ${townUnits.length} ${t('muUnits')}</p><p>${bi('muNote')}</p><p>${muCredit()}</p>`:''}
+ ${townUnits.length?`<p>${bi('townTeam')} · ${townPeople.length}　${townUnits.filter(g=>g.members.length).length} / ${townUnits.length} ${t('muUnits')}</p><p>${bi('muNote')}</p><p>${bi('mu_election')} · ${townPeople.filter(p=>p.evidence==='election').length.toLocaleString('en-US')}　${bi('mu_evidence')}</p><p>${bi('mu_directory')} · ${townPeople.filter(p=>p.swis).length.toLocaleString('en-US')}　${bi('mu_directoryNote')}</p><p>${muCredit()}</p>`:''}
  ${muDB.retry?.length?`<p class="hint">${tr('以下官网未能自动核对，人员卡保留上次核验日期，次日重试。','Automatic checks are pending for these sources. Profile dates reflect the last verification. Daily retries continue.','Fuentes pendientes de comprobación automática. Se conservan las fechas de verificación y se reintenta cada día.','Sources en attente de vérification automatique. Les dates de contrôle sont conservées et un nouvel essai a lieu chaque jour.')} ${muDB.retry.map(u=>external(u,h(new URL(u).hostname))).join(' · ')}</p>`:''}
  ${(DB.meta.sources?.congress||[]).filter(u=>u.includes('lauren-boebert-resigns-congress')).map(u=>external(u,'CO-04 · '+tr('席位空缺','Vacant seat','Escaño vacante','Siège vacant')+' · 2026-12-21')).join('')}
  <div class="stateGrid checks">${Object.entries(DB.meta.checked).map(([k,d])=>`<div>${bi(k==='federal'?'exec':k==='governors'?'local':k)}<b>${d}</b>${DB.meta.stale?.includes(k)||DB.meta.review?.includes(k)?t('partial'):''}</div>`).join('')}</div>

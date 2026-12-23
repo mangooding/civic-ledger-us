@@ -31,6 +31,20 @@ mu_library 图书馆馆长|Library director|Dirección de biblioteca|Direction d
 mu_planning_member 规划委员会委员|Planning commissioner|Miembro de la comisión de urbanismo|Membre de la commission d’urbanisme
 muWithoutLeader 待补首长|Missing executive|Falta el ejecutivo|Exécutif à compléter
 muWithoutBoard 待补议会|Missing council|Falta el concejo|Conseil à compléter
+mu_assessor 房产评估官|Property assessor|Tasador inmobiliario|Évaluateur foncier
+mu_tax_collector 税收官|Tax collector|Recaudador de impuestos|Agent de recouvrement
+mu_highways 公路主管|Highway superintendent|Responsable de carreteras|Responsable de la voirie
+mu_boroughPresident 行政区长|Borough president|Presidencia del distrito|Présidence de l’arrondissement
+mu_trustee 镇区行政首长|Township trustee|Responsable del municipio|Administrateur du canton
+mu_boardTrustee 地方理事|Trustee|Miembro de la junta|Membre du conseil
+mu_boardSupervisor 镇区监事|Town supervisor|Supervisor municipal|Superviseur municipal
+mu_election 选举结果|Election result|Resultado electoral|Résultat électoral
+mu_evidence 依据公开计票结果和法定任期推算，尚缺在任名录佐证。|Based on election results and statutory terms. Current service has not been independently confirmed.|Se basa en el escrutinio y el mandato legal. Falta confirmar el ejercicio actual.|D’après le scrutin et la durée légale du mandat. L’exercice actuel reste à confirmer.
+mu_termWindow 推算任期|Estimated term|Mandato estimado|Mandat estimé
+mu_directoryNote 州名录可能晚于换届，仅凭这份名录无法确认在任。请按 SWIS 代码到州门户复查。|State lists can lag elections. These entries alone do not confirm current service. Use the SWIS code in the state portal.|El directorio estatal puede estar desfasado. No acredita por sí solo el ejercicio actual. Consulte el código SWIS en el portal estatal.|Le répertoire de l’État peut être en retard sur les élections. Il ne suffit pas à confirmer un mandat en cours. Vérifier le code SWIS sur le portail.
+mu_directory 州名录待核|State listing · unconfirmed|Directorio estatal · por confirmar|Répertoire de l’État · à confirmer
+mu_consolidated 本村与同名镇合并治理，查看镇政府名录|Shared administration with the town. View town officials|Administración conjunta. Ver autoridades del municipio|Administration commune. Voir les responsables de la ville
+mu_consolidation 合并依据|Consolidation record|Acta de consolidación|Document de fusion
 mu_clerk 市镇书记官|Municipal clerk|Secretaría municipal|Greffe municipal
 mu_treasurer 司库|Treasurer|Tesorería|Trésorier
 mu_clerk_treasurer 书记官兼司库|Clerk and treasurer|Secretaría y tesorería|Greffe et trésorerie
@@ -72,12 +86,16 @@ const muText=g=>li()===0?g.zh||g.stem:li()===2?g.es||g.stem:li()===3?g.fr||g.ste
 const muTitle=g=>dual()&&g.zh?pair(g.zh,g.name):h(muText(g))
 const muLink=(g,txt,cls='')=>link('towns',{id:g.id},txt||muTitle(g),cls)
 const muLeader=r=>['mayor','executive','supervisor'].includes(r.role)
-const muService=p=>['clerk','treasurer','clerk_treasurer','fiscal','attorney','judge','fire_chief','police_chief','finance','works','assistant_manager','deputy_clerk','court_clerk','court_admin','engineer','planning','hr','development','parks','library','planning_member'].includes(p.role)
+const muService=p=>['clerk','treasurer','clerk_treasurer','fiscal','attorney','judge','fire_chief','police_chief','finance','works','assistant_manager','deputy_clerk','court_clerk','court_admin','engineer','planning','hr','development','parks','library','planning_member','assessor','tax_collector','highways'].includes(p.role)
 const muBoardRole=r=>['chair','vicechair','council','board'].includes(r.role)||r.role==='deputy'&&/pro tem|council/i.test(r.title)
 const muDistrict=(p,i=li())=>p.town&&p.district?['第'+p.district+'区',(['p1714000','p1150000'].includes(p.town)?'Ward ':'District ')+p.district,'Distrito '+p.district,'District '+p.district][i]:''
 const muPosition=p=>[t(office(p)),muDistrict(p)].filter(Boolean).join(' · ')
 function muOfficeKey(g,r){
  const town=g.kind==='town'||g.kind==='township'
+ if(r.role==='executive'&&r.title==='Borough President')return 'mu_boroughPresident'
+ if(r.role==='executive'&&r.title==='Township Trustee')return 'mu_trustee'
+ if(r.role==='board'&&/Trustee/i.test(r.title))return 'mu_boardTrustee'
+ if(r.role==='board'&&/Town Supervisor/i.test(r.title))return 'mu_boardSupervisor'
  if(r.role==='mayor')return town?'mu_townMayor':g.kind==='village'?'mu_villageMayor':'mu_mayor'
  if(r.role==='executive'&&r.title==='President')return 'mu_officePresident'
  if(r.role==='council'&&r.title==='At-Large Councilmember')return 'mu_atlarge'
@@ -107,6 +125,7 @@ for(const [id,g] of Object.entries(muDB.rows||{})){
   if(muBoardRole(r))g.council.push(p)
  }
 }
+const muMetroOfficials=[townById.get('p3651000'),...townUnits.filter(g=>g.parent==='p3651000'&&g.kind==='borough')].flatMap(g=>g?.leaders||[])
 const muCovered=townUnits.filter(g=>g.members.length).length
 for(const list of townsByCounty.values())list.sort((a,b)=>a.name.localeCompare(b.name,'en'))
 const muCountyPeople=c=>c.members.length?c.members:c.reps.filter(p=>['gov','mayor','sen'].includes(p.office))
@@ -119,12 +138,17 @@ function townLinks(id){
  }
  if(g){
   for(const q of g.members){
-   const kind=g.council.includes(p)&&g.council.includes(q)?'muBoard':
+   const kind=p.evidence||q.evidence?'muOffice':
+    g.council.includes(p)&&g.council.includes(q)?'muBoard':
     (g.leaders.includes(p)&&g.council.includes(q)||g.council.includes(p)&&g.leaders.includes(q))?'muLead':
     p.role==='planning_member'&&q.role==='planning_member'?'muPlanning':
     (muService(p)||muService(q))?'muDepartment':'muOffice'
    add(q,{kind,town:g.id})
+   if(p.evidence==='election'&&q.evidence==='election'&&p.asOf===q.asOf)
+    add(q,{kind:'muElection',town:g.id,date:p.asOf})
   }
+  if(muMetroOfficials.includes(p))for(const q of muMetroOfficials)
+   add(q,{kind:'muMetro',town:'p3651000'})
   for(const f of g.counties)for(const q of muCountyPeople(countyById.get(f)))add(q,{kind:'muArea',town:g.id,county:f})
  }
  for(const c of p?.county?[coPart(p)]:countyForOfficial.get(id)||[]){

@@ -30,6 +30,8 @@ assert(townPeople.length)
 for(const p of townPeople)assert(pos.has(p.id)&&townByPerson.get(p.id)?.id===p.town)
 const kinds=['muLead','muBoard','muOffice','muDepartment','muArea']
 if(townUnits.some(g=>g.members.filter(p=>p.role==='planning_member').length>1))kinds.push('muPlanning')
+if(townPeople.some(p=>p.evidence==='election'))kinds.push('muElection')
+if(townPeople.some(p=>p.title==='Borough President'))kinds.push('muMetro')
 for(const kind of kinds)assert.equal(dict[kind].length,4)
 
 // The oracle enumerates every published edge without applying path() pruning.

@@ -13,15 +13,17 @@ Object.assign(dict,{
  muLead:['首长与议员','Mayor and council','Alcaldía y concejo','Maire et conseil'],
  muBoard:['同一议会','Same council','Mismo concejo','Même conseil'],
  muDepartment:['市镇部门关联','Municipal staff','Personal municipal','Personnel communal'],
+ muElection:['同地同届选举','Same local election','Misma elección local','Même scrutin local'],
+ muMetro:['纽约市及区级首长','NYC and borough leaders','Autoridades de Nueva York y sus distritos','Responsables de New York et des arrondissements'],
  muPlanning:['同一规划委员会','Same planning commission','Misma comisión de urbanismo','Même commission d’urbanisme'],
  muOffice:['同一市镇','Same municipality','Mismo municipio','Même commune'],
  muArea:['辖区关联','Shared jurisdiction','Jurisdicción común','Territoire commun']
 })
-for(const k of ['coDelegation','coBoard','coSame','coSeat','coState','muLead','muBoard','muPlanning','muDepartment','muOffice','muArea'])relationKinds[k]=k
+for(const k of ['coDelegation','coBoard','coSame','coSeat','coState','muLead','muBoard','muPlanning','muElection','muMetro','muDepartment','muOffice','muArea'])relationKinds[k]=k
 const nfName=(p)=>li()?p.name:p.zh||p.name
 const netOffice=p=>{
  const town=graphTown(p)
- return [p.town?muPosition(p):t(leaders[p.id]||office(p)),town&&muText(town),p.county&&coText(coPart(p)),p.state&&shortSeat(p),p.end&&t('netOld')].filter(Boolean).join(' · ')
+ return [p.town?muPosition(p):t(leaders[p.id]||office(p)),town&&muText(town),p.county&&coText(coPart(p)),p.state&&shortSeat(p),p.evidence==='election'&&t('mu_election'),p.swis&&t('mu_directory'),p.end&&!p.town&&t('netOld')].filter(Boolean).join(' · ')
 }
 const connectionCount=n=>tr(`${n} 位关联人物`,`${n} ${n===1?'connection':'connections'}`,`${n} conexiones`,`${n} relations`)
 const networkTarget=id=>({person:graph.canonical(id)||id})
@@ -101,7 +103,7 @@ function netSuggestions(q,mode){
    const key=graphSearchKey(p)
    if(!words.every(w=>key.includes(w)))continue
   }
-  const rank=term?quality(p)*2+Number(!!p.end):0
+  const rank=term?quality(p)*2+Number(!!p.end&&!p.town):0
   if(buckets[rank].length<60)buckets[rank].push(p)
   if(buckets[0].length===60)break
  }
@@ -116,6 +118,10 @@ function evidence(f,left,right){
   const town=townById.get(f.town),c=countyById.get(f.county)
   headline=muLink(town)
   context=[muPosition(a),muPosition(b),town.state,c&&'FIPS '+c.id].filter(Boolean).join(' · ')
+  if(f.kind==='muMetro')context=[a,b].map(x=>muText(graphTown(x))+' · '+muPosition(x)).join(' / ')
+  if(a.swis||b.swis)context+=' · SWIS '+[...new Set([a.swis,b.swis].filter(Boolean))].join(' / ')+' · '+t('mu_directoryNote')
+  if(f.date)context+=' · '+f.date
+  if(a.evidence==='election'||b.evidence==='election')context+=' · '+t('mu_evidence')
   refs=(c?coLink(c):'')+namedSource(a)+namedSource(b)
  }else if(f.county){
   const c=countyById.get(f.county)

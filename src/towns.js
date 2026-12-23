@@ -23,8 +23,10 @@ function townProfile(p){
  <div class="coJump">${muLink(g,icon('local')+' '+muTitle(g),'ext')}${g.counties.map(f=>coLink(countyById.get(f),null,'coTag')).join('')}${link('regions',{state:g.state},st(g.state),'ext')}</div>
  ${summaryNetwork(p)}${link('plaza',{town:g.id,id:p.id},icon('cube')+bi('here'),'ext')}
  <div class="coPost"><b>${h(muPosition(p))}</b><span>${h(p.title)} ${h(muDistrict(p,1))}</span>
- ${p.termEnd||p.endYear?`<span>${t('coEnd')} · ${h(p.termEnd||p.endYear)}</span>`:''}
- <small>${p.asOf?t('coEdition')+' · '+h(p.asOf)+'　':''}${t('note')} · ${h(p.checked)} ET</small>
+ ${p.evidence==='election'?`<span>${bi('mu_election')} · ${h(p.asOf)}</span><span>${bi('mu_termWindow')} · ${h(p.since)} – ${h(p.end)}</span><p class="hint">${bi('mu_evidence')}</p>`:''}
+ ${p.swis?`<span>${bi('mu_directory')} · SWIS ${h(p.swis)}</span><p class="hint">${bi('mu_directoryNote')}</p>`:''}
+ ${p.termEnd||p.endYear||(p.end&&p.evidence!=='election')?`<span>${t('coEnd')} · ${h(p.termEnd||p.endYear||p.end)}</span>`:''}
+ <small>${p.asOf&&p.evidence!=='election'?t('coEdition')+' · '+h(p.asOf)+'　':''}${t('note')} · ${h(p.checked)} ET</small>
  ${external(p.url,h(new URL(p.url).hostname))}</div><p class="hint">${bi('muNote')}</p></div>`
 }
 function muCurrent(){
@@ -41,7 +43,12 @@ function muCurrent(){
 }
 const muURL=(g,c)=>({id:g.id,fips:c.id})
 function muList(list,g,c,filter=''){
- const items=list.filter(x=>!filter||(filter==='withoutLeader'?!x.leaders.length:filter==='withoutBoard'?!x.council.length:filter==='both'?x.leaders.length&&x.council.length:filter==='known'?x.members.length:filter==='gap'?!x.members.length:x.kind===filter))
+ const filters={
+  withoutLeader:x=>!x.leaders.length,withoutBoard:x=>!x.council.length,
+  both:x=>x.leaders.length&&x.council.length,known:x=>x.members.length,gap:x=>!x.members.length,
+  election:x=>x.members.some(p=>p.evidence==='election'),directory:x=>x.members.some(p=>p.swis)
+ }
+ const items=list.filter(x=>!filter||(Object.hasOwn(filters,filter)?filters[filter](x):x.kind===filter))
  return items.map(x=>link('towns',muURL(x,c),`<span>${muTitle(x)}</span><em>${t('mu_'+x.kind)}</em><b>${x.members.length||'—'}</b>${icon('next')}`,x===g?'muActive':'')).join('')||`<p class="empty">${t('empty')}</p>`
 }
 function muMap(c,list,g){
@@ -72,7 +79,7 @@ function muRows(g,q=''){
  const make=(list,label)=>{
   const show=district?list.filter(p=>String(p.district).toUpperCase()===district[1].toUpperCase()):q?coFind(list,q):list
   if(!show.length)return ''
-  return `<div class="muSection"><h3>${bi(label)}</h3><strong>${show.length}</strong></div>${show.map(p=>row(p,`<span>${h(muPosition(p))}</span>${p.title&&t(office(p))!==p.title?`<small>${h(p.title)} ${h(muDistrict(p,1))}</small>`:''}`)).join('')}`
+  return `<div class="muSection"><h3>${bi(label)}</h3><strong>${show.length}</strong></div>${show.map(p=>row(p,`<span>${h(muPosition(p))}${p.evidence==='election'?' · '+t('mu_election'):p.swis?' · '+t('mu_directory'):''}</span>${p.title&&t(office(p))!==p.title?`<small>${h(p.title)} ${h(muDistrict(p,1))}</small>`:''}`)).join('')}`
  }
  return make(a,'muOffices')+make([...b].sort(sort),'muAssembly')+make(services.sort(sort),'muServices')||`<p class="empty">${bi(q?'empty':'muAbsent')}</p>`
 }
@@ -95,7 +102,7 @@ function towns(){
  <div class="coGrid muGrid"><section class="paper coMapCard muPanel">
  <div class="coPlace">${coLink(c,coTitle(c)+icon('open'),'more')}<span>${state} · FIPS ${c.id}</span></div>
  ${muMap(c,list,g)}
- <div class="muBar"><b>${t('towns')} · ${list.length}</b><select id="muScope" aria-label="${t('filter')}">${opts([['',t('all')],['known',t('muRoster')],['both',t('muBoth')],['gap',t('muGap')],['withoutLeader',t('muWithoutLeader')],['withoutBoard',t('muWithoutBoard')],...kinds.map(k=>[k,t('mu_'+k)])],'')}</select></div>
+ <div class="muBar"><b>${t('towns')} · ${list.length}</b><select id="muScope" aria-label="${t('filter')}">${opts([['',t('all')],['known',t('muRoster')],['both',t('muBoth')],['gap',t('muGap')],['withoutLeader',t('muWithoutLeader')],['withoutBoard',t('muWithoutBoard')],...(list.some(x=>x.members.some(p=>p.evidence==='election'))?[['election',t('mu_election')]]:[]),...(list.some(x=>x.members.some(p=>p.swis))?[['directory',t('mu_directory')]]:[]),...kinds.map(k=>[k,t('mu_'+k)])],'')}</select></div>
  <div id="muList">${muList(list,g,c)}</div></section>
  <section class="paper coRoster muRoster">
  <div class="coHeading"><div><div class="coCode">${g.state}　/　${t('mu_'+g.kind)}　/　GEOID ${g.id.slice(1)}${g.subordinate?'　· '+t('muPart'):''}</div><h1>${muTitle(g)}</h1></div>
@@ -103,7 +110,9 @@ function towns(){
  <div class="coJump">${link('regions',{state},st(state),'ext')}${g.counties.map(f=>coLink(countyById.get(f),null,'coTag')).join('')}${g.parent&&townById.has(g.parent)?muLink(townById.get(g.parent),null,'coTag'):''}</div>
  ${actions}
  ${g.members.length>9?`<label class="q coPersonQ">${icon('search')}<input id="muPerson" type="search" autocomplete="off" maxlength="80" placeholder="${t('coLookup')}" aria-label="${t('coLookup')}"></label>`:''}
- <div id="muRows">${muRows(g)}</div>
+ ${g.members.some(p=>p.evidence==='election')?`<p class="hint muEvidence">${bi('mu_evidence')}</p>`:''}
+ ${g.members.some(p=>p.swis)?`<p class="hint muEvidence">${bi('mu_directoryNote')}</p>`:''}
+ <div id="muRows">${g.id==='p3675779'&&!g.members.length&&townById.has('s3607175781')?`<div class="coJump">${muLink(townById.get('s3607175781'),bi('mu_consolidated')+icon('arrow'),'more')}${external('https://www.tuxedogov.org/DocumentCenter/View/1209/1pt0144-Summary-of-Status-of-Consolida#page=2',t('mu_consolidation'))}</div>`:muRows(g)}</div>
  ${dates.length?`<p class="hint coAsOf">${t('note')} · ${dates.join(' / ')} ET</p>`:''}
  ${muMinutes(g.meeting)}
  </section></div>

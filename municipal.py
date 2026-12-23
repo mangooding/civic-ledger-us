@@ -8,12 +8,13 @@ import portal as P
 import localities
 
 ROOT=Path(__file__).resolve().parent
-PARTS=('geo','names','directory','council','mayor','al','minutes','states','offices')
-SOURCES=('al','mayor','states','council','directory','offices')
+REGIONAL=('midwest','north','prairie','empire')
+PARTS=('geo','names','directory','council','mayor','al','minutes','states','offices')+REGIONAL
+SOURCES=('al','mayor','states','midwest','prairie','empire','council','directory','offices','north')
 LEAD={'mayor','executive','supervisor'}
 BOARD={'council','board','deputy','chair','vicechair'}
 STAFF=('clerk','treasurer','clerk_treasurer','fiscal','attorney','judge','finance','works','fire_chief','police_chief',
-       'assistant_manager','deputy_clerk','court_clerk','court_admin','engineer','planning','hr','development','parks','library','planning_member')
+       'assistant_manager','deputy_clerk','court_clerk','court_admin','engineer','planning','hr','development','parks','library','planning_member','assessor','tax_collector','highways')
 ROLES=LEAD|BOARD|{'manager',*STAFF}
 DISTRICTS={'p3651000','p1714000','p0644000'}
 PID=re.compile(r'(?:p\d{7}|s\d{10}|c\d{5})')
@@ -37,6 +38,10 @@ def check_person(p):
     P.require(p['role'] in ROLES,'市镇职务无效 '+str(p['role']))
     P.check_url(p['url'])
     P.check_date(p['checked'])
+    if p.get('evidence')=='election':
+        for label in ('asOf','since','end'):P.check_date(p[label])
+        P.require(p['asOf']<=p['since']<=p['checked']<=p['end'],'选举日期或任期不匹配')
+    if p.get('swis'):P.require(re.fullmatch(r'[0-9]{6}',p['swis']),'纽约州地方代码异常')
     for k in ('zh','district','asOf','termEnd','body','since','end','endYear'):
         if p.get(k):P.clean(str(p[k]),280)
 def check_part(k,part,day,geo,county):
@@ -88,8 +93,12 @@ def candidates(b,c,shared):
     groups={k:{} for k in ('lead','board','manager',*STAFF)}
     geo=b['geo']['rows'][c]
     for tag in ('linked',)+SOURCES:
+        # A town/city and its surrounding Indiana township can share a
+        # name. Require a township roster instead of the general directory.
+        if tag in ('directory','offices') and geo['state']=='IN' and geo['kind']=='township':continue
         src=shared.get(c,[]) if tag=='linked' else b.get(tag,{}).get('rows',{}).get(c,[])
         for raw in src:
+            if raw.get('evidence')=='election' and not raw['since']<=b[tag]['checked']<=raw['end']:continue
             role=raw['role']
             if tag=='council' and role=='supervisor' and (geo['kind']=='city' or sum(x['role']=='supervisor' for x in src)>1):
                 role='board'
@@ -147,12 +156,14 @@ def index(data):
         chosen,alt=compose(b,code,shared)
         out.append(dict(id=code,name=g['name'],state=g['state'],kind=g['kind'],counties=g['counties'],
                         zh=names(b,code)['zh'],count=len(chosen),leaders=sum(p['role'] in LEAD for p in chosen),
-                        council=sum(board_member(p) for p in chosen),pinned=code in b.get('edits',{}),conflict=bool(alt)))
+                        council=sum(board_member(p) for p in chosen),
+                        evidenceOnly=bool(chosen) and all(p.get('evidence') in ('election','directory') for p in chosen),
+                        pinned=code in b.get('edits',{}),conflict=bool(alt)))
     return out
 def board_member(p):
     return p['role'] in BOARD and (p['role']!='deputy' or re.search('pro tem|council',p['title'],re.I) is not None)
-def stats(data):
-    items=index(data)
+def stats(data,items=None):
+    if items is None:items=index(data)
     return dict(municipal_geo=len(items),municipal_people=sum(x['count'] for x in items),towns_with_people=sum(bool(x['count']) for x in items),
                 towns_with_leaders=sum(bool(x['leaders']) for x in items),towns_with_council=sum(bool(x['council']) for x in items),
                 towns_with_both=sum(bool(x['leaders'] and x['council']) for x in items))
@@ -217,6 +228,13 @@ def public(data):
     return {**data,'meta':meta,'municipal':{'retry':retry,'rows':units,'projections':b['geo']['projections'],'vintage':b['geo']['vintage'],
                                  'dates':{k:b[k]['checked'] for k in PARTS if k in b}}}
 
+def unexpired(part,day):
+    # No stale-cache path may extend the end of a published term.
+    def current(p):
+        return p.get('end',day)>=day and int(p.get('endYear') or day[:4])>=int(day[:4])
+    rows={key:[p for p in group if current(p)] for key,group in part['rows'].items()}
+    return {**part,'rows':{key:group for key,group in rows.items() if group}}
+
 def merge(data,old,jobs,report,today):
     base=old.get('municipal',{});b=dict(base)
     for k in PARTS:
@@ -227,12 +245,15 @@ def merge(data,old,jobs,report,today):
             if k in base:
                 prior=base[k]
                 P.require(value['checked']>=prior['checked'],'市镇核对日期回退')
+                if k in REGIONAL:prior=unexpired(prior,today)
                 P.require(len(value['rows'])>=len(prior['rows'])*(.75 if k=='minutes' else .94),'市镇名录缩减异常')
                 if k=='geo':P.require(set(value['rows'])>=set(prior['rows']),'市镇代码变化需复核')
+            if k in REGIONAL:value=unexpired(value,today)
             b[k]=value
             n=len(value['rows']) if k in ('geo','names') else sum(map(len,value['rows'].values()))
             report['feeds'][tag]=dict(asof=value['checked'],sources=value['sources'][:30],warnings=value.get('warnings',[])[:50],count=n)
         except Exception as exc:
+            if k in REGIONAL:b[k]=unexpired(base.get(k) or load_part(k),today)
             report['feeds'][tag]={'error':str(exc)[:350] or type(exc).__name__}
     if not all(k in b for k in PARTS):return
     data['municipal']=b
@@ -267,8 +288,20 @@ def merge(data,old,jobs,report,today):
                 action='新增' if pid not in a else '移出' if pid not in z else '变更'
                 p=z.get(pid) or a[pid]
                 report['changes'].append(['市镇'+action,p.get('zh',''),p['name'],p['title'],c,pid])
-                initial=p['feed'] in ('states','offices') and not base.get(p['feed'],{}).get('rows')
-                if action=='新增' and (initial or (expanding and p['feed']=='offices' and imports<6200)):
+                # Routine term transitions are recognized only for records
+                # tied to a specific election, office and statutory term.
+                def transition(record,expired):
+                    if expired and record.get('feed')=='empire' and record.get('end'):
+                        return record['end']<today
+                    if expired and record.get('feed')=='prairie' and record.get('endYear'):
+                        return int(record['endYear'])<int(today[:4])
+                    if record.get('feed')!='north' or record.get('evidence')!='election':return False
+                    day=base.get('north',{}).get('checked') or today
+                    return (day<=record['end']<today if expired else day<record['since']<=today)
+                turnover=(action=='移出' and transition(p,True) or action=='新增' and transition(p,False)
+                          or action=='变更' and transition(a[pid],True) and transition(z[pid],False))
+                initial=p['feed'] in ('states','offices',*REGIONAL) and not base.get(p['feed'],{}).get('rows')
+                if turnover or action=='新增' and (initial or (expanding and p['feed']=='offices' and imports<6200)):
                     imports+=1
                 diff+=1
     report['municipalChanges']=diff
