@@ -20,13 +20,17 @@
   "counts": {
     "county_offices": 31159,
     "municipal_geo": 37363,
-    "municipal_people": 78604,
+    "municipal_people": 79619,
     "national": 626,
-    "towns_with_both": 10435,
-    "towns_with_council": 14040,
-    "towns_with_leaders": 12252,
-    "towns_with_people": 15866
+    "towns_with_both": 10654,
+    "towns_with_council": 14241,
+    "towns_with_leaders": 12447,
+    "towns_with_people": 16043
   },
+  "held_county_states": [
+    "33"
+  ],
+  "parishes_checked": 64,
   "review": [
     "county_people"
   ],
