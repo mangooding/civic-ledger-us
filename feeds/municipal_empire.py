@@ -214,7 +214,9 @@ def refresh(previous,day):
     except Exception:
         warnings.append('NY 地方代码表读取失败，保留原记录')
         stop.set()
+    deadline=time.monotonic()+1300
     def collect(swis):
+        if time.monotonic()>deadline:stop.set()
         if stop.is_set():return None
         try:
             time.sleep(.5)

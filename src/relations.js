@@ -13,17 +13,18 @@ Object.assign(dict,{
  muLead:['首长与议员','Mayor and council','Alcaldía y concejo','Maire et conseil'],
  muBoard:['同一议会','Same council','Mismo concejo','Même conseil'],
  muDepartment:['市镇部门关联','Municipal staff','Personal municipal','Personnel communal'],
+ muTerm:['任期重叠','Overlapping terms','Mandatos coincidentes','Mandats concomitants'],
  muElection:['同地同届选举','Same local election','Misma elección local','Même scrutin local'],
  muMetro:['纽约市及区级首长','NYC and borough leaders','Autoridades de Nueva York y sus distritos','Responsables de New York et des arrondissements'],
  muPlanning:['同一规划委员会','Same planning commission','Misma comisión de urbanismo','Même commission d’urbanisme'],
  muOffice:['同一市镇','Same municipality','Mismo municipio','Même commune'],
  muArea:['辖区关联','Shared jurisdiction','Jurisdicción común','Territoire commun']
 })
-for(const k of ['coDelegation','coBoard','coSame','coSeat','coState','muLead','muBoard','muPlanning','muElection','muMetro','muDepartment','muOffice','muArea'])relationKinds[k]=k
+for(const k of ['coDelegation','coBoard','coSame','coSeat','coState','muLead','muBoard','muPlanning','muElection','muTerm','muMetro','muDepartment','muOffice','muArea'])relationKinds[k]=k
 const nfName=(p)=>li()?p.name:p.zh||p.name
 const netOffice=p=>{
  const town=graphTown(p)
- return [p.town?muPosition(p):t(leaders[p.id]||office(p)),town&&muText(town),p.county&&coText(coPart(p)),p.state&&shortSeat(p),p.evidence==='election'&&t('mu_election'),p.swis&&t('mu_directory'),p.evidence==='filing'&&t('mu_filing'),p.end&&!p.town&&t('netOld')].filter(Boolean).join(' · ')
+ return [p.town?muPosition(p):t(leaders[p.id]||office(p)),town&&muText(town),p.county&&coText(coPart(p)),p.state&&shortSeat(p),p.evidence==='election'&&t('mu_election'),p.swis&&t('mu_directory'),p.evidence==='directory'&&!p.swis&&t('mu_other'),p.evidence==='filing'&&t('mu_filing'),p.end&&!p.town&&t('netOld')].filter(Boolean).join(' · ')
 }
 const connectionCount=n=>tr(`${n} 位关联人物`,`${n} ${n===1?'connection':'connections'}`,`${n} conexiones`,`${n} relations`)
 const networkTarget=id=>({person:graph.canonical(id)||id})
@@ -121,9 +122,11 @@ function evidence(f,left,right){
   if(f.kind==='muMetro')context=[a,b].map(x=>muText(graphTown(x))+' · '+muPosition(x)).join(' / ')
   if(a.evidence==='filing'||b.evidence==='filing')context+=' · '+(a.unitCode||b.unitCode)+' · '+t('mu_filingNote')
   if(a.swis||b.swis)context+=' · SWIS '+[...new Set([a.swis,b.swis].filter(Boolean))].join(' / ')+' · '+t('mu_directoryNote')
+  if(f.kind==='muTerm')context+=' · '+f.start+' – '+f.end
+  if([a,b].some(p=>p.evidence==='directory'&&!p.swis))context+=' · '+t('mu_otherNote')
   if(f.date)context+=' · '+f.date
   if(a.evidence==='election'||b.evidence==='election')context+=' · '+t('mu_evidence')
-  refs=(c?coLink(c):'')+namedSource(a)+namedSource(b)
+  refs=(c?coLink(c):'')+namedSource(a)+muSupportLink(a)+namedSource(b)+muSupportLink(b)
  }else if(f.county){
   const c=countyById.get(f.county)
   headline=coTitle(c)
@@ -267,7 +270,7 @@ function relationshipView(){
  ${head('network',netTabs('netPeople'))}
  ${params.person&&!graph.canonical(params.person)||params.to&&!target?`<p role="alert">${t('netUnavailable')}</p>`:''}
  ${netControls(p,target?who[target]:null)}
- ${!target&&graphTown(p)?`<div class="coJump">${muLink(graphTown(p))}${namedSource(p)}</div>`:''}
+ ${!target&&graphTown(p)?`<div class="coJump">${muLink(graphTown(p))}${namedSource(p)}${muSupportLink(p)}</div>`:''}
  ${!target?coProfileLinks(p,true):''}
  <div id="netPanel">${target?netPath(id,target):gallery()}</div>
  ${recap?`<div class="netRecent">${t('netRecent')}${recap}</div>`:''}

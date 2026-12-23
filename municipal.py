@@ -8,13 +8,14 @@ import portal as P
 import localities
 
 ROOT=Path(__file__).resolve().parent
-REGIONAL=('midwest','north','prairie','empire','lakes')
+LOCAL_REPORTS=('gopher','lincoln','hudson','buckeye','dakota')
+REGIONAL=('midwest','north','prairie','empire','lakes')+LOCAL_REPORTS
 PARTS=('geo','names','directory','council','mayor','al','minutes','states','offices')+REGIONAL
-SOURCES=('al','mayor','states','midwest','prairie','empire','council','directory','offices','north','lakes')
+SOURCES=('al','mayor','states','midwest','prairie',*LOCAL_REPORTS,'empire','council','directory','offices','north','lakes')
 LEAD={'mayor','executive','supervisor'}
 BOARD={'council','board','deputy','chair','vicechair'}
 STAFF=('clerk','treasurer','clerk_treasurer','fiscal','attorney','judge','finance','works','fire_chief','police_chief',
-       'assistant_manager','deputy_clerk','court_clerk','court_admin','engineer','planning','hr','development','parks','library','planning_member','assessor','tax_collector','highways')
+       'assistant_manager','deputy_clerk','court_clerk','court_admin','engineer','planning','hr','development','parks','library','planning_member','assessor','tax_collector','highways','auditor')
 ROLES=LEAD|BOARD|{'manager',*STAFF}
 DISTRICTS={'p3651000','p1714000','p0644000'}
 PID=re.compile(r'(?:p\d{7}|s\d{10}|c\d{5})')
@@ -45,6 +46,9 @@ def check_person(p):
     for k in ('zh','district','asOf','termEnd','body','since','end','endYear'):
         if p.get(k):P.clean(str(p[k]),280)
 def check_part(k,part,day,geo,county):
+    if k in REGIONAL and part.get('expired') and not part['rows']:
+        P.check_date(part['checked'])
+        return
     if k in ('directory','offices','lakes') and part.get('pending') and part['rows']=={} and not part['checked']:return
     P.check_date(part['checked'])
     P.require(part['checked']<=day,'市镇核对日期超前')
@@ -89,6 +93,36 @@ def county_leaders(data):
             entries['p1150000']=[dict(name=p['name'],title='Mayor',role='mayor',url=p['url'],existing=p['id'],checked=data['meta']['checked']['governors'])]
     return entries
 
+# Only compare independently published names in the same government
+# and office. No fuzzy name matching or inference from a shared surname.
+def same_office(a,b):
+    if a['role']!=b['role'] and not ('board' in {a['role'],b['role']} and
+            {a['role'],b['role']}<={'board','chair','vicechair'}):return False
+    if (a.get('district') or b.get('district')) and a.get('district')!=b.get('district'):return False
+    def parts(name):
+        return [key(x) for x in name.replace(',',' ').split() if key(x)]
+    x,y=parts(a['name']),parts(b['name'])
+    if min(len(x),len(y))<2 or min(len(x[0]),len(y[0]))<2:return False
+    if x==y:return True
+    if (x[0],x[-1])!=(y[0],y[-1]) or x[-1] in {'sr','jr','ii','iii','iv'}:return False
+    return (min(len(x),len(y))==2 and max(len(x),len(y))==3 and len(max((x,y),key=len)[1])==1)
+
+def supporting_record(b,c,p):
+    tag=p['feed']
+    peer={'hudson':'empire','empire':'hudson','gopher':'north','lincoln':'lakes',
+          'dakota':'directory'}.get(tag)
+    if not peer:return
+    group=b.get(peer,{}).get('rows',{}).get(c,[])
+    if not group:return
+    if tag=='empire':group=[q for q in group if q.get('corroborationOnly')]
+    if tag=='hudson':group=[q for q in group if q.get('swis')]
+    matches=[q for q in group if same_office(p,q) and p['url'].split('/')[2]!=q['url'].split('/')[2]]
+    if len(matches)!=1:return
+    q=matches[0]
+    if sum(same_office(r,q) for r in b[tag]['rows'][c])!=1:return
+    if q.get('end','9999')<p.get('since','') or p.get('end','9999')<q.get('since',''):return
+    p['support']={k:q[k] for k in ('url','title','name','checked','asOf','evidence','unitCode','swis') if k in q}
+
 def candidates(b,c,shared):
     groups={k:{} for k in ('lead','board','manager',*STAFF)}
     geo=b['geo']['rows'][c]
@@ -96,9 +130,15 @@ def candidates(b,c,shared):
         # A town/city and its surrounding Indiana township can share a
         # name. Require a township roster instead of the general directory.
         if tag in ('directory','offices') and geo['state']=='IN' and geo['kind']=='township':continue
-        if tag=='lakes' and any(groups.values()):continue
+        if tag=='lakes' and any(k!='lincoln' for pool in groups.values() for k in pool):continue
         src=shared.get(c,[]) if tag=='linked' else b.get(tag,{}).get('rows',{}).get(c,[])
         for raw in src:
+            if raw.get('corroborationOnly'):continue
+            # The county yearbook and state filing disagree on this seat.
+            if tag=='lakes' and c=='s1712342093' and raw['role']=='supervisor':continue
+            if c=='p3601286' and raw.get('swis') and raw['role']=='mayor' and b.get('hudson',{}).get('rows',{}).get(c):
+                # County roster reports a vacancy. Do not infer a successor from a tax directory.
+                continue
             if raw.get('evidence')=='election' and not raw['since']<=b[tag]['checked']<=raw['end']:continue
             role=raw['role']
             if tag=='council' and role=='supervisor' and (geo['kind']=='city' or sum(x['role']=='supervisor' for x in src)>1):
@@ -135,7 +175,17 @@ def candidates(b,c,shared):
             primary=[p for p in primary if p['role']!='clerk_treasurer']
         else:
             primary=[p for p in primary if p['role'] not in ('clerk','treasurer') or rank[p['feed']]<=best]
-    return list({p['id']:p for p in reversed(primary)}.values())[::-1],other
+    chosen=list({p['id']:p for p in reversed(primary)}.values())[::-1]
+    for p in chosen:
+        if p['feed']=='dakota':
+            # Same public profile, same unit and spelling. Preserve each
+            # additional office while retaining one graph node.
+            extra=[{k:q[k] for k in ('role','title','url','checked')}
+                   for q in primary if q['feed']==p['feed'] and q['id']==p['id'] and q['role']!=p['role']
+                   and q['name'].casefold()==p['name'].casefold()]
+            if extra:p['otherOffices']=extra
+        if p['feed'] in ('hudson','empire','gopher','lincoln','dakota'):supporting_record(b,c,p)
+    return chosen,other
 
 def compose(b,c,shared):
     primary,other=candidates(b,c,shared)
@@ -158,6 +208,11 @@ def index(data):
         out.append(dict(id=code,name=g['name'],state=g['state'],kind=g['kind'],counties=g['counties'],
                         zh=names(b,code)['zh'],count=len(chosen),leaders=sum(p['role'] in LEAD for p in chosen),
                         council=sum(board_member(p) for p in chosen),
+                        manualRows=sum(bool(p.get('manual')) for p in chosen),
+                        backed=sum(bool(p.get('support')) for p in chosen),
+                        election=sum(p.get('evidence')=='election' for p in chosen),
+                        filing=sum(p.get('evidence')=='filing' for p in chosen),
+                        localContact=sum(p.get('evidence')=='directory' and not p.get('swis') for p in chosen),
                         evidenceOnly=bool(chosen) and all(p.get('evidence') in ('election','directory','filing') for p in chosen),
                         pinned=code in b.get('edits',{}),conflict=bool(alt)))
     return out
@@ -229,12 +284,19 @@ def public(data):
     return {**data,'meta':meta,'municipal':{'retry':retry,'rows':units,'projections':b['geo']['projections'],'vintage':b['geo']['vintage'],
                                  'dates':{k:b[k]['checked'] for k in PARTS if k in b}}}
 
-def unexpired(part,day):
+def unexpired(part,day,k=None):
     # No stale-cache path may extend the end of a published term.
     def current(p):
+        if p.get('reviewBy',day)<day:return False
+        if p.get('termMonth'):return p['termMonth']>day[:7]
+        if k=='gopher' and p.get('endYear') and p['role'] not in ('mayor','council'):
+            return int(p['endYear'])>int(day[:4])
+        if p.get('startYear') and int(p['startYear'])>int(day[:4]):return False
         return p.get('end',day)>=day and int(p.get('endYear') or day[:4])>=int(day[:4])
     rows={key:[p for p in group if current(p)] for key,group in part['rows'].items()}
-    return {**part,'rows':{key:group for key,group in rows.items() if group}}
+    rows={key:group for key,group in rows.items() if group}
+    if not rows and part.get('rows'):return {**part,'expired':True,'rows':{}}
+    return {**part,'rows':rows}
 
 def merge(data,old,jobs,report,today):
     base=old.get('municipal',{});b=dict(base)
@@ -246,15 +308,15 @@ def merge(data,old,jobs,report,today):
             if k in base:
                 prior=base[k]
                 P.require(value['checked']>=prior['checked'],'市镇核对日期回退')
-                if k in REGIONAL:prior=unexpired(prior,today)
+                if k in REGIONAL:prior=unexpired(prior,today,k)
                 P.require(len(value['rows'])>=len(prior['rows'])*(.75 if k=='minutes' else .94),'市镇名录缩减异常')
                 if k=='geo':P.require(set(value['rows'])>=set(prior['rows']),'市镇代码变化需复核')
-            if k in REGIONAL:value=unexpired(value,today)
+            if k in REGIONAL:value=unexpired(value,today,k)
             b[k]=value
             n=len(value['rows']) if k in ('geo','names') else sum(map(len,value['rows'].values()))
             report['feeds'][tag]=dict(asof=value['checked'],sources=value['sources'][:30],warnings=value.get('warnings',[])[:50],count=n)
         except Exception as exc:
-            if k in REGIONAL:b[k]=unexpired(base.get(k) or load_part(k),today)
+            if k in REGIONAL:b[k]=unexpired(base.get(k) or load_part(k),today,k)
             report['feeds'][tag]={'error':str(exc)[:350] or type(exc).__name__}
     if not all(k in b for k in PARTS):return
     data['municipal']=b
@@ -293,9 +355,13 @@ def merge(data,old,jobs,report,today):
                 # Routine term transitions are recognized only for records
                 # tied to a specific election, office and statutory term.
                 def transition(record,expired):
-                    if expired and record.get('feed')=='empire' and record.get('end'):
+                    if expired and record.get('reviewBy',today)<today:return True
+                    if expired and record.get('feed')=='gopher':
+                        return bool(record.get('termMonth','9999-12')<=today[:7] or
+                                    (record['role'] not in ('mayor','council') and not record.get('termMonth') and int(record.get('endYear',9999))<=int(today[:4])))
+                    if expired and record.get('feed') in ('empire',*LOCAL_REPORTS) and record.get('end'):
                         return record['end']<today
-                    if expired and record.get('feed')=='prairie' and record.get('endYear'):
+                    if expired and record.get('feed') in ('prairie','gopher') and record.get('endYear'):
                         return int(record['endYear'])<int(today[:4])
                     if record.get('feed')!='north' or record.get('evidence')!='election':return False
                     day=base.get('north',{}).get('checked') or today

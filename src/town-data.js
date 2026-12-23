@@ -42,11 +42,19 @@ mu_election 选举结果|Election result|Resultado electoral|Résultat électora
 mu_evidence 依据公开计票结果和法定任期推算，尚缺在任名录佐证。|Based on election results and statutory terms. Current service has not been independently confirmed.|Se basa en el escrutinio y el mandato legal. Falta confirmar el ejercicio actual.|D’après le scrutin et la durée légale du mandat. L’exercice actuel reste à confirmer.
 mu_termWindow 推算任期|Estimated term|Mandato estimado|Mandat estimé
 mu_directoryNote 州名录可能晚于换届，仅凭这份名录无法确认在任。请按 SWIS 代码到州门户复查。|State lists can lag elections. These entries alone do not confirm current service. Use the SWIS code in the state portal.|El directorio estatal puede estar desfasado. No acredita por sí solo el ejercicio actual. Consulte el código SWIS en el portal estatal.|Le répertoire de l’État peut être en retard sur les élections. Il ne suffit pas à confirmer un mandat en cours. Vérifier le code SWIS sur le portail.
+mu_manual 人工核对的县名录，核对日期见下方。|Manually checked county roster. See review date below.|Directorio del condado revisado manualmente. Fecha de revisión abajo.|Répertoire du comté vérifié manuellement. Date de vérification ci-dessous.
+mu_support 两处来源相符|Two sources agree|Coinciden dos fuentes|Deux sources concordent
+mu_supportNote 第二个来源也列出相同辖区、姓名和职务。选举和申报记录仍需在任名册佐证。|Both sources list the same name, place and office. Election and filing records still require a current roster.|Ambas fuentes coinciden en el nombre, la localidad y el cargo. Los resultados y declaraciones aún requieren una lista vigente.|Le nom, la commune et la fonction concordent. Les résultats et déclarations restent à confirmer par une liste à jour.
+mu_supportLink 对照来源|Second source|Segunda fuente|Seconde source
+mu_other 待确认在任|Service unconfirmed|En ejercicio por confirmar|Mandat à confirmer
+mu_otherNote 县名录列有该职务，尚待核对当前任期。|The county lists this office. The current term remains unconfirmed.|El condado indica el cargo. Falta confirmar el mandato actual.|Le comté indique la fonction. Le mandat actuel reste à confirmer.
+mu_pendingOnly 仅有待核资料|Unconfirmed records only|Solo sin confirmar|À confirmer uniquement
 mu_filing 申报记录待核|Filing · unconfirmed|Declaración por confirmar|Déclaration à confirmer
 mu_filingNote 姓名和职务来自镇区向伊利诺伊州提交的报表，可能晚于人事变动，尚未独立确认在任。|Township filings with Illinois may lag staffing changes. Current service is unconfirmed.|Los informes de los municipios a Illinois pueden estar desfasados. No se ha confirmado el ejercicio actual.|Les déclarations des communes à l’Illinois peuvent être en décalage. Le mandat actuel reste à confirmer.
 mu_directory 州名录待核|State listing · unconfirmed|Directorio estatal · por confirmar|Répertoire de l’État · à confirmer
 mu_consolidated 本村与同名镇合并治理，查看镇政府名录|Shared administration with the town. View town officials|Administración conjunta. Ver autoridades del municipio|Administration commune. Voir les responsables de la ville
 mu_consolidation 合并依据|Consolidation record|Acta de consolidación|Document de fusion
+mu_auditor 市政审计官|City auditor|Auditor municipal|Auditeur municipal
 mu_clerk 市镇书记官|Municipal clerk|Secretaría municipal|Greffe municipal
 mu_treasurer 司库|Treasurer|Tesorería|Trésorier
 mu_clerk_treasurer 书记官兼司库|Clerk and treasurer|Secretaría y tesorería|Greffe et trésorerie
@@ -88,7 +96,7 @@ const muText=g=>li()===0?g.zh||g.stem:li()===2?g.es||g.stem:li()===3?g.fr||g.ste
 const muTitle=g=>dual()&&g.zh?pair(g.zh,g.name):h(muText(g))
 const muLink=(g,txt,cls='')=>link('towns',{id:g.id},txt||muTitle(g),cls)
 const muLeader=r=>['mayor','executive','supervisor'].includes(r.role)
-const muService=p=>['clerk','treasurer','clerk_treasurer','fiscal','attorney','judge','fire_chief','police_chief','finance','works','assistant_manager','deputy_clerk','court_clerk','court_admin','engineer','planning','hr','development','parks','library','planning_member','assessor','tax_collector','highways'].includes(p.role)
+const muService=p=>['clerk','treasurer','clerk_treasurer','fiscal','attorney','judge','fire_chief','police_chief','finance','works','assistant_manager','deputy_clerk','court_clerk','court_admin','engineer','planning','hr','development','parks','library','planning_member','assessor','tax_collector','highways','auditor'].includes(p.role)
 const muBoardRole=r=>['chair','vicechair','council','board'].includes(r.role)||r.role==='deputy'&&/pro tem|council/i.test(r.title)
 const muDistrict=(p,i=li())=>p.town&&p.district?['第'+p.district+'区',(['p1714000','p1150000'].includes(p.town)?'Ward ':'District ')+p.district,'Distrito '+p.district,'District '+p.district][i]:''
 const muPosition=p=>[t(office(p)),muDistrict(p)].filter(Boolean).join(' · ')
@@ -131,6 +139,11 @@ const muMetroOfficials=[townById.get('p3651000'),...townUnits.filter(g=>g.parent
 const muCovered=townUnits.filter(g=>g.members.length).length
 for(const list of townsByCounty.values())list.sort((a,b)=>a.name.localeCompare(b.name,'en'))
 const muCountyPeople=c=>c.members.length?c.members:c.reps.filter(p=>['gov','mayor','sen'].includes(p.office))
+function muSupportLink(p){
+ const s=p?.support
+ if(!s)return ''
+ return external(s.url,h([t('mu_supportLink'),s.name,s.title,s.swis||s.unitCode,s.checked].filter(Boolean).join(' · ')))
+}
 function townLinks(id){
  const p=who[id],g=townByPerson.get(id),links=new Map()
  function add(peer,f){
@@ -146,6 +159,10 @@ function townLinks(id){
     p.role==='planning_member'&&q.role==='planning_member'?'muPlanning':
     (muService(p)||muService(q))?'muDepartment':'muOffice'
    add(q,{kind,town:g.id})
+   if(!p.evidence&&!q.evidence&&p.since&&p.end&&q.since&&q.end){
+    const start=p.since>q.since?p.since:q.since,end=p.end<q.end?p.end:q.end
+    if(start<=end)add(q,{kind:'muTerm',town:g.id,start,end})
+   }
    if(p.evidence==='election'&&q.evidence==='election'&&p.asOf===q.asOf)
     add(q,{kind:'muElection',town:g.id,date:p.asOf})
   }

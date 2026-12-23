@@ -20,9 +20,9 @@ assert(DB.municipal?.rows,'Build index.html with municipal records before testin
 DB.pastCommittees??=JSON.parse(read('data/committees.json'))
 const source=['i18n','app','county-data','town-data','views','connections','relations'].map(n=>read('src/'+n+'.js')).join('\n')
 const page=Function('DB','document','localStorage',source+`
- return {who,graph,townUnits,townPeople,townByPerson,townById,countyById,dict,netMatch,evidence,
+ return {who,graph,townUnits,townPeople,townByPerson,townById,countyById,dict,netMatch,evidence,muSupportLink,
  setLang:k=>lang=k,showPath:netPath}`)
-const {who,graph,townUnits,townPeople,townByPerson,townById,countyById,dict,netMatch,evidence,setLang,showPath}=page(DB,{querySelector:()=>null,addEventListener(){}},{getItem:()=>null})
+const {who,graph,townUnits,townPeople,townByPerson,townById,countyById,dict,netMatch,evidence,muSupportLink,setLang,showPath}=page(DB,{querySelector:()=>null,addEventListener(){}},{getItem:()=>null})
 const {links,ids}=graph
 const pos=new Map(ids.map((id,i)=>[id,i]))
 assert.equal(pos.size,ids.length)
@@ -30,6 +30,11 @@ assert(townPeople.length)
 for(const p of townPeople)assert(pos.has(p.id)&&townByPerson.get(p.id)?.id===p.town)
 const kinds=['muLead','muBoard','muOffice','muDepartment','muArea']
 if(townUnits.some(g=>g.members.filter(p=>p.role==='planning_member').length>1))kinds.push('muPlanning')
+if(townUnits.some(g=>g.members.filter(p=>p.since&&p.end&&!p.evidence).length>=2))kinds.push('muTerm')
+for(const p of townPeople)if(p.support){
+ assert.notEqual(new URL(p.url).hostname,new URL(p.support.url).hostname)
+ assert(muSupportLink(p).includes('target="_blank"'))
+}
 if(townPeople.some(p=>p.evidence==='election'))kinds.push('muElection')
 if(townPeople.some(p=>p.title==='Borough President'))kinds.push('muMetro')
 for(const kind of kinds)assert.equal(dict[kind].length,4)

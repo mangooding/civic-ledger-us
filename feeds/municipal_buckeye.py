@@ -1,0 +1,294 @@
+"""Ohio and Indiana county government directories of sitting township officers.
+
+Only public names, offices and terms go into the municipal feed. A trustee
+in Ohio is one of three board members. Neither an upcoming election date
+nor an expired chairmanship is evidence of a new term.
+"""
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime
+import hashlib
+import io
+import re
+
+from feeds.municipal_mayor import Directory, _clean, _fresh, _package, _plain, _read
+
+# Direct public county directories. Each import is isolated, so a broken
+# document layout cannot discard other counties or renew stale rows.
+SOURCES = {
+    'Wayne': 'https://wayne-county-engineer.com/township-information/',
+    'Butler': 'https://cms2.revize.com/revize/butlercountyboe/Documents/Campaigns/ElectedOfficials.pdf',
+    'Allen': 'https://allencountyohtreasurer.com/wp-content/uploads/2026/01/2026-Township-Trustees-Fiscal-Officers.pdf',
+    'Lorain': 'https://www.voteloraincountyohio.gov/_files/ugd/2568d0_211f540a94df469fbea23a6809f4989f.pdf',
+    'Hamilton': 'https://votehamiltoncountyohio.gov/wp-content/uploads/2026/01/EOD-01052026.pdf',
+    'Noble': 'https://noblecountyohio.gov/noble-county-township-trustees/',
+    'Defiance': 'https://www.defiance-county.com/engineer/twp%20dir.pdf',
+    'Mahoning': 'https://img1.wsimg.com/blobby/go/e4b87dfb-9ecd-4042-b88e-a3e7afa17749/2026%20Mah%20Co%20Directory-00d7bba.pdf',
+    'Gallia': 'https://galliacountyoh.gov/trustees/',
+    'Warren': 'https://www.warrencounty.in.gov/government/township_trustees.php',
+    'Boone': 'https://boonecounty.in.gov/offices/clerk/township-trustee/',
+    'Carroll': 'https://www.in.gov/counties/carroll/departments/townships/',
+    'Harrison': 'https://www.in.gov/counties/harrison/departments/township-trustees/',
+    'Franklin': 'https://www.franklincounty.in.gov/wp-content/uploads/2025/04/FRANKLIN_COUNTY_ELECTED_OFFICIALS.pdf',
+    'Johnson': 'https://www.johnsoncountycourtservices.com/townshiptrustees',
+}
+
+
+def _pages(blob, exclude_red=False):
+    from pypdf import PdfReader
+    reader = PdfReader(io.BytesIO(blob))
+    for number, page in enumerate(reader.pages, 1):
+        # The Mahoning association marks unconfirmed responses in red.
+        if exclude_red and b'1.000000 0.000000 0.000000 rg' in page.get_contents().get_data():
+            continue
+        yield number, [_clean(line) for line in page.extract_text().splitlines() if line.strip()]
+
+
+def _date(value):
+    return datetime.strptime(value, '%m/%d/%Y' if len(value.split('/')[-1]) == 4 else '%m/%d/%y').date().isoformat()
+
+
+def _html(blob):
+    html = re.sub(r'(?is)<(script|style).*?</\1>', '', blob.decode('utf8', 'replace'))
+    pieces = re.split(r'</?(?:div|br|td|span|p|strong|li|b|tr|h\d)\b[^>]*>', html, flags=re.I)
+    return [item for piece in pieces if (item := _plain(piece))]
+
+
+def _people(county, blob):
+    """Yield township, officer, fiscal flag, date of term end, page and as-of."""
+    if county == 'Wayne':
+        lines = _html(blob)
+        for i, line in enumerate(lines):
+            heading = re.fullmatch(r'(.+?) Twp\.?', line, re.I)
+            if not heading:
+                continue
+            for entry in lines[i + 1:i + 5]:
+                found = re.fullmatch(r'(.+?),\s*(Trustee|Fiscal Officer)', entry, re.I)
+                if found:
+                    yield heading[1], found[1], found[2].lower().startswith('fiscal'), None, None, None
+        return
+    if county == 'Gallia':
+        town = fiscal = None
+        for line in _html(blob):
+            if line.endswith(' Twp.'):
+                town, fiscal = line[:-5], None
+            elif line == 'Fiscal Officer':
+                fiscal = True
+            elif line == 'Trustees':
+                fiscal = False
+            elif line.startswith(('When:', 'Time:', 'Where:', 'Villages')):
+                town = fiscal = None
+            elif town and fiscal is not None and re.fullmatch(r"[A-Z][A-Za-z .,'’-]+", line):
+                yield town, line, fiscal, None, None, None
+        return
+    if county == 'Noble':
+        lines = _html(blob)
+        if not any(x == 'Noble County Township Officials 2026' for x in lines):
+            raise ValueError('Noble County edition changed')
+        for i, town in enumerate(lines):
+            if re.fullmatch('[A-Z]+', town):
+                for line in lines[i + 1:i + 5]:
+                    item = re.fullmatch(r'(Trustee|Fiscal Ofc): (.+?) \d{3}-\d{3}-\d{4}', line)
+                    if item:
+                        yield town, item[2], item[1] != 'Trustee', None, None, None
+        return
+
+    for page, lines in _pages(blob, county == 'Mahoning'):
+        if county == 'Mahoning':
+            if len(lines) < 3 or not lines[1].endswith(' Township') or 'TRUSTEES:' not in lines or 'FISCAL OFFICER:' not in lines:
+                continue
+            first, last = lines.index('TRUSTEES:') + 1, lines.index('FISCAL OFFICER:')
+            for index in [*range(first, last), last + 1]:
+                name = lines[index]
+                if re.fullmatch(r"[A-Z][a-zA-Z .’'-]+ [A-Z][a-zA-Z .’'-]+", name):
+                    yield lines[1][:-9], name, index > last, None, page, None
+        elif county == 'Defiance':
+            town = None
+            for line in lines:
+                header = re.match(r'^([A-Za-z]+) Township\b', line)
+                if header:
+                    town = header[1]
+                    continue
+                if not town:
+                    continue
+                item = re.fullmatch(r'(?:(Trustees:|Fiscal Officer:) )?([A-Za-z .,’\'-]+) \d{3}-\d{3}-\d{4}', line)
+                if item:
+                    yield town, item[2], item[1] == 'Fiscal Officer:', None, page, None
+                if line.startswith(('Fiscal Officer:', 'Meeting:', 'Zoning:')):
+                    town = None
+
+        elif county == 'Butler':
+            as_of = re.search(r'(\d+/\d+/20\d\d)', lines[0])
+            if not as_of:
+                continue
+            for line in lines:
+                item = re.fullmatch(r'Township (Trustee|Fiscal Officer) (.+?) Township (.+?) Non-Partisan 4 .+? \d+/\d+/(20\d\d)', line)
+                if item:
+                    fiscal = item[1] == 'Fiscal Officer'
+                    # ORC 505.01 and 507.01 set the January and April start dates
+                    # following the next election listed by Butler County BOE.
+                    year = int(item[4])
+                    end = f'{year+1}-03-31' if fiscal else f'{year}-12-31'
+                    yield item[2], item[3], fiscal, end, page, _date(as_of[1])
+        elif county == 'Allen':
+            if page == 1:
+                revised = re.search(r'REVISED (\d+/\d+/\d+)', lines[0])
+            for line in lines:
+                item = re.match(r'^([A-Z ]+) (CHAIRMAN|VICE CHM\.|TRUSTEE|FISCAL OFFICER) (.+?) (?:\d+|P\.?O\.? |PO )', line)
+                term = re.search(r'\b(\d+/\d+/\d+)\b', line)
+                if item and term:
+                    yield item[1], item[3], item[2] == 'FISCAL OFFICER', _date(term[1]), page, _date(revised[1]) if revised else None
+        elif county == 'Lorain':
+            town = fiscal = None
+            for index, line in enumerate(lines):
+                if line.endswith(' Township'):
+                    town, fiscal = line[:-9], None
+                if line.startswith('TRUSTEE'):
+                    fiscal = False
+                if line.startswith('FISCAL OFFICER'):
+                    fiscal = True
+                item = re.match(r'(.+?) (?:20\d\d|Appointed|APPT\.?) (\d+/\d+/20\d\d)', line)
+                if town and fiscal is not None and item:
+                    name = item[1]
+                    if index and ' ' not in name and re.fullmatch(r"[A-Z]+ [A-Z-]+", lines[index-1]) and lines[index-1] != 'FISCAL OFFICER':
+                        name = lines[index-1] + ' ' + name
+                    yield town, name, fiscal, _date(item[2]), page, None
+        elif county == 'Hamilton':
+            heading = next((x for x in lines if x.startswith('TOWNSHIP OF ')), None)
+            if not heading:
+                continue
+            updated = next((x for x in lines if x.startswith('Updated: ')), '')
+            revised = datetime.strptime(updated, 'Updated: %A, %B %d, %Y').date().isoformat()
+            fiscal = name = None
+            for line in lines:
+                if line.startswith(('TRUSTEES:', 'FISCAL OFFICER:')):
+                    fiscal, name = line.startswith('FISCAL'), None
+                    line = line.partition(':')[2].strip()
+                if fiscal is None:
+                    continue
+                line = line.removeprefix("Elected to unexpired term ")
+                if re.fullmatch(r"[A-Z][A-Z .,'’-]+", line):
+                    name = line
+                term = re.search(r'\b((?:0?3|12)/31/\d+)\b', line)
+                if name and term:
+                    yield heading[12:], name, fiscal, _date(term[1]), page, revised
+                    name = None
+                    if fiscal:
+                        break
+
+
+# Keep exact county and township boundaries. The state township association
+# already covers other trustees in these counties, often using nicknames.
+IN_TOWNS = {
+    'Warren': ('Adams', 'Jordan', 'Kent', 'Liberty', 'Medina', 'Mound', 'Pike', 'Pine', 'Prairie', 'Steuben', 'Warren'),
+    'Boone': ('Clinton', 'Jackson', 'Jefferson', 'Sugar Creek', 'Washington'),
+    'Harrison': ('Blue River', 'Franklin', 'Jackson', 'Morgan', 'Webster'),
+    'Johnson': ('Blue River', 'Hensley', 'White River'),
+    'Carroll': ('Adams', 'Carrollton', 'Deer Creek', 'Democrat', 'Madison', 'Tippecanoe'),
+    'Franklin': ('Bath', 'Blooming Grove', 'Fairfield', 'Highland', 'Laurel', 'Metamora', 'Posey', 'Ray', 'Salt Creek', 'Whitewater'),
+}
+
+
+def _indiana(county, blob):
+    if county == 'Franklin':
+        for page, lines in _pages(blob):
+            town = None
+            board = False
+            for line in lines:
+                if line.endswith('TOWN COUNCIL') or line in ('Brookville', 'Butler', 'Springfield'):
+                    town = None
+                elif line in IN_TOWNS[county]:
+                    town, board = line, False
+                elif line.endswith(' Advisory Board'):
+                    stem = line.removesuffix(' Advisory Board')
+                    town = stem if stem in IN_TOWNS[county] else None
+                    board = True
+                elif town:
+                    item = re.fullmatch(r"([A-Za-z .,'’()-]+?) (?:Republican|Democrat) 12-31-(20\d\d)", line)
+                    if item:
+                        yield town, item[1], board, item[2] + '-12-31', page, None
+                        if not board:
+                            town = None
+        return
+
+    lines = _html(blob)
+    for i, line in enumerate(lines):
+        if county == 'Warren':
+            # The town after the dash is the mailing place, not the township.
+            town = re.split(r'\s*[-–]\s*', line)[0]
+            if i and town in IN_TOWNS[county]:
+                yield town, lines[i - 1], False, None, None, None
+        elif county == 'Boone':
+            if line in IN_TOWNS[county] and i + 1 < len(lines):
+                yield line, lines[i + 1], False, None, None, None
+        elif line.endswith(' Township') and line[:-9] in IN_TOWNS[county]:
+            town = line[:-9]
+            following = ' '.join(lines[i + 1:i + 4])
+            patterns = {
+                'Harrison': r"Trustee (.+?) - (?:Republican|Democrat)",
+                'Carroll': r"(.+?) \([RD]\)\s*\*?\s*Trustee",
+                'Johnson': r"Trustee Name:\s*([A-Za-z .'-]+?) (?:Address|Phone|\d)",
+            }
+            item = re.match(patterns[county], following)
+            if item:
+                yield town, item[1], False, None, None, None
+
+
+def refresh(previous, day):
+    day = date.fromisoformat(str(day)).isoformat()
+    previous = previous or {}
+    if previous.get('checked') == day and not previous.get('warnings') and previous.get('sources') == list(SOURCES.values()):
+        return previous
+    directory = Directory(day)
+    rows = defaultdict(list)
+    warnings, digests = [], {}
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        pending = {url: pool.submit(_read, url) for url in SOURCES.values()}
+    for county, url in SOURCES.items():
+        directory.rows.clear()
+        try:
+            blob = pending[url].result()
+            # Hold a fixed 2026 directory only for that edition. Indiana
+            # township trustees require fresh evidence after the election.
+            if day>'2026-12-31' and county in ('Noble','Mahoning'):
+                raise ValueError('new county edition required')
+            if day>'2026-12-31' and county in IN_TOWNS and (not previous.get('digests',{}).get(url) or hashlib.sha256(blob).hexdigest()==previous.get('digests',{}).get(url)) and not any(p['checked']>'2026-12-31' and p['url'].split('#')[0]==url for group in previous.get('rows',{}).values() for p in group):
+                raise ValueError('Indiana transition needs new roster')
+            indiana = county in IN_TOWNS
+            get_people = _indiana if indiana else _people
+            for town, name, secondary, end, page, as_of in get_people(county, blob):
+                if not re.fullmatch(r"[A-Za-zÀ-ÿ .,'’()-]{3,70}", name):
+                    continue
+                code = directory.match('IN' if indiana else 'OH', town, 'township', county)
+                if indiana:
+                    role = 'board' if secondary else 'executive'
+                    title = 'Township Advisory Board Member' if secondary else 'Township Trustee'
+                else:
+                    role = 'fiscal' if secondary else 'board'
+                    title = 'Township Fiscal Officer' if secondary else 'Township Trustee'
+                link = url + (f'#page={page}' if page else '')
+                p=directory.add(code, name, role, title, link, end=end, asOf=as_of)
+                if p and day<='2026-12-31' and (indiana or county in ('Noble','Mahoning')):
+                    p['reviewBy']='2026-12-31'
+            minimum = max(2, len(IN_TOWNS[county]) - 2) if indiana else 6
+            if len(directory.rows) < minimum:
+                raise ValueError('incomplete directory')
+            for group in directory.rows.values():
+                if sum(p['role'] == 'board' for p in group) > 3 or sum(p['role'] in ('fiscal', 'executive') for p in group) > 1:
+                    raise ValueError('ambiguous township offices')
+            digests[url] = hashlib.sha256(blob).hexdigest()
+            for code, group in directory.rows.items():
+                rows[code].extend(group)
+        except Exception as exc:
+            warnings.append(f'{county} County 名录未能更新，仅保留未过期记录 ({type(exc).__name__})')
+            for code, group in previous.get('rows', {}).items():
+                kept = [p for p in group if p['url'].split('#')[0] == url and _fresh(p, day) and p.get('reviewBy',day)>=day]
+                if kept:
+                    rows[code].extend(kept)
+            if url in previous.get('digests', {}):
+                digests[url] = previous['digests'][url]
+    if len(warnings) == len(SOURCES):
+        raise ValueError('Township directories could not be updated')
+    part = _package(rows, day, warnings, digests)
+    part['sources'] = list(SOURCES.values())
+    return part

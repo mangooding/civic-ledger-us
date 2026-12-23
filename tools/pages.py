@@ -54,7 +54,7 @@ def coverage(data):
     shared=municipal.county_leaders(data)
     def evidence(k,label):
         return [sum(p.get('evidence')==label for p in municipal.compose(b,c,shared)[0]) for c in b[k]['rows']]
-    election=evidence('north','election')
+    election=[i['election'] for i in items]
     directory=evidence('empire','directory')
     return {'as_of': data['meta']['date'],
             'checked':{**data['meta']['checked'],**{'municipal_'+k:v['checked'] for k,v in data['municipal'].items() if v['checked']}},
@@ -62,7 +62,11 @@ def coverage(data):
             'verification':{
                 'towns_without_people_by_state':dict(sorted(Counter(i['state'] for i in items if not i['count']).items())),
                 'towns_with_only_election_or_state_contacts':sum(i['evidenceOnly'] for i in items),
-                'il_filing_records':sum(evidence('lakes','filing')),
+                'il_filing_records':sum(i['filing'] for i in items),
+                'county_directory_leads':sum(i['localContact'] for i in items),
+                'manually_reviewed_records':sum(i['manualRows'] for i in items),
+                'municipal_offices_with_second_source':sum(i['backed'] for i in items),
+                'municipal_units_with_second_source':sum(bool(i['backed']) for i in items),
                 'wi_mds_clerks':sum(any(p.get('feed')=='lakes' for p in municipal.compose(b,c,shared)[0])
                                     for c in b['lakes']['rows'] if c.startswith(('s55','p55'))),
                 'ny_state_contact_records':sum(directory),
