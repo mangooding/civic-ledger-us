@@ -1,0 +1,246 @@
+"""Versioned municipal feeds. Evidence from meeting documents stays separate."""
+from pathlib import Path
+from collections import Counter
+from importlib import import_module
+import json,hashlib,secrets,re,unicodedata,datetime as dt
+from copy import deepcopy
+import portal as P
+import localities
+
+ROOT=Path(__file__).resolve().parent
+PARTS=('geo','names','directory','council','mayor','al','minutes')
+SOURCES=('al','mayor','council','directory')
+LEAD={'mayor','executive','supervisor'}
+BOARD={'council','board','deputy','chair','vicechair'}
+ROLES=LEAD|BOARD|{'manager'}
+DISTRICTS={'p3651000','p1714000','p0644000'}
+PID=re.compile(r'(?:p\d{7}|s\d{10}|c\d{5})')
+def key(s):
+    return re.sub('[^a-z0-9]','',unicodedata.normalize('NFKD',s.casefold()))
+def identity(code,p):
+    name=key(p['name']) or p['name']
+    return 'mu-'+code+'-'+hashlib.sha256(name.encode()).hexdigest()[:16]
+def load_part(k):
+    if k=='directory':
+        # This aggregate is a local acquisition only. No downloaded directory is shipped.
+        return dict(pending=True,checked='',sources=[],rows={})
+    return json.loads((ROOT/'data'/('municipal_'+k+'.json')).read_bytes())
+def refresh(k,bundle,day):
+    previous=bundle.get(k) or load_part(k)
+    return import_module('feeds.municipal_'+k).refresh(deepcopy(previous),day)
+
+def check_person(p):
+    P.clean(p['name'],140)
+    P.clean(p['title'],320)
+    P.require(p['role'] in ROLES,'市镇职务无效 '+str(p['role']))
+    P.check_url(p['url'])
+    P.check_date(p['checked'])
+    for k in ('zh','district','asOf','termEnd','body','since','end','endYear'):
+        if p.get(k):P.clean(str(p[k]),280)
+def check_part(k,part,day,geo,county):
+    if k=='directory' and part.get('pending') and part['rows']=={} and not part['checked']:return
+    P.check_date(part['checked'])
+    P.require(part['checked']<=day,'市镇核对日期超前')
+    for url in part['sources']:P.check_url(url)
+    rows=part['rows']
+    P.require(len(rows)>0 and all(PID.fullmatch(c) for c in rows),'市镇编号不完整')
+    if k=='geo':
+        P.require(35000<len(rows)<43000 and len(part['projections'])>=51,'市镇地理覆盖异常')
+        for code,c in rows.items():
+            P.clean(c['name']);P.clean(c['stem'])
+            P.require(c['kind'] in ('town','city','village','borough','township','plantation','municipality','county'),'市镇类型无效')
+            P.require(c['counties'] and all(f in county and c['state']==county[f]['state'] for f in c['counties']),'县级归属异常 '+code)
+            P.require(-180<=c['lon']<=180 and -90<=c['lat']<=90,'市镇位置异常')
+    else:
+        P.require(set(rows)<=set(geo),'市镇代码无法匹配 '+str(list(set(rows)-set(geo))[:3]))
+        if k=='names':
+            for item in rows.values():
+                for v in item.values():P.clean(v)
+        else:
+            for items in rows.values():
+                P.require(isinstance(items,list) and len(items)<=320,'市镇班子人数异常')
+                for person in items:check_person(person)
+def validate(data):
+    b=data.get('municipal')
+    if not b:return
+    day=P.eastern()
+    for k in PARTS:check_part(k,b[k],day,b['geo']['rows'],data['counties']['geo']['rows'])
+    for code,e in b.get('edits',{}).items():
+        P.require(code in b['geo']['rows'],'市镇修订地点不符')
+        if e.get('zh'):P.clean(e['zh'])
+        for p in e.get('added',[]):check_person(p)
+
+def county_leaders(data):
+    """Shared municipalities and county equivalents use their existing profile IDs."""
+    b=data.get('counties',{})
+    entries={}
+    for f in b.get('people',{}).get('rows',{}):
+        if f[:2] not in ('69','72'):continue
+        entries['c'+f]=[dict(p,role='mayor',existing=p.get('personId',p['id'])) for p in localities.records(b,f) if p['role']=='municipal_mayor']
+    for p in data.get('governors',[]):
+        if p['state']=='DC':
+            entries['p1150000']=[dict(name=p['name'],title='Mayor',role='mayor',url=p['url'],existing=p['id'],checked=data['meta']['checked']['governors'])]
+    return entries
+
+def candidates(b,c,shared):
+    groups={'lead':{},'board':{},'manager':{}}
+    geo=b['geo']['rows'][c]
+    for tag in ('linked',)+SOURCES:
+        src=shared.get(c,[]) if tag=='linked' else b[tag]['rows'].get(c,[])
+        for raw in src:
+            role=raw['role']
+            if tag=='council' and role=='supervisor' and (geo['kind']=='city' or sum(x['role']=='supervisor' for x in src)>1):
+                role='board'
+            group='lead' if role in LEAD else 'board' if role in BOARD else 'manager'
+            if group=='lead' and tag in ('directory','council') and geo['state']=='PA' and geo['kind']=='township' and c in b['mayor']['rows'] and geo['stem']!='Bensalem':
+                continue
+            p=dict(raw,id=raw.get('existing') or identity(c,raw),role=role,feed=tag)
+            groups[group].setdefault(tag,[]).append(p)
+    primary=[];other=[]
+    for family,pools in groups.items():
+        if not pools:continue
+        if family=='board' and c in DISTRICTS:
+            # A reported vacant ward is never filled from a lower-priority source.
+            choice='council'
+        elif family=='lead' and c=='p0644000':choice='council'
+        else:choice=next(iter(pools))
+        selected={p['id']:p for p in pools.get(choice,[])}
+        if family=='lead':
+            if len(selected)>1:selected={}
+            other.extend(p for tag,rows in pools.items() for p in rows if p['id'] not in selected)
+        primary.extend(selected.values())
+    return list({p['id']:p for p in reversed(primary)}.values())[::-1],other
+
+def compose(b,c,shared):
+    primary,other=candidates(b,c,shared)
+    fix=b.get('edits',{}).get(c,{})
+    selected={p['id']:p for p in primary if p['id'] not in fix.get('hidden',())}
+    for p in fix.get('added',[]):
+        selected[p['id']]=dict(p,feed='edit')
+    return list(selected.values()),other
+
+def names(b,code):
+    item=b['names']['rows'].get(code,{})
+    zh=b.get('edits',{}).get(code,{}).get('zh') or item.get('zh','')
+    return {**item,'zh':zh}
+def index(data):
+    b=data.get('municipal')
+    if not b:return []
+    shared=county_leaders(data);out=[]
+    for code,g in b['geo']['rows'].items():
+        chosen,alt=compose(b,code,shared)
+        out.append(dict(id=code,name=g['name'],state=g['state'],kind=g['kind'],counties=g['counties'],
+                        zh=names(b,code)['zh'],count=len(chosen),leaders=sum(p['role'] in LEAD for p in chosen),
+                        council=sum(board_member(p) for p in chosen),pinned=code in b.get('edits',{}),conflict=bool(alt)))
+    return out
+def board_member(p):
+    return p['role'] in BOARD and (p['role']!='deputy' or re.search('pro tem|council',p['title'],re.I) is not None)
+def stats(data):
+    items=index(data)
+    return dict(municipal_geo=len(items),municipal_people=sum(x['count'] for x in items),towns_with_people=sum(bool(x['count']) for x in items),
+                towns_with_leaders=sum(bool(x['leaders']) for x in items),towns_with_council=sum(bool(x['council']) for x in items),
+                towns_with_both=sum(bool(x['leaders'] and x['council']) for x in items))
+def profile(data,c):
+    b=data.get('municipal',{})
+    P.require(c in b.get('geo',{}).get('rows',{}),'未找到市镇')
+    primary,other=candidates(b,c,county_leaders(data))
+    return dict(source=primary,alternates=other,edited=b.get('edits',{}).get(c,{}))
+def edit(db,obj):
+    P.checkbase(db,obj)
+    data=P.current(db);c=obj['id']
+    current=profile(data,c)
+    edits=data['municipal'].setdefault('edits',{})
+    if obj.get('reset') is True:edits.pop(c,None)
+    else:
+        e={}
+        if obj.get('zh','').strip():e['zh']=P.clean(obj['zh'],120)
+        hidden=sorted(set(obj.get('hidden',[])))
+        P.require(set(hidden)<={p['id'] for p in current['source']},'基础名录已更新，请刷新')
+        hidden=sorted(set(hidden)|(set(current['edited'].get('hidden',()))-{p['id'] for p in current['source']}))
+        if hidden:e['hidden']=hidden
+        added=[]
+        for p in obj.get('added',[]):
+            name=P.clean(p['name'],140)
+            r=dict(name=name,title=P.clean(p['title']),role=p['role'],zh=P.clean(p['zh']) if p.get('zh') else '',
+                   url=p['url'],checked=P.eastern())
+            check_person(r)
+            r['id']=identity(c,r)
+            added.append(r)
+        P.require(len(added)<=120 and len(set(p['id'] for p in added))==len(added),'补录人员重复或过多')
+        if added:e['added']=added
+        if e:edits[c]=e
+        else:edits.pop(c,None)
+        chosen,_=compose(data['municipal'],c,county_leaders(data))
+        P.require(sum(p['role'] in LEAD for p in chosen)<=1,'请先隐藏原首长条目，再补录新首长')
+    P.publish(db,data,'市镇档案修订 · '+c)
+
+def public(data):
+    """Expose the published roster, not conflicts/hidden entries or feed caches."""
+    b=data.get('municipal')
+    if not b:return data
+    shared=county_leaders(data)
+    units={}
+    for code,g in b['geo']['rows'].items():
+        people,_=compose(b,code,shared)
+        unit={k:g[k] for k in ('stem','name','state','counties','kind','lat','lon','aliases','subordinate','parent','consolidated') if k in g}
+        unit.update(names(b,code))
+        if people:unit['people']=people
+        mt=b['minutes']['rows'].get(code,[])
+        if mt:
+            unit['meeting']=dict(date=mt[0]['asOf'],body=mt[0]['body'],url=mt[0]['url'],names=[[p['name'],p['title']] for p in mt])
+        units[code]=unit
+    meta=dict(data['meta'])
+    issues=set(meta.get('stale',[]))
+    if any(b[k].get('warnings') or 'municipal_'+k in issues for k in SOURCES):
+        issues.add('municipal_people')
+    meta['stale']=sorted(issues)
+    return {**data,'meta':meta,'municipal':{'rows':units,'projections':b['geo']['projections'],'vintage':b['geo']['vintage'],
+                                 'dates':{k:b[k]['checked'] for k in PARTS}}}
+
+def merge(data,old,jobs,report,today):
+    base=old.get('municipal',{});b=dict(base)
+    for k in PARTS:
+        tag='municipal_'+k
+        try:
+            value=jobs[k].result()
+            check_part(k,value,today,b.get('geo',{}).get('rows',{}),data['counties']['geo']['rows'])
+            if k in base:
+                prior=base[k]
+                P.require(value['checked']>=prior['checked'],'市镇核对日期回退')
+                P.require(len(value['rows'])>=len(prior['rows'])*(.75 if k=='minutes' else .94),'市镇名录缩减异常')
+                if k=='geo':P.require(set(value['rows'])>=set(prior['rows']),'市镇代码变化需复核')
+            b[k]=value
+            n=len(value['rows']) if k in ('geo','names') else sum(map(len,value['rows'].values()))
+            report['feeds'][tag]=dict(asof=value['checked'],sources=value['sources'][:30],warnings=value.get('warnings',[])[:50],count=n)
+        except Exception as exc:
+            report['feeds'][tag]={'error':str(exc)[:350] or type(exc).__name__}
+    if not all(k in b for k in PARTS):return
+    data['municipal']=b
+    # A newly collected mayor may clash with an editorial replacement.
+    # Keep the previous roster until a reviewer can reconcile the two.
+    shared=county_leaders(data)
+    for code,edit in b.get('edits',{}).items():
+        if not edit.get('added'):continue
+        occupants=[p for p in compose(b,code,shared)[0] if p['role'] in LEAD]
+        if len(occupants)>1:
+            for k in SOURCES:
+                prior=base[k]['rows'].get(code)
+                if prior:b[k]['rows'][code]=prior
+                else:b[k]['rows'].pop(code,None)
+            report['feeds']['municipal_'+(occupants[0]['feed'] if occupants[0]['feed'] in SOURCES else 'mayor')].setdefault('warnings',[]).append(code+' 首长与补录冲突，保留原记录')
+    data['meta']['checked']['municipal_geo']=b['geo']['checked']
+    data['meta']['checked']['municipal_people']=max(b[k]['checked'] for k in SOURCES)
+    diff=0
+    if base:
+        for c in b['geo']['rows']:
+            if c not in base['geo']['rows']:continue
+            def idx(package):
+                return {p['id']:p for p in compose(package,c,shared)[0]}
+            a,z=idx(base),idx(b)
+            for pid in sorted(set(a)|set(z)):
+                if pid in a and pid in z and all(a[pid].get(field)==z[pid].get(field) for field in ('name','role','district','title','end','termEnd','endYear')):continue
+                action='新增' if pid not in a else '移出' if pid not in z else '变更'
+                p=z.get(pid) or a[pid]
+                report['changes'].append(['市镇'+action,p.get('zh',''),p['name'],p['title'],c,pid])
+                diff+=1
+    report['municipalChanges']=diff

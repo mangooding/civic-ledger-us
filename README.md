@@ -1,0 +1,69 @@
+# Civic Ledger US · 公职图谱
+
+A local, multilingual directory of U.S. public offices. Explore a municipality, look up its council and mayor, then follow documented office and jurisdiction links to county, state and federal officials. Each connection has a reason and links to its sources.
+
+从市镇、县、州到联邦，按姓名、职务、地名、选区或地理编号查找公职人员。可打开关系图，选择两个人查看路径，逐步核对任职记录、委员会、表决或辖区依据。支持中英对照、简体中文、英语、西班牙语和法语。
+
+## Quick start · 本机运行
+
+Use Python 3.11+ and a modern browser with `DecompressionStream`. Run these commands in a virtual environment. On Windows, activate it before installing the dependencies or registering the scheduled task.
+
+建议使用 Python 3.11 或更新版本，在虚拟环境中运行。首次启动会从随附的公开数据生成网页和本地数据库，无需云端账号。
+
+```sh
+git clone https://github.com/mangooding/civic-ledger-us.git
+cd civic-ledger-us
+python -m pip install -r requirements.txt
+python -X utf8 server.py --open home
+```
+
+| Local view · 本机入口 | Link |
+| --- | --- |
+| Directory · 人物名录 | [Open](http://127.0.0.1:8793/#people) |
+| Municipalities · 市镇 | [New York City](http://127.0.0.1:8793/#towns?id=p3651000) |
+| Counties · 县级地图 | [Chilton County](http://127.0.0.1:8793/#counties?fips=01021) |
+| Relationships · 关系网络 | [Explore](http://127.0.0.1:8793/#network) |
+| 3D view · 三维视图 | [Chicago](http://127.0.0.1:8793/#plaza?town=p1714000) |
+| Administration · 本机管理 | [Sign in](http://127.0.0.1:8793/admin/) |
+
+The app listens on the loopback interface. The first launch writes a random local administrator password to `var/首次登录.txt`. Use the account `admin`, then change the password in settings. Keep the server local. Keep `var/`, `output/`, `data/current.json`, generated HTML and administration exports private.
+
+初次登录使用本机生成的随机密码，改密后初始密码文件会自动移除。请用自带的本机服务访问，切勿将整个工作目录作为静态站点发布。独立的 `index.html` 可离线浏览，内容包含本机已发布的修订。
+
+## Coverage · 数据范围
+
+The bundled reference snapshot is dated 2026-12-23. It contains 626 federal and state-level profiles, 3,235 counties and equivalents, and 37,363 municipal and local geographic units. The municipal sample includes 24,269 office records in 4,711 places. Additional state-level and aggregated municipal directories are collected locally. Source dates and quality vary.
+
+随附数据用于首次离线启动。其他州级及汇总名录通过本机采集补充。同一名录、任职范围或地域重叠只代表特定公开记录的联系。关系路径无法证明私交。空白席位可能只是缺少资料，会议记录单独列示。无可靠译名时保留原名。
+
+## Updates · 数据更新
+
+```sh
+python -X utf8 collector.py --mode preview
+python -X utf8 collector.py --mode manual
+python -X utf8 collector.py --mode daily
+```
+
+Choose one mode per run. **Preview** queues changes for review. **Manual** checks sources now and respects automatic publication settings. **Daily** runs only when due. Large changes require approval in the local admin panel. The first comprehensive local update will typically exceed the review threshold. A source failure preserves that source’s previous records where available.
+
+每次选择一种模式。首次完整采集通常需要在「审核队列」确认。管理后台可查采集记录、隐藏或补录市镇官员、比较名录冲突并回滚版本。不同语言共享同一份发布数据。地理与地名表每 28 天复核，部分来源按七天轮检。
+
+On Windows, run `./daily.ps1 -Install` in PowerShell to register the optional `CivicLedgerUS-Daily` task for the logged-in account. Use `./daily.ps1` to check it or `./daily.ps1 -Remove` to unregister it. Other platforms can invoke daily mode every 15 minutes with their own scheduler. The app defaults to 09:00 UTC+8. Data check dates use U.S. Eastern time.
+
+Windows 用户可在已激活虚拟环境的 PowerShell 中安装本机计划任务。任务每 15 分钟核对一次设置，默认北京时间每天 9 点后采集。电脑需开机、联网且用户已登录。克隆仓库本身不会安装任何任务。
+
+## Checks · 开发验证
+
+Build the local page before running the checks. Node.js 20+ is needed only for the graph tests. The Python suite uses a temporary database and loopback port.
+
+```sh
+python -X utf8 tools/build.py
+python -X utf8 -m unittest -v test_portal
+node tools/check_connections.cjs
+node tools/check_counties.cjs
+node tools/check_town_paths.cjs
+```
+
+## License · 许可
+
+Original application code is available under the [MIT License](LICENSE). Public records, maps, third-party libraries and other assets have separate source and reuse information in [NOTICES.md](NOTICES.md). Independent project. No government endorsement is implied.

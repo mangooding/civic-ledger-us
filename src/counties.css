@@ -1,0 +1,115 @@
+/* County atlas */
+.coDot{background:#859bb1}
+@media(min-width:801px){
+ .hero .stats{width:fit-content;max-width:100%;background:linear-gradient(90deg,transparent 52%,#faf4e7c9 78%,#faf4e7eb);border-radius:8px;padding:9px 4px 9px 0}
+ .hero .stats a{padding:0 clamp(9px,1.2vw,19px)}
+ .hero .stats a:first-child{padding-left:0}
+ .hero .stats b{font-size:clamp(26px,2.5vw,34px)}
+}
+@media(max-width:800px){.pz-detail .netQuick span{display:none}}
+.pz-detail .netQuick{min-height:37px}
+.us-model .pz-detail{max-width:calc(100% - 30px)}
+.rel-coSame{--edge:#087938}.rel-coSeat{--edge:#8b4c7b}.rel-coState{--edge:#795625}
+.coWrap{--gap:18px;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap)}
+.coGrid{display:grid;gap:var(--gap);grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}
+.coTotal,.coArea,.coPlace,.coHeading,.coLinks,.coTabs,.coTabs a,.coLegend,.coLegend span,.coResult,.coJump,.coNotes>div,.coScope{display:flex;align-items:center;gap:10px}
+.coTotal{color:#516881;font-size:14px}
+.coTotal b{color:var(--navy);font:600 20px/1.1 Georgia}
+.coControls{display:grid;grid-template-columns:1.05fr .8fr 1fr;gap:12px}
+.coControls select{min-width:0;text-overflow:ellipsis;width:100%}
+.coLookup{position:relative;min-width:0}
+.coLookup .q{height:100%}
+#coMatches{background:white;border:1px solid var(--line);position:absolute;z-index:3;width:max(100%,320px);max-height:380px;overflow:auto;max-width:84vw;border-radius:8px;box-shadow:0 12px 28px #0c294b24;top:calc(100% + 4px);padding:6px 14px}
+.coResult{font-size:14px;padding:12px 4px;color:var(--navy);border-bottom:1px solid #e6e9ec}
+.coResult span{margin-left:auto;white-space:nowrap;color:#57718b;font-size:12px}
+.coResult:hover,.coResult:focus-visible{background:#eef4f8}
+.coCount{text-align:center;padding:8px;color:#5c728a;font-size:12px}
+.coArea{background:#edf3f6;color:#244567;border:1px solid #dce6ee;padding:12px 14px;margin:14px 0 3px;border-radius:8px;font-size:14px}
+.coArea b{font:600 22px Georgia}
+.coArea svg:last-child,.coScope a{margin-left:auto}
+.coArea:hover,.coTag:hover{background:#e1ebf4}
+.coScope,.coJump{flex-wrap:wrap;color:#4a627b;font-size:13px;margin:12px 0}
+.coScope button{color:#265d8c;font-weight:600;font-size:15px}
+.coTag{background:#f1f5f8;border-radius:5px;padding:5px 8px}
+.coJump a small,.coPlace small{margin:0}
+.coPlace,.coHeading{justify-content:space-between}
+.coPlace{margin-bottom:14px;color:#526982;font-size:13px}
+.coPlace>a{font:600 19px var(--serif);flex-wrap:wrap}
+.coMap{position:relative;background:radial-gradient(#dce3e9 .85px,transparent 1px) center/15px 15px,#f6f8f9;border:1px solid #e0e6ec;border-radius:9px;overflow:hidden}
+#coSvg{display:block;width:100%;height:clamp(350px,43vh,520px);padding:16px 16px 32px;overflow:hidden}
+#coSvg path{fill:#b9cfde;stroke:#fffefa;stroke-width:1.05px;vector-effect:non-scaling-stroke;cursor:pointer;stroke-linejoin:round}
+#coSvg .inDistrict path{fill:#45759a}
+#coSvg .picked path{fill:#a93e36;stroke:#8e3029;stroke-width:1.5px}
+#coSvg a:hover path{fill:#254d72;stroke:#fff;stroke-width:1.5px}
+.coMapTip{position:absolute;bottom:8px;left:10px;pointer-events:none;max-width:95%;background:#fffefaed;padding:5px 8px;color:#244568;font-size:12px;border:1px solid #e4e9ef;border-radius:5px}
+.coMapActions{display:grid;gap:4px;position:absolute;top:12px;right:10px}
+.coMapActions button{width:34px;height:34px;border:1px solid #dae2ea;background:var(--paper);color:var(--navy);border-radius:6px;font-size:18px}
+.coMapActions button:hover{background:var(--navy);color:white}
+.coLegend{justify-content:space-between;font-size:12px;color:#536980;flex-wrap:wrap;margin:13px 0}
+.coLegend i{flex:none;width:10px;height:10px;border-radius:2px;background:#a93e36}
+.coLegend .lit i{background:#45759a}
+.coDirectory{border-top:1px solid #dfe4e7;padding-top:12px}
+.coDirectory summary{font-size:14px;color:#345979;cursor:pointer}
+.coDirectory>div{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:345px;overflow:auto;margin-top:12px}
+.coDirectory a{background:#f5f6f5;border-radius:5px;padding:8px;font-size:13px;overflow-wrap:anywhere}
+.coDirectory a:hover,.coDirectory .coActive{background:#e4edf5;color:#22486f}
+.coHeading h1{font:600 28px/1.2 var(--serif);color:var(--navy);margin:5px 0 0;overflow-wrap:anywhere}
+.coHeading h1 small{font-size:15px}
+.coHeading .btn{align-self:start}
+.coCode{font-weight:600;letter-spacing:.06em;font-size:12px;color:#935042}
+.coLinks{margin:14px 0 16px;gap:20px;flex-wrap:wrap}
+.coLinks a{font-size:13px}
+.coTabs{border-bottom:1px solid #dbe2e8;gap:22px}
+.coTabs a{padding:9px 2px 12px;color:#58708a;font-size:15px;border-bottom:3px solid transparent}
+.coTabs a.on{font-weight:600;color:var(--navy);border-color:var(--red)}
+.coTabs b{font:600 13px Georgia;background:#edf1f5;color:#335578;border-radius:5px;padding:4px 7px}
+.coTabs a.on b{background:var(--navy);color:white}
+.coPersonQ{margin:14px 0 3px;min-height:36px;padding-block:7px;font-size:13px}
+#coRows{max-height:540px;overflow:auto;padding-right:4px;overscroll-behavior:contain}
+#coRows .pRow{grid-template-columns:10px minmax(0,1.2fr) minmax(0,1fr) 14px;gap:9px;padding-block:14px;overflow-wrap:anywhere}
+#coRows .pRow strong{font-size:16px}
+#coRows .pRow em{font-size:11px;color:#426687;font-style:normal}
+.coWarn{border-left:3px solid #a86c31;background:#fbf6ed;margin-top:12px;padding:10px 12px;font-size:14px;line-height:1.5}
+.coAsOf{margin:10px 0 0;font-size:12px}
+.coNotes>div{gap:20px;font-size:14px}
+.coNotes>div span{flex:1;line-height:1.9}
+.coNotes p{color:#586d82;line-height:1.5;font-size:13px;margin:10px 0 0}
+.coPost{border-top:1px solid var(--line);padding-top:14px;margin:14px 0;display:grid;gap:5px;font-size:14px;overflow-wrap:anywhere}
+.coPost .ext{margin-top:6px}
+.coPost b{font-size:17px}
+.coPost .ext small{margin-top:0}
+.netScene .coJump{margin:15px 0}
+.netRows .orbNode{overflow-wrap:anywhere}
+.mast{gap:clamp(14px,2vw,30px)}
+nav{gap:clamp(12px,1.55vw,24px)}
+@media(min-width:1031px) and (max-width:1360px){
+ .mast{gap:15px}nav{gap:14px}nav a{font-size:14px}.searchBtn span,.searchBtn kbd{display:none}
+ .tools{gap:10px}.brand{font-size:22px}.brand svg{width:38px;height:38px}
+}
+@media(max-width:1030px){
+ .coWrap{--gap:12px}.coTabs{gap:14px}.coControls{gap:8px}
+ .coHeading h1{font-size:23px}
+}
+@media(max-width:850px){
+ .coGrid{grid-template-columns:minmax(0,1fr)}
+ #coSvg{height:305px}.coControls{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+ .coLookup{grid-column:1/-1}.coMapCard{padding:14px}
+ #coRows{max-height:none;padding:0}
+ .coRoster{scroll-margin:14px}
+}
+@media(max-width:650px){
+ .coWrap .sectionHead{margin-bottom:12px}.coTotal{font-size:12px;gap:5px}.coTotal b{font-size:16px}
+ .coTotal>.icon{display:none}.coControls select{font-size:13px;padding-inline:7px}
+ #coSvg{height:255px;padding:12px 12px 29px}.coLegend{margin:10px 0;font-size:11px}
+ .coPlace{margin-bottom:9px;gap:6px;flex-wrap:wrap;font-size:12px}
+ .coPlace>a{font-size:16px;gap:6px}.coDirectory summary{font-size:13px}
+ .coTabs a{font-size:14px;gap:6px}.coTabs small{font-size:11px}
+ .coHeading .btn{padding-inline:8px}.coHeading h1{font-size:22px}
+ .coNotes>div{display:block}.coNotes>div span{display:block;margin-top:7px;font-size:12px}
+ #coRows .pRow strong{font-size:14px}
+ .stats{flex-wrap:wrap;row-gap:11px}.stats a{flex:1 1 32%;padding:0 9px;min-width:0}.stats a:nth-child(4){border-left:0;padding-left:0}
+ .stats a>span{font-size:12px}.stats small{font-size:10px}.stats b{font-size:25px;margin-top:5px}
+ .hero{height:auto}.hero .wrap{height:auto;padding-bottom:20px}
+ .coArea{font-size:13px}.coArea b{font-size:19px}
+ .netRow .pRow>span{overflow-wrap:anywhere}
+}

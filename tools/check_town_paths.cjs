@@ -1,0 +1,122 @@
+'use strict'
+const fs=require('node:fs')
+const path=require('node:path')
+const assert=require('node:assert/strict')
+const read=name=>fs.readFileSync(path.join(__dirname,'..',name),'utf8')
+function load(){
+ if(process.argv.includes('--stdin'))return JSON.parse(fs.readFileSync(0,'utf8'))
+ const html=fs.readFileSync(path.join(__dirname,'..','index.html')),marker='const DB=',start=html.indexOf(marker),end=html.indexOf(';\nconst mark=',start)
+ assert(start>=0&&end>start,'Expected embedded public data in index.html')
+ const data=JSON.parse(html.toString('utf8',start+marker.length,end))
+ const packed='id="regional">',pos=html.indexOf(packed)
+ if(pos>=0){
+  const raw=html.toString('ascii',pos+packed.length,html.indexOf('</script>',pos))
+  Object.assign(data,JSON.parse(require('node:zlib').gunzipSync(Buffer.from(raw,'base64'))))
+ }
+ return data
+}
+const DB=load()
+assert(DB.municipal?.rows,'Build index.html with municipal records before testing')
+DB.pastCommittees??=JSON.parse(read('data/committees.json'))
+const source=['i18n','app','county-data','town-data','views','connections','relations'].map(n=>read('src/'+n+'.js')).join('\n')
+const page=Function('DB','document','localStorage',source+`
+ return {who,graph,townUnits,townPeople,townByPerson,townById,countyById,dict,netMatch,evidence,
+ setLang:k=>lang=k,showPath:netPath}`)
+const {who,graph,townUnits,townPeople,townByPerson,townById,countyById,dict,netMatch,evidence,setLang,showPath}=page(DB,{querySelector:()=>null,addEventListener(){}},{getItem:()=>null})
+const {links,ids}=graph
+const pos=new Map(ids.map((id,i)=>[id,i]))
+assert.equal(pos.size,ids.length)
+assert(townPeople.length)
+for(const p of townPeople)assert(pos.has(p.id)&&townByPerson.get(p.id)?.id===p.town)
+const kinds=['muLead','muBoard','muOffice','muArea']
+for(const kind of kinds)assert.equal(dict[kind].length,4)
+
+// The oracle enumerates every published edge without applying path() pruning.
+// Keep only numeric peer indices, not a second graph of objects and evidence.
+let undirected=0
+const examples=new Map()
+const neighbors=ids.map((id,i)=>{
+ const edges=links(id)
+ const peers=Int32Array.from(edges,e=>{
+  const j=pos.get(e.id)
+  assert(j!==undefined&&i!==j&&e.facts.length,`invalid edge ${id} -> ${e.id}`)
+  for(const f of e.facts)if(f.town){
+   assert(townById.has(f.town)&&kinds.includes(f.kind))
+   if(f.county)assert(townById.get(f.town).counties.includes(f.county)&&countyById.has(f.county))
+   if(!examples.has(f.kind))examples.set(f.kind,[f,id,e.id])
+  }
+  if(i<j)undirected++
+  return j
+ })
+ assert.equal(new Set(peers).size,peers.length,'duplicate neighbor of '+id)
+ return peers
+})
+assert.equal(neighbors.reduce((sum,peers)=>sum+peers.length,0),undirected*2)
+for(let i=0;i<ids.length;i++)for(const j of neighbors[i]){
+ if(i<j)assert(neighbors[j].includes(i),`missing reverse edge ${ids[j]} -> ${ids[i]}`)
+}
+function distances(start){
+ const d=new Int32Array(ids.length).fill(-1)
+ const q=[pos.get(start)]
+ d[q[0]]=0
+ for(const i of q)for(const j of neighbors[i]){
+  if(d[j]!==-1)continue
+  d[j]=d[i]+1;q.push(j)
+ }
+ return d
+}
+for(const kind of kinds){
+ assert(examples.has(kind),'missing '+kind)
+ const [f,a,b]=examples.get(kind)
+ assert.deepEqual(graph.path(a,b,kind),[a,b])
+ const reverse=links(b).find(e=>e.id===a)
+ assert(reverse.facts.some(r=>r.kind===kind&&r.town===f.town))
+ for(const lang of ['zh','en','es','fr','dual']){
+  setLang(lang)
+  const html=evidence(f,a,b)
+  assert(html.includes('#towns?id='+f.town)&&html.includes('target="_blank"'))
+  assert(!html.includes('undefined'))
+ }
+}
+const occupied=townUnits.filter(g=>g.members.length)
+const samples=['p3651000','p0644000','p1714000','p1150000'].map(k=>townById.get(k))
+samples.push(occupied.find(g=>g.state==='PR'),occupied.find(g=>g.counties.includes('01021')),
+ occupied.find(g=>g.counties.length>1&&g.counties.every(f=>countyById.get(f).members.length)),
+ occupied.find(g=>g.state!=='DC'&&g.counties.some(f=>!countyById.get(f).members.length)),
+ occupied.find(g=>g.kind==='township'&&g.council.length))
+const roots=new Set(['us-potus','gov-ca','us-defense'])
+for(const g of samples.filter(Boolean)){
+ assert(g.members.length,g.id)
+ roots.add((g.council[0]||g.members[0]).id)
+ if(g.leaders.length)roots.add(g.leaders[0].id)
+ const c=countyById.get(g.counties[0])
+ if(c?.members.length)roots.add(c.members[0].id)
+}
+const targets=new Set(roots)
+for(let i=0;i<ids.length;i+=Math.ceil(ids.length/12))targets.add(ids[i])
+for(const id of roots)assert(pos.has(id),id)
+const nyc=townById.get('p3651000')
+assert(netMatch(nyc.council[0],nyc.council[0].name)&&netMatch(nyc.council[0],'New York'))
+const pathHtml=showPath(nyc.council[0].id,townById.get('p0644000').council[0].id)
+assert(pathHtml.includes('#towns?id=p3651000')&&pathHtml.includes('#towns?id=p0644000'))
+assert(!pathHtml.includes('undefined'))
+let checked=0,maxDistance=0
+const times=[]
+for(const a of roots){
+ const d=distances(a)
+ for(const b of targets){
+  const before=performance.now()
+  const chain=graph.path(a,b)
+  times.push(performance.now()-before)
+  checked++
+  const distance=d[pos.get(b)]
+  assert.equal(chain.length-1,distance,`${a} -> ${b} via ${chain.join(' > ')}`)
+  if(distance===-1)continue
+  assert.equal(chain[0],a);assert.equal(chain.at(-1),b)
+  for(let i=1;i<chain.length;i++)assert(neighbors[pos.get(chain[i-1])].includes(pos.get(chain[i])))
+  maxDistance=Math.max(maxDistance,distance)
+ }
+}
+times.sort((a,b)=>a-b)
+console.log(JSON.stringify({people:ids.length,municipal:townPeople.length,undirected,roots:roots.size,checked,maxDistance,
+ p95ms:+times[Math.floor(times.length*.95)].toFixed(2),maxMs:+times.at(-1).toFixed(2)}))

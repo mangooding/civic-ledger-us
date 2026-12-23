@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>管理后台 · 公职图谱</title>
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="seal" viewBox="0 0 60 60">
+
+  <rect width="60" height="60" rx="14" fill="#123955"/>
+  <path d="M15 23 30 13 45 23v15L30 47 15 38ZM15 23 30 31 45 23M30 31v16" fill="none" stroke="#a3d6d0" stroke-width="2.8" stroke-linejoin="round"/>
+  <g fill="#fffaf0">
+    <circle cx="15" cy="23" r="4"/><circle cx="45" cy="23" r="4"/>
+    <circle cx="30" cy="47" r="4"/><circle cx="30" cy="31" r="4"/>
+  </g>
+  <circle cx="30" cy="13" r="5" fill="#f5b364"/>
+    </symbol>
+  </svg>
+  <section id="gate" class="gate">
+    <div class="login">
+      <header class="emblem">
+        <svg aria-hidden="true"><use href="#seal"/></svg>
+        <h1>公职图谱</h1><p>CIVIC LEDGER US</p>
+      </header>
+      <form id="login" class="stack">
+        <h2>管理后台</h2>
+        <label>用户名<input autocomplete="username" name="username" value="admin" required maxlength="128"></label>
+        <label>密码<input autocomplete="current-password" name="password" type="password" required maxlength="128"></label>
+        <p class="error" id="loginError" role="alert"></p>
+        <button class="primary" type="submit" disabled>登录</button>
+        <p class="minor">首次登录请查看项目目录下的 <code>var/首次登录.txt</code>。登录后可在设置中修改密码。</p>
+        <a href="/" class="back">← 返回公职图谱</a>
+      </form>
+    </div>
+  </section>
+  <div id="desk" hidden>
+    <aside>
+      <div class="brand"><svg aria-hidden="true"><use href="#seal"/></svg><div><strong>公职图谱</strong><small>CIVIC LEDGER US</small></div></div>
+      <nav id="nav" aria-label="后台导航"></nav>
+      <footer><span>本机管理后台</span><button type="button" data-act="logout">退出登录</button></footer>
+    </aside>
+    <div class="work">
+      <header class="bar">
+        <div><span id="version"></span><span id="date"></span></div>
+        <div class="actions">
+          <button type="button" data-act="refresh">刷新</button>
+          <a href="/api/admin/export" download>导出 JSON</a>
+          <a href="/" target="_blank" rel="noopener">查看前台 ↗</a>
+          <button type="button" class="mobile" data-act="logout">退出</button>
+        </div>
+      </header>
+      <main>
+        <div class="heading">
+          <h1 id="pageTitle"></h1>
+          <div class="actions" id="pageActions"></div>
+        </div>
+        <p id="banner" role="status" hidden></p>
+        <div id="content" class="stack"></div>
+      </main>
+    </div>
+  </div>
+  <dialog id="editor" aria-labelledby="editorTitle">
+    <div class="dialogTop"><h2 id="editorTitle"></h2><button class="close" type="button" data-act="close" aria-label="关闭">×</button></div>
+    <form id="editorForm"></form>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="confirmTitle">
+    <form method="dialog" class="stack">
+      <h2 id="confirmTitle"></h2>
+      <p id="confirmText"></p>
+      <div class="actions end"><button value="no" autofocus>取消</button><button value="yes" id="proceed" class="primary">确认</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

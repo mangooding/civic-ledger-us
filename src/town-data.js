@@ -1,0 +1,104 @@
+// Municipalities use Census place, county subdivision or county equivalent keys.
+Object.assign(dict,Object.fromEntries(`towns 市镇名录|Municipalities|Municipios|Communes
+townTeam 市镇官员|Municipal officials|Autoridades municipales|Élus municipaux
+municipal_geo 市镇地理|Municipal geography|Geografía municipal|Géographie communale
+municipal_people 市镇公职|Municipal offices|Cargos municipales|Mandats municipaux
+municipal_names 市镇地名|Place names|Topónimos|Toponymes
+municipal_minutes 会议记录|Meeting records|Actas|Procès-verbaux
+mu_mayor 市长|Mayor|Alcalde o alcaldesa|Maire
+mu_townMayor 镇长|Town mayor|Alcalde o alcaldesa|Maire
+mu_villageMayor 村长|Village mayor|Alcalde o alcaldesa|Maire
+mu_supervisor 地方行政首长|Local chief executive|Jefatura local|Responsable de l’exécutif
+mu_executive 市镇行政首长|Municipal executive|Ejecutivo municipal|Exécutif municipal
+mu_chair 议事机构主席|Council or board chair|Presidencia|Présidence
+mu_vicechair 议会副主席|Council vice president|Vicepresidencia|Vice-présidence
+mu_deputy 副市镇长|Deputy mayor|Teniente de alcalde|Maire adjoint
+mu_protem 临时代行市镇长|Mayor pro tem|Alcaldía pro tempore|Maire suppléant
+mu_board 委员会成员|Board member|Miembro de la junta|Membre du conseil
+mu_council 市议员|City council member|Concejal municipal|Conseiller municipal
+mu_townCouncil 镇议员|Town council member|Concejal|Conseiller communal
+mu_manager 行政主管|Municipal manager|Gerencia municipal|Direction des services
+muOffices 首长及行政主管|Executive offices|Cargos ejecutivos|Exécutif
+muAssembly 议会及委员会|Council & board|Concejo y junta|Conseil et commission
+muSearch 搜全美市镇名或地理代码|Find a place or GEOID|Buscar municipio o GEOID|Chercher un lieu ou GEOID
+muUnits 市镇及地方辖区|Municipal units|Unidades municipales|Unités municipales
+muRoster 有人员名录|With officials|Con representantes|Avec élus
+muBoth 首长与议会均有记录|Leader and council|Alcaldía y concejo|Exécutif et conseil
+muGap 待补名录|Roster pending|Sin nombres|Liste en attente
+muAbsent 暂无可核实的任职名录。可从所属县继续查找。|No verified roster yet. Explore the county above.|Sin lista verificada. Consulta el condado.|Aucune liste vérifiée. Consulter le comté.
+muNote 同一名录和辖区重叠仅说明公开职务关系。未收录的席位可能仍有人任职。|Links show shared rosters or geography. Missing seats may still be occupied.|Los vínculos indican cargos o territorio común. Puede haber cargos sin registrar.|Liens fondés sur les listes et la géographie. Des mandats peuvent manquer.
+muMinutesNote 只列原文出现的姓名和身份，不能据此确认现任、出席或投票。|Names and titles as recorded. This does not verify current office, attendance or votes.|Los nombres y cargos no acreditan mandato vigente, asistencia ni voto.|Noms et titres cités sans confirmation du mandat actuel, de la présence ni du vote.
+muMapNote 标点为人口普查局参考位置，跨县市镇的标点可能在县界外。|Census reference points can fall outside this county for multi-county places.|Los puntos censales pueden quedar fuera del condado si hay varios.|Le point de référence peut se situer hors du comté pour une commune partagée.
+muPart 隶属地区|Subordinate area|Área dependiente|Zone rattachée
+mu_city 市|City|Ciudad|Ville
+mu_town 镇|Town|Localidad|Ville
+mu_township 镇区|Township|Municipio|Canton
+mu_borough 自治市镇|Borough|Distrito|Bourg
+mu_village 村|Village|Villa|Village
+mu_plantation 殖民镇区|Plantation|Plantación|Plantation
+mu_county 县|County|Condado|Comté
+mu_municipality 自治区|Municipality|Municipio|Municipalité`.split('\n').map(s=>[s.split(' ')[0],s.slice(s.indexOf(' ')+1).split('|')])))
+dict.search=['搜人名、州县、市镇、职务或代码','Names, states, counties, towns, offices or codes','Nombres, lugares, cargos o códigos','Noms, lieux, fonctions ou codes']
+dict.countyTeam=['县级官员','County officials','Autoridades del condado','Élus du comté']
+iconPaths.townTeam=iconPaths.local
+const muDB=DB.municipal||{},townById=new Map(),townByPerson=new Map(),townsByCounty=new Map(),townUnits=[],townPeople=[]
+const muText=g=>li()===0?g.zh||g.stem:li()===2?g.es||g.stem:li()===3?g.fr||g.stem:g.name
+const muTitle=g=>dual()&&g.zh?pair(g.zh,g.name):h(muText(g))
+const muLink=(g,txt,cls='')=>link('towns',{id:g.id},txt||muTitle(g),cls)
+const muLeader=r=>['mayor','executive','supervisor'].includes(r.role)
+const muBoardRole=r=>['chair','vicechair','council','board'].includes(r.role)||r.role==='deputy'&&/pro tem|council/i.test(r.title)
+const muDistrict=(p,i=li())=>p.town&&p.district?['第'+p.district+'区',(p.town==='p1714000'?'Ward ':'District ')+p.district,'Distrito '+p.district,'District '+p.district][i]:''
+const muPosition=p=>[t(office(p)),muDistrict(p)].filter(Boolean).join(' · ')
+function muOfficeKey(g,r){
+ const town=g.kind==='town'||g.kind==='township'
+ if(r.role==='mayor')return town?'mu_townMayor':g.kind==='village'?'mu_villageMayor':'mu_mayor'
+ if(r.role==='council'&&town)return 'mu_townCouncil'
+ if(r.role==='deputy'&&/pro tem/i.test(r.title))return 'mu_protem'
+ return 'mu_'+r.role
+}
+for(const [id,g] of Object.entries(muDB.rows||{})){
+ g.id=id
+ g.members=[];g.leaders=[];g.council=[]
+ g.key=normalize([id,g.name,g.stem,g.zh,g.fr,g.es,...(g.aliases||[]),g.state,...(states[g.state]||[]),aliases[g.state],...g.counties].join('|'))
+ townById.set(id,g);townUnits.push(g)
+ for(const f of g.counties){
+  if(!townsByCounty.has(f))townsByCounty.set(f,[])
+  townsByCounty.get(f).push(g)
+ }
+ for(const r of g.people||[]){
+  let p=who[r.id]
+  if(!p){
+   p=r
+   p.zh=r.zh||r.name;p.town=id;p.group='townTeam';p.party='';p.office=muOfficeKey(g,r);p.state=g.state
+   p.key=normalize([r.name,p.zh,p.id,p.title,muDistrict(p,0),muDistrict(p,1),muDistrict(p,2),...dict[p.office],...g.counties.flatMap(f=>{const c=countyById.get(f);return [c.name,c.zh,c.es,c.fr]})].join('|'))+'|'+g.key
+   who[p.id]=p;townPeople.push(p);allProfiles.push(p)
+  }
+  g.members.push(p);townByPerson.set(p.id,g)
+  if(muLeader(r))g.leaders.push(p)
+  if(muBoardRole(r))g.council.push(p)
+ }
+}
+const muCovered=townUnits.filter(g=>g.members.length).length
+for(const list of townsByCounty.values())list.sort((a,b)=>a.name.localeCompare(b.name,'en'))
+const muCountyPeople=c=>c.members.length?c.members:c.reps.filter(p=>['gov','mayor','sen'].includes(p.office))
+function townLinks(id){
+ const p=who[id],g=townByPerson.get(id),links=new Map()
+ function add(peer,f){
+  if(peer.id===id)return
+  if(!links.has(peer.id))links.set(peer.id,{id:peer.id,facts:[]})
+  links.get(peer.id).facts.push(f)
+ }
+ if(g){
+  for(const q of g.members){
+   const kind=g.council.includes(p)&&g.council.includes(q)?'muBoard':
+    (g.leaders.includes(p)&&g.council.includes(q)||g.council.includes(p)&&g.leaders.includes(q))?'muLead':'muOffice'
+   add(q,{kind,town:g.id})
+  }
+  for(const f of g.counties)for(const q of muCountyPeople(countyById.get(f)))add(q,{kind:'muArea',town:g.id,county:f})
+ }
+ for(const c of p?.county?[coPart(p)]:countyForOfficial.get(id)||[]){
+  if(!muCountyPeople(c).includes(p))continue
+  for(const place of townsByCounty.get(c.id)||[])for(const q of place.members)add(q,{kind:'muArea',town:place.id,county:c.id})
+ }
+ return [...links.values()]
+}

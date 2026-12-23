@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.webp binary
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+data/*.json linguist-generated=true
+assets/three.module.js linguist-vendored=true
+assets/OrbitControls.js linguist-vendored=true

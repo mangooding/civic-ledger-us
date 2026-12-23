@@ -1,0 +1,190 @@
+/* Shared entrances from office records and search. */
+.netRow,.netQuick,.toNet,.profileNet>div,.profileNet>div a,.netTag,.orbLabel,.netKinds,.netKinds button,.netPickers,.netPick,.swapNet,.clearPair,.netBridge,.netTools,.netSwitch,.netSwitch button,.netFieldBottom,.netSmallHead,.netActions,.netRecent,.factLinks,.factLinks a,.pathHeading,.pathPerson,.orbSeal{display:flex;align-items:center}
+.netRow{gap:12px;border-bottom:1px solid #e4e5e2;min-width:0}
+.netRow>button{flex:1;min-width:0;border:0}
+.netQuick{flex:none;justify-content:center;gap:5px;border:1px solid #dbe4ed;background:#f2f6fa;padding:7px 9px;border-radius:7px;font-size:12px;font-weight:600;line-height:1.35;color:#2b5277;white-space:nowrap}
+.netQuick .icon{width:16px;height:16px}
+.netQuick:hover,.netQuick:focus-visible,.profileNet>div a:hover,.netRecent a:hover{background:#dfeaf5;color:var(--navy)}
+.profileNet{border:1px solid #dfe5ea;border-radius:10px;margin:14px 0;overflow:hidden}
+.toNet{gap:10px;background:var(--navy);padding:14px 16px;color:white;font-size:15px}
+.toNet:hover,.netActions .dark:hover,.orbCenter:hover{background:#23476d;color:white}
+.toNet small,.netActions .dark small{color:#c5d3e2}
+.toNet span{margin-left:auto;color:#e0ebf5;font-size:13px}
+.profileNet>div,.netRecent{padding:10px;gap:7px;flex-wrap:wrap}
+.profileNet>div:empty{display:none}
+.profileNet>div a,.netRecent a{gap:6px;border-radius:5px;background:#f0f3f6;font-size:12px;padding:6px 9px}
+.profileNet .pairLink{margin-left:auto;color:var(--blue)}
+.netTabs a{padding:7px 14px;line-height:1.3;text-align:center;font-size:14px;border-radius:5px;flex:auto}
+.netTabs a:hover,.pathPerson button:hover,.chooseNet:hover{color:var(--red)}
+.netTabs .netActive{background:white;font-weight:600;box-shadow:0 1px 5px #172e4921}
+.netTabs .netActive small{color:#405777}
+.hiddenText{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.netPickers{gap:12px;padding:14px 16px;background:#f3f4f2;border-radius:10px;border:1px solid #e6e6e0}
+.netPick{flex:1;min-width:0;background:white;text-align:left;padding:10px 16px;border:1px solid #d7dde3;border-radius:8px;gap:13px;align-self:stretch;line-height:1.35}
+.netPick>span{flex:1;overflow-wrap:anywhere}
+.netPick>span>small{font-size:12px;margin:0 0 3px;color:#49637e}
+.netPick strong{font-family:var(--serif);font-size:18px}
+.netPick strong small{font-size:12px}
+.netPick>.icon,.netBridge,.swapNet,.clearPair{color:#54708e}
+.netPick.emptyPick{border-style:dashed}
+.emptyPick strong{font:inherit;color:#526980}
+.netPick:hover,.swapNet:hover,.clearPair:hover{border-color:#67839f;box-shadow:0 2px 4px #102c490a;background:#f9fcff}
+.swapNet,.clearPair,.netBridge{justify-content:center;width:34px;height:34px;flex:none}
+.swapNet,.clearPair{border-radius:50%;background:white;border:1px solid #dadfe4}
+.copyNet{background:white;justify-content:center;min-height:37px}
+.netLookup{padding:18px 23px}
+.netLookup p{margin:0 0 10px;font-size:14px}
+.netLookup .q{position:sticky;top:0;background:white;z-index:1}
+.chooseNet{display:grid;align-items:center;gap:10px;grid-template-columns:10px 1.25fr 1fr 18px;border-bottom:1px solid var(--line);padding:12px 4px;font-size:15px;overflow-wrap:anywhere}
+.chooseNet>span:not(.dot){font-size:13px;color:#5d6e82}
+.chooseNet b,.pathPerson strong,.netInfo h3,.orbNode strong,.orbCenter b{font-family:var(--serif)}
+.chooseNet:hover{background:#f6f6f1}
+.rel-com{--edge:#397595}.rel-vote{--edge:#9f4c44}.rel-bench{--edge:#69539b}.rel-appoint{--edge:#986622}.rel-seat{--edge:#975486}.rel-region{--edge:#377961}.rel-cabinet{--edge:#355a8d}
+.netKinds{gap:8px;flex-wrap:wrap;margin:18px 0 15px}
+.netKinds button{gap:7px;border:1px solid #dfe3e8;padding:7px 12px;border-radius:20px;font-size:13px}
+.netKinds b{font-size:12px;font-variant-numeric:tabular-nums}
+.netKinds button:hover{background:#f0f3f6}
+.netKinds button[aria-pressed=true],.netSwitch button[aria-pressed=true]{background:var(--navy);color:white;border-color:var(--navy)}
+.netKinds i,.netTag i{width:7px;height:7px;background:var(--edge);border-radius:50%;flex:none}
+.netKinds [aria-pressed=true] i{box-shadow:0 0 0 1px white}
+.netTag{color:var(--edge);font-size:12px;font-weight:600;line-height:1.4;gap:6px}
+.netColumns{display:grid;grid-template-columns:minmax(0,1.92fr) minmax(308px,1fr);gap:18px;align-items:start}
+.netField,.netInfo,.pathSection{border:1px solid #dce2e7;border-radius:11px;min-width:0;overflow:hidden}
+.netField:only-child{grid-column:1/-1}
+.netTools,.netFieldBottom{padding:11px 16px;justify-content:space-between;gap:8px}
+.netTools .q{max-width:48%;min-width:0;min-height:34px;padding:7px 10px;font-size:13px}
+.netSwitch{background:#eef1f3;border-radius:6px;padding:3px}
+.netSwitch button{gap:5px;justify-content:center;font-size:13px;padding:6px 10px;border-radius:5px;white-space:nowrap}
+.netFieldBottom{font-size:12px;color:#60728a;min-height:52px}
+.netPager{flex:none;font-size:12px;gap:10px;margin:0;font-variant-numeric:tabular-nums}
+.netOrbit,.netRows{border-block:1px solid #e4e8ea}
+.netOrbit{position:relative;isolation:isolate;display:grid;grid-template-columns:31% 26% 31%;grid-template-rows:repeat(3,minmax(121px,1fr));justify-content:space-between;align-items:center;min-height:386px;background:radial-gradient(#dce3e8 .75px,transparent 1px) center/15px 15px,#f6f8f9}
+.netOrbit:before,.netOrbit:after{content:"";position:absolute;width:40%;aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%);border:1px dashed #d2dbe3;border-radius:50%;pointer-events:none;z-index:-1}
+.netOrbit:after{width:57%;border-style:solid;border-color:#e5eaef}
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wires g{cursor:pointer;pointer-events:stroke}
+.wires path{fill:none;stroke:var(--edge);stroke-width:1.5;opacity:.45;vector-effect:non-scaling-stroke}
+.wires g:is(:hover,.selected) path{opacity:1;stroke-width:2.8}
+.wires g path.wireHit,.wires g:is(:hover,.selected) path.wireHit{stroke:transparent;stroke-width:16}
+.orbCenter,.orbNode{position:relative;min-width:0;overflow-wrap:anywhere;line-height:1.35}
+.orbCenter{grid-column:2;grid-row:2;justify-self:center;width:100%;background:var(--navy);color:white;box-shadow:0 0 0 4px #e6ebee,0 6px 16px #142e4d29;border-radius:13px;padding:13px 7px;font-size:17px}
+.orbCenter small{color:#d5dfeb;font-size:12px}
+.orbCenter>span:last-child{display:block;font-size:12px;margin-top:8px;color:#eedcb5}
+.orbSeal{justify-content:center;margin:0 auto 7px;color:#edd09a}
+.orbSeal .icon{width:24px;height:24px}
+.orbNode{background:white;text-align:left;border:1px solid #d9e0e6;border-radius:9px;padding:12px 13px;box-shadow:0 2px 5px #162b430a;font-size:16px}
+.netOrbit .orbNode{margin-inline:10px}
+.orbNode small{font-size:12px}
+.orbLabel{gap:6px;margin-top:7px;flex-wrap:wrap}
+.extraRel{background:#eef2f4;color:#49637e;font:600 11px/1.4 sans-serif;padding:1px 4px;border-radius:5px}
+.orbNode:hover,.orbNode[aria-pressed=true]{border-color:var(--edge);background:color-mix(in srgb,var(--edge) 5%,white);box-shadow:0 0 0 1px var(--edge),0 3px 9px #172f4914}
+.netRows{padding:6px 10px}
+.netRows .orbNode{border-color:transparent;border-bottom-color:#e4e8ea;border-radius:4px;box-shadow:none;display:grid;align-items:center;width:100%;grid-template-columns:1.15fr 1fr .9fr 16px;gap:8px;padding:11px 9px}
+.netRows .orbNode[aria-pressed=true]{box-shadow:inset 3px 0 var(--edge)}
+.netRows .orbLabel{margin:0}
+.netOffice{font-size:13px;color:#60728a}
+.netInfo{padding:18px 20px;background:linear-gradient(#f4f7f9,white 175px);overflow-wrap:anywhere}
+.netSmallHead{font-size:12px;color:#516580}
+.netSmallHead>span:first-child{margin-right:auto;font-weight:600}
+.netInfo h3{margin:15px 0 4px;line-height:1.3;font-size:23px}
+.netInfo h3 small{font-size:14px}
+.netInfo>p{font-size:14px;margin:6px 0 15px}
+.netActions{gap:8px;align-items:stretch;margin-bottom:18px}
+.netActions .btn{justify-content:center;line-height:1.4;min-height:41px;text-align:center;white-space:normal}
+.netActions .dark{flex:1;justify-content:space-evenly}
+.netActions button{display:block}
+.netFact{padding:14px 0;border-top:1px solid #e3e8ec;line-height:1.5;font-size:15px}
+.netFact:last-child{padding-bottom:3px}
+.netFact>b{display:block;margin:6px 0 0}
+.netFact p{margin:4px 0;font-size:13px;color:#596c81}
+.netFact small,.netActions small,.netSmallHead small{font-size:11px}
+.factLinks{gap:7px 16px;flex-wrap:wrap;margin-top:10px}
+.factLinks a{color:#315e8c;font-size:13px;gap:4px}
+.factLinks a:hover,.pathHeading a:hover{text-decoration:underline}
+.netRecent{font-size:13px;padding:16px 0 0}
+.netNote{font-size:12px;color:#627487;line-height:1.6;margin:16px 0 0}
+.netNote small{font-size:12px}
+.pathSection{margin-top:18px;padding:20px 24px}
+.pathHeading{gap:16px;margin-bottom:20px}
+.pathHeading h3{margin:0;font:700 20px/1.35 var(--serif)}
+.pathHeading b{font-size:13px;background:#eef1f4;padding:6px 10px;border-radius:7px}
+.pathHeading a{margin-left:auto}
+.pathPerson{background:#f1f5f8;border-radius:9px;gap:16px;padding:12px 16px}
+.pathPerson>span{border-radius:50%;background:var(--navy);color:white;width:34px;line-height:34px;text-align:center;font:600 15px/34px var(--serif);flex:none}
+.pathPerson button{flex:auto;text-align:left;display:flex;align-items:center;gap:20px;overflow-wrap:anywhere}
+.pathPerson button strong{font-size:18px}
+.pathPerson button span{color:#526980;font-size:13px}
+.pathPerson .netQuick{background:white}
+.netStep{margin-left:32px;padding:3px 0 14px 30px;border-left:2px solid #c1cfdc}
+.netStep .netFact:first-child{border:0}
+.netStep .netFact{position:relative;overflow-wrap:anywhere}
+.netStep .netFact:before{content:"";position:absolute;top:20px;left:-36px;background:var(--edge);border:2px solid white;box-shadow:0 0 0 1px var(--edge);width:10px;height:10px;border-radius:50%}
+.netOrbit{overflow:hidden}
+.orbCenter b,.orbNode strong{text-wrap:balance}
+.netHeader .netQuick{display:inline-flex;vertical-align:middle;margin:0 0 0 10px}
+.netActions{margin-bottom:9px}
+.netShared,.netShared label,.netCompare a{display:flex;align-items:center;gap:12px}
+.netShared{flex-wrap:wrap;margin:0 0 16px}
+.netShared label,.netCompare a{color:#315e8c;font-size:14px}
+.netCompare a{padding:7px 2px 14px;font-size:13px}
+.netCompare a:hover{color:var(--red)}
+.netCompare a>.icon{margin-left:auto}
+.netCompare b,.netShared b{padding:3px 8px;background:#eef2f6;color:var(--navy);border-radius:6px;font-size:12px}
+.netShared small,.netCompare small{font-size:11px}
+.netShared select{min-width:0;width:min(100%,530px);font-size:13px;text-overflow:ellipsis}
+.netScene :focus-visible,.netQuick:focus-visible,.netLookup a:focus-visible{outline:2px solid #34669f;outline-offset:2px}
+.netTools .q:focus-within,.netLookup .q:focus-within{border-color:#34669f}
+.netLookup .q input:focus-visible,.netTools .q input:focus-visible{outline:0}
+@media(max-width:1100px){
+ .netInfo{padding:16px}.netColumns{gap:12px}.netActions .btn{padding:7px}
+ .netOrbit .orbNode{padding:10px;margin-inline:5px;font-size:15px}
+ .orbCenter{font-size:16px}.netPickers{gap:8px;padding:10px}.netRow{gap:8px}
+}
+@media(max-width:850px){
+ .netColumns{grid-template-columns:1fr}
+ .netInfo{scroll-margin:18px}.netOrbit .orbNode{margin-inline:10px}
+ .netPick{gap:8px;padding:10px}.netPick>span>small,.netPick strong small{font-size:11px}
+ .netPick>.icon:first-child{display:none}.netActions .dark{flex:0 1 auto;gap:12px;padding-inline:16px}
+ .netTabs a{padding:6px 10px}.netRow .netQuick{padding:8px}.netRow .netQuick span{display:none}
+}
+@media(max-width:640px){
+ .netScene .sectionHead{flex-wrap:wrap}.netTabs{width:100%}.netTabs a{font-size:13px;padding:6px 4px}
+ .netPickers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 32px;padding:0;gap:6px;background:none;border:none}
+ .netBridge{display:none}.netPick{padding:9px 8px;gap:3px}.netPick strong{font-size:15px}
+ .netPick>.icon{width:14px}.netPick.emptyPick strong{font-size:14px}.netPickers:has(.clearPair){grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr) 30px}
+ .swapNet,.clearPair{width:30px;height:30px}
+ .copyNet{padding:6px}.copyNet span{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}
+ .copyNet.copied{position:relative;background:#e1f2eb;color:#20563e}
+ .copyNet.copied span{clip-path:none;width:auto;right:0;top:100%;margin-top:4px;display:block;z-index:3;padding:4px 8px;border-radius:4px;background:#20563e;color:white}
+ .netShared{gap:7px}.netShared .ext{font-size:12px}
+ .netShared select{width:100%}
+ .netTag i{width:6px;height:6px}.netCompare small{display:none}
+ .orbCenter b{display:block}
+ .netRow .netQuick{min-height:38px;min-width:34px}
+ .clearPair+.copyNet{grid-column:1/-1;justify-self:end;min-height:28px;border:none}
+ .clearPair+.copyNet span{position:static;clip-path:none;width:auto}
+ .netKinds{gap:5px;margin:12px 0}.netKinds button{font-size:12px;padding:6px 8px;gap:5px}
+ .netTools,.netFieldBottom{padding:8px;gap:6px}.netFieldBottom{font-size:11px}
+ .netPager{gap:5px;font-size:11px}.netTools .q{padding:6px;font-size:12px;gap:4px}
+ .netSwitch button{font-size:12px;padding:6px;gap:4px}.netSwitch .icon{display:none}
+ .netOrbit{grid-template-columns:32% 26% 32%;grid-template-rows:repeat(3,minmax(129px,1fr));min-height:390px}
+ .netOrbit .orbNode{font-size:13px;margin:4px;padding:9px 5px}
+ .orbCenter{font-size:14px;padding:12px 5px}
+ .orbLabel{gap:3px}.orbLabel .netTag{font-size:11px;gap:3px}
+ .orbNode small,.orbCenter small,.orbCenter>span:last-child{font-size:11px;line-height:1.3}
+ .orbSeal .icon{width:20px;height:20px}.netRows .orbNode{grid-template-columns:1fr .68fr 14px;font-size:14px;gap:3px 6px;padding:10px 7px}
+ .netRows .orbLabel{grid-column:2;grid-row:1/3}.netRows .icon{grid-column:3;grid-row:1/3}.netOffice{font-size:11px}
+ .netLookup{padding:12px 16px}.chooseNet{gap:7px;font-size:14px}.chooseNet>span:not(.dot){font-size:12px}
+ .pathSection{padding:12px;margin-top:10px}.pathHeading{gap:7px;flex-wrap:wrap;margin-bottom:12px}
+ .pathHeading h3{font-size:16px}.pathHeading b{font-size:12px;padding:5px}.pathHeading a{font-size:12px}
+ .pathPerson{padding:10px;gap:9px}.pathPerson button{display:block}.pathPerson button strong{font-size:16px}.pathPerson button span{font-size:12px;display:block;margin-top:4px}
+ .pathPerson>span{width:27px;line-height:27px;font-size:12px}.netStep{margin-left:22px;padding-left:20px}.netStep .netFact:before{left:-26px}
+ .pathPerson .netQuick{padding:8px}.pathPerson .netQuick span{display:none}
+ .toNet{gap:6px;font-size:14px;padding:12px 10px}.toNet span{font-size:12px}
+ .netRow{gap:5px}.netRow .netQuick{padding:8px 6px}
+}
+@media(max-width:370px){
+ .netOrbit .orbNode{margin-inline:2px;font-size:12px}.netOrbit small{font-size:10px}
+ .netPick>.icon,.netTools .q>.icon{display:none}.netKinds button{padding:5px 7px}
+ .netScene.paper{padding:10px}
+}

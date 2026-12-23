@@ -1,0 +1,145 @@
+const muCredit=()=>external('https://mytown.theboringparts.com/','MyTown · The Boring Parts')+' · '+external('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')+' · '+tr('会议记录经筛选并关联地理代码','Filtered records matched to GEOIDs','Actas filtradas y asociadas a GEOID','Extraits reliés aux codes GEOID')
+function townCountyEntry(c){
+ const units=townsByCounty.get(c.id)||[]
+ return units.length?link('towns',{fips:c.id},icon('local')+`<b>${units.length}</b><span>${bi('towns')}</span><em>${units.filter(x=>x.members.length).length} ${t('muRoster')}</em>`+icon('arrow'),'coArea muEnter'):''
+}
+function townSearchRows(q,max=40){
+ const term=normalize(q)
+ if(!term||/^\d{1,5}$/.test(term))return ''
+ const ranked=[[],[],[]]
+ for(const g of coFind(townUnits,q)){
+  const names=[g.name,g.stem,g.zh,g.es,g.fr,...(g.aliases||[])].filter(Boolean).map(normalize)
+  const exact=g.id===term||g.id.slice(1)===term||names.includes(term)
+  ranked[exact?0:names.some(s=>s.startsWith(term))?1:2].push(g)
+ }
+ const found=ranked.flatMap(a=>a.sort((a,b)=>b.members.length-a.members.length))
+ return found.slice(0,max).map(g=>muLink(g,icon('local')+`<b>${muTitle(g)}</b><span>${g.state} · ${g.id.slice(1)}</span>`+icon('next'),'coResult muResult'+(ranked[0].length===1&&g===ranked[0][0]?' muExact':''))).join('')+(found.length>max?`<div class="coCount">${found.length} · ${t('muUnits')}</div>`:'')
+}
+function townProfile(p){
+ const g=townById.get(p.town)
+ return `<div class="dHead"><b>${bi('record')}</b>${button('close',icon('close'),'iconBtn',t('close'))}</div>
+ <div class="body"><div class="profileTop"><h1>${personName(p)}</h1>${button('save',icon('book')+t(saved.has(p.id)?'saved':'save'),'btn'+(saved.has(p.id)?' on':''))}</div>
+ <div class="coJump">${muLink(g,icon('local')+' '+muTitle(g),'ext')}${g.counties.map(f=>coLink(countyById.get(f),null,'coTag')).join('')}${link('regions',{state:g.state},st(g.state),'ext')}</div>
+ ${summaryNetwork(p)}${link('plaza',{town:g.id,id:p.id},icon('cube')+bi('here'),'ext')}
+ <div class="coPost"><b>${h(muPosition(p))}</b><span>${h(p.title)} ${h(muDistrict(p,1))}</span>
+ ${p.termEnd||p.endYear?`<span>${t('coEnd')} · ${h(p.termEnd||p.endYear)}</span>`:''}
+ <small>${p.asOf?t('coEdition')+' · '+h(p.asOf)+'　':''}${t('note')} · ${h(p.checked)} ET</small>
+ ${external(p.url,h(new URL(p.url).hostname))}</div><p class="hint">${bi('muNote')}</p></div>`
+}
+function muCurrent(){
+ const chosen=townById.get(params.id)
+ const focus=chosen||(params.fips||params.state?null:townById.get('p3651000'))
+ const fips=focus&&!focus.counties.includes(params.fips)?focus.counties[0]:params.fips
+ const county=countyById.get(fips)
+ const state=county?.state||(countyByState.has(params.state)?params.state:'NY')
+ const choices=(countyByState.get(state)||[]).filter(c=>townsByCounty.has(c.id))
+ const c=county||choices.find(c=>c.id===coStateDefault[state])||choices[0]||countyByState.get(state)[0]
+ const list=townsByCounty.get(c.id)||[]
+ const g=focus||[...list].sort((a,b)=>b.members.length-a.members.length)[0]
+ return {g,c,list,choices,state}
+}
+const muURL=(g,c)=>({id:g.id,fips:c.id})
+function muList(list,g,c,filter=''){
+ const items=list.filter(x=>!filter||(filter==='both'?x.leaders.length&&x.council.length:filter==='known'?x.members.length:filter==='gap'?!x.members.length:x.kind===filter))
+ return items.map(x=>link('towns',muURL(x,c),`<span>${muTitle(x)}</span><em>${t('mu_'+x.kind)}</em><b>${x.members.length||'—'}</b>${icon('next')}`,x===g?'muActive':'')).join('')||`<p class="empty">${t('empty')}</p>`
+}
+function muMap(c,list,g){
+ const [west,north,aspect,scale]=muDB.projections[c.state]
+ const points=list.map(x=>({unit:x,x:8+((x.lon>165?x.lon-360:x.lon)-west)*aspect*scale,y:8+(north-x.lat)*scale})).sort((a,b)=>Number(a.unit===g)-Number(b.unit===g))
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ const path=document.createElementNS(svg.namespaceURI,'path')
+ const nearby=g.counties.filter(f=>f!==c.id).map(f=>countyById.get(f))
+ path.setAttribute('d',[c,...nearby].map(x=>x.path).join(' '))
+ svg.style.cssText='position:absolute;visibility:hidden'
+ svg.append(path);document.body.append(svg)
+ const box=path.getBBox();svg.remove()
+ const left=Math.min(box.x,...points.map(p=>p.x)),top=Math.min(box.y,...points.map(p=>p.y))
+ const w=Math.max(box.x+box.width,...points.map(p=>p.x))-left,height=Math.max(box.y+box.height,...points.map(p=>p.y))-top
+ const r=Math.max(w/1.48,height,.1)/60,pad=5*r
+ return `<div class="muMap">
+ <svg role="group" aria-label="${h(coText(c))}" viewBox="${left-pad} ${top-pad} ${w+pad*2} ${height+pad*2}">
+ ${nearby.map(x=>`<a href="${h(url('towns',{id:g.id,fips:x.id}))}"><title>${h(coText(x))}</title><path class="muNeighbour" d="${h(x.path)}" fill-rule="evenodd"/></a>`).join('')}
+ <path d="${h(c.path)}" fill-rule="evenodd"/>
+ ${points.map(({x,y,unit:u})=>`<a tabindex="-1" href="${h(url('towns',muURL(u,c)))}" data-mu="${u.id}" class="${u===g?'here':u.members.length?'':'gap'}">
+ <title>${h(muText(u)+' · '+u.name)}</title><circle class="hit" cx="${x}" cy="${y}" r="${2.7*r}"/><circle cx="${x}" cy="${y}" r="${r*(u===g?1.6:list.length>50 ? .79 : 1.14)}"/></a>`).join('')}</svg>
+ <span id="muTip">${h(muText(g))}</span><small>${muDB.vintage} · Census</small></div>`
+}
+function muRows(g,q=''){
+ const a=g.members.filter(x=>!g.council.includes(x)),b=g.council
+ const sort=(x,y)=>String(x.district||'').localeCompare(String(y.district||''),'en',{numeric:true})||(x.title||'').localeCompare(y.title||'','en',{numeric:true})||x.name.localeCompare(y.name,'en')
+ const district=q.trim().match(/^(?:district|ward|distrito|第|#)\s*([0-9]+[a-z]?)\s*区?$/i)
+ const make=(list,label)=>{
+  const show=district?list.filter(p=>String(p.district).toUpperCase()===district[1].toUpperCase()):q?coFind(list,q):list
+  if(!show.length)return ''
+  return `<div class="muSection"><h3>${bi(label)}</h3><strong>${show.length}</strong></div>${show.map(p=>row(p,`<span>${h(muPosition(p))}</span>${p.title&&t(office(p))!==p.title?`<small>${h(p.title)} ${h(muDistrict(p,1))}</small>`:''}`)).join('')}`
+ }
+ return make(a,'muOffices')+make([...b].sort(sort),'muAssembly')||`<p class="empty">${bi(q?'empty':'muAbsent')}</p>`
+}
+function muMinutes(m){
+ return m?`<details class="muMinutes"><summary>${t('municipal_minutes')} · ${h(m.date)}　${m.names.length}</summary><p>${bi('muMinutesNote')}</p>${external(m.url,h(m.body))}${m.names.map(([n,r])=>`<div><b>${h(n)}</b><span>${h(r)}</span></div>`).join('')}<p>${muCredit()}</p></details>`:''
+}
+function towns(){
+ const {g,c,list,choices,state}=muCurrent()
+ document.title=(g?muText(g):coText(c))+' · '+t('towns')+' · '+(li()?'Civic Ledger US':'公职图谱')
+ const badge=`<span class="coTotal"><span class="muCoverage">${muCovered.toLocaleString('en-US')} ${t('muRoster')}　/</span>${icon('globe')}<b>${townUnits.length.toLocaleString('en-US')}</b>${t('muUnits')}</span>`
+ const controls=`<div class="paper coFilters">${head('towns',badge)}
+ <div class="coControls"><div class="coLookup"><label class="q">${icon('search')}<input id="findTown" type="search" autocomplete="off" maxlength="90" placeholder="${t('muSearch')}" aria-label="${t('muSearch')}"></label><div id="coMatches" hidden></div></div>
+ <select id="muState" aria-label="${t('stateName')}">${opts(stateOptions().filter(([s])=>countyByState.get(s)?.some(x=>townsByCounty.has(x.id))),state)}</select>
+ <select id="muCounty" aria-label="${t('coPick')}">${opts(countyChoices(choices.includes(c)?choices:[c,...choices]),c.id)}</select></div></div>`
+ if(!g)return `<section class="coWrap">${controls}<section class="paper">${coLink(c)}<p class="empty">${bi('empty')}</p></section></section>`
+ const dates=[...new Set((g.people||[]).map(p=>p.checked))].sort()
+ const kinds=[...new Set(list.map(x=>x.kind))]
+ const actions=`<div class="coLinks">${g.members.length?netLink((g.leaders[0]||g.members[0]).id,icon('network')+t('discover'),'more')+link('plaza',{town:g.id},icon('cube')+t('plaza'),'more'):''}${link('sources',{},t('sources')+icon('arrow'),'more')}</div>`
+ return `<section class="coWrap">${controls}
+ <div class="coGrid muGrid"><section class="paper coMapCard muPanel">
+ <div class="coPlace">${coLink(c,coTitle(c)+icon('open'),'more')}<span>${state} · FIPS ${c.id}</span></div>
+ ${muMap(c,list,g)}
+ <div class="muBar"><b>${t('towns')} · ${list.length}</b><select id="muScope" aria-label="${t('filter')}">${opts([['',t('all')],['known',t('muRoster')],['both',t('muBoth')],['gap',t('muGap')],...kinds.map(k=>[k,t('mu_'+k)])],'')}</select></div>
+ <div id="muList">${muList(list,g,c)}</div></section>
+ <section class="paper coRoster muRoster">
+ <div class="coHeading"><div><div class="coCode">${g.state}　/　${t('mu_'+g.kind)}　/　GEOID ${g.id.slice(1)}${g.subordinate?'　· '+t('muPart'):''}</div><h1>${muTitle(g)}</h1></div>
+ <button class="btn" id="muCopy">${icon('copy')}<span>${t('netCopy')}</span></button></div>
+ <div class="coJump">${link('regions',{state},st(state),'ext')}${g.counties.map(f=>coLink(countyById.get(f),null,'coTag')).join('')}${g.parent&&townById.has(g.parent)?muLink(townById.get(g.parent),null,'coTag'):''}</div>
+ ${actions}
+ ${g.members.length>9?`<label class="q coPersonQ">${icon('search')}<input id="muPerson" type="search" autocomplete="off" maxlength="80" placeholder="${t('coLookup')}" aria-label="${t('coLookup')}"></label>`:''}
+ <div id="muRows">${muRows(g)}</div>
+ ${dates.length?`<p class="hint coAsOf">${t('note')} · ${dates.join(' / ')} ET</p>`:''}
+ ${muMinutes(g.meeting)}
+ </section></div>
+ <section class="paper coNotes"><p>${bi('muMapNote')}</p><p>${bi('muNote')}</p><p>${bi('coNamesNote')}</p></section></section>`
+}
+function townInput(el){
+ if(el.id==='muPerson'){$('#muRows').innerHTML=muRows(muCurrent().g,el.value.trim());return}
+ const box=$('#coMatches')
+ box.hidden=!el.value.trim()
+ box.innerHTML=townSearchRows(el.value)||`<p class="empty">${t('empty')}</p>`
+}
+document.addEventListener('change',e=>{
+ if(page!=='towns')return
+ const el=e.target
+ if(el.id==='muState')to('towns',{state:el.value})
+ if(el.id==='muCounty')to('towns',{fips:el.value})
+ if(el.id==='muScope'){
+  const {list,g,c}=muCurrent()
+  $('#muList').innerHTML=muList(list,g,c,el.value)
+ }
+})
+document.addEventListener('pointerover',e=>{
+ const place=townById.get(e.target.closest('[data-mu]')?.dataset.mu)
+ if(place)$('#muTip').textContent=muText(place)
+})
+document.addEventListener('pointerout',e=>{
+ if(e.target.closest('[data-mu]')&&!e.relatedTarget?.closest?.('[data-mu]'))$('#muTip').textContent=muText(muCurrent().g)
+})
+document.addEventListener('click',async e=>{
+ if(page!=='towns')return
+ if(!e.target.closest('.coLookup'))$('#coMatches').hidden=true
+ const btn=e.target.closest('#muCopy')
+ if(!btn)return
+ const address=location.href.split('#')[0]+url('towns',{id:muCurrent().g.id})
+ try{
+  await navigator.clipboard.writeText(address)
+  btn.querySelector('span').textContent=t('netCopied')
+  setTimeout(()=>btn.querySelector('span').textContent=t('netCopy'),1700)
+ }catch{prompt(t('netCopy'),address)}
+})
