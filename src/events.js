@@ -55,6 +55,9 @@ document.addEventListener('click',e=>{
   case 'reset':to(page);break
   case 'clear':for(const k of ['q','party','choice'])delete params[k];update('pg','');break
   case 'export':exportCSV();break
+// local-only:start
+  case 'feedback':sendFeedback();break
+// local-only:end
   case 'filter':
    if(params.filter||params.group||params.state){delete params.group;delete params.state;update('filter','')}
    else update('filter','1')
@@ -111,6 +114,7 @@ window.addEventListener('hashchange',()=>{
   $('.coRoster')?.scrollIntoView({block:'start'})
  }else scrollTo(0,0)
 })
+// local-only:start
 async function sendFeedback(){
  const note=prompt(t('feedback'))
  if(!note?.trim())return
@@ -120,4 +124,5 @@ async function sendFeedback(){
   alert(tr('反馈已保存','Feedback saved','Comentario guardado','Commentaire enregistré'))
  }catch{alert(tr('未保存。请检查服务，反馈限 2000 字。','Not saved. Check the service and the 2,000 character limit.','No se pudo guardar. Máximo 2000 caracteres.','Échec de l’enregistrement. Maximum 2 000 caractères.'))}
 }
+// local-only:end
 render()

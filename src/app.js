@@ -2,9 +2,12 @@
 const $=s=>document.querySelector(s), main=$('main'), detail=$('#detail'), lookup=$('#lookup')
 const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const languages={dual:'中英对照',zh:'简体中文',en:'English',es:'Español',fr:'Français'}
-function remember(key,d){try{return JSON.parse(localStorage.getItem('civicledger.us.'+key))??d}catch{return d}}
-function storeValue(key,v){try{localStorage.setItem('civicledger.us.'+key,JSON.stringify(v))}catch{}}
-let lang=remember('lang','dual'),saved=new Set(remember('saved',[])),page='home',params={},cleanup,filtered=[],activeId
+// Project sites on a shared HTTPS origin have the same localStorage.
+const preferencePrefix='civicledger.us.'+(typeof location!=='undefined'&&location.protocol==='https:'?location.pathname.replace(/\/(?:index\.html)?$/,'')+'/':'')
+function remember(key,d){try{return JSON.parse(localStorage.getItem(preferencePrefix+key))??d}catch{return d}}
+function storeValue(key,v){try{localStorage.setItem(preferencePrefix+key,JSON.stringify(v))}catch{}}
+const preferredLanguage=remember('lang','dual'),savedProfiles=remember('saved',[])
+let lang=Object.hasOwn(languages,preferredLanguage)?preferredLanguage:'dual',saved=new Set(Array.isArray(savedProfiles)?savedProfiles.filter(id=>typeof id==='string'):[]),page='home',params={},cleanup,filtered=[],activeId
 const li=()=>Math.max(0,['zh','en','es','fr'].indexOf(lang))
 const tr=(...a)=>a[li()]??a[1]??''
 const dual=()=>lang==='dual'
@@ -110,7 +113,13 @@ function nav(){
  ${link('book',{},icon('book')+(saved.size?`<sup>${saved.size}</sup>`:''),'bookmark'+(page==='book'?' on':''))}
  ${button('menu',icon('menu'),'menuBtn',t('people'))}</div></div>`
  $('.bookmark').setAttribute('aria-label',t('book'))
- $('footer').innerHTML=`<div class="wrap"><span>Civic Ledger US · ${t('snap')} ${asof}</span>${location.protocol==='http:'?button('feedback',t('feedback'),'more')+'<a href="/admin/">'+t('admin')+'</a>':''}${link('sources',{},bi('sources')+icon('next'))}</div>`
+ let extraLinks=''
+// local-only:start
+ if(location.protocol==='http:'&&['localhost','127.0.0.1'].includes(location.hostname)){
+  extraLinks=button('feedback',t('feedback'),'more')+'<a href="/admin/">'+t('admin')+'</a>'
+ }
+// local-only:end
+ $('footer').innerHTML=`<div class="wrap"><span>Civic Ledger US · ${t('snap')} ${asof}</span>${extraLinks}${link('sources',{},bi('sources')+icon('next'))}</div>`
 }
 const lookupInput=(q='')=>`<label class="q">${icon('search')}<input type="search" value="${h(q)}" autocomplete="off" maxlength="80" placeholder="${t('search')}" aria-label="${t('search')}"></label>`
 const ch=()=>params.ch==='house'?'house':'senate'

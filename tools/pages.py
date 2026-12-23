@@ -1,0 +1,146 @@
+"""Build the public, static edition from checked-in data or this project's cloud snapshot."""
+import argparse
+import base64
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+import collector
+import municipal
+import portal as P
+from tools import build
+
+STATE = ROOT / '.pages-state'
+CACHE = STATE / 'feeds.json.gz'
+OUT = ROOT / '_site'
+CORE = {'federal','governors','congress','committees','previous','votes','archive','news','meta','counties','municipal'}
+FEED_KEYS = {'federal','governors','congress','votes','county_geo','county_people','county_names'}
+FEED_KEYS.update('municipal_'+name for name in municipal.PARTS)
+
+
+def validate(data):
+    P.require(set(data)==CORE and data['news']==[], 'Unexpected editorial or account fields')
+    P.require(set(data['counties'])=={'geo','names','people'}, 'Unexpected county fields')
+    P.require(set(data['municipal'])==set(municipal.PARTS), 'Unexpected municipal fields')
+    P.require(set(data['meta']) <= {'date','congress','previousDate','previousSource','checked','sources','review','stale'}, 'Unexpected metadata')
+    P.require(set(data['meta']['checked']) <= FEED_KEYS|{'municipal_people'}, 'Unexpected date labels')
+    P.validate(data)
+
+
+def public_input(data):
+    # municipal.public() in the renderer applies the final municipal source precedence.
+    counties=data['counties']
+    fields={'geo':('rows','views','congress','vintage'), 'names':('rows',),
+            'people':('rows','checked','websites','governments')}
+    clean={k:{f:counties[k][f] for f in keys if f in counties[k]} for k,keys in fields.items()}
+    return {**data,'counties':clean}
+
+
+def coverage(data):
+    county=data['counties']['people']['rows']
+    town=municipal.stats(data)
+    return {'as_of': data['meta']['date'],
+            'checked':{**data['meta']['checked'],**{'municipal_'+k:v['checked'] for k,v in data['municipal'].items() if v['checked']}},
+            'counts':{'national':len(P.people(data)), 'county_offices':sum(map(len,county.values())),**town},
+            'stale': sorted(set(data['meta'].get('stale',[]))),
+            'review': sorted(set(data['meta'].get('review',[])))}
+
+
+def compare(current, previous):
+    P.require(current['as_of']>=previous['as_of'], 'National snapshot regressed')
+    for key,day in previous['checked'].items():
+        P.require(current['checked'].get(key,'')>=day,'Source date regressed: '+key)
+    for key,number in previous['counts'].items():
+        P.require(current['counts'].get(key,0)>=number*.94,'Coverage dropped unexpectedly: '+key)
+
+
+def refresh(old):
+    # Some readers use temporary workspaces. No local account or database is created.
+    (ROOT/'var').mkdir(exist_ok=True)
+    report={'feeds':{},'changes':[]}
+    data,reviews=collector.acquire(old,P.eastern(),report)
+    P.require(set(report['feeds'])==FEED_KEYS, 'Incomplete collection pass')
+    stale=set(data['meta']['stale'])
+    for key,result in sorted(report['feeds'].items()):
+        if result.get('warnings') or result.get('error'):stale.add(key)
+        status='retained' if result.get('error') else 'check' if result.get('warnings') else 'ok'
+        print(key,status,result.get('count','-'),result.get('asof','-'),flush=True)
+    data['meta']['stale']=sorted(stale)
+    live={'federal','governors','congress','county_people','municipal_directory','municipal_mayor','municipal_council','municipal_al'}
+    P.require(any(not report['feeds'][k].get('error') for k in live),'No live office feed available')
+    changes=report.get('municipalChanges',0)
+    # New independent sources can add thousands of offices on their first import.
+    # Apply the normal daily guard once those sources already have a baseline.
+    starting=old['municipal']['directory'].get('pending') or len(old['municipal']['mayor']['rows'])<=2
+    P.require(len(report['changes'])-changes<=70,'Large national or county revision needs review')
+    if not starting:P.require(changes<=1800,'Large municipal revision needs review')
+    validate(data)
+    print('Checked changes',len(report['changes']),'pending official reviews',len(reviews))
+    return data
+
+
+def page(data):
+    raw=build.render(public_input(data),public_site=True)
+    # Only the three generated scripts may execute. No fetch, service worker or form submission.
+    scripts=re.findall(rb'<script>(.*?)</script>',raw,re.S)
+    P.require(len(scripts)==3,'Unexpected script count')
+    hashes=' '.join("'sha256-"+base64.b64encode(hashlib.sha256(s).digest()).decode()+"'" for s in scripts)
+    policy=("default-src 'none'; script-src "+hashes+"; style-src 'unsafe-inline'; "
+            "img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'")
+    header=('<meta http-equiv="Content-Security-Policy" content="'+policy+'">'
+            '<meta name="referrer" content="no-referrer">'
+            '<meta name="description" content="Explore U.S. public offices and relationships from town councils to Congress. 美国联邦、州、县与市镇公职图谱。">')
+    raw=raw.replace(b'<meta charset="utf-8">',b'<meta charset="utf-8">'+header.encode(),1)
+    P.require(len(raw)>1_000_000 and raw.endswith(b'</html>'),'Incomplete static site')
+    denied=['/api/admin','/api/feedback','href="/admin','管理后台','意见反馈','首次登录.txt','plaza.sqlite3',
+            '127.0.0.1:','// local-only:','sendFeedback(','civic_ledger_us=']
+    for pattern in denied:
+        P.require(pattern.encode() not in raw,'Local-only code appeared in public HTML')
+    return raw
+
+
+def main():
+    cli=argparse.ArgumentParser()
+    cli.add_argument('--refresh',action='store_true',help='Use only the project cloud cache and live public feeds')
+    args=cli.parse_args()
+    STATE.mkdir(exist_ok=True)
+    data=build.seed()
+    if args.refresh and CACHE.exists():
+        data=json.loads(gzip.decompress(CACHE.read_bytes()))
+        print('Loaded the last validated cloud data')
+    validate(data)
+    baseline=coverage(data)
+    if args.refresh:
+        data=refresh(data)
+    metrics=coverage(data)
+    compare(metrics,baseline)
+    previous=STATE/'published.json'
+    if args.refresh and previous.exists():
+        compare(metrics,json.loads(previous.read_bytes()))
+    html=page(data)
+    OUT.mkdir(exist_ok=True)
+    P.require(not OUT.is_symlink() and all(p.name=='index.html' and not p.is_symlink() for p in OUT.iterdir()),
+              'Publish directory must contain only the public page')
+    P.atomic(OUT/'index.html',html)
+    if args.refresh:
+        P.atomic(CACHE,gzip.compress(P.dump(data).encode(),compresslevel=4,mtime=0))
+    status=P.dump(metrics)
+    print('Page bytes',len(html),'public coverage',status)
+    if os.environ.get('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf8') as out:
+            out.write('coverage='+status+'\n')
+    if os.environ.get('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf8') as out:
+            out.write('## Published data candidate\n\n| Group | Records |\n| --- | ---: |\n')
+            for k,n in metrics['counts'].items():out.write(f'| {k} | {n:,} |\n')
+            out.write('\nSources with warnings or retained records: '+(', '.join(metrics['stale']) or 'none')+'\n')
+
+
+if __name__=='__main__':
+    main()

@@ -216,10 +216,12 @@ compare 两届国会席位对照|Congressional seat comparison|Comparación de e
 note 资料核对日期|Last checked|Última consulta|Dernière vérification
 notice 名单变更|Changes|Cambios|Changements
 unlisted 名单变更核实日|Change observed|Cambio observado|Changement constaté
-admin 管理后台|Admin|Administración|Administration
 partial 部分待核|Under review|En revisión|À vérifier
-feedback 意见反馈|Feedback|Comentarios|Commentaires
 `.trim().split('\n').map(x=>[x.slice(0,x.indexOf(' ')),x.slice(x.indexOf(' ')+1).split('|')]))
+// local-only:start
+dict.admin=['管理后台','Admin','Administración','Administration']
+dict.feedback=['意见反馈','Feedback','Comentarios','Commentaires']
+// local-only:end
 
 for(const [k,es,fr] of [
  ['CA','California','Californie'],['FL','Florida','Floride'],['GA','Georgia','Géorgie'],

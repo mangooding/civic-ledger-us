@@ -46,7 +46,14 @@ orbit=read('assets/OrbitControls.js').split('export { OrbitControls')[0]
 orbit=re.sub(r"import\s*{(.*?)}\s*from 'three';", r'const {\1}=THREE;', orbit, count=1, flags=re.S)
 vendor='/*\n'+read('assets/THREE-LICENSE.txt')+'\n*/\nconst THREE=(()=>{'+body+'\nreturn {'+exports+'}})();\nconst OrbitControls=(()=>{'+orbit+'\nreturn OrbitControls})();'
 def script(s):return '<script>\n'+s.replace('</script','<\\/script')+'\n</script>\n'
-def render(data):
+def frontend(name,public_site):
+    source=read('src/'+name+'.js')
+    if not public_site:return source
+    source=re.sub(r'(?ms)^// local-only:start\n.*?^// local-only:end(?:\n|$)','',source)
+    if '// local-only:' in source:raise ValueError('Unbalanced local code markers')
+    return source
+
+def render(data,*,public_site=False):
     if data.get('municipal'):
         import municipal
         data=municipal.public(data)
@@ -75,7 +82,7 @@ console.error(error)
 <style>:root{--vista:url(data:image/webp;base64,'''+b64('assets/washington.webp')+''')}'''+read('src/style.css').replace('url(washington.webp)','var(--vista)')+read('src/relations.css')+read('src/counties.css')+read('src/towns.css')+'''</style></head>
 <body><header id="top"></header><main><p class="empty">公职图谱　·　Civic Ledger US</p></main><script type="application/octet-stream" id="regional">'''+archive+'''</script><footer></footer>
 <dialog id="detail"></dialog><dialog id="lookup"></dialog>
-'''+script('const DB='+json.dumps(dict(data,shapes=shapes),ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')+';\nconst mark='+json.dumps(read('assets/mark.svg'))+';')+script(vendor)+script(loader+'\n'.join(read('src/'+f+'.js') for f in ['i18n','app','county-data','town-data','views','connections','relations','counties','towns','plaza','events'])+after)+'</body></html>'
+'''+script('const DB='+json.dumps(dict(data,shapes=shapes),ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')+';\nconst mark='+json.dumps(read('assets/mark.svg'))+';')+script(vendor)+script(loader+'\n'.join(frontend(f,public_site) for f in ['i18n','app','county-data','town-data','views','connections','relations','counties','towns','plaza','events'])+after)+'</body></html>'
     return out.encode("utf8")
 if __name__=='__main__':
     import sys

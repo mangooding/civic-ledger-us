@@ -35,3 +35,7 @@ node_modules/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Static publishing scratch space
+/_site/
+/.pages-state/

@@ -62,48 +62,54 @@ def merge(base,key,result,today):
     P.validate(data)
     return data
 
+def acquire(old,today,report):
+    """Fetch and merge a candidate in memory. No database, session or publication."""
+    core={k:v for k,v in old.items() if k not in ('counties','municipal')}
+    data=deepcopy(core)
+    # Feed comparisons always use original values, not the editor's translation overrides.
+    raw=deepcopy(core)
+    raw['term']=old['meta']['congress']
+    lookup=P.people(raw)
+    for pid,fields in old.get('overrides',{}).items():
+        if pid in lookup:lookup[pid].update(fields)
+    reviews=[]
+    with ThreadPoolExecutor(9) as ex:
+        jobs={k:ex.submit(read_source,k,raw,today) for k in BODIES}
+        county_jobs={k:ex.submit(localities.refresh,k,old.get('counties'),today,old['meta']['congress']) for k in localities.PARTS}
+        town_jobs={k:ex.submit(municipal.refresh,k,old.get('municipal',{}),today) for k in municipal.PARTS}
+        for k,f in jobs.items():
+            try:
+                result=f.result()
+                data=merge(data,k,result,today)
+                report['feeds'][k]={**{n:result[n] for n in ('asof','warnings','sources')},'count':len(data[k])}
+                reviews.extend((k,r) for r in result.get('review',[]))
+            except Exception as e:
+                report['feeds'][k]={'error':str(e)[:500] or type(e).__name__}
+    try:
+        vr=fetch_votes(data,today)
+        P.validate(data)
+        data['meta']['checked']['votes']=today
+        data['meta']['sources']['votes']=vr['sources']
+        report['feeds']['votes']={**vr,'count':len(data['votes'])}
+    except Exception as e:
+        data['votes']=old['votes']
+        report['feeds']['votes']={'error':str(e)[:360]}
+    report['changes']=summarize(old,data)
+    localities.merge(data,old,county_jobs,report,today)
+    municipal.merge(data,old,town_jobs,report,today)
+    if all(r.get('error') for r in report['feeds'].values()):raise ValueError('全部采集源未通过核验，已保留上版')
+    failures=[k for k,r in report['feeds'].items() if r.get('error') or any(any(term in w for term in ['保留原记录','读取失败','保留原资料','无法读取','未刷新']) for w in r.get('warnings',[]))]
+    data['meta']['stale']=failures
+    data['meta']['review']=sorted({key for key,_ in reviews})
+    return data,reviews
+
 def collect(job,mode='manual'):
     rid,base,old=job
     report={'feeds':{},'changes':[]}
     try:
         today=P.eastern()
-        core={k:v for k,v in old.items() if k not in ('counties','municipal')}
-        data=deepcopy(core)
-        # Feed comparisons always use original values, not the editor's translation overrides.
-        raw=deepcopy(core)
-        raw['term']=old['meta']['congress']
-        lookup=P.people(raw)
-        for pid,fields in old.get('overrides',{}).items():
-            if pid in lookup:lookup[pid].update(fields)
-        reviews=[]
-        with ThreadPoolExecutor(9) as ex:
-            jobs={k:ex.submit(read_source,k,raw,today) for k in BODIES}
-            county_jobs={k:ex.submit(localities.refresh,k,old.get('counties'),today,old['meta']['congress']) for k in localities.PARTS}
-            town_jobs={k:ex.submit(municipal.refresh,k,old.get('municipal',{}),today) for k in municipal.PARTS}
-            for k,f in jobs.items():
-                try:
-                    result=f.result()
-                    data=merge(data,k,result,today)
-                    report['feeds'][k]={**{n:result[n] for n in ('asof','warnings','sources')},'count':len(data[k])}
-                    reviews.extend((k,r) for r in result.get('review',[]))
-                except Exception as e:
-                    report['feeds'][k]={'error':str(e)[:500] or type(e).__name__}
-        try:
-            vr=fetch_votes(data,today)
-            P.validate(data)
-            data['meta']['checked']['votes']=today
-            data['meta']['sources']['votes']=vr['sources']
-            report['feeds']['votes']={**vr,'count':len(data['votes'])}
-        except Exception as e:
-            data['votes']=old['votes']
-            report['feeds']['votes']={'error':str(e)[:360]}
-        report['changes']=summarize(old,data)
-        localities.merge(data,old,county_jobs,report,today)
-        municipal.merge(data,old,town_jobs,report,today)
-        if all(r.get('error') for r in report['feeds'].values()):raise ValueError('全部采集源未通过核验，已保留上版')
-        failures=[k for k,r in report['feeds'].items() if r.get('error') or any(any(term in w for term in ['保留原记录','读取失败','保留原资料','无法读取','未刷新']) for w in r.get('warnings',[]))]
-        data['meta']['stale']=failures
-        data['meta']['review']=sorted({key for key,_ in reviews})
+        data,reviews=acquire(old,today,report)
+        failures=data['meta']['stale']
         label=f"采集 #{rid} · {len(report['changes'])} 条人物差异"
         with P.database(True) as db:
             P.require(P.version(db)==base,'采集期间出现新版本，保留人工更新，请重新采集')

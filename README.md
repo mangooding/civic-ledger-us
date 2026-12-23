@@ -1,5 +1,11 @@
 # Civic Ledger US · 公职图谱
 
+**[Open the live site · 在线访问](https://mangooding.github.io/civic-ledger-us/)**　·　[New York City · 纽约市](https://mangooding.github.io/civic-ledger-us/#towns?id=p3651000)　·　[Update runs · 更新记录](https://github.com/mangooding/civic-ledger-us/actions/workflows/pages.yml)
+
+The public site is a single read-only page. GitHub Actions checks sources daily at 01:17 UTC (09:17 UTC+8) and publishes every language together. A failed source retains its prior records. Failed checks stop deployment. The [coverage report](https://github.com/mangooding/civic-ledger-us/blob/pages-data/coverage.json) tracks dates, counts and source alerts for the live edition. The figures under Coverage below describe the offline seed.
+
+在线版由独立的 GitHub Actions 任务采集和发布，不依赖个人电脑。默认北京时间每天 09:17 触发，实际时间取决于队列。所有语言共用同一份数据。核验未通过时保留上次发布的网页。后台及本机修订只在本地运行，以下本机链接需安装后使用。
+
 A local, multilingual directory of U.S. public offices. Explore a municipality, look up its council and mayor, then follow documented office and jurisdiction links to county, state and federal officials. Each connection has a reason and links to its sources.
 
 从市镇、县、州到联邦，按姓名、职务、地名、选区或地理编号查找公职人员。可打开关系图，选择两个人查看路径，逐步核对任职记录、委员会、表决或辖区依据。支持中英对照、简体中文、英语、西班牙语和法语。
@@ -53,6 +59,8 @@ On Windows, run `./daily.ps1 -Install` in PowerShell to register the optional `C
 Windows 用户可在已激活虚拟环境的 PowerShell 中安装本机计划任务。任务每 15 分钟核对一次设置，默认北京时间每天 9 点后采集。电脑需开机、联网且用户已登录。克隆仓库本身不会安装任何任务。
 
 ## Checks · 开发验证
+
+Run `python -X utf8 tools/pages.py` to build the static edition from the public seed, or add `--refresh` to collect live data. Both modes ignore local administrator exports. The only Pages artifact is `_site/index.html`. The public build strips local routes, uses an independent public feed cache and restricts scripts to the specific generated bundle. Run `node tools/check_town_paths.cjs --pages` to test the published graph.
 
 Build the local page before running the checks. Node.js 20+ is needed only for the graph tests. The Python suite uses a temporary database and loopback port.
 

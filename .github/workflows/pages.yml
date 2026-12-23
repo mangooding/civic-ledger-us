@@ -1,0 +1,123 @@
+name: Civic Ledger US Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/pages.yml'
+      - 'assets/**'
+      - 'data/**'
+      - 'src/**'
+      - 'feeds/**'
+      - 'tools/**'
+      - '*.py'
+      - 'requirements.txt'
+  schedule:
+    # UTC. 09:17 in China.
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: civic-ledger-us-publication
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && github.repository == 'mangooding/civic-ledger-us'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    outputs:
+      coverage: ${{ steps.publish.outputs.coverage }}
+      previous: ${{ steps.baseline.outputs.previous }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install public feed readers
+        run: python -m pip install --disable-pip-version-check -q -r requirements.txt
+      - name: Read the previous public coverage report
+        id: baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p .pages-state
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/heads/pages-data" --jq '.[] | select(.ref=="refs/heads/pages-data") | .object.sha')
+          if [[ -n "$sha" ]]; then
+            gh api "repos/$GITHUB_REPOSITORY/contents/coverage.json?ref=$sha" --jq .content | base64 -d > .pages-state/published.json
+          fi
+          echo "previous=$sha" >> "$GITHUB_OUTPUT"
+      - name: Restore normalized public feeds
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .pages-state/feeds.json.gz
+          key: civic-ledger-feeds-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            civic-ledger-feeds-v1-
+      - name: Collect, validate and render one multilingual page
+        id: publish
+        run: python -u tools/pages.py --refresh
+      - name: Test the exact published relationship graph
+        run: node tools/check_town_paths.cjs --pages
+      - name: Upload the static page only
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+          retention-days: 1
+      - name: Retain the checked feed snapshot for the next daily run
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .pages-state/feeds.json.gz
+          key: civic-ledger-feeds-v1-${{ github.run_id }}-${{ github.run_attempt }}
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Deploy Civic Ledger US
+        id: pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  coverage:
+    # An independent, data-only history gives the next run a durable regression
+    # check even if a runner cache is evicted. No checkout or downloaded code.
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Record published counts and dates on pages-data
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COVERAGE: ${{ needs.build.outputs.coverage }}
+          PREVIOUS: ${{ needs.build.outputs.previous }}
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY"
+          report=$(jq -eS '{as_of,checked,counts,stale,review} | select(.counts.national > 0)' <<< "$COVERAGE")
+          if [[ -n "$PREVIOUS" ]]; then
+            before=$(gh api "$api/contents/coverage.json?ref=$PREVIOUS" --jq .content | base64 -d)
+            if [[ "$before" == "$report" ]]; then exit 0; fi
+          fi
+          tree=$(jq -n --arg content "$report" '{tree:[{path:"coverage.json",mode:"100644",type:"blob",content:$content}]}' | gh api -X POST "$api/git/trees" --input - --jq .sha)
+          commit=$(jq -n --arg tree "$tree" --arg prev "$PREVIOUS" --arg msg "Record published coverage for run $GITHUB_RUN_ID" '{tree:$tree,message:$msg,parents:([$prev]|map(select(length>0)))}' | gh api -X POST "$api/git/commits" --input - --jq .sha)
+          if [[ -n "$PREVIOUS" ]]; then
+            gh api --silent -X PATCH "$api/git/refs/heads/pages-data" -f sha="$commit"
+          else
+            gh api --silent -X POST "$api/git/refs" -f ref=refs/heads/pages-data -f sha="$commit"
+          fi

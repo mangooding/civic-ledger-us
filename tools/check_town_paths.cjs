@@ -5,7 +5,7 @@ const assert=require('node:assert/strict')
 const read=name=>fs.readFileSync(path.join(__dirname,'..',name),'utf8')
 function load(){
  if(process.argv.includes('--stdin'))return JSON.parse(fs.readFileSync(0,'utf8'))
- const html=fs.readFileSync(path.join(__dirname,'..','index.html')),marker='const DB=',start=html.indexOf(marker),end=html.indexOf(';\nconst mark=',start)
+ const html=fs.readFileSync(path.join(__dirname,'..',process.argv.includes('--pages')?'_site':'','index.html')),marker='const DB=',start=html.indexOf(marker),end=html.indexOf(';\nconst mark=',start)
  assert(start>=0&&end>start,'Expected embedded public data in index.html')
  const data=JSON.parse(html.toString('utf8',start+marker.length,end))
  const packed='id="regional">',pos=html.indexOf(packed)
