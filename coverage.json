@@ -22,11 +22,11 @@
   "counts": {
     "county_offices": 31928,
     "municipal_geo": 37363,
-    "municipal_people": 105775,
+    "municipal_people": 111654,
     "national": 626,
-    "towns_with_both": 11047,
-    "towns_with_council": 14714,
-    "towns_with_leaders": 13723,
+    "towns_with_both": 11064,
+    "towns_with_council": 14732,
+    "towns_with_leaders": 13729,
     "towns_with_people": 18274
   },
   "held_county_states": [],
