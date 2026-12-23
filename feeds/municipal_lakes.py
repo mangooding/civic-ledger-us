@@ -77,18 +77,38 @@ IL_TITLES={
 
 def _townships(day,records):
     d=Directory(day)
+    # The first component of an Illinois unit code is not the FIPS
+    # ordinal. Require an unambiguous crosswalk in the actual filings.
+    units=[r for r in records if r['Description']=='Township']
+    if len(units)<1400:raise ValueError('missing township filings')
+    prefixes=defaultdict(set)
+    counties=defaultdict(set)
     seen=set()
-    for item in records:
+    local_codes=set()
+    for item in units:
+        if not re.fullmatch(r'\d{3}/\d{3}/01',item['Code']):continue
+        prefix=item['Code'][:3]
+        county=_key(item['County'])
+        if not county:continue
+        if item['Code'] in local_codes:raise ValueError('duplicate filing code')
+        local_codes.add(item['Code'])
+        prefixes[prefix].add(county)
+        counties[county].add(prefix)
+    if len(local_codes)<1400:raise ValueError('incomplete filing codes '+str(len(local_codes)))
+    for item in units:
         # Keep only general-purpose township governments, never road,
         # school, assessment districts or same-named towns and cities.
-        if item['Description']!='Township' or not re.fullmatch(r'\d{3}/\d{3}/01',item['Code']):continue
-        unit=re.sub(r' Township$','',item['UnitName'],flags=re.I)
+        if item['Code'] not in local_codes:continue
+        prefix=item['Code'][:3]
+        county=_key(item['County'])
+        if prefixes[prefix]!={county} or counties[county]!={prefix}:continue
+        unit=re.sub(r' (?:Township|Twp\.?)$','',item['UnitName'],flags=re.I)
         if not item['County'] or not unit:continue
         code=d.match('IL',unit,'township',item['County'])
         if not code:continue
         if code in seen:raise ValueError('duplicate local unit')
         seen.add(code)
-        if int(code[3:6])!=2*int(item['Code'][:3])-1:continue
+        if _key(d.counties[code[1:6]]['name'].removesuffix(' County'))!=county:continue
         group={}
         supervisors=set()
         for office in ('CEO','CFO'):
@@ -105,6 +125,7 @@ def _townships(day,records):
             if role=='supervisor' and len(supervisors)>1:continue
             p=d.add(code,name,role,title,IL)
             if p:p.update(evidence='filing',unitCode=item['Code'])
+    print('IL filings, unique codes, matched places, rosters',len(units),len(local_codes),len(seen),len(d.rows),flush=True)
     if not 1200<=len(d.rows)<=1450:raise ValueError('incomplete township filing list '+str(len(d.rows)))
     return d.rows
 
@@ -201,9 +222,13 @@ def refresh(previous,day):
     result={}
     warnings=[]
     with ThreadPoolExecutor(2) as pool:
-        pulls={IL:pool.submit(_illinois),WI:pool.submit(_wi_table)}
-        for url,job in pulls.items():
+        pulls={}
+        for url,reader in ((IL,_illinois),(WI,_wi_table)):
             prior={c:rows for c,rows in old.items() if rows[0]['url']==url}
+            if prior and all(p['checked']==day for rows in prior.values() for p in rows):
+                result.update(prior)
+            else:pulls[url]=(pool.submit(reader),prior)
+        for url,(job,prior) in pulls.items():
             try:
                 rows=(_townships if url==IL else _wisconsin)(day,job.result())
                 if len(rows)<.96*len(prior):raise ValueError('coverage drop')
