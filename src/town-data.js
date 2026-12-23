@@ -18,6 +18,19 @@ mu_board 委员会成员|Board member|Miembro de la junta|Membre du conseil
 mu_council 市议员|City council member|Concejal municipal|Conseiller municipal
 mu_townCouncil 镇议员|Town council member|Concejal|Conseiller communal
 mu_manager 行政主管|Municipal manager|Gerencia municipal|Direction des services
+mu_assistant_manager 副行政主管|Deputy or assistant manager|Subdirección municipal|Direction adjointe
+mu_deputy_clerk 副书记官|Deputy clerk|Secretaría adjunta|Greffe adjoint
+mu_court_clerk 法院书记官|Court clerk|Secretaría judicial|Greffe du tribunal
+mu_court_admin 法院行政主管|Court administrator|Administración judicial|Administration du tribunal
+mu_engineer 市镇工程师|Municipal engineer|Ingeniería municipal|Ingénierie municipale
+mu_planning 规划主管|Planning director|Dirección de urbanismo|Direction de l’urbanisme
+mu_hr 人事主管|Human resources director|Dirección de personal|Direction des ressources humaines
+mu_development 社区发展主管|Community development director|Dirección de desarrollo comunitario|Direction du développement communautaire
+mu_parks 公园与休闲主管|Parks and recreation director|Dirección de parques y recreación|Direction des parcs et loisirs
+mu_library 图书馆馆长|Library director|Dirección de biblioteca|Direction de la bibliothèque
+mu_planning_member 规划委员会委员|Planning commissioner|Miembro de la comisión de urbanismo|Membre de la commission d’urbanisme
+muWithoutLeader 待补首长|Missing executive|Falta el ejecutivo|Exécutif à compléter
+muWithoutBoard 待补议会|Missing council|Falta el concejo|Conseil à compléter
 mu_clerk 市镇书记官|Municipal clerk|Secretaría municipal|Greffe municipal
 mu_treasurer 司库|Treasurer|Tesorería|Trésorier
 mu_clerk_treasurer 书记官兼司库|Clerk and treasurer|Secretaría y tesorería|Greffe et trésorerie
@@ -59,7 +72,7 @@ const muText=g=>li()===0?g.zh||g.stem:li()===2?g.es||g.stem:li()===3?g.fr||g.ste
 const muTitle=g=>dual()&&g.zh?pair(g.zh,g.name):h(muText(g))
 const muLink=(g,txt,cls='')=>link('towns',{id:g.id},txt||muTitle(g),cls)
 const muLeader=r=>['mayor','executive','supervisor'].includes(r.role)
-const muService=p=>['clerk','treasurer','clerk_treasurer','fiscal','attorney','judge','fire_chief','police_chief','finance','works'].includes(p.role)
+const muService=p=>['clerk','treasurer','clerk_treasurer','fiscal','attorney','judge','fire_chief','police_chief','finance','works','assistant_manager','deputy_clerk','court_clerk','court_admin','engineer','planning','hr','development','parks','library','planning_member'].includes(p.role)
 const muBoardRole=r=>['chair','vicechair','council','board'].includes(r.role)||r.role==='deputy'&&/pro tem|council/i.test(r.title)
 const muDistrict=(p,i=li())=>p.town&&p.district?['第'+p.district+'区',(['p1714000','p1150000'].includes(p.town)?'Ward ':'District ')+p.district,'Distrito '+p.district,'District '+p.district][i]:''
 const muPosition=p=>[t(office(p)),muDistrict(p)].filter(Boolean).join(' · ')
@@ -108,6 +121,7 @@ function townLinks(id){
   for(const q of g.members){
    const kind=g.council.includes(p)&&g.council.includes(q)?'muBoard':
     (g.leaders.includes(p)&&g.council.includes(q)||g.council.includes(p)&&g.leaders.includes(q))?'muLead':
+    p.role==='planning_member'&&q.role==='planning_member'?'muPlanning':
     (muService(p)||muService(q))?'muDepartment':'muOffice'
    add(q,{kind,town:g.id})
   }

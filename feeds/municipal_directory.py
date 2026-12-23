@@ -83,8 +83,8 @@ def lookup_index(rows):
             idx[(c['state'],key(name))].add(code)
     return idx
 
-def parse(files,day,geo,*,classify=None):
-    idx=lookup_index(geo)
+def parse(files,day,geo,*,classify=None,idx=None):
+    if idx is None:idx=lookup_index(geo)
     out=defaultdict(dict)
     for slug,body in files:
         if len(body)>15_000_000:raise ValueError('职位目录响应过大')
@@ -121,6 +121,9 @@ def parse(files,day,geo,*,classify=None):
             url=BASE.rstrip('/')+path
             if re.search(r'[\s\\"<>]',url):continue
             p={'name':name,'title':title,'role':role,'url':url,'checked':day}
+            if classify and 'District ' in title:
+                district=re.search(r'\bDistrict (\d{1,2})\b',title)
+                if district:p['district']=district[1]
             old=out[code].get(key(name))
             if not old or role in ('deputy','chair','vicechair','supervisor') and old['role'] in ('board','council'):
                 out[code][key(name)]=p

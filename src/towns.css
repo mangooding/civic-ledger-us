@@ -1,4 +1,4 @@
-.rel-coBoard{--edge:#34628a}.rel-coDelegation{--edge:#975929}.rel-muLead{--edge:#986622}.rel-muBoard{--edge:#397595}.rel-muDepartment{--edge:#257077}.rel-muOffice{--edge:#69539b}.rel-muArea{--edge:#377961}
+.rel-coBoard{--edge:#34628a}.rel-coDelegation{--edge:#975929}.rel-muLead{--edge:#986622}.rel-muBoard{--edge:#397595}.rel-muPlanning{--edge:#976423}.rel-muDepartment{--edge:#257077}.rel-muOffice{--edge:#69539b}.rel-muArea{--edge:#377961}
 @media(min-width:1031px){.mast nav{gap:clamp(13px,1.35vw,26px)}.mast{gap:clamp(18px,2vw,38px)}}
 @media(min-width:1031px) and (max-width:1180px){.mast nav{gap:12px}.mast nav a{font-size:13px}.mast nav small{font-size:10px}}
 .muEnter em,#muList em{font:inherit;font-size:12px;color:#58728b}

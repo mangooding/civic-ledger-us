@@ -41,7 +41,7 @@ function muCurrent(){
 }
 const muURL=(g,c)=>({id:g.id,fips:c.id})
 function muList(list,g,c,filter=''){
- const items=list.filter(x=>!filter||(filter==='both'?x.leaders.length&&x.council.length:filter==='known'?x.members.length:filter==='gap'?!x.members.length:x.kind===filter))
+ const items=list.filter(x=>!filter||(filter==='withoutLeader'?!x.leaders.length:filter==='withoutBoard'?!x.council.length:filter==='both'?x.leaders.length&&x.council.length:filter==='known'?x.members.length:filter==='gap'?!x.members.length:x.kind===filter))
  return items.map(x=>link('towns',muURL(x,c),`<span>${muTitle(x)}</span><em>${t('mu_'+x.kind)}</em><b>${x.members.length||'—'}</b>${icon('next')}`,x===g?'muActive':'')).join('')||`<p class="empty">${t('empty')}</p>`
 }
 function muMap(c,list,g){
@@ -95,7 +95,7 @@ function towns(){
  <div class="coGrid muGrid"><section class="paper coMapCard muPanel">
  <div class="coPlace">${coLink(c,coTitle(c)+icon('open'),'more')}<span>${state} · FIPS ${c.id}</span></div>
  ${muMap(c,list,g)}
- <div class="muBar"><b>${t('towns')} · ${list.length}</b><select id="muScope" aria-label="${t('filter')}">${opts([['',t('all')],['known',t('muRoster')],['both',t('muBoth')],['gap',t('muGap')],...kinds.map(k=>[k,t('mu_'+k)])],'')}</select></div>
+ <div class="muBar"><b>${t('towns')} · ${list.length}</b><select id="muScope" aria-label="${t('filter')}">${opts([['',t('all')],['known',t('muRoster')],['both',t('muBoth')],['gap',t('muGap')],['withoutLeader',t('muWithoutLeader')],['withoutBoard',t('muWithoutBoard')],...kinds.map(k=>[k,t('mu_'+k)])],'')}</select></div>
  <div id="muList">${muList(list,g,c)}</div></section>
  <section class="paper coRoster muRoster">
  <div class="coHeading"><div><div class="coCode">${g.state}　/　${t('mu_'+g.kind)}　/　GEOID ${g.id.slice(1)}${g.subordinate?'　· '+t('muPart'):''}</div><h1>${muTitle(g)}</h1></div>

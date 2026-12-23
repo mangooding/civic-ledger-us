@@ -109,7 +109,7 @@ function buildConnections(locals=[],extraLinks=()=>[]){
 
  // Specific records first. A regional link is only a fallback when two
  // equally short chains exist, even if the regional link occurs later.
- const priority={appoint:0,seat:1,vote:2,com:3,bench:4,cabinet:5,region:6,coDelegation:1,coBoard:2,coSame:3,coSeat:4,coState:6,muLead:3,muBoard:3,muDepartment:4,muOffice:4,muArea:6}
+ const priority={appoint:0,seat:1,vote:2,com:3,bench:4,cabinet:5,region:6,coDelegation:1,coBoard:2,coSame:3,coSeat:4,coState:6,muLead:3,muBoard:3,muPlanning:3,muDepartment:4,muOffice:4,muArea:6}
  const ordered=new Map()
  for(const id of ids){
   const edges=[]

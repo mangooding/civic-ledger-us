@@ -305,7 +305,7 @@ function countyPayload(data,form,v,url){
 
 let townIndex
 const tf={q:'',county:'',scope:'',state:'',offset:0}
-const townOfficials={mayor:'市长或镇长',chair:'议长或主席',council:'议员',deputy:'副市长或副镇长',board:'委员会成员',supervisor:'镇主管',executive:'行政首长',manager:'行政经理',vicechair:'副主席',clerk:'书记官',treasurer:'司库',clerk_treasurer:'书记官兼司库',fiscal:'财务官',attorney:'法律顾问',judge:'市镇法院法官',finance:'财政主管',works:'公共工程主管',fire_chief:'消防局长',police_chief:'警察局长'}
+const townOfficials={mayor:'市长或镇长',chair:'议长或主席',council:'议员',deputy:'副市长或副镇长',board:'委员会成员',supervisor:'镇主管',executive:'行政首长',manager:'行政经理',vicechair:'副主席',clerk:'书记官',treasurer:'司库',clerk_treasurer:'书记官兼司库',fiscal:'财务官',attorney:'法律顾问',judge:'市镇法院法官',finance:'财政主管',works:'公共工程主管',fire_chief:'消防局长',police_chief:'警察局长',assistant_manager:'副行政主管',deputy_clerk:'副书记官',court_clerk:'法院书记官',court_admin:'法院行政主管',engineer:'市镇工程师',planning:'规划主管',hr:'人事主管',development:'社区发展主管',parks:'公园与休闲主管',library:'图书馆馆长',planning_member:'规划委员会委员'}
 const townKinds={city:'市',town:'镇',township:'乡镇',village:'村',borough:'自治市或区',municipality:'自治市镇',plantation:'自治乡',county:'县级市镇'}
 const townScopes={'':'全部市镇',missing:'无人员',leaders:'仅首长',council:'仅议员',pinned:'已修订',conflict:'首长姓名冲突'}
 const townKey=s=>String(s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()

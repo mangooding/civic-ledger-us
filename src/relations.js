@@ -12,11 +12,12 @@ const relationKinds={com:'relCom',vote:'relVote',appoint:'relAppoint',seat:'relS
 Object.assign(dict,{
  muLead:['首长与议员','Mayor and council','Alcaldía y concejo','Maire et conseil'],
  muBoard:['同一议会','Same council','Mismo concejo','Même conseil'],
- muDepartment:['同一市镇公共服务','Shared municipal services','Servicios del mismo municipio','Services de la même commune'],
+ muDepartment:['市镇部门关联','Municipal staff','Personal municipal','Personnel communal'],
+ muPlanning:['同一规划委员会','Same planning commission','Misma comisión de urbanismo','Même commission d’urbanisme'],
  muOffice:['同一市镇','Same municipality','Mismo municipio','Même commune'],
  muArea:['辖区关联','Shared jurisdiction','Jurisdicción común','Territoire commun']
 })
-for(const k of ['coDelegation','coBoard','coSame','coSeat','coState','muLead','muBoard','muDepartment','muOffice','muArea'])relationKinds[k]=k
+for(const k of ['coDelegation','coBoard','coSame','coSeat','coState','muLead','muBoard','muPlanning','muDepartment','muOffice','muArea'])relationKinds[k]=k
 const nfName=(p)=>li()?p.name:p.zh||p.name
 const netOffice=p=>{
  const town=graphTown(p)

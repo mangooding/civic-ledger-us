@@ -12,7 +12,8 @@ PARTS=('geo','names','directory','council','mayor','al','minutes','states','offi
 SOURCES=('al','mayor','states','council','directory','offices')
 LEAD={'mayor','executive','supervisor'}
 BOARD={'council','board','deputy','chair','vicechair'}
-STAFF=('clerk','treasurer','clerk_treasurer','fiscal','attorney','judge','finance','works','fire_chief','police_chief')
+STAFF=('clerk','treasurer','clerk_treasurer','fiscal','attorney','judge','finance','works','fire_chief','police_chief',
+       'assistant_manager','deputy_clerk','court_clerk','court_admin','engineer','planning','hr','development','parks','library','planning_member')
 ROLES=LEAD|BOARD|{'manager',*STAFF}
 DISTRICTS={'p3651000','p1714000','p0644000'}
 PID=re.compile(r'(?:p\d{7}|s\d{10}|c\d{5})')
@@ -251,6 +252,10 @@ def merge(data,old,jobs,report,today):
     data['meta']['checked']['municipal_people']=max(b[k]['checked'] for k in SOURCES)
     diff=0
     imports=0
+    # The first release with per-position checkpoints adds independently
+    # validated directories. Never exempt removals, edits, or later reruns.
+    expanding=(base.get('offices',{}).get('rows') and not base['offices'].get('indices')
+               and len(b['offices'].get('indices',{}))==99 and not b['offices'].get('warnings'))
     if base:
         for c in b['geo']['rows']:
             if c not in base['geo']['rows']:continue
@@ -262,7 +267,8 @@ def merge(data,old,jobs,report,today):
                 action='新增' if pid not in a else '移出' if pid not in z else '变更'
                 p=z.get(pid) or a[pid]
                 report['changes'].append(['市镇'+action,p.get('zh',''),p['name'],p['title'],c,pid])
-                if action=='新增' and p['feed'] in ('states','offices') and not base.get(p['feed'],{}).get('rows'):
+                initial=p['feed'] in ('states','offices') and not base.get(p['feed'],{}).get('rows')
+                if action=='新增' and (initial or (expanding and p['feed']=='offices' and imports<6200)):
                     imports+=1
                 diff+=1
     report['municipalChanges']=diff
