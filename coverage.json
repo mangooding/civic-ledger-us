@@ -32,18 +32,19 @@
   "counts": {
     "county_offices": 32041,
     "municipal_geo": 37363,
-    "municipal_people": 135726,
+    "municipal_people": 135969,
     "national": 626,
-    "towns_with_both": 12263,
-    "towns_with_council": 17753,
-    "towns_with_leaders": 17984,
+    "towns_with_both": 12319,
+    "towns_with_council": 17808,
+    "towns_with_leaders": 17985,
     "towns_with_people": 26358
   },
   "held_county_states": [],
   "parishes_checked": 64,
   "review": [],
   "stale": [
-    "municipal_gopher"
+    "municipal_gopher",
+    "municipal_hudson"
   ],
   "verification": {
     "co04_vacancy": true,
@@ -63,10 +64,10 @@
       "https://www.townofmaplesville.com/townGovernment.html",
       "https://www.mcog.guam.gov/directory"
     ],
-    "manually_reviewed_records": 649,
+    "manually_reviewed_records": 656,
     "municipal_election_records": 4922,
-    "municipal_offices_with_second_source": 719,
-    "municipal_units_with_second_source": 403,
+    "municipal_offices_with_second_source": 770,
+    "municipal_units_with_second_source": 440,
     "nh_conventions": {
       "checked": "2026-12-23",
       "counties": 10,
@@ -77,9 +78,9 @@
       "seats": 400,
       "supplemented": 32
     },
-    "ny_state_contact_records": 5270,
+    "ny_state_contact_records": 5168,
     "towns_with_election_evidence": 1300,
-    "towns_with_only_election_or_state_contacts": 3580,
+    "towns_with_only_election_or_state_contacts": 3518,
     "towns_without_people_by_state": {
       "AK": 4,
       "AL": 22,
