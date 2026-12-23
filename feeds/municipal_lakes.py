@@ -1,14 +1,16 @@
 """State directories. Check the public table layouts before accepting records."""
 import csv
 import io
+import time
+from html.parser import HTMLParser
 import re
-from collections import Counter
+from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from html import unescape
 from urllib.parse import urljoin, urlsplit
 
 import requests
-from .municipal_mayor import _plain, _key
+from .municipal_mayor import _plain, _key, _clean, _name, Directory, _package
 
 IL='https://www.illinoiscomptroller.gov/constituent-services/local-government/contact-information-for-local-govts/'
 WI='https://mds.wi.gov/View/Clerks'
@@ -34,8 +36,6 @@ def _illinois():
         r'<a\b[^>]*?href=["\x27]([^"\x27]+)["\x27][^>]*>(.*?)</a>',html,re.S|re.I)
            if 'for all local governments' in _plain(body).lower() or '.csv' in url.lower()]
     if not links:raise ValueError('no public CSV link')
-    for link in links:
-        print('IL contact file',urlsplit(link).hostname,urlsplit(link).path[:120])
     if len(set(links))!=1:raise ValueError('CSV links ambiguous')
     records=csv.DictReader(io.StringIO(_fetch(links[0]),newline=''))
     header={_key(k):k for k in records.fieldnames if k}
@@ -54,32 +54,165 @@ def _clerks(html):
                 break
     return rows
 
-def check_layout(source):
-    """Only report schema, office counts and public geographic keys."""
-    try:
-        if source=='IL':
-            items=_illinois()
-            kinds=Counter(k['Description'] for k in items)
-            print('IL categories',kinds.most_common(8))
-            for kind in kinds:
-                if not re.search('town|municipal|village|city',kind,re.I):continue
-                group=[k for k in items if k['Description']==kind]
-                print('IL units',kind,[(k['UnitName'],k['County'],k['Code']) for k in group[:4]])
-                for column in ('CEOTitle','CFOTitle'):
-                    print('IL roles',kind,column,Counter(k[column].lower() for k in group).most_common(8))
+
+def _valid_name(name):
+    if not re.fullmatch(r"[a-zA-ZÀ-ž .,'’\-]{4,80}",name):return False
+    if not _name(name) or re.search(r'\b(?:n a|tba|tbd|unavailable|none|na|llp|inc|firm|city|county|township|village|treasurer|administrator|mayor|government|association|officer|president|interim vacant|board|supervisor|clerk|resigned|deceased|secretary|trustee|accounting|district|vacancy|open|pending|director|unassigned|appointed|contact|no one)\b',name,re.I):return False
+    return len(_key(name))>3
+
+
+IL_TITLES={
+    'supervisor':('supervisor','Township Supervisor'),
+    'super./treas.':('supervisor','Township Supervisor / Treasurer'),
+    'trustee':('board','Township Trustee'),
+    'road commissioner':('highways','Road Commissioner'),
+    'clerk':('clerk','Clerk'),
+    'treasurer':('treasurer','Treasurer'),
+    'clerk/treas.':('clerk_treasurer','Clerk / Treasurer'),
+    'fin. officer':('finance','Finance Officer'),
+    'c.f.o.':('finance','Chief Financial Officer'),
+    'fin. officer/treas.':('treasurer','Finance Officer / Treasurer')
+}
+
+
+def _townships(day,records):
+    d=Directory(day)
+    seen=set()
+    for item in records:
+        # Keep only general-purpose township governments, never road,
+        # school, assessment districts or same-named towns and cities.
+        if item['Description']!='Township' or not re.fullmatch(r'\d{3}/\d{3}/01',item['Code']):continue
+        unit=re.sub(r' Township$','',item['UnitName'],flags=re.I)
+        if not item['County'] or not unit:continue
+        code=d.match('IL',unit,'township',item['County'])
+        if not code:continue
+        if code in seen:raise ValueError('duplicate local unit')
+        seen.add(code)
+        if int(code[3:6])!=2*int(item['Code'][:3])-1:continue
+        group={}
+        supervisors=set()
+        for office in ('CEO','CFO'):
+            job=IL_TITLES.get(item[office+'Title'].lower())
+            if not job:continue
+            role,title=job
+            given=_clean(item[office+'FName'])
+            last=_clean(item[office+'LName'])
+            name=_clean(given+' '+last)
+            if not given or not last or not _valid_name(name) or _key(given)==_key(last):continue
+            if role=='supervisor':supervisors.add(_key(name))
+            if _key(name) not in group or role=='supervisor':group[_key(name)]=(name,role,title)
+        for name,role,title in group.values():
+            if role=='supervisor' and len(supervisors)>1:continue
+            p=d.add(code,name,role,title,IL)
+            if p:p.update(evidence='filing',unitCode=item['Code'])
+    if not 1200<=len(d.rows)<=1450:raise ValueError('incomplete township filing list '+str(len(d.rows)))
+    return d.rows
+
+
+class _Page(HTMLParser):
+    """Follow the public Next control on the state's paginated table."""
+    def __init__(self,html):
+        super().__init__()
+        self.form={}
+        self.next=None
+        self.action=''
+        self.feed(html)
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if tag=='form':self.action=a.get('action','')
+        if tag=='input' and a.get('type')=='hidden' and a.get('name'):
+            self.form[a['name']]=a.get('value','')
+        if 'rgPageNext' not in a.get('class','').split() and a.get('title','').lower()!='next page':return
+        if 'disabled' in a:return
+        if tag=='input' and a.get('name') and a.get('type') in ('submit','image'):
+            key=a['name']
+            self.next=({key+'.x':'2',key+'.y':'2'} if a['type']=='image' else {key:a.get('value','')})
         else:
-            html=_fetch(WI)
-            rows=_clerks(html)
-            print('WI page',len(html),len(rows),[t[:3] for t in rows[:2]])
-            print('WI pages',list(dict.fromkeys(re.findall(r'RadGrid1ChangePage=([\d_]+)',html)))[:15],
-                  re.findall(r'\d+ (?:items|pages|records)',_plain(html),re.I)[:5])
-            if rows:
-                other=_clerks(_fetch(WI+PAGE+'12'))
-                print('WI next',len(other),[t[:3] for t in other[:3]])
-    except Exception as exc:
-        print(source,'layout unavailable',type(exc).__name__,str(exc)[:190])
+            match=re.search(r"__doPostBack\('([A-Za-z$0-9_]+)','([A-Za-z0-9$]*)'\)",a.get('href','')+a.get('onclick',''))
+            if match:self.next={'__EVENTTARGET':match[1],'__EVENTARGUMENT':match[2]}
+            elif tag=='button' and a.get('name'):self.next={a['name']:a.get('value','')}
 
-def check_layouts():
-    with ThreadPoolExecutor(2) as pool:list(pool.map(check_layout,['IL','WI']))
 
-if __name__=='__main__':check_layouts()
+def _wi_table():
+    start=time.monotonic()
+    with requests.Session() as client:
+        def fetch(url,data=None):
+            if urlsplit(url)[:2]!=urlsplit(WI)[:2]:raise ValueError('invalid state link')
+            r=client.request('POST' if data else 'GET',url,data=data,timeout=(8,24),allow_redirects=False)
+            r.raise_for_status()
+            if r.status_code!=200 or len(r.content)>1_500_000:raise ValueError('invalid page')
+            return r.content.decode('utf-8-sig')
+        html=fetch(WI)
+        total=re.search(r'(\d+)\s+items',_plain(html),re.I)
+        if not total or not 1800<=int(total[1])<=2400:raise ValueError('unexpected directory size')
+        expected=int(total[1])
+        records=_clerks(html)
+        if not 10<=len(records)<=100:raise ValueError('unexpected first page')
+        size=len(records)
+        method=None
+        while len(records)<expected:
+            if time.monotonic()-start>460:raise ValueError('slow directory')
+            time.sleep(.55)
+            index=len(records)//size
+            page=_Page(html)
+            for mode in ([method] if method else ['next','offset','page']):
+                if mode=='next':
+                    if not page.next:continue
+                    block=fetch(urljoin(WI,page.action),{**page.form,**page.next})
+                else:
+                    start_index=len(records) if mode=='offset' else index
+                    block=fetch(WI+PAGE+str(start_index)+'_'+str(size))
+                batch=_clerks(block)
+                if not batch or batch[0][0]==records[0][0]:continue
+                if index==1 and batch[0][0]!='003'+str(size+1).zfill(2):continue
+                if len(batch)!=min(size,expected-len(records)):raise ValueError('truncated records')
+                html=block
+                method=mode
+                records.extend(batch)
+                if index==1:print('WI pagination',mode,size,expected,flush=True)
+                break
+            else:raise ValueError('public next page not found '+str(bool(page.next))+' page '+str(index))
+        if len(set(r[0] for r in records))!=expected:raise ValueError('duplicate DOA codes')
+        return records
+
+
+def _wisconsin(day,records):
+    d=Directory(day)
+    groups=defaultdict(dict)
+    for noa,place,county,name in records:
+        parts=re.fullmatch(r'([TCV])\s+(.+)',place)
+        if not parts or not county or not _valid_name(name):continue
+        kind={'T':'town','C':'city','V':'village'}[parts[1]]
+        code=d.match('WI',parts[2],kind,county)
+        if not code:continue
+        groups[code][_key(name)]=(name,noa)
+    for code,people in groups.items():
+        if len(people)!=1:continue
+        name,noa=next(iter(people.values()))
+        p=d.add(code,name,'clerk','Municipal Clerk',WI)
+        if p:p.update(unitCode=noa)
+    if not 1560<=len(d.rows)<=1900:raise ValueError('incomplete state clerk list '+str(len(d.rows)))
+    return d.rows
+
+
+def refresh(previous,day):
+    old=previous.get('rows',{})
+    if old and previous['checked']==day and not previous.get('warnings'):return previous
+    result={}
+    warnings=[]
+    with ThreadPoolExecutor(2) as pool:
+        pulls={IL:pool.submit(_illinois),WI:pool.submit(_wi_table)}
+        for url,job in pulls.items():
+            prior={c:rows for c,rows in old.items() if rows[0]['url']==url}
+            try:
+                rows=(_townships if url==IL else _wisconsin)(day,job.result())
+                if len(rows)<.96*len(prior):raise ValueError('coverage drop')
+                print('IL' if url==IL else 'WI','matched units',len(rows),flush=True)
+                result.update(rows)
+            except Exception as exc:
+                result.update(prior)
+                detail=str(exc) if type(exc) is ValueError else type(exc).__name__
+                print('IL' if url==IL else 'WI','directory retained',detail[:100],flush=True)
+                warnings.append(url+' 读取失败，保留原记录')
+    if not result:raise ValueError('No available state directories')
+    return dict(_package(result,day,warnings),sources=[IL,WI])

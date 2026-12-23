@@ -42,6 +42,8 @@ mu_election 选举结果|Election result|Resultado electoral|Résultat électora
 mu_evidence 依据公开计票结果和法定任期推算，尚缺在任名录佐证。|Based on election results and statutory terms. Current service has not been independently confirmed.|Se basa en el escrutinio y el mandato legal. Falta confirmar el ejercicio actual.|D’après le scrutin et la durée légale du mandat. L’exercice actuel reste à confirmer.
 mu_termWindow 推算任期|Estimated term|Mandato estimado|Mandat estimé
 mu_directoryNote 州名录可能晚于换届，仅凭这份名录无法确认在任。请按 SWIS 代码到州门户复查。|State lists can lag elections. These entries alone do not confirm current service. Use the SWIS code in the state portal.|El directorio estatal puede estar desfasado. No acredita por sí solo el ejercicio actual. Consulte el código SWIS en el portal estatal.|Le répertoire de l’État peut être en retard sur les élections. Il ne suffit pas à confirmer un mandat en cours. Vérifier le code SWIS sur le portail.
+mu_filing 申报记录待核|Filing · unconfirmed|Declaración por confirmar|Déclaration à confirmer
+mu_filingNote 姓名和职务来自镇区向伊利诺伊州提交的报表，可能晚于人事变动，尚未独立确认在任。|Township filings with Illinois may lag staffing changes. Current service is unconfirmed.|Los informes de los municipios a Illinois pueden estar desfasados. No se ha confirmado el ejercicio actual.|Les déclarations des communes à l’Illinois peuvent être en décalage. Le mandat actuel reste à confirmer.
 mu_directory 州名录待核|State listing · unconfirmed|Directorio estatal · por confirmar|Répertoire de l’État · à confirmer
 mu_consolidated 本村与同名镇合并治理，查看镇政府名录|Shared administration with the town. View town officials|Administración conjunta. Ver autoridades del municipio|Administration commune. Voir les responsables de la ville
 mu_consolidation 合并依据|Consolidation record|Acta de consolidación|Document de fusion

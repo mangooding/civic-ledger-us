@@ -62,6 +62,9 @@ def coverage(data):
             'verification':{
                 'towns_without_people_by_state':dict(sorted(Counter(i['state'] for i in items if not i['count']).items())),
                 'towns_with_only_election_or_state_contacts':sum(i['evidenceOnly'] for i in items),
+                'il_filing_records':sum(evidence('lakes','filing')),
+                'wi_mds_clerks':sum(any(p.get('feed')=='lakes' for p in municipal.compose(b,c,shared)[0])
+                                    for c in b['lakes']['rows'] if c.startswith(('s55','p55'))),
                 'ny_state_contact_records':sum(directory),
                 'towns_without_roster':town['municipal_geo']-town['towns_with_people'],
                 'municipal_election_records':sum(election),
@@ -168,9 +171,6 @@ def main():
     validate(data)
     baseline=coverage(data)
     if args.refresh:
-        # Candidate sources are inspected separately from published rosters.
-        from feeds.municipal_lakes import check_layouts
-        check_layouts()
         data=refresh(data)
     metrics=coverage(data)
     compare(metrics,baseline)

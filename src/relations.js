@@ -23,7 +23,7 @@ for(const k of ['coDelegation','coBoard','coSame','coSeat','coState','muLead','m
 const nfName=(p)=>li()?p.name:p.zh||p.name
 const netOffice=p=>{
  const town=graphTown(p)
- return [p.town?muPosition(p):t(leaders[p.id]||office(p)),town&&muText(town),p.county&&coText(coPart(p)),p.state&&shortSeat(p),p.evidence==='election'&&t('mu_election'),p.swis&&t('mu_directory'),p.end&&!p.town&&t('netOld')].filter(Boolean).join(' · ')
+ return [p.town?muPosition(p):t(leaders[p.id]||office(p)),town&&muText(town),p.county&&coText(coPart(p)),p.state&&shortSeat(p),p.evidence==='election'&&t('mu_election'),p.swis&&t('mu_directory'),p.evidence==='filing'&&t('mu_filing'),p.end&&!p.town&&t('netOld')].filter(Boolean).join(' · ')
 }
 const connectionCount=n=>tr(`${n} 位关联人物`,`${n} ${n===1?'connection':'connections'}`,`${n} conexiones`,`${n} relations`)
 const networkTarget=id=>({person:graph.canonical(id)||id})
@@ -119,6 +119,7 @@ function evidence(f,left,right){
   headline=muLink(town)
   context=[muPosition(a),muPosition(b),town.state,c&&'FIPS '+c.id].filter(Boolean).join(' · ')
   if(f.kind==='muMetro')context=[a,b].map(x=>muText(graphTown(x))+' · '+muPosition(x)).join(' / ')
+  if(a.evidence==='filing'||b.evidence==='filing')context+=' · '+(a.unitCode||b.unitCode)+' · '+t('mu_filingNote')
   if(a.swis||b.swis)context+=' · SWIS '+[...new Set([a.swis,b.swis].filter(Boolean))].join(' / ')+' · '+t('mu_directoryNote')
   if(f.date)context+=' · '+f.date
   if(a.evidence==='election'||b.evidence==='election')context+=' · '+t('mu_evidence')

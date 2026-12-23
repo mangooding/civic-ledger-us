@@ -13,7 +13,7 @@ const pages = {
   settings: ['系统设置','M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11M8 4h4v4H8zM14 10h4v4h-4zM6 16h4v4H6z']
 };
 const groups = {congress:'国会议员',federal:'联邦行政与司法',governors:'地区首长',committees:'国会委员会',votes:'确认表决',county_geo:'县级区域',county_names:'已配中文地名',county_people:'县级任职记录',municipal_geo:'市镇区域',municipal_people:'市镇任职记录'};
-const townFeeds = {municipal_names:'市镇中文地名',municipal_council:'市镇议会名录',municipal_mayor:'市镇首长名录',municipal_al:'地方官网补采',municipal_minutes:'市镇会议记录',municipal_directory:'市镇官员名录',municipal_offices:'市镇公共部门',municipal_states:'州及县政府市镇名录',municipal_north:'北部各州地方选举及公职名录',municipal_prairie:'中部镇区名录',municipal_midwest:'印第安纳、密歇根及俄亥俄名录',municipal_empire:'纽约州地方公职'};
+const townFeeds = {municipal_names:'市镇中文地名',municipal_council:'市镇议会名录',municipal_mayor:'市镇首长名录',municipal_al:'地方官网补采',municipal_minutes:'市镇会议记录',municipal_directory:'市镇官员名录',municipal_offices:'市镇公共部门',municipal_states:'州及县政府市镇名录',municipal_north:'北部各州地方选举及公职名录',municipal_prairie:'中部镇区名录',municipal_midwest:'印第安纳、密歇根及俄亥俄名录',municipal_empire:'纽约州地方公职',municipal_lakes:'伊利诺伊州申报及威斯康星州书记官名录'};
 const types = {notice:'公告',start:'就任',exit:'离任',renew:'连任',vote:'表决'};
 const parties = {'':'未标注',R:'共和党',D:'民主党',I:'独立人士'};
 const offices = {potus:'总统',vpotus:'副总统',sen:'联邦参议员',rep:'联邦众议员',delegate:'无表决权代表',gov:'州长或领地总督',mayor:'特区市长',chiefjustice:'首席大法官',justice_sc:'最高法院大法官'};

@@ -8,9 +8,9 @@ import portal as P
 import localities
 
 ROOT=Path(__file__).resolve().parent
-REGIONAL=('midwest','north','prairie','empire')
+REGIONAL=('midwest','north','prairie','empire','lakes')
 PARTS=('geo','names','directory','council','mayor','al','minutes','states','offices')+REGIONAL
-SOURCES=('al','mayor','states','midwest','prairie','empire','council','directory','offices','north')
+SOURCES=('al','mayor','states','midwest','prairie','empire','council','directory','offices','north','lakes')
 LEAD={'mayor','executive','supervisor'}
 BOARD={'council','board','deputy','chair','vicechair'}
 STAFF=('clerk','treasurer','clerk_treasurer','fiscal','attorney','judge','finance','works','fire_chief','police_chief',
@@ -24,7 +24,7 @@ def identity(code,p):
     name=key(p['name']) or p['name']
     return 'mu-'+code+'-'+hashlib.sha256(name.encode()).hexdigest()[:16]
 def load_part(k):
-    if k in ('directory','offices'):
+    if k in ('directory','offices','lakes'):
         # This aggregate is a local acquisition only. No downloaded directory is shipped.
         return dict(pending=True,checked='',sources=[],rows={})
     return json.loads((ROOT/'data'/('municipal_'+k+'.json')).read_bytes())
@@ -45,7 +45,7 @@ def check_person(p):
     for k in ('zh','district','asOf','termEnd','body','since','end','endYear'):
         if p.get(k):P.clean(str(p[k]),280)
 def check_part(k,part,day,geo,county):
-    if k in ('directory','offices') and part.get('pending') and part['rows']=={} and not part['checked']:return
+    if k in ('directory','offices','lakes') and part.get('pending') and part['rows']=={} and not part['checked']:return
     P.check_date(part['checked'])
     P.require(part['checked']<=day,'市镇核对日期超前')
     for url in part['sources']:P.check_url(url)
@@ -96,6 +96,7 @@ def candidates(b,c,shared):
         # A town/city and its surrounding Indiana township can share a
         # name. Require a township roster instead of the general directory.
         if tag in ('directory','offices') and geo['state']=='IN' and geo['kind']=='township':continue
+        if tag=='lakes' and any(groups.values()):continue
         src=shared.get(c,[]) if tag=='linked' else b.get(tag,{}).get('rows',{}).get(c,[])
         for raw in src:
             if raw.get('evidence')=='election' and not raw['since']<=b[tag]['checked']<=raw['end']:continue
@@ -157,7 +158,7 @@ def index(data):
         out.append(dict(id=code,name=g['name'],state=g['state'],kind=g['kind'],counties=g['counties'],
                         zh=names(b,code)['zh'],count=len(chosen),leaders=sum(p['role'] in LEAD for p in chosen),
                         council=sum(board_member(p) for p in chosen),
-                        evidenceOnly=bool(chosen) and all(p.get('evidence') in ('election','directory') for p in chosen),
+                        evidenceOnly=bool(chosen) and all(p.get('evidence') in ('election','directory','filing') for p in chosen),
                         pinned=code in b.get('edits',{}),conflict=bool(alt)))
     return out
 def board_member(p):
@@ -278,6 +279,7 @@ def merge(data,old,jobs,report,today):
     expanding=(base.get('offices',{}).get('rows') and not base['offices'].get('indices')
                and len(b['offices'].get('indices',{}))==99 and not b['offices'].get('warnings'))
     if base:
+        lake_states={c[1:3] for c in base.get('lakes',{}).get('rows',{})}
         for c in b['geo']['rows']:
             if c not in base['geo']['rows']:continue
             def idx(package):
@@ -301,6 +303,7 @@ def merge(data,old,jobs,report,today):
                 turnover=(action=='移出' and transition(p,True) or action=='新增' and transition(p,False)
                           or action=='变更' and transition(a[pid],True) and transition(z[pid],False))
                 initial=p['feed'] in ('states','offices',*REGIONAL) and not base.get(p['feed'],{}).get('rows')
+                if p['feed']=='lakes' and c[1:3] not in lake_states:initial=True
                 if turnover or action=='新增' and (initial or (expanding and p['feed']=='offices' and imports<6200)):
                     imports+=1
                 diff+=1
