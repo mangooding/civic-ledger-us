@@ -27,22 +27,20 @@
   "counts": {
     "county_offices": 32041,
     "municipal_geo": 37363,
-    "municipal_people": 128554,
+    "municipal_people": 130571,
     "national": 626,
-    "towns_with_both": 11663,
-    "towns_with_council": 16778,
-    "towns_with_leaders": 16383,
-    "towns_with_people": 24360
+    "towns_with_both": 11702,
+    "towns_with_council": 16819,
+    "towns_with_leaders": 17687,
+    "towns_with_people": 25697
   },
   "held_county_states": [],
   "parishes_checked": 64,
   "review": [],
-  "stale": [
-    "municipal_lakes"
-  ],
+  "stale": [],
   "verification": {
     "co04_vacancy": true,
-    "il_filing_records": 0,
+    "il_filing_records": 2017,
     "local_sources_reviewed": [
       "https://cityofcalera.org/182/City-Council",
       "https://www.clantonal.gov/231/City-Council",
@@ -70,7 +68,7 @@
     },
     "ny_state_contact_records": 5396,
     "towns_with_election_evidence": 1261,
-    "towns_with_only_election_or_state_contacts": 2503,
+    "towns_with_only_election_or_state_contacts": 3840,
     "towns_without_people_by_state": {
       "AK": 4,
       "AL": 22,
@@ -84,7 +82,7 @@
       "HI": 1,
       "IA": 990,
       "ID": 88,
-      "IL": 1395,
+      "IL": 58,
       "IN": 741,
       "KS": 1619,
       "KY": 5,
@@ -117,7 +115,7 @@
       "WV": 181,
       "WY": 58
     },
-    "towns_without_roster": 13003,
+    "towns_without_roster": 11666,
     "wi_mds_clerks": 1368
   }
 }
