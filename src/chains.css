@@ -1,0 +1,142 @@
+.chainOnly{display:flex;align-items:center;gap:6px;font-size:13px;color:#315e8c}
+.chainOnly:hover{text-decoration:underline}
+.netOrbit .wires g path:first-child{stroke:var(--wire);stroke-width:var(--stroke);stroke-dasharray:var(--dash,none);opacity:.72}
+.netOrbit .wires g:is(.selected,:hover) path:first-child{stroke-width:calc(var(--stroke) + 1.5px);opacity:1}
+.orbTier{color:var(--tone);font-size:11px;font-weight:600}
+.orbLabel .netTag i{width:13px;height:0;background:none;border-top:var(--stroke) solid var(--wire);border-radius:0}
+.lv0 .orbLabel .netTag i{border-top-style:dashed}
+/* The three edge tiers are independent of party and the relation-type colors. */
+.lv2{--tone:#ae4824;--wire:#cf592c;--stroke:3.6px}
+.lv1{--tone:#0c726c;--wire:#16877e;--stroke:2.6px}
+.lv0{--tone:#515d9a;--wire:#697bbb;--stroke:2px;--dash:5 4}
+.chainWorkspace{--chart:clamp(490px,62vh,660px);position:relative;margin:14px 0}
+.chainTop,.chainLegend,.chainTools,.chainBottom,.chainOrigin,.chainActs,.chainFooter,.chainTrail,.chainToolbar,.chainKind,.chainLevel,.chainMatches button,.chainDirect>div:first-child{display:flex;align-items:center;gap:9px}
+.chainTop{gap:12px;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap}
+.chainLegend{font-size:13px;gap:14px}
+.chainLevel{color:var(--tone);font-size:13px;font-weight:600;gap:6px}
+.chainLevel i,.chainKind>i{display:inline-block;width:23px;border-top:var(--stroke) solid var(--wire);flex-shrink:0}
+.lv0 i{border-top-style:dashed}
+.chainLegend details{position:relative}
+.chainLegend summary{cursor:pointer;color:#4f6579}
+.chainLegend details div{position:absolute;z-index:5;right:0;top:calc(100% + 10px);width:min(380px,84vw);background:white;border:1px solid #cdd9dd;border-radius:10px;box-shadow:0 12px 34px #19385326;padding:14px}
+.chainLegend p{padding-left:10px;border-left:3px solid var(--wire);line-height:1.5}
+.chainLegend p+p{margin-top:12px}
+.chainLegend p small{font-size:12px}
+.chainTools,.chainToolbar{gap:1px;padding:3px;border-radius:8px;border:1px solid #d2dfe1;background:#fff;font-size:13px}
+.chainTools button,.chainToolbar button{display:flex;align-items:center;justify-content:center;border-radius:5px;gap:6px;height:29px;padding:4px 9px}
+.chainTools button:first-child,.chainToolbar button:not(:last-child){font:20px/1 "Segoe UI",sans-serif}
+.chainTools button:hover,.chainToolbar button:hover,.chainMatches button:hover,.chainBottom button:hover,.chainTrail button:hover{background:#e9f1f5}
+.chainTools .icon{width:15px;height:15px}
+.chainArea{display:grid;grid-template-columns:minmax(0,1fr) clamp(286px,25vw,332px);align-items:start;gap:14px}
+.chainMain,.chainAside{min-width:0;overflow:hidden;border:1px solid #cedadf;border-radius:12px;background:white}
+.chainTrail,.chainBottom{overflow:auto;height:43px;white-space:nowrap;padding:6px 15px;scrollbar-width:thin;font-size:13px;color:#49637e}
+.chainTrail button{font-weight:500;border-radius:4px;padding:3px 5px}
+.chainTrail .icon{width:14px;height:14px;flex:none;color:#7c929e}
+.chainTrail button:last-child{color:var(--navy);font-weight:700}
+.chainBottom{justify-content:space-between;font-size:12px}
+.chainBottom button{border-radius:6px;color:var(--blue);font-size:13px;flex:none;padding:5px 8px;font-weight:600}
+.chainWindow{position:relative}
+#chainCanvas{height:var(--chart);background-color:#f1f6f7;background-image:radial-gradient(#becfd5 0.8px,transparent 1px);background-size:17px 17px;overflow:auto;position:relative;border-block:1px solid #dbe3e6;scrollbar-width:thin;cursor:grab;overscroll-behavior-x:contain;overflow-anchor:none;user-select:none}
+#chainCanvas.grabbing{cursor:grabbing}
+.chainSize{position:relative;overflow:hidden;pointer-events:none}
+.chainStage{transform-origin:0 0;position:absolute;inset:0 auto auto 0;width:0;height:0}
+.chainWires{position:absolute;pointer-events:none;fill:none;stroke-linecap:round}
+.chainWires path{stroke:var(--wire,#9eb2c0);stroke-dasharray:var(--dash,none);stroke-width:var(--stroke,1.5);opacity:.83}
+.chainWires g.active path:first-child,.chainWires g:hover path:first-child{opacity:1;stroke-width:calc(var(--stroke,1px) + 1.6px)}
+.chainWires .chainHit{stroke:transparent;stroke-dasharray:none;stroke-width:17;pointer-events:stroke;cursor:pointer}
+.chainWires .spare .chainHit{pointer-events:none}
+.chainCard,.chainMore{position:absolute;width:var(--nodeWidth,192px);transform:translateY(-50%);pointer-events:auto}
+.chainCard{border-radius:11px;background:white;box-shadow:0 1px 5px #25415a10,0 3px 10px #43566308}
+.chainCard button:first-child{display:flex;flex-direction:column;justify-content:center;width:100%;height:91px;border:1px solid #cbd8dd;border-radius:11px;text-align:left;padding:8px 17px 8px 12px;line-height:1.18}
+.chainKind{gap:6px;font-size:12px;font-weight:600;color:var(--tone);margin-bottom:5px}
+.chainKind i{width:14px}
+.chainKind .icon{width:16px;height:16px}
+.chainCard strong{display:block;font:600 16px/1.18 var(--serif);max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.chainCard small{font:12px/1.28 "Segoe UI",sans-serif;color:#4f6c7a;overflow:hidden;text-overflow:ellipsis}
+.chainOffice{display:block;color:#53707f;font-size:12px;margin-top:4px;max-width:100%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.chainCard .chainToggle{position:absolute;right:-14px;top:calc(50% - 14px);border-radius:50%;width:28px;height:28px;background:#fff;border:1.5px solid var(--tone);color:var(--tone);font:600 20px/1 Arial;display:grid;place-items:center;box-shadow:0 1px 3px #39505b22}
+.chainCard .chainToggle:hover,.chainCard .chainToggle[aria-expanded=true]{background:var(--tone);color:white}
+.chainCard button:first-child:hover,.chainCard.onTrail button:first-child{border-color:var(--tone)}
+.chainCard button[aria-pressed=true]{box-shadow:0 0 0 1px var(--tone),0 0 0 5px color-mix(in srgb,var(--tone) 12%,transparent)}
+.chainRoot{--tone:#123955;background:var(--navy);color:white}
+.chainRoot .chainOffice,.chainRoot small{color:#d5e3eb}
+.chainRoot .chainKind{color:#f3d7a0}
+.chainRoot .chainToggle{outline:2px solid white}
+.chainMore{color:#375878;font-weight:600;font-size:13px;line-height:1.25;border:1px dashed #94adbe;background:#f9fcfd;border-radius:9px;padding:8px}
+.chainMore:hover{border-color:#315e8c;background:#eff6fc}
+.chainToolbar{position:absolute;left:11px;bottom:12px;box-shadow:0 2px 7px #19385314;gap:0;font-size:12px}
+.chainToolbar output{min-width:36px;text-align:center}
+.chainToolbar button{padding:3px 7px}
+.chainToolbar button:last-child{border-left:1px solid #d8e0e4}
+.chainAside{display:block;height:calc(var(--chart) + 88px);padding:16px 17px;overflow-y:auto;scrollbar-width:thin;overflow-wrap:anywhere;background:linear-gradient(#f7fafb,white 160px);scroll-margin-top:12px}
+.chainOrigin{font-size:13px;color:#4d647b;line-height:1.35}
+.chainOrigin button{text-align:left}.chainKind{overflow:hidden;white-space:nowrap;max-width:100%}.chainCard strong small{display:block}.chainLegend i{flex:none}
+.chainOrigin button:hover,.chainFooter a:hover{text-decoration:underline}
+.chainOrigin .icon,.chainFooter .icon{width:15px;height:15px;vertical-align:middle;flex-shrink:0}
+.chainAside h3{font:600 23px/1.2 var(--serif);margin:8px 0 5px}
+.chainAside h3 small{font-size:15px}
+.chainAside>p,.chainMatches p{font-size:13px;color:#566f7b}
+.chainActs{gap:7px;margin:14px 0 12px}
+.chainActs .btn,.chainFollow{font-size:13px;line-height:1.3;white-space:normal;padding:9px;min-height:36px;text-align:center}
+.chainActs .btn.dark{flex:1;justify-content:center}
+.chainDirect{margin:13px 0;border-block:1px solid #dee6e9;padding:12px 0 5px}
+.chainDirect>div:first-child{font-size:14px;justify-content:space-between;margin-bottom:9px}
+.chainDirect .q{min-height:34px;padding:5px 10px;font-size:13px;border-radius:7px;background:white}
+.chainMatches{max-height:159px;overflow:auto;scrollbar-width:thin;margin-top:6px}
+.chainMatches button{width:100%;text-align:left;justify-content:space-between;gap:6px;line-height:1.25;padding:7px 7px 7px 4px;border-radius:6px;font-size:14px}
+.chainMatches button>span{border-left:3px solid var(--wire);padding-left:9px}
+.chainMatches button.lv0>span{border-left-style:dashed}
+.chainMatches button small{color:var(--tone);display:block;font-size:11px;margin-top:2px}
+.chainMatches button strong small{color:var(--muted);font-size:12px;display:inline;margin-left:5px}
+.chainMatches button b{font:18px/1 Arial;color:var(--tone)}
+.chainMatches [data-ct]{font-size:12px;font-weight:600;color:var(--blue)}
+.chainProof .netFact:first-child{border:none;padding-top:0}
+.chainFooter{border-top:1px solid var(--line);padding-top:12px;justify-content:space-between;font-size:13px;color:#315e8c}
+.chainCaption{font-size:13px;color:#506779;margin-top:9px}
+.chainCaption small{display:inline;font-size:12px;margin-left:10px}
+.chainWorkspace.chainWide{position:fixed;inset:0;background:var(--paper);z-index:50;padding:14px 18px;overflow:auto;margin:0;--chart:calc(100dvh - 198px)}
+body:has(.chainWide){overflow:hidden}
+.chainFollow{margin:3px 0 12px}
+.netStep[class*="lv"]{border-left:var(--stroke) solid var(--wire)}
+.netStep.lv0{border-left-style:dashed}
+.netStep .netFact:before{background:var(--wire);box-shadow:0 0 0 1px var(--wire)}
+.netStep>.chainLevel{margin-top:8px}
+@media(max-width:1080px){
+ .chainArea{grid-template-columns:minmax(0,1fr) 264px;gap:9px}
+ .chainAside{padding:14px}
+ .netTools{flex-wrap:wrap}
+}
+@media(max-width:850px){
+ .chainArea{grid-template-columns:minmax(0,1fr)}
+ .chainAside{height:auto;max-height:none}
+ .chainWorkspace{--chart:505px}
+ .chainWorkspace.chainWide{--chart:64dvh}
+ .chainTools{margin-left:auto}
+ .chainLegend details div{right:auto;left:50%;transform:translateX(-55%);max-width:66vw}
+ .chainMatches{max-height:185px}
+}
+@media(max-width:640px){
+ .chainWorkspace{--chart:460px}
+ .chainLegend details div{right:0;left:auto;transform:none;max-width:82vw}
+ .netScene:has(.chainWorkspace) .coJump{font-size:12px;margin:9px 0;gap:7px}
+ .chainTop{display:grid;grid-template-columns:1fr auto;gap:9px 4px;justify-content:start}
+ .chainLegend{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:6px;padding-inline:3px}
+ .chainTools{font-size:12px}
+ .chainTools button{padding:3px 6px}
+ .chainTools .icon{display:none}
+ .chainWorkspace.chainWide{padding:10px}
+ .chainMain .chainBottom{padding:4px 8px;white-space:normal}
+ .chainToolbar{bottom:8px;left:8px}
+ .chainCard button:first-child{padding-left:9px;padding-right:14px}.chainCard strong{font-size:15px}.chainKind{font-size:11px;overflow:hidden;white-space:nowrap;max-width:100%}.chainOffice{font-size:11px}
+ .chainToggle:before{content:'';position:absolute;inset:-7px}
+ .chainCard .chainToggle{width:34px;height:34px;right:-17px;top:calc(50% - 17px)}
+ .chainCaption small{display:block;margin-left:0}
+ .netTools .q{max-width:none;flex:1 1 130px}
+ .pathPerson .netQuick{white-space:normal;text-align:center}
+}
+@media(max-width:490px){
+ .chainTop{display:flex;gap:8px}
+ .chainTop .chainLegend{width:100%;order:3}
+ .chainTop .netSwitch{flex-wrap:wrap;max-width:100%}
+ .chainTop .netSwitch button{font-size:12px}
+}

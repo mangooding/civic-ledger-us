@@ -12,6 +12,7 @@ function render(){
   cleanup=mountPlaza($('#plaza'),params.id)
  }else if(page==='home')main.innerHTML=overview()
  else main.innerHTML=`<div class="wrap inner">${({people:directory,book:directory,network,regions,counties,towns,history:seatView,sources})[page]()}</div>`
+ if(page==='network'&&$('#chainCanvas'))cleanup=mountChains()
 }
 function update(key,value){
  const next={...params}

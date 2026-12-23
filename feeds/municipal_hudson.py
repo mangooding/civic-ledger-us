@@ -170,7 +170,9 @@ def refresh(previous,day):
                     rows=prior if name in ny_yearbooks.YEARBOOKS else {
                         c:[dict(p,checked=day) for p in group] for c,group in prior.items()}
                 else:
-                    doc=raw.decode('utf8') if name in ('Genesee','EastOtto','GlensFalls','Kirkwood') else [p.extract_text() for p in PdfReader(BytesIO(raw)).pages]
+                    doc=raw.decode('utf8') if name in ('Genesee','EastOtto','GlensFalls','Kirkwood') else [
+                        p.extract_text(extraction_mode='layout' if name=='Allegany' else 'plain')
+                        for p in PdfReader(BytesIO(raw)).pages]
                     rows=parse(name,doc,day)
                 if len(rows)<.90*len(prior) or sum(map(len,rows.values()))<.86*sum(map(len,prior.values())):
                     raise ValueError('incomplete government directory')

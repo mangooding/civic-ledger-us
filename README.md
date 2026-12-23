@@ -8,7 +8,15 @@ The public site is a single read-only page. GitHub Actions checks sources daily 
 
 A local, multilingual directory of U.S. public offices. Explore a municipality, look up its council and mayor, then follow documented office and jurisdiction links to county, state and federal officials. Each connection has a reason and links to its sources.
 
-从市镇、县、州到联邦，按姓名、职务、地名、选区或地理编号查找公职人员。可打开关系图，选择两个人查看路径，逐步核对任职记录、委员会、表决或辖区依据。支持中英对照、简体中文、英语、西班牙语和法语。
+从市镇、县、州到联邦，按姓名、职务、地名、选区或地理编号查找公职人员。在关系链中点任一人旁的「＋」即可继续展开，选择两个人也可以查看最短路径。点连线查看任职、委员会、表决或辖区依据。支持中英对照、简体中文、英语、西班牙语和法语。
+
+### [Explore a chain · 展开关系链](https://mangooding.github.io/civic-ledger-us/#network?person=mu-s3907907090-ede05817f9663044)
+
+Use **+** on any person to branch, or select **Show all** for all direct neighbors. The side panel lets you search for a specific connection. Select a line for its evidence. You can expand a path between two people, isolate a branch and share the current view. Repeated ancestors link back to their existing position.
+
+Orange indicates a recorded appointment or vote, multiple shared committees, or confirmed overlapping service on one council. Teal marks common institutions, official roles or succession. Dashed blue marks geographic, directory and provisional links. These categories describe public records only.
+
+点击「展开全部」查看所选人物的所有直接关联，也可以在侧栏检索、逐层展开、单独查看某条路径，或复制当前分支的链接。橙色代表任命、记名表决、多个共同委员会或同议会明确重叠的任期，青绿色表示同机构任职或职位接续，蓝紫色虚线表示地域、名录或待核关联。颜色无法证明私交或政治立场。
 
 ## Quick start · 本机运行
 

@@ -8,7 +8,7 @@ import portal as P
 import localities
 
 ROOT=Path(__file__).resolve().parent
-LOCAL_REPORTS=('gopher','lincoln','hudson','buckeye','dakota')
+LOCAL_REPORTS=('gopher','sangamon','lincoln','hudson','buckeye','heartland','dakota','plains','river','cornbelt')
 REGIONAL=('midwest','north','prairie','empire','lakes')+LOCAL_REPORTS
 PARTS=('geo','names','directory','council','mayor','al','minutes','states','offices')+REGIONAL
 SOURCES=('al','mayor','states','midwest','prairie',*LOCAL_REPORTS,'empire','council','directory','offices','north','lakes')
@@ -109,7 +109,7 @@ def same_office(a,b):
 
 def supporting_record(b,c,p):
     tag=p['feed']
-    peer={'hudson':'empire','empire':'hudson','gopher':'north','lincoln':'lakes',
+    peer={'hudson':'empire','empire':'hudson','gopher':'north','river':'north','lincoln':'lakes','sangamon':'lakes',
           'dakota':'directory'}.get(tag)
     if not peer:return
     group=b.get(peer,{}).get('rows',{}).get(c,[])
@@ -130,7 +130,10 @@ def candidates(b,c,shared):
         # A town/city and its surrounding Indiana township can share a
         # name. Require a township roster instead of the general directory.
         if tag in ('directory','offices') and geo['state']=='IN' and geo['kind']=='township':continue
-        if tag=='lakes' and any(k!='lincoln' for pool in groups.values() for k in pool):continue
+        if tag in ('directory','offices') and c in ('s3106700275','s3114110145'):
+            # These references are a regional label and a city clerk, not township incumbents.
+            continue
+        if tag=='lakes' and any(k not in ('lincoln','sangamon') for pool in groups.values() for k in pool):continue
         src=shared.get(c,[]) if tag=='linked' else b.get(tag,{}).get('rows',{}).get(c,[])
         for raw in src:
             if raw.get('corroborationOnly'):continue
@@ -175,16 +178,22 @@ def candidates(b,c,shared):
             primary=[p for p in primary if p['role']!='clerk_treasurer']
         else:
             primary=[p for p in primary if p['role'] not in ('clerk','treasurer') or rank[p['feed']]<=best]
+    # A current county roster supersedes an earlier result for the same ID,
+    # including a trustee who subsequently became a highway commissioner.
+    if geo['state']=='IL':
+        official={p['id'] for p in primary if p['feed']=='sangamon' and not p.get('evidence')}
+        if official:
+            primary=[p for p in primary if not (p['id'] in official and p.get('evidence'))]
     chosen=list({p['id']:p for p in reversed(primary)}.values())[::-1]
     for p in chosen:
-        if p['feed']=='dakota':
+        if p['feed'] in ('dakota','river'):
             # Same public profile, same unit and spelling. Preserve each
             # additional office while retaining one graph node.
             extra=[{k:q[k] for k in ('role','title','url','checked')}
                    for q in primary if q['feed']==p['feed'] and q['id']==p['id'] and q['role']!=p['role']
                    and q['name'].casefold()==p['name'].casefold()]
             if extra:p['otherOffices']=extra
-        if p['feed'] in ('hudson','empire','gopher','lincoln','dakota'):supporting_record(b,c,p)
+        if p['feed'] in ('hudson','empire','gopher','sangamon','lincoln','dakota','river'):supporting_record(b,c,p)
     return chosen,other
 
 def compose(b,c,shared):

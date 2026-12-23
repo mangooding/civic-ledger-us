@@ -5,6 +5,7 @@ import unicodedata
 from .municipal_mayor import _key, _name, _plain
 
 URL = {
+    'Allegany':'https://www.alleganyco.gov/wp-content/uploads/Assessor-List-2026-Updated-2.pdf',
     'Saratoga': 'https://www.saratogacountyny.gov/wp/wp-content/uploads/2026/02/2026-County-Directory.pdf',
     'Warren': 'https://www.warrencountyny.gov/sites/default/files/gov/directory.pdf',
     'Broome': 'https://broomecountyny.gov/wp-content/uploads/dept/legis/2026%20Directory%20Final.pdf',
@@ -13,7 +14,7 @@ URL = {
 }
 TITLES = {'council':'Town Council Member', 'board':'Village Trustee', 'mayor':'Mayor',
           'supervisor':'Town Supervisor', 'clerk':'Town Clerk', 'highways':'Highway Superintendent'}
-YEARBOOKS = {'Broome', 'Warren', 'Saratoga'}
+YEARBOOKS = {'Broome', 'Warren', 'Saratoga', 'Allegany'}
 
 
 def _lines(page):
@@ -44,6 +45,19 @@ def parse(d, county, pages):
         p=d.add(code,name,role,title or TITLES[role],URL[county]+'#page='+str(pg),district=district)
         if p:p['reviewBy']='2026-12-31'
 
+    if county=='Allegany':
+        for pg,page in enumerate(pages,1):
+            if 'ALLEGANY COUNTY ASSESSORS 2026' not in _plain(page):raise ValueError('wrong county edition')
+            for line in page.splitlines():
+                fields=re.split(r'\s{2,}',line.strip(),2)
+                if len(fields)<2 or not re.fullmatch('[A-Z ]+',fields[0]):continue
+                # Multi-assessor towns may list a chair. Preserve that designation.
+                code=d.match('NY',fields[0],'town',county)
+                name=fields[1].removesuffix(', Chairperson')
+                put(code,name,'assessor',pg,title='Town Assessor' if name==fields[1] else 'Chair, Board of Assessors')
+        if len(d.rows)!=29 or any(len(group)!=1 for group in d.rows.values()):
+            raise ValueError('review new assessment directory')
+        return
     for pg,page in enumerate(pages,1):
         lines=list(_lines(page))
         if not lines:continue

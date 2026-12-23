@@ -79,10 +79,10 @@ console.error(error)
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>公职图谱 · Civic Ledger US</title>
 <link rel="icon" href="data:image/svg+xml;base64,'''+b64('assets/mark.svg')+'''">
-<style>:root{--vista:url(data:image/webp;base64,'''+b64('assets/washington.webp')+''')}'''+read('src/style.css').replace('url(washington.webp)','var(--vista)')+read('src/relations.css')+read('src/counties.css')+read('src/towns.css')+'''</style></head>
+<style>:root{--vista:url(data:image/webp;base64,'''+b64('assets/washington.webp')+''')}'''+read('src/style.css').replace('url(washington.webp)','var(--vista)')+read('src/relations.css')+read('src/chains.css')+read('src/counties.css')+read('src/towns.css')+'''</style></head>
 <body><header id="top"></header><main><p class="empty">公职图谱　·　Civic Ledger US</p></main><script type="application/octet-stream" id="regional">'''+archive+'''</script><footer></footer>
 <dialog id="detail"></dialog><dialog id="lookup"></dialog>
-'''+script('const DB='+json.dumps(dict(data,shapes=shapes),ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')+';\nconst mark='+json.dumps(read('assets/mark.svg'))+';')+script(vendor)+script(loader+'\n'.join(frontend(f,public_site) for f in ['i18n','app','county-data','town-data','views','connections','relations','counties','towns','plaza','events'])+after)+'</body></html>'
+'''+script('const DB='+json.dumps(dict(data,shapes=shapes),ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')+';\nconst mark='+json.dumps(read('assets/mark.svg'))+';')+script(vendor)+script(loader+'\n'.join(frontend(f,public_site) for f in ['i18n','app','county-data','town-data','views','connections','relations','chains','counties','towns','plaza','events'])+after)+'</body></html>'
     return out.encode("utf8")
 if __name__=='__main__':
     import sys

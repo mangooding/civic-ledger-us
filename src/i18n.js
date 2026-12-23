@@ -58,6 +58,42 @@ const dict=Object.fromEntries(`home 总览|Overview|Inicio|Accueil
 plaza 三维广场|3D Plaza|Plaza 3D|Place 3D
 people 人物名录|Directory|Directorio|Annuaire
 network 关系网络|Networks|Redes|Réseaux
+netChain 关系链|Chains|Cadenas|Chaînes
+chainStart 起点|Start|Inicio|Départ
+chainOpen 展开关系|Expand links|Desplegar vínculos|Déployer les liens
+chainFold 收起分支|Collapse branch|Contraer rama|Replier la branche
+chainFull 展开全部|Show all|Mostrar todo|Tout afficher
+chainReset 恢复初始视图|Reset view|Restablecer vista|Vue initiale
+chainTidy 精简分支|Reduce branch|Reducir rama|Réduire la branche
+chainSee 查看关联|Explore links|Ver vínculos|Voir les liens
+chainFollow 沿此路径展开|Explore this path|Explorar esta ruta|Explorer ce chemin
+chainWeak 弱|Weak|Débil|Faible
+chainMedium 中|Medium|Media|Moyen
+chainStrong 强|Strong|Fuerte|Fort
+chainRules 强弱说明|Link criteria|Criterios|Critères
+chainRule1 强关联包含任命、记名表决、任期明确重叠的同一议会成员，或共同参加多个委员会。|Strong links reflect appointments, roll-call votes, documented overlapping council service or multiple shared committees.|Fuertes cuando hay nombramiento, votación nominal, mandatos coincidentes en el mismo concejo o varias comisiones en común.|Fort en cas de nomination, vote nominatif, mandats concomitants au même conseil ou commissions communes multiples.
+chainRule2 中关联包括同一机构、同一委员会、首长与议员或同一职务的前后任。|Medium links reflect shared institutions or committees, mayor–council roles or succession in office.|Medios entre miembros del mismo órgano o comisión, alcaldía y concejo o titulares sucesivos del cargo.|Moyen pour une même instance ou commission, le maire et son conseil ou une succession à un poste.
+chainRule3 弱关联包括同辖区、同名录、选举或待核记录。颜色只表示公职联系的直接程度，不代表私交或政治立场。|Weak links cover shared jurisdictions, rosters, elections or provisional records. Colors describe official links only, never personal ties or political views.|Débiles por jurisdicción, directorio, elección o datos provisionales. El color solo indica vínculos oficiales, sin inferir afinidades personales o políticas.|Faible pour un territoire, annuaire, scrutin ou dossier à confirmer. Les couleurs indiquent uniquement les liens officiels, sans présumer de relations privées ni d’opinions.
+chainHint 点 ＋ 继续展开，点姓名或连线看依据|Use + to branch. Select a name or line for evidence.|Usa + para ampliar. Selecciona un nombre o enlace para ver las fuentes.|Utilisez + pour déployer et sélectionnez un nom ou un lien pour voir les sources.
+chainFit 适应画布|Fit to view|Ajustar a la vista|Ajuster la vue
+chainPlus 放大|Zoom in|Acercar|Agrandir
+chainMinus 缩小|Zoom out|Alejar|Réduire
+chainWide 大图|Enlarge|Ampliar|Agrandir
+chainSmall 退出大图|Exit large view|Cerrar vista ampliada|Quitter la vue agrandie
+chainEnd 所有关联人物均已在这条路径上|All connections are already on this path|Todos los contactos ya están en esta ruta|Tous les liens figurent déjà sur ce chemin
+chainHere 当前路径|Current path|Ruta actual|Chemin actuel
+chainDepth 层|levels|niveles|niveaux
+chainPeople 人|people|personas|personnes
+chainDirect 全部直接关系|All direct links|Todos los vínculos directos|Tous les liens directs
+chainBack 回到链上人物|Return to this person|Volver a la persona|Revenir à la personne
+chainNext 载入更多|Load more|Cargar más|Afficher la suite
+chainStale 部分关联已变更，仅显示仍有记录的路径。|Some links have changed. Only documented paths are displayed.|Algunos enlaces han cambiado. Solo se muestran las rutas documentadas.|Certains liens ont changé. Seuls les chemins documentés sont affichés.
+chainToRoot 定位起点|Locate start|Ir al inicio|Aller au départ
+chainUnfold 再展开一层|Expand one level|Abrir otro nivel|Déployer un niveau
+chainMany 分支较多，请点任一人物的 ＋ 分别展开。|Many branches here. Use + on individual people to expand.|Hay muchas ramas. Usa + en cada persona.|Nombreuses branches. Utilisez + sur les personnes de votre choix.
+chainNarrow 仅看当前路径|Isolate path|Aislar ruta|Isoler le chemin
+chainUndo 撤销|Undo|Deshacer|Annuler
+chainLinked 关系依据|Link evidence|Fuentes del vínculo|Justificatifs
 netPeople 人物关系|People|Personas|Personnes
 connections 关系网|Network|Red|Réseau
 discover 查看关系网|View network|Ver red|Voir le réseau

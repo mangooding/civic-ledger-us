@@ -18,11 +18,11 @@ function load(){
 const DB=load()
 assert(DB.municipal?.rows,'Build index.html with municipal records before testing')
 DB.pastCommittees??=JSON.parse(read('data/committees.json'))
-const source=['i18n','app','county-data','town-data','views','connections','relations'].map(n=>read('src/'+n+'.js')).join('\n')
+const source=['i18n','app','county-data','town-data','views','connections','relations','chains'].map(n=>read('src/'+n+'.js')).join('\n')
 const page=Function('DB','document','localStorage',source+`
- return {who,graph,townUnits,townPeople,townByPerson,townById,countyById,dict,netMatch,evidence,muSupportLink,
+ return {who,graph,townUnits,townPeople,townByPerson,townById,countyById,dict,netMatch,evidence,muSupportLink,chainModel,chainWeight,chainState,chainRoute,chainSerialize,
  setLang:k=>lang=k,showPath:netPath}`)
-const {who,graph,townUnits,townPeople,townByPerson,townById,countyById,dict,netMatch,evidence,muSupportLink,setLang,showPath}=page(DB,{querySelector:()=>null,addEventListener(){}},{getItem:()=>null})
+const {who,graph,townUnits,townPeople,townByPerson,townById,countyById,dict,netMatch,evidence,muSupportLink,chainModel,chainWeight,chainState,chainRoute,chainSerialize,setLang,showPath}=page(DB,{querySelector:()=>null,addEventListener(){}},{getItem:()=>null})
 const {links,ids}=graph
 const pos=new Map(ids.map((id,i)=>[id,i]))
 assert.equal(pos.size,ids.length)
@@ -124,6 +124,33 @@ for(let i=0;i<ids.length;i+=Math.ceil(ids.length/12))targets.add(ids[i])
 for(const id of roots)assert(pos.has(id),id)
 const nyc=townById.get('p3651000')
 assert(netMatch(nyc.council[0],nyc.council[0].name)&&netMatch(nyc.council[0],'New York'))
+// Exercise the very same shared-URL and expansion logic as the public page.
+const route=graph.path(nyc.council[0].id,townById.get('p0644000').council[0].id)
+assert(route.length>2)
+const seed=chainRoute(route,true)
+const state=chainState(route[0],seed)
+assert.equal(state.pick,route.join('.'))
+assert(chainModel(state).lookup.has(state.pick))
+const root=route[0]
+state.open.set(root,'f')
+for(const peer of links(root).slice(0,3))state.open.set(root+'.'+peer.id,'s')
+const expanded=chainModel(chainState(root,chainSerialize(state)))
+assert.equal(expanded.nodes[0].children.length,links(root).length)
+for(const r of expanded.nodes.filter(n=>!n.more)){
+ const path=r.key.split('.')
+ assert.equal(new Set(path).size,path.length,'cycle in a branch')
+ if(r.parent){
+  assert(links(r.parent.id).some(e=>e.id===r.id))
+  assert([0,1,2].includes(r.edge.level))
+  if(who[r.parent.id].evidence||who[r.id].evidence)assert.equal(r.edge.level,0)
+ }
+}
+assert(chainState(root,{arms:'f'+root+'.'+root}).stale)
+assert(chainState(root,{arms:'s'+root+'.unknown',trail:root+'.bad'}).stale)
+assert.equal(chainWeight('us-potus','us-vpotus',[{kind:'cabinet'}]),1)
+assert.equal(chainWeight('us-potus','us-vpotus',[{kind:'region'}]),0)
+assert.equal(chainWeight('us-potus','us-vpotus',[{kind:'vote'}]),2)
+for(const k of ['netChain','chainStrong','chainMedium','chainWeak','chainRules','chainHint'])assert.equal(dict[k].length,4)
 const pathHtml=showPath(nyc.council[0].id,townById.get('p0644000').council[0].id)
 assert(pathHtml.includes('#towns?id=p3651000')&&pathHtml.includes('#towns?id=p0644000'))
 assert(!pathHtml.includes('undefined'))

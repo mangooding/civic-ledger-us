@@ -292,7 +292,7 @@ def _plains(d,url,raw):
             for line in page.extract_text(extraction_mode='layout').splitlines():
                 fields=re.split(r'\s{3,}',line.strip())
                 if url==STAFFORD:
-                    if not re.fullmatch('[A-Z ]+',fields[0]):continue
+                    if not re.fullmatch('[A-Z. ]+',fields[0]):continue
                     if not (len(fields)==4 or (len(fields)==3 and fields[0]=='CLEAR CREEK')):continue
                     unit=fields[0]
                     for k,v in zip(('Trustee','Treasurer','Clerk'),fields[1:]):put(k,v)
@@ -315,7 +315,13 @@ def refresh(previous,day,reader=_read):
     previous=previous or {}
     urls=_urls(day)
     sources=[url for group in urls.values() for url in group.values()]+LAW+[WAUKESHA,DODGE,*ND,*PLAINS]
-    if previous.get('checked')==day and not previous.get('warnings') and previous.get('sources')==sources:return previous
+    if previous.get('checked')==day and not previous.get('warnings') and previous.get('sources')==sources:
+        # Re-read only this county on upgrading an older same-day snapshot.
+        if day<'2027-01-11' and 's2018562300' not in previous.get('rows',{}):
+            d=Directory(day)
+            _plains(d,STAFFORD,reader(STAFFORD))
+            previous['rows'].update(d.rows)
+        return previous
     with ThreadPoolExecutor(3) as pool:
         jobs={u:pool.submit(reader,u) for u in sources if u not in LAW
               and not (u==ADAMS and day>'2026-12-31') and not (u in (SUMNER,STAFFORD) and day>'2029-01-07')}

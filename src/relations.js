@@ -175,6 +175,7 @@ function netSide(id,edge,filter){
  <div class="netSmallHead"><span>${bi('netEvidence')}</span>${partyDot(p.party)}${h(p.party?t(p.party):'')}</div>
  <h3>${personName(p)}</h3><p>${h(netOffice(p))}</p>
  <div class="netActions">${netLink(p.id,icon('network')+`<span>${bi('focus')}</span>`+icon('arrow'),'btn dark')}<button class="btn" data-person="${p.id}">${bi('netProfile')}</button></div>
+ ${link('network',chainRoute([id,p.id],true),icon('network')+t('chainFollow'),'btn chainFollow')}
  <div class="netCompare">${link('network',{person:id,to:p.id},'<span>'+bi(shared?'netShared':'netCompare')+'</span>'+(shared?'<b>'+shared+'</b>':'')+icon('arrow'))}</div>
  <div class="netFacts">${ordered.map(f=>evidence(f,id,p.id)).join('')}</div></section>`
 }
@@ -186,19 +187,23 @@ function orbit(id,items,peer,filter,asList){
  // Name cards stay in fixed lanes, with a matching, individually selectable spoke.
  items.forEach((e,i)=>{
   const n=who[e.id],active=e.id===peer,kind=netFactKind(e,filter)
-  const tone='rel-'+kind,extra=e.facts.length-1
+  const grade=chainWeight(id,e.id,e.facts),tone='rel-'+kind+' lv'+grade,extra=e.facts.length-1
   const label=`${relationTag(kind)}${extra?`<i class="extraRel">+${extra}</i>`:''}`
   const [x,y]=slots[items.length===1?5:items.length===2?i+4:items.length===3?[0,5,2][i]:i]
   const d=`M 50 50 Q ${x===1?30:70} 50 ${x===1?16:84} ${y===1?16:y===3?84:50}`
   lines.push(`<g class="${tone} ${active?'selected':''}" data-net-peer="${e.id}"><path d="${d}"/><path d="${d}" class="wireHit"/></g>`)
   nodes.push(`<button type="button" class="orbNode ${tone}" aria-pressed="${active}" data-net-peer="${e.id}" style="grid-column:${x};grid-row:${y}" title="${h(n.name+' · '+n.zh)}">
    <strong>${personName(n)}</strong>${asList?`<span class="netOffice">${h(netOffice(n))}</span>`:''}
-   <span class="orbLabel">${label}</span>${asList?icon('next'):''}</button>`)
+   <span class="orbLabel">${label}<span class="orbTier">${t(chainColor[grade])}</span></span>${asList?icon('next'):''}</button>`)
  })
  if(asList)return `<div class="netRows">${nodes.join('')}</div>`
  return `<div class="netOrbit"><svg class="wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines.join('')}</svg>${center}${nodes.join('')}</div>`
 }
 const graphMode=()=>params.layout==='list'?'netList':'netView'
+function netLayouts(value){
+ return `<div class="netSwitch">${[['chain','netChain','network'],['graph','netView','local'],['list','netList','menu']].map(([mode,label,glyph])=>`<button data-layout="${mode}" aria-pressed="${value===mode}">${icon(glyph)}${t(label)}</button>`).join('')}</div>`
+}
+const showChain=()=>params.layout==='chain'||(!params.layout&&!params.rel&&!params.filterName&&!params.peer&&!params.pg)
 function gallery(){
  const id=netCenter(),p=who[id],all=graph.links(id)
  const kind=Object.hasOwn(relationKinds,params.rel)?params.rel:'all',q=params.filterName||''
@@ -223,7 +228,7 @@ function gallery(){
  const selected=items.find(e=>e.id===peer)||items[0]
  const counts=[['all','relAll',all.length],...netCounts(all)]
  const filters=counts.map(([k,key,n])=>`<button data-net-kind="${k}" class="rel-${k}" aria-pressed="${k===kind}">${k==='all'?'':'<i></i>'}${t(key)} <b>${n}</b></button>`).join('')
- const switcher=`<div class="netSwitch">${['netView','netList'].map((k,i)=>`<button data-layout="${i?'list':'graph'}" aria-pressed="${graphMode()===k}">${icon(i?'menu':'network')}${t(k)}</button>`).join('')}</div>`
+ const switcher=netLayouts(params.layout==='list'?'list':'graph')
  const pages=last<=1?'':`<div class="pager netPager"><button data-net-page="${pg-1}" aria-label="${t('prev')}" ${pg===1?'disabled':''}>${icon('prev')}</button><span>${1+(pg-1)*per}–${Math.min(list.length,pg*per)} / ${list.length}</span><button data-net-page="${pg+1}" aria-label="${t('next')}" ${pg===last?'disabled':''}>${icon('next')}</button></div>`
  const missing=`<div class="empty">${all.length?t('empty'):t('netEmpty')}<br>${p.state?link('regions',{state:p.state},t('regions')+icon('arrow'),'ext'):''}${all.length?netLink(id,t('reset'),'btn'):''}</div>`
  return `<div class="netKinds">${filters}</div><div class="netColumns">
@@ -249,12 +254,13 @@ function netPath(id,target){
  const rows=chain.map((key,i)=>{
   const p=who[key],prev=chain[i-1]
   const edge=prev&&graph.links(prev).find(e=>e.id===key)
-  return `${edge?`<div class="netStep">${edge.facts.map(f=>evidence(f,prev,key)).join('')}</div>`:''}
+  return `${edge?`<div class="netStep lv${chainWeight(prev,key,edge.facts)}">${chainStrength(chainWeight(prev,key,edge.facts))}${edge.facts.map(f=>evidence(f,prev,key)).join('')}</div>`:''}
   <div class="pathPerson"><span>${String(i+1).padStart(2,'0')}</span>
   <button data-person="${key}"><strong>${personName(p)}</strong><span>${h(netOffice(p))}</span></button>
-  ${netBadge(p)}</div>`
+  ${link('network',chainRoute(chain.slice(0,i+1),true),'+ '+t('chainOpen'),'netQuick')}</div>`
  }).join('')
  return `<div class="pathSection"><div class="pathHeading"><h3>${bi(via?'netVia':'netPath')}</h3>${length>0?`<b>${count}</b>`:''}${netLink(id,t('netReturn')+icon('arrow'),'more')}</div>
+ ${length>0?link('network',chainRoute(chain,true),icon('network')+bi('chainFollow'),'btn dark chainFollow'):''}
  ${chooseVia}
  ${length>0?rows:`<p class="empty">${t(length===0?'netSame':'netNoPath')}</p>`}</div>`
 }
@@ -272,7 +278,7 @@ function relationshipView(){
  ${netControls(p,target?who[target]:null)}
  ${!target&&graphTown(p)?`<div class="coJump">${muLink(graphTown(p))}${namedSource(p)}${muSupportLink(p)}</div>`:''}
  ${!target?coProfileLinks(p,true):''}
- <div id="netPanel">${target?netPath(id,target):gallery()}</div>
+ <div id="netPanel">${target?netPath(id,target):showChain()?chainShell():gallery()}</div>
  ${recap?`<div class="netRecent">${t('netRecent')}${recap}</div>`:''}
  <p class="netNote">${bi('netFoot')}</p></section>`
 }
@@ -302,7 +308,13 @@ document.addEventListener('click',async e=>{
  const d=a.dataset
  if(d.netPick)netPick(d.netPick)
  if(d.netKind)netSet({rel:d.netKind==='all'?'':d.netKind,pg:'',peer:'',filterName:''})
- if(d.layout)netSet({layout:d.layout})
+ if(d.layout){
+  if(showChain()||d.layout==='chain'){
+   const n={person:netCenter(),layout:d.layout}
+   for(const key of ['arms','trail'])if(params[key]!==undefined)n[key]=params[key]
+   history.replaceState(null,'',url('network',n));render()
+  }else netSet({layout:d.layout})
+ }
  if(d.netPage)netSet({pg:d.netPage,peer:''})
  if(d.netPeer){
   netSet({peer:d.netPeer},true)
