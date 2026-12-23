@@ -1,0 +1,37 @@
+{
+  "as_of": "2026-12-23",
+  "checked": {
+    "congress": "2026-12-23",
+    "county_geo": "2026-12-23",
+    "county_names": "2026-12-23",
+    "county_people": "2026-12-23",
+    "federal": "2026-12-23",
+    "governors": "2026-12-23",
+    "municipal_al": "2026-12-23",
+    "municipal_council": "2026-12-23",
+    "municipal_directory": "2026-12-23",
+    "municipal_geo": "2026-12-23",
+    "municipal_mayor": "2026-12-23",
+    "municipal_minutes": "2026-12-23",
+    "municipal_names": "2026-12-23",
+    "municipal_people": "2026-12-23",
+    "votes": "2026-12-23"
+  },
+  "counts": {
+    "county_offices": 31159,
+    "municipal_geo": 37363,
+    "municipal_people": 78604,
+    "national": 626,
+    "towns_with_both": 10435,
+    "towns_with_council": 14040,
+    "towns_with_leaders": 12252,
+    "towns_with_people": 15866
+  },
+  "review": [
+    "county_people"
+  ],
+  "stale": [
+    "congress",
+    "municipal_al"
+  ]
+}
