@@ -14,28 +14,50 @@
     "municipal_mayor": "2026-12-23",
     "municipal_minutes": "2026-12-23",
     "municipal_names": "2026-12-23",
+    "municipal_offices": "2026-12-23",
     "municipal_people": "2026-12-23",
+    "municipal_states": "2026-12-23",
     "votes": "2026-12-23"
   },
   "counts": {
-    "county_offices": 31159,
+    "county_offices": 31928,
     "municipal_geo": 37363,
-    "municipal_people": 79619,
+    "municipal_people": 105775,
     "national": 626,
-    "towns_with_both": 10654,
-    "towns_with_council": 14241,
-    "towns_with_leaders": 12447,
-    "towns_with_people": 16043
+    "towns_with_both": 11047,
+    "towns_with_council": 14714,
+    "towns_with_leaders": 13723,
+    "towns_with_people": 18274
   },
-  "held_county_states": [
-    "33"
-  ],
+  "held_county_states": [],
   "parishes_checked": 64,
-  "review": [
-    "county_people"
-  ],
-  "stale": [
-    "congress",
-    "municipal_al"
-  ]
+  "review": [],
+  "stale": [],
+  "verification": {
+    "co04_vacancy": true,
+    "local_sources_reviewed": [
+      "https://cityofcalera.org/182/City-Council",
+      "https://www.clantonal.gov/231/City-Council",
+      "https://www.clantonal.gov/228/Mayor-Jeffrey-Price-MD",
+      "https://www.mcog.guam.gov/directory",
+      "https://www.townofmaplesville.com/townGovernment.html"
+    ],
+    "local_sources_to_retry": [
+      "https://cityofcalera.org/182/City-Council",
+      "https://www.clantonal.gov/231/City-Council",
+      "https://www.clantonal.gov/228/Mayor-Jeffrey-Price-MD",
+      "https://www.townofmaplesville.com/townGovernment.html",
+      "https://www.mcog.guam.gov/directory"
+    ],
+    "nh_conventions": {
+      "checked": "2026-12-23",
+      "counties": 10,
+      "districts": 203,
+      "duplicates": 1,
+      "expired": 1,
+      "matched": 368,
+      "seats": 400,
+      "supplemented": 32
+    }
+  }
 }
