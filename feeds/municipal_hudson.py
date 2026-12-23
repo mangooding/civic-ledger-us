@@ -4,11 +4,15 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from io import BytesIO
+from pathlib import Path
+import json
+from . import ny_yearbooks
 from hashlib import sha256
 
 from .municipal_mayor import Directory,_clean,_key,_plain,_name,_package,_read
 
 SOURCES={
+    **ny_yearbooks.URL,
     'EastOtto':'https://www.townofeastotto.gov/officials.html',
     'Oneida':'https://oneidacountynyvotes.gov/wp-content/uploads/2026/01/1.23.26_UltimateUltimateOfficeHolderReport.pdf',
     'Cattaraugus':'https://www.cattco.gov/sites/default/files/downloads/county-directory-20260303.pdf',
@@ -128,7 +132,12 @@ def _onondaga(d,docs):
 
 def parse(name,parts,day):
     d=Directory(day)
-    {'EastOtto':_east_otto,'Oneida':_oneida,'Cattaraugus':_cattaraugus,'Genesee':_genesee,'Onondaga':_onondaga}[name](d,parts)
+    if name in ny_yearbooks.YEARBOOKS:
+        ny_yearbooks.parse(d,name,parts)
+    elif name in ny_yearbooks.URL:
+        ny_yearbooks.local(d,name,parts)
+    else:
+        {'EastOtto':_east_otto,'Oneida':_oneida,'Cattaraugus':_cattaraugus,'Genesee':_genesee,'Onondaga':_onondaga}[name](d,parts)
     for c,ps in d.rows.items():
         counts=Counter(p['role'] for p in ps)
         if counts['supervisor']+counts['mayor']>1 or counts['board']+counts['council']>8:
@@ -140,26 +149,34 @@ def refresh(previous,day):
     old=previous or {}
     if old.get('checked')==day and not old.get('warnings') and old.get('sources')==list(SOURCES.values()):return old
     result={};warnings=[];digests={}
+    seed=json.loads((Path(__file__).resolve().parents[1]/'data/municipal_hudson.json').read_bytes())
+    def retain(rows):
+        for code,people in rows.items():
+            result.setdefault(code,[]).extend(people)
     with ThreadPoolExecutor(3) as pool:
         jobs={name:pool.submit(_read,url) for name,url in SOURCES.items()}
         for name,job in jobs.items():
             url=SOURCES[name]
-            prior={c:[p for p in group if p.get('end',day)>=day] for c,group in old.get('rows',{}).items()
-                   if group[0]['url'].split('#')[0]==url}
+            # The town board and other town officers may have separate publishers.
+            saved=old if url in old.get('sources',[]) else seed
+            prior={c:[p for p in group if p['url'].split('#')[0]==url and
+                      p.get('end',day)>=day and p.get('reviewBy',day)>=day]
+                   for c,group in saved.get('rows',{}).items()}
             prior={c:ps for c,ps in prior.items() if ps}
             try:
                 raw=job.result()
                 digest=sha256(raw).hexdigest()
-                if prior and digest==old.get('digests',{}).get(name):
-                    rows={c:[dict(p,checked=day) for p in group] for c,group in prior.items()}
+                if prior and digest==saved.get('digests',{}).get(name):
+                    rows=prior if name in ny_yearbooks.YEARBOOKS else {
+                        c:[dict(p,checked=day) for p in group] for c,group in prior.items()}
                 else:
-                    doc=raw.decode('utf8') if name in ('Genesee','EastOtto') else [p.extract_text() for p in PdfReader(BytesIO(raw)).pages]
+                    doc=raw.decode('utf8') if name in ('Genesee','EastOtto','GlensFalls','Kirkwood') else [p.extract_text() for p in PdfReader(BytesIO(raw)).pages]
                     rows=parse(name,doc,day)
                 if len(rows)<.90*len(prior) or sum(map(len,rows.values()))<.86*sum(map(len,prior.values())):
                     raise ValueError('incomplete government directory')
-                result.update(rows);digests[name]=digest
+                retain(rows);digests[name]=digest
             except Exception:
-                result.update(prior)
+                retain(prior)
                 warnings.append(name+' 名录读取异常，保留未到期记录')
     if not digests:raise ValueError('no current local directory available')
     return dict(_package(result,day,warnings,digests),sources=list(SOURCES.values()))
