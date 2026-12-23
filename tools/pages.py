@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import re
 import sys
+from collections import Counter
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -28,7 +29,7 @@ def validate(data):
     P.require(set(data)==CORE and data['news']==[], 'Unexpected editorial or account fields')
     P.require(set(data['counties'])=={'geo','names','people'}, 'Unexpected county fields')
     P.require(set(data['municipal'])==set(municipal.PARTS), 'Unexpected municipal fields')
-    P.require(set(data['meta']) <= {'date','congress','previousDate','previousSource','checked','sources','review','stale'}, 'Unexpected metadata')
+    P.require(set(data['meta']) <= {'date','congress','previousDate','previousSource','checked','sources','review','stale','heldCountyStates'}, 'Unexpected metadata')
     P.require(set(data['meta']['checked']) <= FEED_KEYS|{'municipal_people'}, 'Unexpected date labels')
     P.validate(data)
 
@@ -60,6 +61,24 @@ def compare(current, previous):
         P.require(current['counts'].get(key,0)>=number*.94,'Coverage dropped unexpectedly: '+key)
 
 
+def guard_counties(old,data,changes):
+    """Quarantine large county roster replacements at the state boundary."""
+    states=Counter(row[4][:2] for row in changes if row[0].startswith('县级'))
+    if sum(states.values())<=70:return
+    held={state for state,n in states.items() if n>70}
+    if sum(n for state,n in states.items() if state not in held)>70:
+        held=set(states)
+    prior=old['counties']['people']
+    current=data['counties']['people']
+    rows={code:items for code,items in current['rows'].items() if code[:2] not in held}
+    rows.update({code:items for code,items in prior['rows'].items() if code[:2] in held})
+    # Never stamp retained rows as freshly verified on the next manifest cache hit.
+    data['counties']['people']={**current,'rows':rows,'manifest':{}}
+    data['meta']['review']=sorted(set(data['meta']['review'])|{'county_people'})
+    data['meta']['heldCountyStates']=sorted(held)
+    print('Retained previous county roster for state FIPS',sorted(held))
+
+
 def refresh(old):
     # Some readers use temporary workspaces. No local account or database is created.
     (ROOT/'var').mkdir(exist_ok=True)
@@ -78,7 +97,10 @@ def refresh(old):
     # New independent sources can add thousands of offices on their first import.
     # Apply the normal daily guard once those sources already have a baseline.
     starting=old['municipal']['directory'].get('pending') or len(old['municipal']['mayor']['rows'])<=2
-    P.require(len(report['changes'])-changes<=70,'Large national or county revision needs review')
+    national=[r for r in report['changes'] if not r[0].startswith(('县级','市镇'))]
+    P.require(len(national)<=70,'Large national revision needs review')
+    data['meta'].pop('heldCountyStates',None)
+    guard_counties(old,data,report['changes'])
     if not starting:P.require(changes<=1800,'Large municipal revision needs review')
     validate(data)
     print('Checked changes',len(report['changes']),'pending official reviews',len(reviews))

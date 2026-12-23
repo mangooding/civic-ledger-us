@@ -92,6 +92,7 @@ function counties(){
  <div class="coHeading"><div><div class="coCode">${state}　/　FIPS ${c.id}</div><h1>${coTitle(c)}</h1></div>
  <button class="btn" data-co-copy>${icon('copy')}<span>${t('netCopy')}</span></button></div>
  ${townCountyEntry(c)}<div class="coLinks">${c.members.length?link('plaza',{fips:c.id},icon('cube')+t('plaza'),'more'):''}${c.url?external(c.url,t('coSites')):''}${link('sources',{},t('sources')+icon('arrow'),'more')}</div>
+ ${DB.meta.heldCountyStates?.includes(c.id.slice(0,2))?`<p class="hint">${tr('本州县级名录变动较大，复核期间沿用上次核验记录。','A large roster change is under review. The previous county records are shown.','Cambios importantes en revisión. Se conserva la lista de condado anterior.','Changements importants en cours de vérification. Liste précédente conservée.')}</p>`:''}
  <div class="coTabs">${tabbar}</div>
  <label class="q coPersonQ">${icon('search')}<input id="coPerson" autocomplete="off" type="search" maxlength="80" aria-label="${t('coLookup')}" placeholder="${t('coLookup')}"></label>
  <div id="coRows">${coRows(c)}</div>
