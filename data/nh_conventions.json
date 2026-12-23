@@ -1,0 +1,4865 @@
+{
+ "checked": "2026-12-23",
+ "commit": "be6c09dfbb2d0d5c5e2c306ed005ac31d1b97161",
+ "sources": {
+  "County convention membership, NH RSA 24:1": "https://gc.nh.gov/rsa/html/II/24/24-mrg.htm",
+  "District seat counts, NH RSA 662:5": "https://gc.nh.gov/rsa/html/lxiii/662/662-5.htm",
+  "Statute mirror": "https://law.justia.com/codes/new-hampshire/title-lxiii/chapter-662/section-662-5/",
+  "County offices": "https://whogoverns.org/dump/offices.csv",
+  "County terms": "https://whogoverns.org/dump/terms.csv",
+  "Open States (CC0)": "https://github.com/openstates/people/tree/be6c09dfbb2d0d5c5e2c306ed005ac31d1b97161/data/nh/legislature",
+  "Rory Lovett Sherman, Cheshire 18": "https://townofjaffrey.com/DocumentCenter/View/1372/State-General-Election-Results?bidId=",
+  "Rory Lovett Sherman, recount": "https://www.boston.com/news/politics/2026/11/24/dem-wins-n-h-house-seat-by-one-vote-after-recount/",
+  "Sheri Minor, term ended": "https://ballotpedia.org/Sheri_Minor",
+  "Lucius Parshall, profile pid=9874": "https://www.citizenscount.org/candidate/lucius-parshall/serving/nh-house-2024-2026",
+  "Lucius Parshall, Cheshire 16": "https://www.citizenscount.org/nh/cheshire/marlow",
+  "Christine Parshall, Cheshire 8": "https://ballotpedia.org/New_Hampshire_House_of_Representatives_District_Cheshire_8"
+ },
+ "seats": {
+  "Belknap": [
+   1,
+   2,
+   1,
+   1,
+   4,
+   4,
+   3,
+   2
+  ],
+  "Carroll": [
+   3,
+   2,
+   2,
+   2,
+   1,
+   2,
+   1,
+   2
+  ],
+  "Cheshire": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   1,
+   1,
+   1,
+   2,
+   1,
+   1,
+   1,
+   1,
+   2,
+   1,
+   1,
+   2
+  ],
+  "Coos": [
+   2,
+   1,
+   1,
+   1,
+   2,
+   1,
+   1
+  ],
+  "Grafton": [
+   3,
+   1,
+   1,
+   1,
+   2,
+   1,
+   1,
+   3,
+   1,
+   1,
+   1,
+   4,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "Hillsborough": [
+   4,
+   7,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   8,
+   6,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   2,
+   4,
+   3,
+   1,
+   3,
+   2,
+   3,
+   2,
+   2,
+   1,
+   2,
+   2,
+   4,
+   3,
+   3,
+   4,
+   2,
+   1
+  ],
+  "Merrimack": [
+   1,
+   1,
+   2,
+   2,
+   2,
+   1,
+   2,
+   3,
+   4,
+   4,
+   1,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   1,
+   1,
+   1
+  ],
+  "Rockingham": [
+   3,
+   3,
+   1,
+   3,
+   2,
+   1,
+   1,
+   1,
+   2,
+   3,
+   4,
+   2,
+   10,
+   2,
+   2,
+   7,
+   4,
+   2,
+   1,
+   3,
+   1,
+   1,
+   1,
+   2,
+   9,
+   1,
+   1,
+   1,
+   4,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "Strafford": [
+   2,
+   3,
+   1,
+   3,
+   1,
+   1,
+   1,
+   1,
+   1,
+   4,
+   3,
+   4,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   3,
+   1,
+   3
+  ],
+  "Sullivan": [
+   1,
+   1,
+   3,
+   1,
+   1,
+   3,
+   1,
+   2
+  ]
+ },
+ "members": [
+  {
+   "uuid": "ac733ae4-45f9-4d6d-b4c2-8d1e68a5792c",
+   "name": "Amber Schaefer",
+   "district": "Belknap 1",
+   "profile": "pid=11619",
+   "countyName": "Amber Schaefer"
+  },
+  {
+   "uuid": "3b11dc06-256a-430c-9f75-7ebe69267e4d",
+   "name": "Matt Coker",
+   "district": "Belknap 2",
+   "profile": "pid=10733",
+   "countyName": "Matthew Coker"
+  },
+  {
+   "uuid": "25e56238-5db9-4c21-9748-8eed0b814896",
+   "name": "Seth Wheeler",
+   "district": "Belknap 2",
+   "profile": "pid=11620",
+   "countyName": "Seth L Wheeler"
+  },
+  {
+   "uuid": "e5bc4b82-ea36-4ae5-9f5b-247755390caa",
+   "name": "Bill Lawrence",
+   "district": "Belknap 3",
+   "profile": "pid=11621",
+   "countyName": "William Lawrence"
+  },
+  {
+   "uuid": "d49ee322-db15-4e4d-aaa4-eeb7c29bdbc1",
+   "name": "Kevin Nugent",
+   "district": "Belknap 4",
+   "profile": "pid=11778",
+   "countyName": "Kevin M Nugent"
+  },
+  {
+   "uuid": "918d0431-284f-44f1-8e0d-ea8c59a5534f",
+   "name": "Denise Riley",
+   "district": "Belknap 5",
+   "profile": "pid=11624",
+   "countyName": "Denise Riley"
+  },
+  {
+   "uuid": "1c65d4eb-325d-41a5-b090-01897eea7c8a",
+   "name": "Eric Hoffman",
+   "district": "Belknap 5",
+   "profile": "pid=10735",
+   "countyName": "Eric R Hoffman"
+  },
+  {
+   "uuid": "6c61dfe5-61fb-4bcd-ab0d-9b2e880137ac",
+   "name": "Marcia Hayward",
+   "district": "Belknap 5",
+   "profile": "pid=10209",
+   "countyName": "Marcia J Hayward"
+  },
+  {
+   "uuid": "c924901e-1cc8-4574-ae7c-19f3e52d2031",
+   "name": "Mike Bordes",
+   "district": "Belknap 5",
+   "profile": "pid=9861",
+   "countyName": "Mike Bordes"
+  },
+  {
+   "uuid": "9450d2dd-4ee3-4f33-87d6-cc8ebd3bee62",
+   "name": "Bob McLean",
+   "district": "Belknap 6",
+   "profile": "pid=10739",
+   "countyName": "Bob McLean"
+  },
+  {
+   "uuid": "c614a6b4-5a2b-46ca-89c0-1ff666aef92a",
+   "name": "Dave Nagel",
+   "district": "Belknap 6",
+   "profile": "pid=10574",
+   "countyName": "David J Nagel"
+  },
+  {
+   "uuid": "3ca48da2-3a6d-427f-90f8-40b9f818a8f5",
+   "name": "Jade Wood",
+   "district": "Belknap 6",
+   "profile": "pid=11784",
+   "countyName": "Jade Wood"
+  },
+  {
+   "uuid": "b36968d1-fdd9-4aed-bec7-bb0bef98df0d",
+   "name": "Lisa Rivard",
+   "district": "Belknap 6",
+   "profile": "pid=11626",
+   "countyName": "Lisa Rivard"
+  },
+  {
+   "uuid": "3e0ee111-2332-4742-b073-a23cc37a8b51",
+   "name": "Barbara Comtois",
+   "district": "Belknap 7",
+   "profile": "member=408274",
+   "countyName": "Barbara Comtois"
+  },
+  {
+   "uuid": "8488ba3a-e608-4f0d-9d7b-7e6e13244917",
+   "name": "Paul Terry",
+   "district": "Belknap 7",
+   "profile": "pid=9866",
+   "countyName": "Paul A Terry"
+  },
+  {
+   "uuid": "b4735fd9-309f-40b0-a554-c646dde34fc1",
+   "name": "Peter Varney",
+   "district": "Belknap 7",
+   "profile": "member=377271",
+   "countyName": "Peter R. Varney"
+  },
+  {
+   "uuid": "547b3657-e01c-4347-89b2-eb11c594c18b",
+   "name": "Cameron Thompson",
+   "district": "Belknap 8",
+   "profile": "pid=11785",
+   "countyName": "Cameron Thompson"
+  },
+  {
+   "uuid": "a87a3359-2def-4743-bf8f-9df4d308f864",
+   "name": "Lisa Freeman",
+   "district": "Belknap 8",
+   "profile": "pid=8324",
+   "countyName": "Lisa M Freeman"
+  },
+  {
+   "uuid": "7595953a-d45b-424f-9a70-00a4132e61e6",
+   "name": "Ben Colbath",
+   "district": "Carroll 1",
+   "profile": "pid=11631",
+   "countyName": "Benjamin B Colbath"
+  },
+  {
+   "uuid": "09308be5-c800-42a8-b0bf-afbc877ab976",
+   "name": "David Paige",
+   "district": "Carroll 1",
+   "profile": "pid=10741",
+   "countyName": "David Paige"
+  },
+  {
+   "uuid": "d80d8eac-8609-4de0-a57e-61ce76d9c2c9",
+   "name": "Ellin Leonard",
+   "district": "Carroll 1",
+   "profile": "pid=11632",
+   "countyName": "Ellin M. Leonard"
+  },
+  {
+   "uuid": "572041ee-bc9b-4ea9-adb2-28a2c6a8d42e",
+   "name": "Adam Heard",
+   "district": "Carroll 2",
+   "profile": "pid=11633",
+   "countyName": "Adam Heard"
+  },
+  {
+   "uuid": "a028512b-5d61-4d23-9e28-dec7038577d6",
+   "name": "Anita Burroughs",
+   "district": "Carroll 2",
+   "profile": "member=408822",
+   "countyName": "Anita D Burroughs"
+  },
+  {
+   "uuid": "a0936f2f-8170-47f9-8b05-6c6697a95968",
+   "name": "Karel Crawford",
+   "district": "Carroll 3",
+   "profile": "member=377087",
+   "countyName": "Karel A. Crawford"
+  },
+  {
+   "uuid": "524279cf-3ade-4a52-989b-f2ce6bb9a151",
+   "name": "Todd Milliken",
+   "district": "Carroll 3",
+   "profile": "pid=11634",
+   "countyName": "Todd M Milliken"
+  },
+  {
+   "uuid": "4d68b7bf-e7fb-4c6d-ac12-526aba53e65e",
+   "name": "Lino Avellani",
+   "district": "Carroll 4",
+   "profile": "pid=815",
+   "countyName": "Lino M Avellani"
+  },
+  {
+   "uuid": "75ad73cd-6591-4a64-9f6b-7558bbaf3689",
+   "name": "Mike Belcher",
+   "district": "Carroll 4",
+   "profile": "pid=10578",
+   "countyName": "Mike S Belcher"
+  },
+  {
+   "uuid": "9337499f-9ed2-4da4-9cf8-700f7ecafd27",
+   "name": "Steven Brown",
+   "district": "Carroll 5",
+   "profile": "pid=11790",
+   "countyName": "Steven Brown"
+  },
+  {
+   "uuid": "f8f00dc2-6f4d-47d6-a95b-6b061305e0dc",
+   "name": "Deirdre McEachern",
+   "district": "Carroll 6",
+   "profile": "pid=11638",
+   "countyName": "Deirdre M McEachern"
+  },
+  {
+   "uuid": "a22a36bb-3514-4d76-a39e-791902f41d6c",
+   "name": "John MacDonald",
+   "district": "Carroll 6",
+   "profile": "pid=9411",
+   "countyName": "John T MacDonald"
+  },
+  {
+   "uuid": "3af49a07-35ef-45b2-a8a9-ebbafbe46673",
+   "name": "Dale Fincher",
+   "district": "Carroll 7",
+   "profile": "pid=11792",
+   "countyName": "Dale Fincher"
+  },
+  {
+   "uuid": "6fedc3c1-b0ab-4fd8-a8de-801961639b3b",
+   "name": "Colin Mitchell",
+   "district": "Carroll 8",
+   "profile": "pid=11878",
+   "countyName": "Colin Foster Mitchell"
+  },
+  {
+   "uuid": "767e5bb6-775c-404a-9bf5-6e01c83e3e56",
+   "name": "George Randell",
+   "district": "Carroll 8",
+   "profile": "pid=11867",
+   "countyName": "George F Randell"
+  },
+  {
+   "uuid": "45e12918-c6a3-4874-be9e-fe9b44029c43",
+   "name": "Dylan Germana",
+   "district": "Cheshire 1",
+   "profile": "pid=11166"
+  },
+  {
+   "uuid": "31e633fb-0fd5-43e8-8a18-2bd0c1d6bca9",
+   "name": "Dru Fox",
+   "district": "Cheshire 2",
+   "profile": "pid=9873",
+   "countyName": "Dru Fox"
+  },
+  {
+   "uuid": "09cfaba9-f3ee-41d6-8cf7-0c93613109cd",
+   "name": "Philip Jones",
+   "district": "Cheshire 3",
+   "profile": "pid=10749",
+   "countyName": "Philip M Jones"
+  },
+  {
+   "uuid": "97c57bb8-58d9-43b2-9ccb-5c926022f89f",
+   "name": "Jodi Newell",
+   "district": "Cheshire 4",
+   "profile": "pid=10750",
+   "countyName": "Jodi K Newell"
+  },
+  {
+   "uuid": "a6790cd1-6b7a-48f9-b48c-b298929578a4",
+   "name": "Lucy Weber",
+   "district": "Cheshire 5",
+   "profile": "pid=531",
+   "countyName": "Lucy McVitty Weber"
+  },
+  {
+   "uuid": "c15709b9-8514-4e8f-8a52-6b464eb8484d",
+   "name": "Cathryn Harvey",
+   "district": "Cheshire 6",
+   "profile": "member=408479",
+   "countyName": "Cathryn A Harvey"
+  },
+  {
+   "uuid": "f96a072d-9add-44b0-8028-0ec057f31f52",
+   "name": "Paul Berch",
+   "district": "Cheshire 6",
+   "profile": "pid=676",
+   "countyName": "Paul S. Berch"
+  },
+  {
+   "uuid": "81cb2080-0fec-4a30-8212-71fa0679e2f3",
+   "name": "Terri O'Rorke",
+   "district": "Cheshire 7",
+   "profile": "pid=11167",
+   "countyName": "Terri O'Rorke"
+  },
+  {
+   "uuid": "b9aca68b-664a-41de-b19a-c9206a9ca0a5",
+   "name": "Christine Parshall",
+   "district": "Cheshire 8",
+   "profile": "pid=11641",
+   "countyName": "Christine L Parshall"
+  },
+  {
+   "uuid": "c46f0617-3009-41d2-97e3-a51004d83430",
+   "name": "Jim Gruber",
+   "district": "Cheshire 9",
+   "profile": "pid=11171",
+   "countyName": "James Gruber"
+  },
+  {
+   "uuid": "723fef6a-ca8f-4746-a660-d6b2f3760cb8",
+   "name": "Alan Gross",
+   "district": "Cheshire 10",
+   "profile": "pid=11168",
+   "countyName": "Alan Gross"
+  },
+  {
+   "uuid": "2c6b5e51-3c03-4853-a942-fc49284ee1fc",
+   "name": "Steve Russell",
+   "district": "Cheshire 10",
+   "profile": "pid=7735",
+   "countyName": "Steven B Russell"
+  },
+  {
+   "uuid": "5278daaa-6fa8-4719-8dc0-3732eb7967e6",
+   "name": "Lindseigh Picard",
+   "district": "Cheshire 11",
+   "profile": "pid=11642",
+   "countyName": "Lindseigh Picard"
+  },
+  {
+   "uuid": "563c5306-a196-4169-a364-552450bd1771",
+   "name": "Kristan Tilton",
+   "district": "Cheshire 12",
+   "profile": "pid=11172",
+   "countyName": "Kristan Tilton"
+  },
+  {
+   "uuid": "b4dd96cf-766e-4e53-90a2-be4154a530b4",
+   "name": "Tom Ahlborn-Hsu",
+   "district": "Cheshire 13",
+   "profile": "pid=11174",
+   "countyName": "Tom C Ahlborn-Hsu"
+  },
+  {
+   "uuid": "35c51630-9b9c-411a-9b98-0842cb6093df",
+   "name": "John Hunt",
+   "district": "Cheshire 14",
+   "profile": "member=372375",
+   "countyName": "John B. Hunt"
+  },
+  {
+   "uuid": "170e4582-46d4-480d-9bca-b49b2ba8baf3",
+   "name": "Nick Germana",
+   "district": "Cheshire 15",
+   "profile": "pid=10748",
+   "countyName": "Nicholas A Germana"
+  },
+  {
+   "uuid": "d699ae32-c8ba-43d2-a127-fdc38e722bc7",
+   "name": "Samantha Jacobs",
+   "district": "Cheshire 15",
+   "profile": "pid=11170",
+   "countyName": "Samantha Jacobs"
+  },
+  {
+   "uuid": "4854b313-26e5-49a3-8095-76298f96ced3",
+   "name": "Lucius Parshall",
+   "district": "Cheshire 16",
+   "profile": "pid=9874",
+   "countyName": "Lucius Parshall"
+  },
+  {
+   "uuid": "6575c4bc-c463-4c7e-aced-43b36088d740",
+   "name": "Jennie Gomarlo",
+   "district": "Cheshire 17",
+   "profile": "pid=9055"
+  },
+  {
+   "uuid": "bde0412c-9b6a-42aa-a071-e79a7e8f1911",
+   "name": "Allen Davis",
+   "district": "Cheshire 18",
+   "profile": "pid=11644",
+   "countyName": "Allen Davis"
+  },
+  {
+   "uuid": "eb2cdf48-8379-4ed3-9810-c10f63514ba8",
+   "name": "Rory Lovett",
+   "district": "Cheshire 18",
+   "profile": "pid=11645",
+   "countyName": "Rory A Sherman"
+  },
+  {
+   "uuid": "06d53c08-e321-4aae-a3b1-d52123b5e4de",
+   "name": "Amy Norris",
+   "district": "Coos 1",
+   "profile": "pid=11798",
+   "countyName": "Amy Norris"
+  },
+  {
+   "uuid": "481b267a-3125-4737-be4d-142bc85f71a4",
+   "name": "Sam Hoehn",
+   "district": "Coos 1",
+   "profile": "pid=10210",
+   "countyName": "Samuel David Hoehn"
+  },
+  {
+   "uuid": "4f07f5aa-c410-481b-b570-36ae37d64e24",
+   "name": "Arnie Davis",
+   "district": "Coos 2",
+   "profile": "pid=9882",
+   "countyName": "Arnold G Davis"
+  },
+  {
+   "uuid": "7c8a79bb-76d5-488c-988b-084fa40b34c7",
+   "name": "Mike Ouellet",
+   "district": "Coos 3",
+   "profile": "pid=10609",
+   "countyName": "Mike Ouellet"
+  },
+  {
+   "uuid": "15d93e43-ec08-4958-8f3b-1d56d95eb574",
+   "name": "Seth King",
+   "district": "Coos 4",
+   "profile": "pid=10610",
+   "countyName": "Seth King"
+  },
+  {
+   "uuid": "e1631ce9-dc70-40a4-8e1e-fd270bc6b70d",
+   "name": "Mark Evans",
+   "district": "Coos 5",
+   "profile": "pid=10045",
+   "countyName": "Mark P Evans"
+  },
+  {
+   "uuid": "622ea33c-23b7-4074-9ed6-75d2086677e8",
+   "name": "Pete Morency",
+   "district": "Coos 5",
+   "profile": "pid=8401",
+   "countyName": "Peter Morency"
+  },
+  {
+   "uuid": "e1668eeb-99e2-4c74-a171-ade00df0bf74",
+   "name": "Richard Umiker",
+   "district": "Coos 6",
+   "profile": "pid=11648",
+   "countyName": "Richard J Umiker"
+  },
+  {
+   "uuid": "ab2a31f1-bacd-4d84-9d33-0af4fd11c99c",
+   "name": "Corinne Cascadden",
+   "district": "Coos 7",
+   "profile": "pid=9754"
+  },
+  {
+   "uuid": "864331d2-bb01-445a-9206-00a71b7c8053",
+   "name": "Andrew Dorsett",
+   "district": "Grafton 1",
+   "profile": "pid=7792"
+  },
+  {
+   "uuid": "c018f667-a248-4b79-b8be-63740191e1ff",
+   "name": "Linda Massimilla",
+   "district": "Grafton 1",
+   "profile": "pid=746"
+  },
+  {
+   "uuid": "09523f28-3ff4-4ec0-ab75-d198c2c27db3",
+   "name": "Tim Egan",
+   "district": "Grafton 1",
+   "profile": "pid=8830"
+  },
+  {
+   "uuid": "80eb1932-bf31-4008-b48b-640178bfa0d3",
+   "name": "Jared Sullivan",
+   "district": "Grafton 2",
+   "profile": "pid=10761",
+   "countyName": "Jared Sullivan"
+  },
+  {
+   "uuid": "80181303-730c-46b5-88e5-ccfbf32b132f",
+   "name": "Jerry Stringham",
+   "district": "Grafton 3",
+   "profile": "pid=9058",
+   "countyName": "Jerry M. Stringham"
+  },
+  {
+   "uuid": "b14568dd-d9f5-4557-8ccd-0d000c231650",
+   "name": "Heather Baldwin",
+   "district": "Grafton 4",
+   "profile": "pid=10762",
+   "countyName": "Heather P Baldwin"
+  },
+  {
+   "uuid": "62ff3b1a-070f-4517-9757-a6a012a85838",
+   "name": "Greg Mathieson",
+   "district": "Grafton 5",
+   "profile": "pid=11327",
+   "countyName": "Greg E Mathieson"
+  },
+  {
+   "uuid": "f3ab13ac-5040-4533-b5f3-ce49dec5020f",
+   "name": "Marie Bjelobrk",
+   "district": "Grafton 5",
+   "profile": "pid=11326",
+   "countyName": "Marie Louise Bjelobrk"
+  },
+  {
+   "uuid": "8fc7d0e0-94c8-46b5-8a2f-bf06496da40d",
+   "name": "Paul Goundrey",
+   "district": "Grafton 6",
+   "profile": "pid=11650",
+   "countyName": "Paul J Goundrey"
+  },
+  {
+   "uuid": "5aab63e3-55a7-485a-b6ee-93a9533b760a",
+   "name": "Janet Lucas",
+   "district": "Grafton 7",
+   "profile": "pid=11181",
+   "countyName": "Janet Marie Lucas"
+  },
+  {
+   "uuid": "6d4386a3-50ff-437f-bf9e-50faea1fd774",
+   "name": "Bill Bolton",
+   "district": "Grafton 8",
+   "profile": "pid=10765",
+   "countyName": "Bill R Bolton"
+  },
+  {
+   "uuid": "af8ff7f6-ee61-492f-87cc-8fc69bee7886",
+   "name": "Peter Lovett",
+   "district": "Grafton 8",
+   "profile": "pid=10766",
+   "countyName": "Peter Lovett"
+  },
+  {
+   "uuid": "2260bb0a-065f-4d26-a814-f70aa2c16705",
+   "name": "Sallie Fellows",
+   "district": "Grafton 8",
+   "profile": "pid=9059",
+   "countyName": "Sallie D Fellows"
+  },
+  {
+   "uuid": "f1958226-78d7-4000-b18b-57bc2dfcd2d2",
+   "name": "Ella Barrett",
+   "district": "Grafton 9",
+   "profile": "pid=11651",
+   "countyName": "Ella V Barrett"
+  },
+  {
+   "uuid": "7f370a04-b7de-4703-a18b-be84305ec67b",
+   "name": "Marc Bourassa",
+   "district": "Grafton 10",
+   "profile": "pid=11652",
+   "countyName": "Marc E Bourassa"
+  },
+  {
+   "uuid": "4808f7d0-7074-405c-85f5-ca0d9e30097a",
+   "name": "Jake Abuhav",
+   "district": "Grafton 11",
+   "profile": "pid=11803",
+   "countyName": "Jake Abuhav"
+  },
+  {
+   "uuid": "194a44fa-ae6e-4f8a-80fa-1ba652df02ba",
+   "name": "Ellen Rockmore",
+   "district": "Grafton 12",
+   "profile": "pid=11183",
+   "countyName": "Ellen B Rockmore"
+  },
+  {
+   "uuid": "0929165d-f73c-4820-8820-209de58c1e78",
+   "name": "Mary Hakken-Phillips",
+   "district": "Grafton 12",
+   "profile": "pid=9889",
+   "countyName": "Mary A Hakken-Phillips"
+  },
+  {
+   "uuid": "33c30ffc-2203-48fc-9161-e14946abce23",
+   "name": "Russ Muirhead",
+   "district": "Grafton 12",
+   "profile": "pid=9890",
+   "countyName": "Russell Muirhead"
+  },
+  {
+   "uuid": "3427853b-656d-4c4e-9857-acb92e08187d",
+   "name": "Terry Spahr",
+   "district": "Grafton 12",
+   "profile": "pid=11184",
+   "countyName": "Terry Spahr"
+  },
+  {
+   "uuid": "90ca1969-94b3-4c8d-b712-e00e48a7a671",
+   "name": "Laurel Stavis",
+   "district": "Grafton 13",
+   "profile": "pid=9063",
+   "countyName": "Laurel R Stavis"
+  },
+  {
+   "uuid": "218d2268-41ed-4088-bda5-97bcd40c9128",
+   "name": "Katie Brennan",
+   "district": "Grafton 14",
+   "profile": "pid=11654",
+   "countyName": "Kathryn Brennan"
+  },
+  {
+   "uuid": "4aad1292-3559-4a85-80a6-b255d5d32066",
+   "name": "Zoe Hill",
+   "district": "Grafton 15",
+   "profile": "pid=11655",
+   "countyName": "Zoe Hill"
+  },
+  {
+   "uuid": "01e401fa-3dca-460b-8eac-080f6e7fce90",
+   "name": "David Fracht",
+   "district": "Grafton 16",
+   "profile": "pid=11041",
+   "countyName": "David Fracht"
+  },
+  {
+   "uuid": "25d71e57-9def-4149-8257-2bfb3c5e5415",
+   "name": "Tom Cormen",
+   "district": "Grafton 17",
+   "profile": "pid=10769",
+   "countyName": "Thomas H Cormen"
+  },
+  {
+   "uuid": "1e1f7e77-0916-48b2-9743-d42bb7d7208b",
+   "name": "Marko Kloos",
+   "district": "Grafton 18",
+   "profile": "pid=11656",
+   "countyName": "Marko D Kloos"
+  },
+  {
+   "uuid": "e3f69b8f-2cb7-4806-a722-76a439b9d6b5",
+   "name": "Debbie Kruzel",
+   "district": "Hillsborough 1",
+   "profile": "pid=11804",
+   "countyName": "Deborah Kruzel"
+  },
+  {
+   "uuid": "4adeb5ef-15de-41b5-a4bd-a709228c9a37",
+   "name": "Diane Rogers",
+   "district": "Hillsborough 1",
+   "profile": "pid=11881",
+   "countyName": "Diane K Rogers"
+  },
+  {
+   "uuid": "ff500f6d-8768-4947-af54-b2881b1134a4",
+   "name": "Jeff Tenczar",
+   "district": "Hillsborough 1",
+   "profile": "pid=10624",
+   "countyName": "Jeffrey F Tenczar"
+  },
+  {
+   "uuid": "6bf9fba1-96e4-46af-843d-5e006d357acd",
+   "name": "Tom Mannion",
+   "district": "Hillsborough 1",
+   "profile": "pid=10622",
+   "countyName": "Tom D Mannion"
+  },
+  {
+   "uuid": "5223be3f-79ec-4442-8164-588d2ccc77e0",
+   "name": "Catherine Rombeau",
+   "district": "Hillsborough 2",
+   "profile": "pid=10407",
+   "countyName": "Catherine A Rombeau"
+  },
+  {
+   "uuid": "2b20d526-a2d1-4650-ad5f-ffca174ca6cf",
+   "name": "Geoff Wellington",
+   "district": "Hillsborough 2",
+   "profile": "pid=11661",
+   "countyName": "Geoffrey Wellington"
+  },
+  {
+   "uuid": "fea39212-70ad-4f7c-b4fd-6d16f508f955",
+   "name": "Jeff Kerr",
+   "district": "Hillsborough 2",
+   "profile": "pid=10774",
+   "countyName": "Jeff L Kerr"
+  },
+  {
+   "uuid": "aba72c98-6dd3-49cc-8ef4-7a0fe320c176",
+   "name": "John Fitzgerald",
+   "district": "Hillsborough 2",
+   "profile": "pid=10772",
+   "countyName": "John K Fitzgerald"
+  },
+  {
+   "uuid": "e35b6617-bec8-4892-88b0-cef9721302b8",
+   "name": "Ryan Nugent",
+   "district": "Hillsborough 2",
+   "profile": "pid=11659",
+   "countyName": "Ryan P Nugent"
+  },
+  {
+   "uuid": "5d3ad89c-d7f7-4c0a-97c4-3ce436490711",
+   "name": "Sheila Quick",
+   "district": "Hillsborough 2",
+   "profile": "pid=11660",
+   "countyName": "Sheila A Quick"
+  },
+  {
+   "uuid": "a3804eb0-3916-4cce-8016-034688d59ab9",
+   "name": "Todd Fahey",
+   "district": "Hillsborough 2",
+   "profile": "pid=11658",
+   "countyName": "Todd C Fahey"
+  },
+  {
+   "uuid": "0119879d-c522-4d71-992d-936a57389093",
+   "name": "Fred Davis",
+   "district": "Hillsborough 3",
+   "profile": "pid=9109",
+   "countyName": "Fred E Davis"
+  },
+  {
+   "uuid": "5f28b8c7-1ea5-49b0-942b-3529070764a8",
+   "name": "Michael Joseph",
+   "district": "Hillsborough 3",
+   "profile": "pid=11885",
+   "countyName": "Michael A Joseph"
+  },
+  {
+   "uuid": "8b3a50ee-d3d8-43b8-aafc-a8d077a27a19",
+   "name": "Suzanne Beaulieu",
+   "district": "Hillsborough 3",
+   "profile": "pid=11663",
+   "countyName": "Suzanne A Beaulieu"
+  },
+  {
+   "uuid": "e80e17e2-a61e-4ab4-a2c3-4ec1f7e57b54",
+   "name": "Camille Pattison",
+   "district": "Hillsborough 4",
+   "profile": "pid=11665",
+   "countyName": "Camille L Pattison"
+  },
+  {
+   "uuid": "d0a3a869-3612-4910-b31b-32a88667cb84",
+   "name": "Linda Ryan",
+   "district": "Hillsborough 4",
+   "profile": "pid=10776",
+   "countyName": "Linda Vandecar Ryan"
+  },
+  {
+   "uuid": "d32dbb00-77c9-4c3d-aa87-f592061692a7",
+   "name": "Renae Lias",
+   "district": "Hillsborough 4",
+   "profile": "pid=11664",
+   "countyName": "Renae L Lias"
+  },
+  {
+   "uuid": "89af0a16-e17b-490b-96d1-8d445071cec2",
+   "name": "Dale Swanson",
+   "district": "Hillsborough 5",
+   "profile": "pid=11190",
+   "countyName": "Dale Swanson"
+  },
+  {
+   "uuid": "e1e26c8f-3b7f-42bf-89e2-33331ff83bb3",
+   "name": "Heather Raymond",
+   "district": "Hillsborough 5",
+   "profile": "pid=10779",
+   "countyName": "Heather Raymond"
+  },
+  {
+   "uuid": "c9b60101-8e1e-4ca2-b5c1-3ffa019fcb3e",
+   "name": "Susan Elberger",
+   "district": "Hillsborough 5",
+   "profile": "pid=10778",
+   "countyName": "Susan A Elberger"
+  },
+  {
+   "uuid": "2fe3da88-c3d5-48ad-a86c-177e0b852c0d",
+   "name": "Adam Thompson",
+   "district": "Hillsborough 6",
+   "profile": "pid=11667",
+   "countyName": "Adam R Thompson"
+  },
+  {
+   "uuid": "b80b4918-c952-4015-82e5-585229f9c2eb",
+   "name": "Lee Ann Kluger",
+   "district": "Hillsborough 6",
+   "profile": "pid=11191",
+   "countyName": "Lee Ann Kluger"
+  },
+  {
+   "uuid": "7200b8b4-5129-481d-b62d-f49807e7c5d2",
+   "name": "Michele Roussel Buckley",
+   "district": "Hillsborough 6",
+   "profile": "pid=11666",
+   "countyName": "Michele M Buckley"
+  },
+  {
+   "uuid": "74ca34f2-7704-4ec0-a075-a2e99cd57396",
+   "name": "Charlene Pedersen",
+   "district": "Hillsborough 7",
+   "profile": "pid=11668",
+   "countyName": "Charlene Bangs Pedersen"
+  },
+  {
+   "uuid": "e8613ced-144b-4ce7-afdb-f002992e1c4a",
+   "name": "Jim Mahoney",
+   "district": "Hillsborough 7",
+   "profile": "pid=11669",
+   "countyName": "Jim E Mahoney"
+  },
+  {
+   "uuid": "9e0a9394-7bcc-451a-9ae1-439248598eae",
+   "name": "Lou Juris",
+   "district": "Hillsborough 7",
+   "profile": "pid=10782",
+   "countyName": "Louis C Juris"
+  },
+  {
+   "uuid": "84fef36b-d3a0-4bb1-9458-7e7b165a51ff",
+   "name": "Christal Lloyd",
+   "district": "Hillsborough 8",
+   "profile": "pid=10783",
+   "countyName": "Christal R Lloyd"
+  },
+  {
+   "uuid": "3ffd7496-524f-40b6-92d8-0e932f002a90",
+   "name": "Efstathia Booras",
+   "district": "Hillsborough 8",
+   "profile": "pid=679",
+   "countyName": "Efstathia S Booras"
+  },
+  {
+   "uuid": "9c5c8165-5f7d-4348-9466-331f9b250536",
+   "name": "Fran Nutter-Upham",
+   "district": "Hillsborough 8",
+   "profile": "pid=9112"
+  },
+  {
+   "uuid": "b4d1b215-8fbf-4abe-9c07-ac54f442462d",
+   "name": "Rich Green",
+   "district": "Hillsborough 9",
+   "profile": "pid=11670",
+   "countyName": "Rich M Green"
+  },
+  {
+   "uuid": "db63311e-bd1c-454a-8d9f-7e89cf645a72",
+   "name": "Sanjeev Manohar",
+   "district": "Hillsborough 9",
+   "profile": "pid=11192",
+   "countyName": "Sanjeev K Manohar"
+  },
+  {
+   "uuid": "9f34527d-c08a-4112-8046-1ce5a61b3f0a",
+   "name": "Santosh Salvi",
+   "district": "Hillsborough 9",
+   "profile": "pid=11193",
+   "countyName": "Santosh Salvi"
+  },
+  {
+   "uuid": "1e2b57f6-dbb9-4069-a71b-d40828c80cfa",
+   "name": "Linda Harriott-Gathright",
+   "district": "Hillsborough 10",
+   "profile": "pid=720",
+   "countyName": "Linda C Harriott-Gathright"
+  },
+  {
+   "uuid": "27e55643-df5b-49aa-8529-082cd786c0f8",
+   "name": "Martin Jack",
+   "district": "Hillsborough 10",
+   "profile": "member=377126",
+   "countyName": "Martin L. Jack"
+  },
+  {
+   "uuid": "14441847-2b81-4fc1-bd71-8f87def12a4f",
+   "name": "Samantha O'Loughlin",
+   "district": "Hillsborough 10",
+   "profile": "pid=11671",
+   "countyName": "Samantha O'Loughlin"
+  },
+  {
+   "uuid": "2e599a6e-df60-4ef0-8d4d-bb0db8d4c9d4",
+   "name": "Arya Shams",
+   "district": "Hillsborough 11",
+   "profile": "pid=11672",
+   "countyName": "Arya Shams"
+  },
+  {
+   "uuid": "ce051501-985a-4008-913f-38b1b05351c6",
+   "name": "Manoj Chourasia",
+   "district": "Hillsborough 11",
+   "profile": "pid=11194",
+   "countyName": "Manoj Chourasia"
+  },
+  {
+   "uuid": "4c6a4d79-307b-4e5f-9d63-ba4f60a6892c",
+   "name": "Will Darby",
+   "district": "Hillsborough 11",
+   "profile": "pid=10785",
+   "countyName": "Will Darby"
+  },
+  {
+   "uuid": "a87f14a8-1048-44e2-87bb-af9bf4986400",
+   "name": "Heather Robitaille",
+   "district": "Hillsborough 12",
+   "profile": "pid=11675",
+   "countyName": "Heather Robitaille"
+  },
+  {
+   "uuid": "e6abfeac-5d7d-44e1-a2a6-332395ec9fb7",
+   "name": "Marc Nozell",
+   "district": "Hillsborough 12",
+   "profile": "pid=11199",
+   "countyName": "Marc Nozell"
+  },
+  {
+   "uuid": "3d1389de-8764-48f1-a4d8-2daf5a543525",
+   "name": "Mary Beth Raven",
+   "district": "Hillsborough 12",
+   "profile": "pid=11674",
+   "countyName": "Mary E Raven"
+  },
+  {
+   "uuid": "d6056c45-fd17-495c-8b81-1cdecea7c401",
+   "name": "Matthew Brown",
+   "district": "Hillsborough 12",
+   "profile": "pid=11673",
+   "countyName": "Matthew D Brown"
+  },
+  {
+   "uuid": "0ac05fa7-143f-4ae9-8ac8-99de42d21779",
+   "name": "Nancy Murphy",
+   "district": "Hillsborough 12",
+   "profile": "pid=9089",
+   "countyName": "Nancy A Murphy"
+  },
+  {
+   "uuid": "1b27e3e7-fb74-4827-922b-7d7ca2d0d4e4",
+   "name": "Rebecca Boutin",
+   "district": "Hillsborough 12",
+   "profile": "pid=11195",
+   "countyName": "Rebecca Boutin"
+  },
+  {
+   "uuid": "1a5923c6-3e1f-4ebe-8739-17c9e9642403",
+   "name": "Rosemarie Rung",
+   "district": "Hillsborough 12",
+   "profile": "pid=9090",
+   "countyName": "Rosemarie Rung"
+  },
+  {
+   "uuid": "2375b05c-cf9a-4f1b-a4b0-194fac6d86bf",
+   "name": "Wendy Thomas",
+   "district": "Hillsborough 12",
+   "profile": "pid=9093",
+   "countyName": "Wendy Ellen N Thomas"
+  },
+  {
+   "uuid": "db105051-1a17-4bff-a3a3-46332533ac8a",
+   "name": "Cathy Kenny",
+   "district": "Hillsborough 13",
+   "profile": "pid=10640",
+   "countyName": "Catherine M Kenny"
+  },
+  {
+   "uuid": "8be0bff9-f1a4-410d-9177-0080a7c40f0a",
+   "name": "Dillon Dumont",
+   "district": "Hillsborough 13",
+   "profile": "pid=11348",
+   "countyName": "Dillon J Dumont"
+  },
+  {
+   "uuid": "83b3e317-99ac-4cac-ae4e-e858487d63b7",
+   "name": "Jim Caron",
+   "district": "Hillsborough 13",
+   "profile": "pid=7903",
+   "countyName": "James M Caron"
+  },
+  {
+   "uuid": "31f696d4-f806-4eb3-a8ce-5b1d2a2eba93",
+   "name": "Jordan Ulery",
+   "district": "Hillsborough 13",
+   "profile": "member=376635",
+   "countyName": "Jordan G. Ulery"
+  },
+  {
+   "uuid": "cbb1d9d9-fdaf-407f-8329-adf9118dc349",
+   "name": "Kate Messner",
+   "district": "Hillsborough 13",
+   "profile": "pid=8551",
+   "countyName": "Kate Messner"
+  },
+  {
+   "uuid": "36fd49a5-a5f5-4ef0-9b41-45476c8d53a8",
+   "name": "Tom Trost",
+   "district": "Hillsborough 13",
+   "profile": "pid=11815",
+   "countyName": "Tom G Trost"
+  },
+  {
+   "uuid": "c67b2f9d-8f52-4ce4-b613-781763f0bfe4",
+   "name": "Ray Peeples",
+   "district": "Hillsborough 14",
+   "profile": "pid=11350",
+   "countyName": "Raymond C. Peeples"
+  },
+  {
+   "uuid": "c11f9fad-128e-455e-896e-2e880b6cc29e",
+   "name": "Rich Lascelles",
+   "district": "Hillsborough 14",
+   "profile": "member=408331",
+   "countyName": "Richard W. Lascelles"
+  },
+  {
+   "uuid": "b68c027a-73b1-4edb-8231-c6592d7d676c",
+   "name": "Mike Farley",
+   "district": "Hillsborough 15",
+   "profile": "pid=8007"
+  },
+  {
+   "uuid": "f1b6b93b-ec5a-43bb-bc23-4e9847054894",
+   "name": "Mike Fitzell",
+   "district": "Hillsborough 15",
+   "profile": "pid=11678",
+   "countyName": "Michael J Fitzell"
+  },
+  {
+   "uuid": "018987e5-d731-41ed-8cce-b3266df24b64",
+   "name": "Benjamin Baroody",
+   "district": "Hillsborough 16",
+   "profile": "pid=977"
+  },
+  {
+   "uuid": "91f0434a-8f1c-410e-a231-1b7d2b49884c",
+   "name": "Maxine Mosley",
+   "district": "Hillsborough 16",
+   "profile": "pid=10796"
+  },
+  {
+   "uuid": "4323e479-8bf1-4df5-8ea6-ef952478d022",
+   "name": "Rob Fox",
+   "district": "Hillsborough 17",
+   "profile": "pid=11679",
+   "countyName": "Rob Fox"
+  },
+  {
+   "uuid": "182c0d57-264b-48b1-a5d7-d74f46dbe709",
+   "name": "Sean Parr",
+   "district": "Hillsborough 17",
+   "profile": "pid=11680",
+   "countyName": "Sean Parr"
+  },
+  {
+   "uuid": "d607d081-ecb8-4d5d-bc2f-d3ee78a627c7",
+   "name": "Jessica Grill",
+   "district": "Hillsborough 18",
+   "profile": "pid=10797",
+   "countyName": "Jessica M Grill"
+  },
+  {
+   "uuid": "4d9e5da3-6861-4b9f-8747-cf3ec7b5ca28",
+   "name": "Jim Normand",
+   "district": "Hillsborough 18",
+   "profile": "pid=11681"
+  },
+  {
+   "uuid": "26f53e65-5edd-4da4-97de-ce3112866907",
+   "name": "Chrissy Simonds",
+   "district": "Hillsborough 19",
+   "profile": "pid=11682",
+   "countyName": "Chrissy L Simonds"
+  },
+  {
+   "uuid": "fb843a60-91e0-4639-a5a4-1a734586c9c9",
+   "name": "Jane Beaulieu",
+   "district": "Hillsborough 19",
+   "profile": "pid=501"
+  },
+  {
+   "uuid": "f809a410-5a03-4ebc-a0ab-32507705c479",
+   "name": "Alissandra Murray",
+   "district": "Hillsborough 20",
+   "profile": "pid=10799",
+   "countyName": "Alissandra Murray"
+  },
+  {
+   "uuid": "55dabbb1-6611-4880-955b-b16d1d9874ef",
+   "name": "Pauline Martineau",
+   "district": "Hillsborough 20",
+   "profile": "pid=11683",
+   "countyName": "Pauline D Martineau"
+  },
+  {
+   "uuid": "a05c5eab-d5d5-475d-a66a-39b8b514b8e6",
+   "name": "Christine Seibert",
+   "district": "Hillsborough 21",
+   "profile": "pid=9077",
+   "countyName": "Christine Seibert"
+  },
+  {
+   "uuid": "903e02f2-e17d-41f4-bd94-f91557c0e1fd",
+   "name": "Jeffrey Goley",
+   "district": "Hillsborough 21",
+   "profile": "member=376227"
+  },
+  {
+   "uuid": "85ec1b2d-9955-492c-83b5-d41eaeb1b0c9",
+   "name": "Greg Erskine",
+   "district": "Hillsborough 22",
+   "profile": "pid=11684",
+   "countyName": "Greg N Erskine"
+  },
+  {
+   "uuid": "854e522b-afa5-4359-b826-71aaa8b89f39",
+   "name": "Nicole Leapley",
+   "district": "Hillsborough 22",
+   "profile": "pid=10800",
+   "countyName": "Nicole M Leapley"
+  },
+  {
+   "uuid": "f47878eb-66fe-4d01-92ea-4d3190c6183c",
+   "name": "Jean Jeudy",
+   "district": "Hillsborough 23",
+   "profile": "member=376657",
+   "countyName": "Jean L. Jeudy"
+  },
+  {
+   "uuid": "4b40718c-8dbd-4df2-a1a0-75a9093778ce",
+   "name": "Mary Georges",
+   "district": "Hillsborough 23",
+   "profile": "pid=11206",
+   "countyName": "Mary Ngwanda Georges"
+  },
+  {
+   "uuid": "63f59132-a7fc-499a-9c23-0f68c665e43f",
+   "name": "Frank Anthony",
+   "district": "Hillsborough 24",
+   "profile": "pid=11685",
+   "countyName": "Frank Anthony"
+  },
+  {
+   "uuid": "9dfbaab3-80ca-40cd-b203-f33156ec82cd",
+   "name": "Jessica Margeson",
+   "district": "Hillsborough 24",
+   "profile": "pid=11884",
+   "countyName": "Jessica A Margeson"
+  },
+  {
+   "uuid": "e1b079c4-e883-4852-a27a-342a32c30b9f",
+   "name": "Heather Deiner",
+   "district": "Hillsborough 25",
+   "profile": "pid=11687",
+   "countyName": "Heather Deiner"
+  },
+  {
+   "uuid": "4f2dee8b-bbd5-41d9-8bd4-bf2f60556ed7",
+   "name": "Kathy Staub",
+   "district": "Hillsborough 25",
+   "profile": "pid=10801",
+   "countyName": "Kathy Staub"
+  },
+  {
+   "uuid": "6723b20c-eb92-4b4b-8db7-5cf0e06d0c5f",
+   "name": "Mary Freitas",
+   "district": "Hillsborough 26",
+   "profile": "pid=847"
+  },
+  {
+   "uuid": "c480dbd4-efbc-4a6b-9fc2-37bef688e2de",
+   "name": "Patrick Long",
+   "district": "Hillsborough 26",
+   "profile": "pid=11177",
+   "countyName": "Patrick N Long"
+  },
+  {
+   "uuid": "bdc7b519-4849-4992-b21b-f5563d642285",
+   "name": "Mary Murphy",
+   "district": "Hillsborough 27",
+   "profile": "pid=11360",
+   "countyName": "Mary Murphy"
+  },
+  {
+   "uuid": "0e6b2514-25d6-4e16-bcbd-5029e90df22d",
+   "name": "Keith Erf",
+   "district": "Hillsborough 28",
+   "profile": "pid=9416",
+   "countyName": "Keith Erf"
+  },
+  {
+   "uuid": "f5b14d40-aa28-485b-ab61-dc07c647384a",
+   "name": "Travis Corcoran",
+   "district": "Hillsborough 28",
+   "profile": "pid=10666",
+   "countyName": "Travis James Corcoran"
+  },
+  {
+   "uuid": "7986acaf-6d59-41a5-977b-ca5b65f07d93",
+   "name": "Chris Calhoun",
+   "district": "Hillsborough 29",
+   "profile": "pid=11690",
+   "countyName": "Christopher S Calhoun"
+  },
+  {
+   "uuid": "81c869fa-8ef4-416f-96a9-d24a7cce621d",
+   "name": "Judi Lanza",
+   "district": "Hillsborough 29",
+   "profile": "pid=8505"
+  },
+  {
+   "uuid": "c4e68b45-383a-4ce5-8458-6a544e5994c1",
+   "name": "Karyn Battey",
+   "district": "Hillsborough 29",
+   "profile": "pid=11689",
+   "countyName": "Karyn Battey"
+  },
+  {
+   "uuid": "649a8640-9e54-45be-8264-d5f995d0c766",
+   "name": "Marie Morgan",
+   "district": "Hillsborough 29",
+   "profile": "pid=11227",
+   "countyName": "Marie B. Morgan"
+  },
+  {
+   "uuid": "0b200fba-e96f-4d2d-9989-2df34bdb2c6f",
+   "name": "Gordon Allen",
+   "district": "Hillsborough 30",
+   "profile": "pid=7782"
+  },
+  {
+   "uuid": "fc5620ab-d644-4f57-bcfe-11e9c06090bd",
+   "name": "Janet McEwen",
+   "district": "Hillsborough 30",
+   "profile": "pid=11691",
+   "countyName": "Janet McEwen"
+  },
+  {
+   "uuid": "7f4a8c4f-027f-4f3e-9861-b3612a65dbf9",
+   "name": "Tim Morehouse",
+   "district": "Hillsborough 30",
+   "profile": "pid=11825",
+   "countyName": "Tim Morehouse"
+  },
+  {
+   "uuid": "4825494b-dbbb-44f4-a4a7-dee1df0a87ae",
+   "name": "Molly Howard",
+   "district": "Hillsborough 31",
+   "profile": "pid=10810",
+   "countyName": "Molly C Howard"
+  },
+  {
+   "uuid": "592ab77a-caf9-4132-ba45-effb3ecb012e",
+   "name": "Diane Kelley",
+   "district": "Hillsborough 32",
+   "profile": "pid=9909",
+   "countyName": "Diane E. Kelley"
+  },
+  {
+   "uuid": "fa8b39ea-006f-420a-9a3f-fe36d0db8776",
+   "name": "Jim Kofalt",
+   "district": "Hillsborough 32",
+   "profile": "pid=9895",
+   "countyName": "Jim A Kofalt"
+  },
+  {
+   "uuid": "a56b0587-b57f-4dbb-a977-ba82c714a379",
+   "name": "Shane Sirois",
+   "district": "Hillsborough 32",
+   "profile": "pid=10653",
+   "countyName": "Shane A Sirois"
+  },
+  {
+   "uuid": "87b1ae9f-d7ad-4fc2-b96c-a03c1926c4b1",
+   "name": "Jonah Wheeler",
+   "district": "Hillsborough 33",
+   "profile": "pid=10813",
+   "countyName": "Jonah Orion Wheeler"
+  },
+  {
+   "uuid": "86708f42-531f-4e57-a6b1-f5b11ff9389c",
+   "name": "Peter Leishman",
+   "district": "Hillsborough 33",
+   "profile": "member=376139",
+   "countyName": "Peter R Leishman"
+  },
+  {
+   "uuid": "ce0bbcca-54b7-40f4-817f-4f17e7a212a1",
+   "name": "Dan LeClerc",
+   "district": "Hillsborough 34",
+   "profile": "pid=10814",
+   "countyName": "Daniel J LeClerc"
+  },
+  {
+   "uuid": "88428a5a-4af6-40b8-a4ff-c2ea283b758f",
+   "name": "Dan Veilleux",
+   "district": "Hillsborough 34",
+   "profile": "pid=9905",
+   "countyName": "Daniel T. Veilleux"
+  },
+  {
+   "uuid": "dfbe7855-971b-4eb3-832e-a3f67b8b6a61",
+   "name": "Stephanie Grund",
+   "district": "Hillsborough 34",
+   "profile": "pid=11212",
+   "countyName": "Stephanie Grund"
+  },
+  {
+   "uuid": "e7e53690-6b15-465f-b969-f85c57005854",
+   "name": "Ben Ming",
+   "district": "Hillsborough 35",
+   "profile": "pid=10288"
+  },
+  {
+   "uuid": "4c8bec8a-e86d-4316-8b2e-2f8c4157cae5",
+   "name": "Kat McGhee",
+   "district": "Hillsborough 35",
+   "profile": "pid=6966",
+   "countyName": "Kat McGhee"
+  },
+  {
+   "uuid": "03ba65df-fd44-4a5c-ada4-b97d18b81c9c",
+   "name": "Mike Pellerito",
+   "district": "Hillsborough 36",
+   "profile": "pid=11446",
+   "countyName": "Michael A Pellerito"
+  },
+  {
+   "uuid": "3758c868-0ed5-4694-b26b-0a4d85d2b6f3",
+   "name": "Steve Spratt",
+   "district": "Hillsborough 36",
+   "profile": "pid=564"
+  },
+  {
+   "uuid": "f1902aac-3930-478d-9e89-60cef8bcae0b",
+   "name": "Megan Murray",
+   "district": "Hillsborough 37",
+   "profile": "pid=9095",
+   "countyName": "Megan A Murray"
+  },
+  {
+   "uuid": "4fa7325e-a768-4a99-9906-53d322b770a7",
+   "name": "Adam Haverstock",
+   "district": "Hillsborough 38",
+   "profile": "pid=11828",
+   "countyName": "Adam Haverstock"
+  },
+  {
+   "uuid": "97aaef07-0d7d-4be7-a537-46e984aa3ab3",
+   "name": "Heidi Jakoby",
+   "district": "Hillsborough 38",
+   "profile": "pid=11886",
+   "countyName": "Heidi P Jakoby"
+  },
+  {
+   "uuid": "125f5ae8-d5b5-4d8a-821b-a88e037c07f6",
+   "name": "Ellen Boudreau",
+   "district": "Hillsborough 39",
+   "profile": "pid=11692",
+   "countyName": "Ellen A Boudreau"
+  },
+  {
+   "uuid": "9e7cdf38-e30b-4178-9da2-24a3ad34dc46",
+   "name": "Tom Katsiantonis",
+   "district": "Hillsborough 39",
+   "profile": "pid=499"
+  },
+  {
+   "uuid": "b30166c7-822f-4680-9aa0-0b62e3caf9bd",
+   "name": "Erin Kerwin",
+   "district": "Hillsborough 40",
+   "profile": "pid=11218",
+   "countyName": "Erin Kerwin"
+  },
+  {
+   "uuid": "69275b32-0ad6-48a4-9787-bf2869573772",
+   "name": "Mark MacKenzie",
+   "district": "Hillsborough 40",
+   "profile": "member=408516",
+   "countyName": "Mark S MacKenzie"
+  },
+  {
+   "uuid": "9d229338-0a18-4835-8d4e-3f0e6ce543c6",
+   "name": "Robert Richard-Snipes",
+   "district": "Hillsborough 40",
+   "profile": "pid=11894",
+   "countyName": "Robert J Richard-Snipes"
+  },
+  {
+   "uuid": "6164e59b-1d52-4ee4-aa53-28ea86884757",
+   "name": "Trinidad Tellez",
+   "district": "Hillsborough 40",
+   "profile": "pid=10820",
+   "countyName": "Trinidad Tellez"
+  },
+  {
+   "uuid": "f497d35e-0b17-4f4a-be8f-9bd06d220e41",
+   "name": "Bishwa Shah",
+   "district": "Hillsborough 41",
+   "profile": "pid=11693",
+   "countyName": "Bishwa Bahadur Shah"
+  },
+  {
+   "uuid": "5d2f52fe-3001-4a7f-a33e-3fa580c1dc70",
+   "name": "Lily Foss",
+   "district": "Hillsborough 41",
+   "profile": "pid=11219",
+   "countyName": "Lily M Foss"
+  },
+  {
+   "uuid": "a5248cc6-9e5d-4db6-be1c-e630981b210a",
+   "name": "Tom Stewart",
+   "district": "Hillsborough 41",
+   "profile": "pid=11694",
+   "countyName": "Tom J Stewart"
+  },
+  {
+   "uuid": "aed3a421-b10c-4438-b97c-6545e775267f",
+   "name": "Lee Nyquist",
+   "district": "Hillsborough 42",
+   "profile": "pid=11696",
+   "countyName": "Lee C Nyquist"
+  },
+  {
+   "uuid": "9577adfb-720e-45b7-8aae-4f12974a16b9",
+   "name": "Pete Ryder",
+   "district": "Hillsborough 42",
+   "profile": "pid=11697",
+   "countyName": "Peter Ryder"
+  },
+  {
+   "uuid": "b4d695e4-e5be-416e-89d6-19e25a713fa7",
+   "name": "Teri Harkins",
+   "district": "Hillsborough 42",
+   "profile": "pid=11695",
+   "countyName": "Teri M Harkins"
+  },
+  {
+   "uuid": "21707aed-7f4b-42da-88d3-2693906e6da5",
+   "name": "Claire Holston",
+   "district": "Hillsborough 43",
+   "profile": "pid=11699",
+   "countyName": "Claire Holston"
+  },
+  {
+   "uuid": "70cd2183-083a-46f6-8c14-004a65e9a129",
+   "name": "Ethan Aho",
+   "district": "Hillsborough 43",
+   "profile": "pid=11698",
+   "countyName": "Ethan Aho"
+  },
+  {
+   "uuid": "74b2c980-7fce-46b9-98dc-356240e18c2e",
+   "name": "Maria Perez",
+   "district": "Hillsborough 43",
+   "profile": "pid=9908"
+  },
+  {
+   "uuid": "b2021972-0991-4a95-a897-b7e992eac8dd",
+   "name": "Paul Dargie",
+   "district": "Hillsborough 43",
+   "profile": "pid=9097",
+   "countyName": "Paul P Dargie"
+  },
+  {
+   "uuid": "00b20df1-d67e-45be-a243-2c927beffba2",
+   "name": "Chris Conroy",
+   "district": "Hillsborough 44",
+   "profile": "pid=11700",
+   "countyName": "Chris Conroy"
+  },
+  {
+   "uuid": "e44fbca0-a34c-4b73-aaa6-872b471b9031",
+   "name": "Lisa Mazur",
+   "district": "Hillsborough 44",
+   "profile": "pid=10667",
+   "countyName": "Lisa R Mazur"
+  },
+  {
+   "uuid": "3b4e4840-ab97-4572-9b21-8ff04df9750a",
+   "name": "Jerry Roche",
+   "district": "Hillsborough 45",
+   "profile": "pid=11702",
+   "countyName": "Jerry Roche"
+  },
+  {
+   "uuid": "c1f83f4d-e410-4642-b973-0ec4cd924ab4",
+   "name": "Lorrie Carey",
+   "district": "Merrimack 1",
+   "profile": "pid=688"
+  },
+  {
+   "uuid": "852df922-484b-412f-a604-c2d67efee5ec",
+   "name": "Greg Hill",
+   "district": "Merrimack 2",
+   "profile": "pid=943",
+   "countyName": "Gregory G. Hill"
+  },
+  {
+   "uuid": "f887f906-64c7-486f-aa59-63b591f19e2d",
+   "name": "Scott A. Burns",
+   "district": "Merrimack 3",
+   "profile": "pid=684"
+  },
+  {
+   "uuid": "4bae3c1d-0e82-494e-882f-bc89eccaec1c",
+   "name": "Vivian Hall",
+   "district": "Merrimack 3",
+   "profile": "pid=11703",
+   "countyName": "Vivian Marie Hall"
+  },
+  {
+   "uuid": "15ab5cb8-4d5d-4f71-9042-80779fbb8a76",
+   "name": "Cody York",
+   "district": "Merrimack 4",
+   "profile": "pid=11704",
+   "countyName": "Cody W York"
+  },
+  {
+   "uuid": "acb20216-f193-42e1-9304-2b1d3572e61d",
+   "name": "Mike Moffett",
+   "district": "Merrimack 4",
+   "profile": "pid=7144",
+   "countyName": "Michael I Moffett"
+  },
+  {
+   "uuid": "46ce2391-913f-4aa9-8782-59eebed5e055",
+   "name": "Lorna Carlisle",
+   "district": "Merrimack 5",
+   "profile": "pid=10831",
+   "countyName": "Lorna Carlisle"
+  },
+  {
+   "uuid": "0f63ecd3-d00e-44ec-b922-f36711a297a5",
+   "name": "Thomas Ware",
+   "district": "Merrimack 5",
+   "profile": "pid=11705",
+   "countyName": "Thomas J. Ware"
+  },
+  {
+   "uuid": "29eeecd3-79b7-489c-b1a5-ace913e619f2",
+   "name": "Tom Schamberg",
+   "district": "Merrimack 6",
+   "profile": "pid=771",
+   "countyName": "Thomas C Schamberg"
+  },
+  {
+   "uuid": "f1292af8-a209-4ff7-87b5-086acddcc10e",
+   "name": "Greg Sargent",
+   "district": "Merrimack 7",
+   "profile": "pid=10832",
+   "countyName": "Gregory M Sargent"
+  },
+  {
+   "uuid": "947e2e2b-04eb-4f92-9f83-aef8760517e0",
+   "name": "Karen Ebel",
+   "district": "Merrimack 7",
+   "profile": "member=377093",
+   "countyName": "Karen E Ebel"
+  },
+  {
+   "uuid": "956f70c5-6a5c-455f-b17d-c25f04b25db1",
+   "name": "Eileen Kelly",
+   "district": "Merrimack 8",
+   "profile": "pid=9441",
+   "countyName": "Eileen S Kelly"
+  },
+  {
+   "uuid": "8184319b-a3eb-4538-a78a-5e5cd439e2a3",
+   "name": "Stephanie Payeur",
+   "district": "Merrimack 8",
+   "profile": "pid=10834",
+   "countyName": "Stephanie R Payeur"
+  },
+  {
+   "uuid": "960dc748-e7c7-4859-ab1d-b07f9bb7b269",
+   "name": "Tony Caplan",
+   "district": "Merrimack 8",
+   "profile": "pid=9923",
+   "countyName": "Tony M Caplan"
+  },
+  {
+   "uuid": "c3c9bb99-9512-4bec-be04-d8b29ea96f3e",
+   "name": "David Luneau",
+   "district": "Merrimack 9",
+   "profile": "member=377307",
+   "countyName": "David J. Luneau"
+  },
+  {
+   "uuid": "3b5abb0c-bfa9-4dfb-a84d-a60f7d3f8bc7",
+   "name": "Eleana Colby",
+   "district": "Merrimack 9",
+   "profile": "pid=11230",
+   "countyName": "Eleana Marie Colby"
+  },
+  {
+   "uuid": "58bff024-3ec3-431f-bfa7-0d499b0bb780",
+   "name": "James Newsom",
+   "district": "Merrimack 9",
+   "profile": "pid=11232",
+   "countyName": "James Newsom"
+  },
+  {
+   "uuid": "c85e3c8a-f2b9-40d5-a830-7c59a1328bf4",
+   "name": "Muriel Hall",
+   "district": "Merrimack 9",
+   "profile": "pid=10352",
+   "countyName": "Muriel C Hall"
+  },
+  {
+   "uuid": "6c071ae1-9150-49ee-bc19-1defa8871ba5",
+   "name": "Germano Martins",
+   "district": "Merrimack 10",
+   "profile": "pid=11234",
+   "countyName": "Germano Mendes Martins"
+  },
+  {
+   "uuid": "2d39f641-08a0-4806-8609-c53117bd2c7d",
+   "name": "Lucas Coriaty",
+   "district": "Merrimack 10",
+   "profile": "pid=11706",
+   "countyName": "Lucas J Coriaty"
+  },
+  {
+   "uuid": "e325954b-c90e-4b1e-aadb-3f5cc7ec1671",
+   "name": "Thomas Walsh",
+   "district": "Merrimack 10",
+   "profile": "member=377187",
+   "countyName": "Thomas C Walsh"
+  },
+  {
+   "uuid": "ac0e17dc-8b98-4c05-9596-c9190cd3212c",
+   "name": "Will Lynch",
+   "district": "Merrimack 10",
+   "profile": "pid=11233",
+   "countyName": "William Patrick Lynch"
+  },
+  {
+   "uuid": "dfa84366-3323-4ae8-9a1a-cc10f852a347",
+   "name": "Alisson Turcotte",
+   "district": "Merrimack 11",
+   "profile": "pid=11083"
+  },
+  {
+   "uuid": "57b4dd6a-9df8-478a-86e0-4411ccea059a",
+   "name": "Ken Nivison",
+   "district": "Merrimack 12",
+   "profile": "pid=11709",
+   "countyName": "Kenneth Nivison"
+  },
+  {
+   "uuid": "cb14de35-f250-4106-966d-85edd974a6d5",
+   "name": "Mariana Beer",
+   "district": "Merrimack 12",
+   "profile": "pid=11708",
+   "countyName": "Mariana R Beer"
+  },
+  {
+   "uuid": "28766b03-b1c2-4096-8993-d2d96d63f068",
+   "name": "Becky Berk",
+   "district": "Merrimack 13",
+   "profile": "pid=11874",
+   "countyName": "Becky Berk"
+  },
+  {
+   "uuid": "2bf4a05c-14f0-4916-964b-48bdb20f4fdd",
+   "name": "Clayton Wood",
+   "district": "Merrimack 13",
+   "profile": "pid=10678",
+   "countyName": "Clayton D Wood"
+  },
+  {
+   "uuid": "2bccf6f0-01ff-45e4-838e-98c47ab66c60",
+   "name": "Gary Matteson",
+   "district": "Merrimack 14",
+   "profile": "pid=11838",
+   "countyName": "Gary R Matteson"
+  },
+  {
+   "uuid": "31497c82-3d45-49e4-9232-1c435a5c72e3",
+   "name": "Tracy Bricchi",
+   "district": "Merrimack 15",
+   "profile": "pid=11235",
+   "countyName": "Tracy Anne Bricchi"
+  },
+  {
+   "uuid": "8171a035-7cc1-4a7f-b086-9bdb800782da",
+   "name": "Connie Lane",
+   "district": "Merrimack 16",
+   "profile": "pid=9156",
+   "countyName": "Connie Boyles Lane"
+  },
+  {
+   "uuid": "49453d65-a175-4c22-bc1f-878d02ea3d45",
+   "name": "Beth Richards",
+   "district": "Merrimack 17",
+   "profile": "member=408564",
+   "countyName": "Beth S. Richards"
+  },
+  {
+   "uuid": "4d3b5a5c-d48f-4061-a08b-94fdcace7899",
+   "name": "Lisa Beaudoin",
+   "district": "Merrimack 18",
+   "profile": "pid=8531",
+   "countyName": "Lisa D Beaudoin"
+  },
+  {
+   "uuid": "0e6f806c-ba57-4dc6-b6b4-f2a926288ca3",
+   "name": "Mary Jane Wallner",
+   "district": "Merrimack 19",
+   "profile": "member=368423",
+   "countyName": "Mary Jane Wallner"
+  },
+  {
+   "uuid": "2dfb934d-5b44-4f8f-a6d5-43d35798135f",
+   "name": "Nate Giffard",
+   "district": "Merrimack 20",
+   "profile": "pid=11711",
+   "countyName": "Nathan Giffard"
+  },
+  {
+   "uuid": "edcefea3-7cd4-4128-92ef-b22bc4a7c0b4",
+   "name": "Timothy Soucy",
+   "district": "Merrimack 21",
+   "profile": "member=376869",
+   "countyName": "Timothy A. Soucy"
+  },
+  {
+   "uuid": "54e9211d-e834-4b9b-a91c-75e064edbad6",
+   "name": "Alison Murphy",
+   "district": "Merrimack 22",
+   "profile": "pid=11712",
+   "countyName": "Alison Murphy"
+  },
+  {
+   "uuid": "2a9c9f15-0aed-4d51-9f64-19c1f0d139f8",
+   "name": "Kris Levesque",
+   "district": "Merrimack 23",
+   "profile": "pid=11713",
+   "countyName": "Kristopher Levesque"
+  },
+  {
+   "uuid": "3e70b6de-08a4-4ee5-a1c5-482f9394c475",
+   "name": "Matthew Hicks",
+   "district": "Merrimack 24",
+   "profile": "pid=10844",
+   "countyName": "Matthew S Hicks"
+  },
+  {
+   "uuid": "15de6eda-2f2d-4807-9ff1-e770c60ca46c",
+   "name": "James Thibault",
+   "district": "Merrimack 25",
+   "profile": "pid=10980",
+   "countyName": "James R Thibault"
+  },
+  {
+   "uuid": "92d4c7b3-1e66-4210-9110-fe76bddc84db",
+   "name": "Hal Tuttle",
+   "district": "Merrimack 26",
+   "profile": "pid=11715",
+   "countyName": "Harold D Tuttle"
+  },
+  {
+   "uuid": "72d88428-4e5a-4a20-956a-620ab572f8cf",
+   "name": "Phillip Walker",
+   "district": "Merrimack 27",
+   "profile": "pid=11237"
+  },
+  {
+   "uuid": "744fcbc9-9c2a-4d18-99b1-5119f13befba",
+   "name": "Vanessa Poulin",
+   "district": "Merrimack 27",
+   "profile": "pid=11842",
+   "countyName": "Vanessa P Poulin"
+  },
+  {
+   "uuid": "0b524a25-b2d7-437d-92f5-2886108d9d92",
+   "name": "Lisa Brown",
+   "district": "Merrimack 28",
+   "profile": "pid=3259",
+   "countyName": "Lisa Brown"
+  },
+  {
+   "uuid": "8698b473-ea4e-4126-8766-a2b5b5878702",
+   "name": "Kris Schultz",
+   "district": "Merrimack 29",
+   "profile": "member=408808",
+   "countyName": "Kris Schultz"
+  },
+  {
+   "uuid": "10eee504-2c29-4f3a-a81f-c9e66453e273",
+   "name": "Jason Quinno",
+   "district": "Merrimack 30",
+   "profile": "pid=11716",
+   "countyName": "Jason R Quinno"
+  },
+  {
+   "uuid": "1997773b-11cc-41c7-a6ec-c2d9c45665ba",
+   "name": "Donna Danis",
+   "district": "Rockingham 1",
+   "profile": "pid=11717",
+   "countyName": "Donna Danis"
+  },
+  {
+   "uuid": "8a0b843a-c82b-473f-9bb9-d864e8d90414",
+   "name": "Hal Rafter",
+   "district": "Rockingham 1",
+   "profile": "pid=7705"
+  },
+  {
+   "uuid": "ea5db924-9a9d-478c-9005-88f40ad3ca63",
+   "name": "Pam Sanderson",
+   "district": "Rockingham 1",
+   "profile": "pid=11240",
+   "countyName": "Pamela Sanderson"
+  },
+  {
+   "uuid": "6e2bc564-5cd1-4f96-a265-4753b7f12ee1",
+   "name": "Jason Osborne",
+   "district": "Rockingham 2",
+   "profile": "pid=901",
+   "countyName": "Jason M. Osborne"
+  },
+  {
+   "uuid": "2520dc46-648c-44d0-ba1f-fe09b17a9d8b",
+   "name": "Jim Spillane",
+   "district": "Rockingham 2",
+   "profile": "member=377264",
+   "countyName": "James A Spillane"
+  },
+  {
+   "uuid": "cf0845d6-312d-4a65-bfbc-fa0f9181164b",
+   "name": "Will Huebner",
+   "district": "Rockingham 2",
+   "profile": "pid=11843",
+   "countyName": "Will Huebner"
+  },
+  {
+   "uuid": "c353b272-e9b3-41d1-812c-17ee08295476",
+   "name": "Mary Ford",
+   "district": "Rockingham 3",
+   "profile": "pid=11394",
+   "countyName": "Mary J Ford"
+  },
+  {
+   "uuid": "c8d8a204-038c-4544-ad17-e12a5af19cd6",
+   "name": "Brian Nadeau",
+   "district": "Rockingham 4",
+   "profile": "pid=11396",
+   "countyName": "Brian G Nadeau"
+  },
+  {
+   "uuid": "24af30d5-efc3-40b2-9493-b9ef94217ada",
+   "name": "Cindy Bennett",
+   "district": "Rockingham 4",
+   "profile": "pid=11395",
+   "countyName": "Cindy Lynn Bennett"
+  },
+  {
+   "uuid": "07c09a56-23ba-4c8b-90bd-5668f22c5103",
+   "name": "Mike Drago",
+   "district": "Rockingham 4",
+   "profile": "pid=10686",
+   "countyName": "Mike Drago"
+  },
+  {
+   "uuid": "44c286db-fc95-43ee-ad7c-6d9642ec7e78",
+   "name": "John Scully",
+   "district": "Rockingham 5",
+   "profile": "pid=11845",
+   "countyName": "John Scully"
+  },
+  {
+   "uuid": "248ddc70-c3e0-4ec2-94ff-1d1de0d0e9fc",
+   "name": "Mark Vallone",
+   "district": "Rockingham 5",
+   "profile": "pid=9210",
+   "countyName": "Mark A Vallone"
+  },
+  {
+   "uuid": "fa004123-5b0b-4019-8f74-8c43570c388c",
+   "name": "Eric Turer",
+   "district": "Rockingham 6",
+   "profile": "pid=9999",
+   "countyName": "Eric S Turer"
+  },
+  {
+   "uuid": "efbf2adf-16f5-490e-9513-a80698aab5d8",
+   "name": "Larry Miner",
+   "district": "Rockingham 7",
+   "profile": "pid=11399",
+   "countyName": "Laurence A Miner"
+  },
+  {
+   "uuid": "44357af0-cbba-4906-87fd-1929564931b9",
+   "name": "Sayra DeVito",
+   "district": "Rockingham 8",
+   "profile": "pid=11401",
+   "countyName": "Sayra Lynn DeVito"
+  },
+  {
+   "uuid": "5eaf77d9-ad82-4f03-804b-37266ceb62ac",
+   "name": "Kevin Major",
+   "district": "Rockingham 9",
+   "profile": "pid=11847",
+   "countyName": "Kevin M Major"
+  },
+  {
+   "uuid": "b5cfe051-4292-41d4-b179-85e485e940fe",
+   "name": "Matt Brooks",
+   "district": "Rockingham 9",
+   "profile": "pid=11846",
+   "countyName": "Matthew C Brooks"
+  },
+  {
+   "uuid": "75a682ff-407d-4192-858d-9ce6a979c400",
+   "name": "Charlotte DiLorenzo",
+   "district": "Rockingham 10",
+   "profile": "pid=8612"
+  },
+  {
+   "uuid": "77304532-17fb-4b2c-aed6-213a435e4a46",
+   "name": "Ellen Read",
+   "district": "Rockingham 10",
+   "profile": "member=408613",
+   "countyName": "Ellen D Read"
+  },
+  {
+   "uuid": "facb5409-244f-4381-8452-e6a1078bb1c5",
+   "name": "Michael Cahill",
+   "district": "Rockingham 10",
+   "profile": "member=377079",
+   "countyName": "Michael D Cahill"
+  },
+  {
+   "uuid": "8e77c43c-9c87-4833-9e90-af6bed01696b",
+   "name": "Enna Grazier",
+   "district": "Rockingham 11",
+   "profile": "pid=11721",
+   "countyName": "Enna Grazier"
+  },
+  {
+   "uuid": "77ca15e6-ebe1-4ef5-8bc9-ed3dff861f38",
+   "name": "Julie Gilman",
+   "district": "Rockingham 11",
+   "profile": "member=408615",
+   "countyName": "Julie D Gilman"
+  },
+  {
+   "uuid": "8c6eeb07-d048-47fd-9f0e-718460e2edc9",
+   "name": "Mark Paige",
+   "district": "Rockingham 11",
+   "profile": "pid=9942",
+   "countyName": "Mark Paige"
+  },
+  {
+   "uuid": "13e87ce7-87d5-4efe-99a7-52058167f864",
+   "name": "Steven Jones",
+   "district": "Rockingham 11",
+   "profile": "pid=11722",
+   "countyName": "Steven C Jones"
+  },
+  {
+   "uuid": "0bc83772-75ee-453c-868c-8d2a034788b1",
+   "name": "Allison Knab",
+   "district": "Rockingham 12",
+   "profile": "pid=10856",
+   "countyName": "Allison Knab"
+  },
+  {
+   "uuid": "82019391-800c-469e-b17b-fbbf700b6555",
+   "name": "Zoe Manos",
+   "district": "Rockingham 12",
+   "profile": "pid=10857",
+   "countyName": "Zoe R Manos"
+  },
+  {
+   "uuid": "c5e0ac90-3639-40f6-9d02-c67e25bf675d",
+   "name": "Brian Chirichiello",
+   "district": "Rockingham 13",
+   "profile": "pid=617"
+  },
+  {
+   "uuid": "2cc808df-0763-4807-9a67-b53a1764f84c",
+   "name": "Charlie Foote",
+   "district": "Rockingham 13",
+   "profile": "pid=10691",
+   "countyName": "Charles H Foote"
+  },
+  {
+   "uuid": "c7be7487-e499-4955-97a6-496f9d50ad88",
+   "name": "David Provencher",
+   "district": "Rockingham 13",
+   "profile": "pid=11729",
+   "countyName": "David Provencher"
+  },
+  {
+   "uuid": "f01780fa-1ae2-4c5c-91e7-4debd19fdc09",
+   "name": "Haley Carreau",
+   "district": "Rockingham 13",
+   "profile": "pid=11724",
+   "countyName": "Haley Carreau"
+  },
+  {
+   "uuid": "1d32965f-5abd-4aa7-97d5-89de8b054bb0",
+   "name": "Hollie Hesse",
+   "district": "Rockingham 13",
+   "profile": "pid=11727",
+   "countyName": "Hollie Hesse"
+  },
+  {
+   "uuid": "da1f52e2-c2c2-437f-bce3-1af890ec1c08",
+   "name": "Jamie Carreau",
+   "district": "Rockingham 13",
+   "profile": "pid=11254",
+   "countyName": "Jamie Carreau"
+  },
+  {
+   "uuid": "f98efa2b-2bdb-4c52-b536-976f91154d38",
+   "name": "Jim Marshall",
+   "district": "Rockingham 13",
+   "profile": "pid=11728",
+   "countyName": "Jim J Marshall"
+  },
+  {
+   "uuid": "683963d2-a461-4119-a442-8b669c00e3bb",
+   "name": "Krissi Trow",
+   "district": "Rockingham 13",
+   "profile": "pid=11730",
+   "countyName": "Kristine M Trow"
+  },
+  {
+   "uuid": "b223bacb-471c-459f-a4a2-b24f92aac322",
+   "name": "Matt Glavin",
+   "district": "Rockingham 13",
+   "profile": "pid=11726",
+   "countyName": "Matthew Glavin"
+  },
+  {
+   "uuid": "d16d5198-3f1a-43bc-beb9-3a43549188c1",
+   "name": "Paula Mahon d'Entremont",
+   "district": "Rockingham 13",
+   "profile": "pid=11725",
+   "countyName": "Paula Mahon d'Entremont"
+  },
+  {
+   "uuid": "e2f9dd7e-b221-4cf0-b7de-5daa70658669",
+   "name": "Ken Weyler",
+   "district": "Rockingham 14",
+   "profile": "member=374470",
+   "countyName": "Kenneth L Weyler"
+  },
+  {
+   "uuid": "fc2aab7b-f64e-47ef-91a2-2d7b3cc9a3a7",
+   "name": "Paul Paone",
+   "district": "Rockingham 14",
+   "profile": "pid=11731",
+   "countyName": "Paul C Paone"
+  },
+  {
+   "uuid": "772f5157-b959-4aed-beaa-6bd67ab8fefe",
+   "name": "Joe Guthrie",
+   "district": "Rockingham 15",
+   "profile": "member=376127",
+   "countyName": "Joseph A. Guthrie"
+  },
+  {
+   "uuid": "554fe6ba-061a-413f-b2c7-c0e10c47ad01",
+   "name": "Lilli Walsh",
+   "district": "Rockingham 15",
+   "profile": "pid=10692",
+   "countyName": "Lilli M Walsh"
+  },
+  {
+   "uuid": "a774d80d-a3f3-4fc0-8f87-54fae544399f",
+   "name": "Bob Cote",
+   "district": "Rockingham 16",
+   "profile": "pid=11733",
+   "countyName": "Bob J Cote"
+  },
+  {
+   "uuid": "4e9bb139-f952-4fda-bce1-f1bb16c585e3",
+   "name": "David Lundgren",
+   "district": "Rockingham 16",
+   "profile": "member=376972",
+   "countyName": "David C Lundgren"
+  },
+  {
+   "uuid": "3840f9a5-c45a-4396-a9a3-4ed4e1e72f39",
+   "name": "Isaac Fernandez",
+   "district": "Rockingham 16",
+   "profile": "pid=11734",
+   "countyName": "Isaac Fernandez"
+  },
+  {
+   "uuid": "55050bad-67d8-4f64-8bed-46512e682402",
+   "name": "Jane Cooper",
+   "district": "Rockingham 16",
+   "profile": "pid=11732",
+   "countyName": "Jane Cooper"
+  },
+  {
+   "uuid": "25f255ff-a750-4869-b8be-4b81ba50b3a6",
+   "name": "Michela Hites",
+   "district": "Rockingham 16",
+   "profile": "pid=10866",
+   "countyName": "Michela Hites"
+  },
+  {
+   "uuid": "44413751-7dc1-4c06-a2d5-de18ad0629c4",
+   "name": "Paul Skudlarek",
+   "district": "Rockingham 16",
+   "profile": "pid=7033",
+   "countyName": "Paul T Skudlarek"
+  },
+  {
+   "uuid": "c9b9c7a6-c009-4ef3-b606-1e64d5c62a6b",
+   "name": "Ted Combes",
+   "district": "Rockingham 16",
+   "profile": "pid=8589",
+   "countyName": "Ted S Combes"
+  },
+  {
+   "uuid": "ce46c52e-8598-4888-8a1f-d16b283a7238",
+   "name": "Bob Lynn",
+   "district": "Rockingham 17",
+   "profile": "pid=9937",
+   "countyName": "Bob J. Lynn"
+  },
+  {
+   "uuid": "28d59199-5bae-46fe-99f3-ec78e330cdeb",
+   "name": "Charles McMahon",
+   "district": "Rockingham 17",
+   "profile": "member=376498",
+   "countyName": "Charles E McMahon"
+  },
+  {
+   "uuid": "36ded3c5-84fd-49cc-82cb-d03fe682ad5f",
+   "name": "Daniel Popovici-Muller",
+   "district": "Rockingham 17",
+   "profile": "pid=10697",
+   "countyName": "Daniel Popovici-Muller"
+  },
+  {
+   "uuid": "b7d43cab-3399-4022-a2a4-9415937b3daa",
+   "name": "Katelyn Kuttab",
+   "district": "Rockingham 17",
+   "profile": "pid=10695",
+   "countyName": "Katelyn T Kuttab"
+  },
+  {
+   "uuid": "7ef7472f-0bda-4708-9239-76adeca1e87e",
+   "name": "Debra DeSimone",
+   "district": "Rockingham 18",
+   "profile": "member=376807",
+   "countyName": "Debra L DeSimone"
+  },
+  {
+   "uuid": "f96a83f9-c085-451a-9b6b-4f79e2472e90",
+   "name": "Jay Markell",
+   "district": "Rockingham 18",
+   "profile": "pid=11413",
+   "countyName": "Jay D Markell"
+  },
+  {
+   "uuid": "64a835c6-0e89-411f-bc32-331e246b10f0",
+   "name": "Susan Porcelli",
+   "district": "Rockingham 19",
+   "profile": "pid=10700",
+   "countyName": "Susan M Porcelli"
+  },
+  {
+   "uuid": "c62fca24-e8c3-4f87-95dd-cb52a3d58c05",
+   "name": "Bob Harb",
+   "district": "Rockingham 20",
+   "profile": "pid=9293",
+   "countyName": "Robert D Harb"
+  },
+  {
+   "uuid": "14936ed1-5203-4f3e-be18-4243f1fff521",
+   "name": "Jim Summers",
+   "district": "Rockingham 20",
+   "profile": "pid=9294",
+   "countyName": "James Summers"
+  },
+  {
+   "uuid": "48e0a053-39a8-4a9e-9397-fdfb12241544",
+   "name": "Rick Faulconer",
+   "district": "Rockingham 20",
+   "profile": "pid=11738",
+   "countyName": "Rick A Faulconer"
+  },
+  {
+   "uuid": "32c4738b-c57d-4a18-bd96-6a9bf7674d53",
+   "name": "Anna Howard",
+   "district": "Rockingham 21",
+   "profile": "pid=11739",
+   "countyName": "Anna E Howard"
+  },
+  {
+   "uuid": "b63ed8de-eaa2-4065-95d8-0c1f5fe2dff4",
+   "name": "Rebecca Audet",
+   "district": "Rockingham 22",
+   "profile": "pid=11740",
+   "countyName": "Rebecca T Audet"
+  },
+  {
+   "uuid": "deb760cf-91f7-415c-949a-bab0c5311d6f",
+   "name": "Jim Maggiore",
+   "district": "Rockingham 23",
+   "profile": "pid=9224",
+   "countyName": "Jim V. Maggiore"
+  },
+  {
+   "uuid": "d6200a81-3d99-4ff7-93e0-e2f3b49cfd65",
+   "name": "Dennis Malloy",
+   "district": "Rockingham 24",
+   "profile": "member=377137",
+   "countyName": "Dennis J Malloy"
+  },
+  {
+   "uuid": "37f195e5-2275-402d-a999-4cd9171fbe4e",
+   "name": "Michael Moody",
+   "district": "Rockingham 24",
+   "profile": "pid=11741",
+   "countyName": "Michael J Moody"
+  },
+  {
+   "uuid": "4568bf8a-b56b-43ec-a00f-718341eb6cb9",
+   "name": "Dennis Mannion",
+   "district": "Rockingham 25",
+   "profile": "pid=10705",
+   "countyName": "Dennis J Mannion"
+  },
+  {
+   "uuid": "6fb71e13-d004-4079-9b6e-0ea0e53ed092",
+   "name": "Donna Loranger",
+   "district": "Rockingham 25",
+   "profile": "pid=9983",
+   "countyName": "Donna Loranger"
+  },
+  {
+   "uuid": "ecda01cf-5dde-4bb9-990c-0a8ec41524d3",
+   "name": "George Kassas",
+   "district": "Rockingham 25",
+   "profile": "pid=8413",
+   "countyName": "George I. Kassas"
+  },
+  {
+   "uuid": "568a287b-89c6-44b7-a8e6-a5188ef7f9bc",
+   "name": "Joe Sweeney",
+   "district": "Rockingham 25",
+   "profile": "pid=779",
+   "countyName": "Joe F Sweeney"
+  },
+  {
+   "uuid": "4c4f4974-0202-43a0-9aba-f41d0f99603a",
+   "name": "John Janigian",
+   "district": "Rockingham 25",
+   "profile": "member=408412",
+   "countyName": "John C Janigian"
+  },
+  {
+   "uuid": "81a14b0b-f5dd-4e7a-b500-c9dc0a56c2be",
+   "name": "John Sytek",
+   "district": "Rockingham 25",
+   "profile": "member=375692",
+   "countyName": "John J Sytek"
+  },
+  {
+   "uuid": "b89dda18-b7c5-4184-b6d9-0bff9bed045e",
+   "name": "Lorie Ball",
+   "district": "Rockingham 25",
+   "profile": "pid=10702",
+   "countyName": "Lorie Ball"
+  },
+  {
+   "uuid": "b3316ac6-b023-4dec-9e07-33600f4027bb",
+   "name": "Sue Vandecasteele",
+   "district": "Rockingham 25",
+   "profile": "pid=9938",
+   "countyName": "Susan J Vandecasteele"
+  },
+  {
+   "uuid": "8c0d6811-045b-46ca-91c6-86e360249246",
+   "name": "Valerie McDonnell",
+   "district": "Rockingham 25",
+   "profile": "pid=10706",
+   "countyName": "Valerie E McDonnell"
+  },
+  {
+   "uuid": "214295d3-da3e-45cb-89bc-80de2be1a071",
+   "name": "Buzz Scherr",
+   "district": "Rockingham 26",
+   "profile": "pid=11267",
+   "countyName": "Buzz Scherr"
+  },
+  {
+   "uuid": "03774445-16e9-4857-8015-317a3d8705a3",
+   "name": "Gerry Ward",
+   "district": "Rockingham 27",
+   "profile": "member=377188",
+   "countyName": "Gerald W.R. Ward"
+  },
+  {
+   "uuid": "810aefbf-2c1d-448d-824a-a848d5d05910",
+   "name": "Carrie Sorensen",
+   "district": "Rockingham 28",
+   "profile": "pid=11268",
+   "countyName": "Carrie Sorensen"
+  },
+  {
+   "uuid": "ec74e5d6-2538-46b2-b791-9afde17ee320",
+   "name": "Becca LaPierre",
+   "district": "Rockingham 29",
+   "profile": "pid=11745",
+   "countyName": "Rebecca LaPierre"
+  },
+  {
+   "uuid": "9afc1b90-c562-4a2e-ab17-0bee0e932509",
+   "name": "Molly McCoy",
+   "district": "Rockingham 29",
+   "profile": "pid=11746",
+   "countyName": "Molly McCoy"
+  },
+  {
+   "uuid": "79d6df3a-2ad5-4049-9d46-396d4c0faed9",
+   "name": "Nate Riggs",
+   "district": "Rockingham 29",
+   "profile": "pid=11747",
+   "countyName": "Nathan Andrew Riggs"
+  },
+  {
+   "uuid": "b309e338-34f6-45fa-9765-d1127f24ba3d",
+   "name": "Ward Galanis",
+   "district": "Rockingham 29",
+   "profile": "pid=11744",
+   "countyName": "Ward G Galanis"
+  },
+  {
+   "uuid": "e60aed5e-cbb4-4b27-ab1b-2ce1dd787dac",
+   "name": "Aboul Khan",
+   "district": "Rockingham 30",
+   "profile": "pid=736",
+   "countyName": "Aboul B Khan"
+  },
+  {
+   "uuid": "5411c21d-e8ee-4300-a79b-1a688e01c481",
+   "name": "Jason Janvrin",
+   "district": "Rockingham 30",
+   "profile": "pid=8422"
+  },
+  {
+   "uuid": "3787c84d-f615-4e9d-bac8-42f86ea308db",
+   "name": "Jess Edwards",
+   "district": "Rockingham 31",
+   "profile": "member=408392",
+   "countyName": "Jess C Edwards"
+  },
+  {
+   "uuid": "6d43b165-fda9-4918-a2b7-ad66940062a0",
+   "name": "Terry Roy",
+   "district": "Rockingham 31",
+   "profile": "member=408925",
+   "countyName": "Terry W Roy"
+  },
+  {
+   "uuid": "ee439da0-f552-4df7-80d4-cd6b19ecd5df",
+   "name": "Melissa Litchfield",
+   "district": "Rockingham 32",
+   "profile": "pid=9940",
+   "countyName": "Melissa A. Litchfield"
+  },
+  {
+   "uuid": "3ab49eaa-77a6-4e6e-85a5-24812e78ae7a",
+   "name": "Alexis Simpson",
+   "district": "Rockingham 33",
+   "profile": "pid=904",
+   "countyName": "Alexis H Simpson"
+  },
+  {
+   "uuid": "6c90e0a1-d9d5-488c-a9a3-898ca5b0f9a4",
+   "name": "Mark Pearson",
+   "district": "Rockingham 34",
+   "profile": "member=408749",
+   "countyName": "Mark A Pearson"
+  },
+  {
+   "uuid": "bd5e941b-3ff0-4ec0-acb7-e8288db1e023",
+   "name": "Michelle Stith",
+   "district": "Rockingham 35",
+   "profile": "pid=11447",
+   "countyName": "Michelle Stith"
+  },
+  {
+   "uuid": "9bae2e1c-4557-48a0-8adb-531347472614",
+   "name": "J.D. Bernardy",
+   "district": "Rockingham 36",
+   "profile": "pid=9941",
+   "countyName": "JD Bernardy"
+  },
+  {
+   "uuid": "bdac20ef-169a-4603-b92e-4bf3752f7c4e",
+   "name": "Kate Cook",
+   "district": "Rockingham 37",
+   "profile": "pid=11752",
+   "countyName": "Kate C Cook"
+  },
+  {
+   "uuid": "3d7dffbf-59f3-4a2f-a29a-bcece98c17fb",
+   "name": "Peggy Balboni",
+   "district": "Rockingham 38",
+   "profile": "pid=10885",
+   "countyName": "Peggy Balboni"
+  },
+  {
+   "uuid": "04a60422-400f-4c05-808e-8870a665f477",
+   "name": "Barbara Ward",
+   "district": "Rockingham 39",
+   "profile": "pid=11753",
+   "countyName": "Barbara M. Ward"
+  },
+  {
+   "uuid": "5d4c80c4-14f3-4de1-838e-c95e3aa7e669",
+   "name": "Justin Packard",
+   "district": "Rockingham 40",
+   "profile": "pid=11270",
+   "countyName": "Justin Gregory Packard"
+  },
+  {
+   "uuid": "f5ed97bd-4820-43a0-bb49-449ab05920b1",
+   "name": "Andy Dow",
+   "district": "Strafford 1",
+   "profile": "pid=11891",
+   "countyName": "Andy N Dow"
+  },
+  {
+   "uuid": "d376c220-a195-49d9-8b75-b1fd1fc3c60c",
+   "name": "Packy Campbell",
+   "district": "Strafford 1",
+   "profile": "pid=4437"
+  },
+  {
+   "uuid": "56f58b74-b3b6-4f73-ad18-15af5119c4bc",
+   "name": "Glenn Bailey",
+   "district": "Strafford 2",
+   "profile": "pid=9946",
+   "countyName": "Glenn Bailey"
+  },
+  {
+   "uuid": "000351be-3db4-4b9c-a8d4-2eb52dd135f7",
+   "name": "Larry Brown",
+   "district": "Strafford 2",
+   "profile": "pid=7099"
+  },
+  {
+   "uuid": "6d72216e-2f3d-4c60-9ce0-dc2c365d2033",
+   "name": "Michael Granger",
+   "district": "Strafford 2",
+   "profile": "pid=10714",
+   "countyName": "Michael E Granger"
+  },
+  {
+   "uuid": "09972c73-4e4f-471a-9888-558053aace85",
+   "name": "Susan DeRoy",
+   "district": "Strafford 3",
+   "profile": "pid=11424",
+   "countyName": "Susan G DeRoy"
+  },
+  {
+   "uuid": "1fb6e512-8399-456a-9f89-524ebb379688",
+   "name": "Ginna Schonwald",
+   "district": "Strafford 4",
+   "profile": "pid=11757",
+   "countyName": "Ginna W Schonwald"
+  },
+  {
+   "uuid": "05cf35d0-dd1d-4801-a2b4-9d469439762e",
+   "name": "Kimberly McGlinchey",
+   "district": "Strafford 4",
+   "profile": "pid=11287",
+   "countyName": "Kimberly McGlinchey"
+  },
+  {
+   "uuid": "c49c6ad7-ee84-4108-8a6a-64d0c4013b2d",
+   "name": "Scott Shepard",
+   "district": "Strafford 4",
+   "profile": "pid=11758"
+  },
+  {
+   "uuid": "8be51c17-a0d3-4eed-9f31-e3d8a0479d85",
+   "name": "Will Fessenden",
+   "district": "Strafford 5",
+   "profile": "pid=11876",
+   "countyName": "William F Fessenden"
+  },
+  {
+   "uuid": "fecba997-12f3-40fa-83e1-7add4778a042",
+   "name": "Dan Fitzpatrick",
+   "district": "Strafford 6",
+   "profile": "pid=10901"
+  },
+  {
+   "uuid": "fcd4cdd8-007f-4d0d-b4c5-371db50e81a5",
+   "name": "John Larochelle",
+   "district": "Strafford 7",
+   "profile": "pid=11288",
+   "countyName": "John H Larochelle"
+  },
+  {
+   "uuid": "c3ee4f2a-760f-4d60-8136-56c29a371a03",
+   "name": "Ty Wyman",
+   "district": "Strafford 8",
+   "profile": "pid=11760",
+   "countyName": "Ty C. Wyman"
+  },
+  {
+   "uuid": "1985ee9d-9e49-4888-bda6-d0193d11678d",
+   "name": "Nevin Dexter",
+   "district": "Strafford 9",
+   "profile": "pid=10895",
+   "countyName": "Nevin Dexter"
+  },
+  {
+   "uuid": "a35a4483-879d-4dd2-889e-57a576e56acc",
+   "name": "Loren Selig",
+   "district": "Strafford 10",
+   "profile": "pid=10896",
+   "countyName": "Loren Selig"
+  },
+  {
+   "uuid": "80a67c1c-f9e9-4e06-9037-402b66a44ade",
+   "name": "Siena Schaier",
+   "district": "Strafford 10",
+   "profile": "pid=11761",
+   "countyName": "Siena R Schaier"
+  },
+  {
+   "uuid": "2a11a559-c16e-4211-82ea-215951d74c1f",
+   "name": "Timothy Horrigan",
+   "district": "Strafford 10",
+   "profile": "member=376826",
+   "countyName": "Timothy O. Horrigan"
+  },
+  {
+   "uuid": "4c3783ee-340d-4891-abf6-c4dfa6a030e3",
+   "name": "Wayne Burton",
+   "district": "Strafford 10",
+   "profile": "pid=974",
+   "countyName": "Wayne M. Burton"
+  },
+  {
+   "uuid": "5a468f0d-8baf-47e9-92da-2db62373030f",
+   "name": "Erik Johnson",
+   "district": "Strafford 11",
+   "profile": "pid=11134",
+   "countyName": "Erik R Johnson"
+  },
+  {
+   "uuid": "2830876f-1a4d-4332-ae2a-a97607c4e1b9",
+   "name": "Janet Wall",
+   "district": "Strafford 11",
+   "profile": "member=372557",
+   "countyName": "Janet G Wall"
+  },
+  {
+   "uuid": "4febed48-b7fd-4b44-98e8-fb20de52968e",
+   "name": "Tom Southworth",
+   "district": "Strafford 11",
+   "profile": "member=377316",
+   "countyName": "Thomas L Southworth"
+  },
+  {
+   "uuid": "1c179bc8-d192-44c1-aed6-4801e9d6b338",
+   "name": "Billie Butler",
+   "district": "Strafford 12",
+   "profile": "pid=11524",
+   "countyName": "Billie Butler"
+  },
+  {
+   "uuid": "0d466dcc-c612-4c5e-b080-0bd257ec589d",
+   "name": "Myles England",
+   "district": "Strafford 12",
+   "profile": "pid=11281",
+   "countyName": "Myles O England"
+  },
+  {
+   "uuid": "a56c3553-5c3b-4638-89a5-e1d97ccd4516",
+   "name": "Wayne Pearson",
+   "district": "Strafford 12",
+   "profile": "pid=11283",
+   "countyName": "Wayne C Pearson"
+  },
+  {
+   "uuid": "f0f4bb84-3eca-4a20-889d-0fa64db5e196",
+   "name": "Will Hurley",
+   "district": "Strafford 12",
+   "profile": "pid=11762",
+   "countyName": "Will Hurley"
+  },
+  {
+   "uuid": "2c42e95c-0192-4910-9fc6-8a43b58c6467",
+   "name": "Peter Bixby",
+   "district": "Strafford 13",
+   "profile": "member=377070",
+   "countyName": "Peter W Bixby"
+  },
+  {
+   "uuid": "16654889-3b48-44d6-a6d3-8da5d7a434f1",
+   "name": "Peter Schmidt",
+   "district": "Strafford 14",
+   "profile": "member=376521",
+   "countyName": "Peter B Schmidt"
+  },
+  {
+   "uuid": "996ee8eb-a9ac-4b8b-9f3e-542ca83075ed",
+   "name": "Sam Chouinard",
+   "district": "Strafford 15",
+   "profile": "pid=11763",
+   "countyName": "Samuel Chouinard"
+  },
+  {
+   "uuid": "26cadaaa-59d2-4c71-b23b-9f103dbd3e81",
+   "name": "Gary Gilmore",
+   "district": "Strafford 16",
+   "profile": "pid=4998",
+   "countyName": "Gary R Gilmore"
+  },
+  {
+   "uuid": "47233e65-87c6-4a8b-ba37-271c2413615d",
+   "name": "Jessica LaMontagne",
+   "district": "Strafford 17",
+   "profile": "pid=10900",
+   "countyName": "Jessica Finn LaMontagne"
+  },
+  {
+   "uuid": "21e95dbc-c226-4f4a-9fa2-8f5b374d0a98",
+   "name": "Mike Harrington",
+   "district": "Strafford 18",
+   "profile": "pid=5122",
+   "countyName": "Michael D Harrington"
+  },
+  {
+   "uuid": "1d961f88-cfa0-47b7-99f1-67bae7956dbd",
+   "name": "Jonathan King",
+   "district": "Strafford 19",
+   "profile": "pid=11765",
+   "countyName": "Jonathan J King"
+  },
+  {
+   "uuid": "49ddd6db-5a09-4fde-ab36-fad9aa03b9fe",
+   "name": "Justin McIsaac",
+   "district": "Strafford 19",
+   "profile": "pid=11766",
+   "countyName": "Justin McIsaac"
+  },
+  {
+   "uuid": "898fa914-1699-4bb9-8c66-be7d438ea239",
+   "name": "Nick Paul",
+   "district": "Strafford 19",
+   "profile": "pid=11767",
+   "countyName": "Nick D Paul"
+  },
+  {
+   "uuid": "69b94b6a-d5d5-430b-a4b9-c62c8414cb75",
+   "name": "Allan Howland",
+   "district": "Strafford 20",
+   "profile": "pid=10903",
+   "countyName": "Allan Howland"
+  },
+  {
+   "uuid": "ef4b9cee-5a72-452c-8720-a59d5d5ca9ef",
+   "name": "Alice Wade",
+   "district": "Strafford 21",
+   "profile": "pid=11286",
+   "countyName": "Alice C Wade"
+  },
+  {
+   "uuid": "1d25683b-5c85-41cb-8585-6e18ddd0f648",
+   "name": "Geoff Smith",
+   "district": "Strafford 21",
+   "profile": "pid=10905",
+   "countyName": "Geoffrey Smith"
+  },
+  {
+   "uuid": "027bd13f-0029-48f3-a5dd-76b15a95546d",
+   "name": "Seth Miller",
+   "district": "Strafford 21",
+   "profile": "pid=11291",
+   "countyName": "Seth B Miller"
+  },
+  {
+   "uuid": "4c78e7fc-43a2-467b-abe3-6ba04ad8853e",
+   "name": "Brian Sullivan",
+   "district": "Sullivan 1",
+   "profile": "member=408813",
+   "countyName": "Brian M Sullivan"
+  },
+  {
+   "uuid": "2a78233a-671e-4366-9768-776502da0e02",
+   "name": "Jenny Ramsey",
+   "district": "Sullivan 2",
+   "profile": "pid=11449",
+   "countyName": "Jenny L Ramsey"
+  },
+  {
+   "uuid": "31d4d765-be08-4393-8e9a-21444cf8b411",
+   "name": "Skip Rollins",
+   "district": "Sullivan 3",
+   "profile": "member=377163",
+   "countyName": "Skip A. Rollins"
+  },
+  {
+   "uuid": "129a2970-07b9-4136-aae1-15c689edca40",
+   "name": "Steven Smith",
+   "district": "Sullivan 3",
+   "profile": "member=377031",
+   "countyName": "Steven D Smith"
+  },
+  {
+   "uuid": "236f5df6-87b6-488d-86cd-a1ed3a5adb81",
+   "name": "Terry Spilsbury",
+   "district": "Sullivan 3",
+   "profile": "pid=9950",
+   "countyName": "Walter G Spilsbury"
+  },
+  {
+   "uuid": "27153e6d-37c1-46b3-a384-1e9b561b223e",
+   "name": "Ron Rule",
+   "district": "Sullivan 4",
+   "profile": "pid=11865",
+   "countyName": "Ron Rule"
+  },
+  {
+   "uuid": "23eed6e0-7a86-4d95-8cf6-14ed97a8167c",
+   "name": "Judy Thackaberry",
+   "district": "Sullivan 5",
+   "profile": "pid=11772",
+   "countyName": "Judith M Thackaberry"
+  },
+  {
+   "uuid": "9d68ab65-a9e5-44f0-b3b5-976630ea782d",
+   "name": "Chris Cogswell",
+   "district": "Sullivan 6",
+   "profile": "pid=11773",
+   "countyName": "Chris F Cogswell"
+  },
+  {
+   "uuid": "d3dab509-1268-4b4f-b363-98932002bf2e",
+   "name": "John Cloutier",
+   "district": "Sullivan 6",
+   "profile": "pid=427",
+   "countyName": "John R Cloutier"
+  },
+  {
+   "uuid": "6ed3e339-74e3-4182-b972-a5aabe3d8548",
+   "name": "Lisa Gosselin",
+   "district": "Sullivan 6",
+   "profile": "pid=11774",
+   "countyName": "Lisa R Gosselin"
+  },
+  {
+   "uuid": "d8ec100a-a5eb-4b29-a454-16892a2a0723",
+   "name": "Larry Schissel",
+   "district": "Sullivan 7",
+   "profile": "pid=11775",
+   "countyName": "Lawrence A Schissel"
+  },
+  {
+   "uuid": "a1852031-32a0-4f94-95b8-57ddcc5ab576",
+   "name": "Hope Damon",
+   "district": "Sullivan 8",
+   "profile": "pid=10910",
+   "countyName": "Hope E Damon"
+  },
+  {
+   "uuid": "d8e00758-5033-4e34-9119-bccbb1d09098",
+   "name": "Sam Deering",
+   "district": "Sullivan 8",
+   "profile": "member=409347",
+   "countyName": "Samuel E Deering"
+  }
+ ],
+ "countySeats": [
+  [
+   "33001:governing_board:1",
+   "nh:amber-schaefer",
+   "Amber Schaefer"
+  ],
+  [
+   "33001:governing_board:10",
+   "nh:lisa-m-freeman",
+   "Lisa M Freeman"
+  ],
+  [
+   "33001:governing_board:11",
+   "nh:lisa-rivard",
+   "Lisa Rivard"
+  ],
+  [
+   "33001:governing_board:12",
+   "nh:marcia-j-hayward",
+   "Marcia J Hayward"
+  ],
+  [
+   "33001:governing_board:13",
+   "nh:matthew-coker",
+   "Matthew Coker"
+  ],
+  [
+   "33001:governing_board:14",
+   "nh:mike-bordes",
+   "Mike Bordes"
+  ],
+  [
+   "33001:governing_board:15",
+   "nh:paul-a-terry",
+   "Paul A Terry"
+  ],
+  [
+   "33001:governing_board:16",
+   "nh:peter-r-varney",
+   "Peter R. Varney"
+  ],
+  [
+   "33001:governing_board:17",
+   "nh:seth-l-wheeler",
+   "Seth L Wheeler"
+  ],
+  [
+   "33001:governing_board:18",
+   "nh:sheri-minor",
+   "Sheri Minor"
+  ],
+  [
+   "33001:governing_board:19",
+   "nh:william-lawrence",
+   "William Lawrence"
+  ],
+  [
+   "33001:governing_board:2",
+   "nh:barbara-comtois",
+   "Barbara Comtois"
+  ],
+  [
+   "33001:governing_board:3",
+   "nh:bob-mclean",
+   "Bob McLean"
+  ],
+  [
+   "33001:governing_board:4",
+   "nh:cameron-thompson",
+   "Cameron Thompson"
+  ],
+  [
+   "33001:governing_board:5",
+   "nh:david-j-nagel",
+   "David J Nagel"
+  ],
+  [
+   "33001:governing_board:6",
+   "nh:denise-riley",
+   "Denise Riley"
+  ],
+  [
+   "33001:governing_board:7",
+   "nh:eric-r-hoffman",
+   "Eric R Hoffman"
+  ],
+  [
+   "33001:governing_board:8",
+   "nh:jade-wood",
+   "Jade Wood"
+  ],
+  [
+   "33001:governing_board:9",
+   "nh:kevin-m-nugent",
+   "Kevin M Nugent"
+  ],
+  [
+   "33003:governing_board:1",
+   "nh:adam-heard",
+   "Adam Heard"
+  ],
+  [
+   "33003:governing_board:10",
+   "nh:john-t-macdonald",
+   "John T MacDonald"
+  ],
+  [
+   "33003:governing_board:11",
+   "nh:karel-a-crawford",
+   "Karel A. Crawford"
+  ],
+  [
+   "33003:governing_board:12",
+   "nh:lino-m-avellani",
+   "Lino M Avellani"
+  ],
+  [
+   "33003:governing_board:13",
+   "nh:mike-s-belcher",
+   "Mike S Belcher"
+  ],
+  [
+   "33003:governing_board:14",
+   "nh:steven-brown",
+   "Steven Brown"
+  ],
+  [
+   "33003:governing_board:15",
+   "nh:todd-m-milliken",
+   "Todd M Milliken"
+  ],
+  [
+   "33003:governing_board:2",
+   "nh:anita-d-burroughs",
+   "Anita D Burroughs"
+  ],
+  [
+   "33003:governing_board:3",
+   "nh:benjamin-b-colbath",
+   "Benjamin B Colbath"
+  ],
+  [
+   "33003:governing_board:4",
+   "nh:colin-foster-mitchell",
+   "Colin Foster Mitchell"
+  ],
+  [
+   "33003:governing_board:5",
+   "nh:dale-fincher",
+   "Dale Fincher"
+  ],
+  [
+   "33003:governing_board:6",
+   "nh:david-paige",
+   "David Paige"
+  ],
+  [
+   "33003:governing_board:7",
+   "nh:deirdre-m-mceachern",
+   "Deirdre M McEachern"
+  ],
+  [
+   "33003:governing_board:8",
+   "nh:ellin-m-leonard",
+   "Ellin M. Leonard"
+  ],
+  [
+   "33003:governing_board:9",
+   "nh:george-f-randell",
+   "George F Randell"
+  ],
+  [
+   "33005:governing_board:1",
+   "nh:alan-gross",
+   "Alan Gross"
+  ],
+  [
+   "33005:governing_board:10",
+   "nh:lindseigh-picard",
+   "Lindseigh Picard"
+  ],
+  [
+   "33005:governing_board:11",
+   "nh:lucius-parshall",
+   "Lucius Parshall"
+  ],
+  [
+   "33005:governing_board:12",
+   "nh:lucy-mcvitty-weber",
+   "Lucy McVitty Weber"
+  ],
+  [
+   "33005:governing_board:13",
+   "nh:nicholas-a-germana",
+   "Nicholas A Germana"
+  ],
+  [
+   "33005:governing_board:14",
+   "nh:paul-s-berch",
+   "Paul S. Berch"
+  ],
+  [
+   "33005:governing_board:15",
+   "nh:philip-m-jones",
+   "Philip M Jones"
+  ],
+  [
+   "33005:governing_board:16",
+   "nh:rory-a-sherman",
+   "Rory A Sherman"
+  ],
+  [
+   "33005:governing_board:17",
+   "nh:samantha-jacobs",
+   "Samantha Jacobs"
+  ],
+  [
+   "33005:governing_board:18",
+   "nh:steven-b-russell",
+   "Steven B Russell"
+  ],
+  [
+   "33005:governing_board:19",
+   "nh:terri-o-rorke",
+   "Terri O'Rorke"
+  ],
+  [
+   "33005:governing_board:2",
+   "nh:allen-davis",
+   "Allen Davis"
+  ],
+  [
+   "33005:governing_board:20",
+   "nh:tom-c-ahlborn-hsu",
+   "Tom C Ahlborn-Hsu"
+  ],
+  [
+   "33005:governing_board:3",
+   "nh:cathryn-a-harvey",
+   "Cathryn A Harvey"
+  ],
+  [
+   "33005:governing_board:4",
+   "nh:christine-l-parshall",
+   "Christine L Parshall"
+  ],
+  [
+   "33005:governing_board:5",
+   "nh:dru-fox",
+   "Dru Fox"
+  ],
+  [
+   "33005:governing_board:6",
+   "nh:james-gruber",
+   "James Gruber"
+  ],
+  [
+   "33005:governing_board:7",
+   "nh:jodi-k-newell",
+   "Jodi K Newell"
+  ],
+  [
+   "33005:governing_board:8",
+   "nh:john-b-hunt",
+   "John B. Hunt"
+  ],
+  [
+   "33005:governing_board:9",
+   "nh:kristan-tilton",
+   "Kristan Tilton"
+  ],
+  [
+   "33007:governing_board:1",
+   "nh:amy-norris",
+   "Amy Norris"
+  ],
+  [
+   "33007:governing_board:2",
+   "nh:arnold-g-davis",
+   "Arnold G Davis"
+  ],
+  [
+   "33007:governing_board:3",
+   "nh:mark-p-evans",
+   "Mark P Evans"
+  ],
+  [
+   "33007:governing_board:4",
+   "nh:mike-ouellet",
+   "Mike Ouellet"
+  ],
+  [
+   "33007:governing_board:5",
+   "nh:peter-morency",
+   "Peter Morency"
+  ],
+  [
+   "33007:governing_board:6",
+   "nh:richard-j-umiker",
+   "Richard J Umiker"
+  ],
+  [
+   "33007:governing_board:7",
+   "nh:samuel-david-hoehn",
+   "Samuel David Hoehn"
+  ],
+  [
+   "33007:governing_board:8",
+   "nh:seth-king",
+   "Seth King"
+  ],
+  [
+   "33009:governing_board:1",
+   "nh:bill-r-bolton",
+   "Bill R Bolton"
+  ],
+  [
+   "33009:governing_board:10",
+   "nh:jerry-m-stringham",
+   "Jerry M. Stringham"
+  ],
+  [
+   "33009:governing_board:11",
+   "nh:kathryn-brennan",
+   "Kathryn Brennan"
+  ],
+  [
+   "33009:governing_board:12",
+   "nh:laurel-r-stavis",
+   "Laurel R Stavis"
+  ],
+  [
+   "33009:governing_board:13",
+   "nh:marc-e-bourassa",
+   "Marc E Bourassa"
+  ],
+  [
+   "33009:governing_board:14",
+   "nh:marie-louise-bjelobrk",
+   "Marie Louise Bjelobrk"
+  ],
+  [
+   "33009:governing_board:15",
+   "nh:marko-d-kloos",
+   "Marko D Kloos"
+  ],
+  [
+   "33009:governing_board:16",
+   "nh:mary-a-hakken-phillips",
+   "Mary A Hakken-Phillips"
+  ],
+  [
+   "33009:governing_board:17",
+   "nh:paul-j-goundrey",
+   "Paul J Goundrey"
+  ],
+  [
+   "33009:governing_board:18",
+   "nh:peter-lovett",
+   "Peter Lovett"
+  ],
+  [
+   "33009:governing_board:19",
+   "nh:russell-muirhead",
+   "Russell Muirhead"
+  ],
+  [
+   "33009:governing_board:2",
+   "nh:david-fracht",
+   "David Fracht"
+  ],
+  [
+   "33009:governing_board:20",
+   "nh:sallie-d-fellows",
+   "Sallie D Fellows"
+  ],
+  [
+   "33009:governing_board:21",
+   "nh:terry-spahr",
+   "Terry Spahr"
+  ],
+  [
+   "33009:governing_board:22",
+   "nh:thomas-h-cormen",
+   "Thomas H Cormen"
+  ],
+  [
+   "33009:governing_board:23",
+   "nh:zoe-hill",
+   "Zoe Hill"
+  ],
+  [
+   "33009:governing_board:3",
+   "nh:ella-v-barrett",
+   "Ella V Barrett"
+  ],
+  [
+   "33009:governing_board:4",
+   "nh:ellen-b-rockmore",
+   "Ellen B Rockmore"
+  ],
+  [
+   "33009:governing_board:5",
+   "nh:greg-e-mathieson",
+   "Greg E Mathieson"
+  ],
+  [
+   "33009:governing_board:6",
+   "nh:heather-p-baldwin",
+   "Heather P Baldwin"
+  ],
+  [
+   "33009:governing_board:7",
+   "nh:jake-abuhav",
+   "Jake Abuhav"
+  ],
+  [
+   "33009:governing_board:8",
+   "nh:janet-marie-lucas",
+   "Janet Marie Lucas"
+  ],
+  [
+   "33009:governing_board:9",
+   "nh:jared-sullivan",
+   "Jared Sullivan"
+  ],
+  [
+   "33011:governing_board:1",
+   "nh:adam-haverstock",
+   "Adam Haverstock"
+  ],
+  [
+   "33011:governing_board:10",
+   "nh:chris-conroy",
+   "Chris Conroy"
+  ],
+  [
+   "33011:governing_board:100",
+   "nh:teri-m-harkins",
+   "Teri M Harkins"
+  ],
+  [
+   "33011:governing_board:101",
+   "nh:tim-morehouse",
+   "Tim Morehouse"
+  ],
+  [
+   "33011:governing_board:102",
+   "nh:todd-c-fahey",
+   "Todd C Fahey"
+  ],
+  [
+   "33011:governing_board:103",
+   "nh:tom-d-mannion",
+   "Tom D Mannion"
+  ],
+  [
+   "33011:governing_board:104",
+   "nh:tom-g-trost",
+   "Tom G Trost"
+  ],
+  [
+   "33011:governing_board:105",
+   "nh:tom-j-stewart",
+   "Tom J Stewart"
+  ],
+  [
+   "33011:governing_board:106",
+   "nh:travis-james-corcoran",
+   "Travis James Corcoran"
+  ],
+  [
+   "33011:governing_board:107",
+   "nh:trinidad-tellez",
+   "Trinidad Tellez"
+  ],
+  [
+   "33011:governing_board:108",
+   "nh:wendy-ellen-n-thomas",
+   "Wendy Ellen N Thomas"
+  ],
+  [
+   "33011:governing_board:109",
+   "nh:will-darby",
+   "Will Darby"
+  ],
+  [
+   "33011:governing_board:11",
+   "nh:chrissy-l-simonds",
+   "Chrissy L Simonds"
+  ],
+  [
+   "33011:governing_board:12",
+   "nh:christal-r-lloyd",
+   "Christal R Lloyd"
+  ],
+  [
+   "33011:governing_board:13",
+   "nh:christine-seibert",
+   "Christine Seibert"
+  ],
+  [
+   "33011:governing_board:14",
+   "nh:christopher-s-calhoun",
+   "Christopher S Calhoun"
+  ],
+  [
+   "33011:governing_board:15",
+   "nh:claire-holston",
+   "Claire Holston"
+  ],
+  [
+   "33011:governing_board:16",
+   "nh:dale-swanson",
+   "Dale Swanson"
+  ],
+  [
+   "33011:governing_board:17",
+   "nh:daniel-j-leclerc",
+   "Daniel J LeClerc"
+  ],
+  [
+   "33011:governing_board:18",
+   "nh:daniel-t-veilleux",
+   "Daniel T. Veilleux"
+  ],
+  [
+   "33011:governing_board:19",
+   "nh:deborah-kruzel",
+   "Deborah Kruzel"
+  ],
+  [
+   "33011:governing_board:2",
+   "nh:adam-r-thompson",
+   "Adam R Thompson"
+  ],
+  [
+   "33011:governing_board:20",
+   "nh:diane-e-kelley",
+   "Diane E. Kelley"
+  ],
+  [
+   "33011:governing_board:21",
+   "nh:diane-k-rogers",
+   "Diane K Rogers"
+  ],
+  [
+   "33011:governing_board:22",
+   "nh:dillon-j-dumont",
+   "Dillon J Dumont"
+  ],
+  [
+   "33011:governing_board:23",
+   "nh:efstathia-s-booras",
+   "Efstathia S Booras"
+  ],
+  [
+   "33011:governing_board:24",
+   "nh:ellen-a-boudreau",
+   "Ellen A Boudreau"
+  ],
+  [
+   "33011:governing_board:25",
+   "nh:erin-kerwin",
+   "Erin Kerwin"
+  ],
+  [
+   "33011:governing_board:26",
+   "nh:ethan-aho",
+   "Ethan Aho"
+  ],
+  [
+   "33011:governing_board:27",
+   "nh:frank-anthony",
+   "Frank Anthony"
+  ],
+  [
+   "33011:governing_board:28",
+   "nh:fred-e-davis",
+   "Fred E Davis"
+  ],
+  [
+   "33011:governing_board:29",
+   "nh:geoffrey-wellington",
+   "Geoffrey Wellington"
+  ],
+  [
+   "33011:governing_board:3",
+   "nh:alissandra-murray",
+   "Alissandra Murray"
+  ],
+  [
+   "33011:governing_board:30",
+   "nh:greg-n-erskine",
+   "Greg N Erskine"
+  ],
+  [
+   "33011:governing_board:31",
+   "nh:heather-deiner",
+   "Heather Deiner"
+  ],
+  [
+   "33011:governing_board:32",
+   "nh:heather-raymond",
+   "Heather Raymond"
+  ],
+  [
+   "33011:governing_board:33",
+   "nh:heather-robitaille",
+   "Heather Robitaille"
+  ],
+  [
+   "33011:governing_board:34",
+   "nh:heidi-p-jakoby",
+   "Heidi P Jakoby"
+  ],
+  [
+   "33011:governing_board:35",
+   "nh:james-m-caron",
+   "James M Caron"
+  ],
+  [
+   "33011:governing_board:36",
+   "nh:janet-mcewen",
+   "Janet McEwen"
+  ],
+  [
+   "33011:governing_board:37",
+   "nh:jean-l-jeudy",
+   "Jean L. Jeudy"
+  ],
+  [
+   "33011:governing_board:38",
+   "nh:jeff-l-kerr",
+   "Jeff L Kerr"
+  ],
+  [
+   "33011:governing_board:39",
+   "nh:jeffrey-f-tenczar",
+   "Jeffrey F Tenczar"
+  ],
+  [
+   "33011:governing_board:4",
+   "nh:arya-shams",
+   "Arya Shams"
+  ],
+  [
+   "33011:governing_board:40",
+   "nh:jerry-roche",
+   "Jerry Roche"
+  ],
+  [
+   "33011:governing_board:41",
+   "nh:jessica-a-margeson",
+   "Jessica A Margeson"
+  ],
+  [
+   "33011:governing_board:42",
+   "nh:jessica-m-grill",
+   "Jessica M Grill"
+  ],
+  [
+   "33011:governing_board:43",
+   "nh:jim-a-kofalt",
+   "Jim A Kofalt"
+  ],
+  [
+   "33011:governing_board:44",
+   "nh:jim-e-mahoney",
+   "Jim E Mahoney"
+  ],
+  [
+   "33011:governing_board:45",
+   "nh:john-k-fitzgerald",
+   "John K Fitzgerald"
+  ],
+  [
+   "33011:governing_board:46",
+   "nh:jonah-orion-wheeler",
+   "Jonah Orion Wheeler"
+  ],
+  [
+   "33011:governing_board:47",
+   "nh:jordan-g-ulery",
+   "Jordan G. Ulery"
+  ],
+  [
+   "33011:governing_board:48",
+   "nh:karyn-battey",
+   "Karyn Battey"
+  ],
+  [
+   "33011:governing_board:49",
+   "nh:kat-mcghee",
+   "Kat McGhee"
+  ],
+  [
+   "33011:governing_board:5",
+   "nh:bishwa-bahadur-shah",
+   "Bishwa Bahadur Shah"
+  ],
+  [
+   "33011:governing_board:50",
+   "nh:kate-messner",
+   "Kate Messner"
+  ],
+  [
+   "33011:governing_board:51",
+   "nh:kathy-staub",
+   "Kathy Staub"
+  ],
+  [
+   "33011:governing_board:52",
+   "nh:keith-erf",
+   "Keith Erf"
+  ],
+  [
+   "33011:governing_board:53",
+   "nh:lee-ann-kluger",
+   "Lee Ann Kluger"
+  ],
+  [
+   "33011:governing_board:54",
+   "nh:lee-c-nyquist",
+   "Lee C Nyquist"
+  ],
+  [
+   "33011:governing_board:55",
+   "nh:lily-m-foss",
+   "Lily M Foss"
+  ],
+  [
+   "33011:governing_board:56",
+   "nh:linda-c-harriott-gathright",
+   "Linda C Harriott-Gathright"
+  ],
+  [
+   "33011:governing_board:57",
+   "nh:linda-vandecar-ryan",
+   "Linda Vandecar Ryan"
+  ],
+  [
+   "33011:governing_board:58",
+   "nh:lisa-r-mazur",
+   "Lisa R Mazur"
+  ],
+  [
+   "33011:governing_board:59",
+   "nh:louis-c-juris",
+   "Louis C Juris"
+  ],
+  [
+   "33011:governing_board:6",
+   "nh:camille-l-pattison",
+   "Camille L Pattison"
+  ],
+  [
+   "33011:governing_board:60",
+   "nh:manoj-chourasia",
+   "Manoj Chourasia"
+  ],
+  [
+   "33011:governing_board:61",
+   "nh:marc-nozell",
+   "Marc Nozell"
+  ],
+  [
+   "33011:governing_board:62",
+   "nh:marie-b-morgan",
+   "Marie B. Morgan"
+  ],
+  [
+   "33011:governing_board:63",
+   "nh:mark-s-mackenzie",
+   "Mark S MacKenzie"
+  ],
+  [
+   "33011:governing_board:64",
+   "nh:martin-l-jack",
+   "Martin L. Jack"
+  ],
+  [
+   "33011:governing_board:65",
+   "nh:mary-e-raven",
+   "Mary E Raven"
+  ],
+  [
+   "33011:governing_board:66",
+   "nh:mary-murphy",
+   "Mary Murphy"
+  ],
+  [
+   "33011:governing_board:67",
+   "nh:mary-ngwanda-georges",
+   "Mary Ngwanda Georges"
+  ],
+  [
+   "33011:governing_board:68",
+   "nh:matthew-d-brown",
+   "Matthew D Brown"
+  ],
+  [
+   "33011:governing_board:69",
+   "nh:megan-a-murray",
+   "Megan A Murray"
+  ],
+  [
+   "33011:governing_board:7",
+   "nh:catherine-a-rombeau",
+   "Catherine A Rombeau"
+  ],
+  [
+   "33011:governing_board:70",
+   "nh:michael-a-joseph",
+   "Michael A Joseph"
+  ],
+  [
+   "33011:governing_board:71",
+   "nh:michael-a-pellerito",
+   "Michael A Pellerito"
+  ],
+  [
+   "33011:governing_board:72",
+   "nh:michael-j-fitzell",
+   "Michael J Fitzell"
+  ],
+  [
+   "33011:governing_board:73",
+   "nh:michele-m-buckley",
+   "Michele M Buckley"
+  ],
+  [
+   "33011:governing_board:74",
+   "nh:molly-c-howard",
+   "Molly C Howard"
+  ],
+  [
+   "33011:governing_board:75",
+   "nh:nancy-a-murphy",
+   "Nancy A Murphy"
+  ],
+  [
+   "33011:governing_board:76",
+   "nh:nicole-m-leapley",
+   "Nicole M Leapley"
+  ],
+  [
+   "33011:governing_board:77",
+   "nh:patrick-n-long",
+   "Patrick N Long"
+  ],
+  [
+   "33011:governing_board:78",
+   "nh:paul-p-dargie",
+   "Paul P Dargie"
+  ],
+  [
+   "33011:governing_board:79",
+   "nh:pauline-d-martineau",
+   "Pauline D Martineau"
+  ],
+  [
+   "33011:governing_board:8",
+   "nh:catherine-m-kenny",
+   "Catherine M Kenny"
+  ],
+  [
+   "33011:governing_board:80",
+   "nh:peter-r-leishman",
+   "Peter R Leishman"
+  ],
+  [
+   "33011:governing_board:81",
+   "nh:peter-ryder",
+   "Peter Ryder"
+  ],
+  [
+   "33011:governing_board:82",
+   "nh:raymond-c-peeples",
+   "Raymond C. Peeples"
+  ],
+  [
+   "33011:governing_board:83",
+   "nh:rebecca-boutin",
+   "Rebecca Boutin"
+  ],
+  [
+   "33011:governing_board:84",
+   "nh:renae-l-lias",
+   "Renae L Lias"
+  ],
+  [
+   "33011:governing_board:85",
+   "nh:rich-m-green",
+   "Rich M Green"
+  ],
+  [
+   "33011:governing_board:86",
+   "nh:richard-w-lascelles",
+   "Richard W. Lascelles"
+  ],
+  [
+   "33011:governing_board:87",
+   "nh:rob-fox",
+   "Rob Fox"
+  ],
+  [
+   "33011:governing_board:88",
+   "nh:robert-j-richard-snipes",
+   "Robert J Richard-Snipes"
+  ],
+  [
+   "33011:governing_board:89",
+   "nh:rosemarie-rung",
+   "Rosemarie Rung"
+  ],
+  [
+   "33011:governing_board:9",
+   "nh:charlene-bangs-pedersen",
+   "Charlene Bangs Pedersen"
+  ],
+  [
+   "33011:governing_board:90",
+   "nh:ryan-p-nugent",
+   "Ryan P Nugent"
+  ],
+  [
+   "33011:governing_board:91",
+   "nh:samantha-o-loughlin",
+   "Samantha O'Loughlin"
+  ],
+  [
+   "33011:governing_board:92",
+   "nh:sanjeev-k-manohar",
+   "Sanjeev K Manohar"
+  ],
+  [
+   "33011:governing_board:93",
+   "nh:santosh-salvi",
+   "Santosh Salvi"
+  ],
+  [
+   "33011:governing_board:94",
+   "nh:sean-parr",
+   "Sean Parr"
+  ],
+  [
+   "33011:governing_board:95",
+   "nh:shane-a-sirois",
+   "Shane A Sirois"
+  ],
+  [
+   "33011:governing_board:96",
+   "nh:sheila-a-quick",
+   "Sheila A Quick"
+  ],
+  [
+   "33011:governing_board:97",
+   "nh:stephanie-grund",
+   "Stephanie Grund"
+  ],
+  [
+   "33011:governing_board:98",
+   "nh:susan-a-elberger",
+   "Susan A Elberger"
+  ],
+  [
+   "33011:governing_board:99",
+   "nh:suzanne-a-beaulieu",
+   "Suzanne A Beaulieu"
+  ],
+  [
+   "33013:governing_board:1",
+   "nh:alison-murphy",
+   "Alison Murphy"
+  ],
+  [
+   "33013:governing_board:10",
+   "nh:eleana-marie-colby",
+   "Eleana Marie Colby"
+  ],
+  [
+   "33013:governing_board:11",
+   "nh:gary-r-matteson",
+   "Gary R Matteson"
+  ],
+  [
+   "33013:governing_board:12",
+   "nh:germano-mendes-martins",
+   "Germano Mendes Martins"
+  ],
+  [
+   "33013:governing_board:13",
+   "nh:gregory-g-hill",
+   "Gregory G. Hill"
+  ],
+  [
+   "33013:governing_board:14",
+   "nh:gregory-m-sargent",
+   "Gregory M Sargent"
+  ],
+  [
+   "33013:governing_board:15",
+   "nh:harold-d-tuttle",
+   "Harold D Tuttle"
+  ],
+  [
+   "33013:governing_board:16",
+   "nh:james-newsom",
+   "James Newsom"
+  ],
+  [
+   "33013:governing_board:17",
+   "nh:james-r-thibault",
+   "James R Thibault"
+  ],
+  [
+   "33013:governing_board:18",
+   "nh:jason-r-quinno",
+   "Jason R Quinno"
+  ],
+  [
+   "33013:governing_board:19",
+   "nh:karen-e-ebel",
+   "Karen E Ebel"
+  ],
+  [
+   "33013:governing_board:2",
+   "nh:becky-berk",
+   "Becky Berk"
+  ],
+  [
+   "33013:governing_board:20",
+   "nh:kenneth-nivison",
+   "Kenneth Nivison"
+  ],
+  [
+   "33013:governing_board:21",
+   "nh:kris-schultz",
+   "Kris Schultz"
+  ],
+  [
+   "33013:governing_board:22",
+   "nh:kristopher-levesque",
+   "Kristopher Levesque"
+  ],
+  [
+   "33013:governing_board:23",
+   "nh:lisa-brown",
+   "Lisa Brown"
+  ],
+  [
+   "33013:governing_board:24",
+   "nh:lisa-d-beaudoin",
+   "Lisa D Beaudoin"
+  ],
+  [
+   "33013:governing_board:25",
+   "nh:lorna-carlisle",
+   "Lorna Carlisle"
+  ],
+  [
+   "33013:governing_board:26",
+   "nh:lucas-j-coriaty",
+   "Lucas J Coriaty"
+  ],
+  [
+   "33013:governing_board:27",
+   "nh:mariana-r-beer",
+   "Mariana R Beer"
+  ],
+  [
+   "33013:governing_board:28",
+   "nh:mary-jane-wallner",
+   "Mary Jane Wallner"
+  ],
+  [
+   "33013:governing_board:29",
+   "nh:matthew-s-hicks",
+   "Matthew S Hicks"
+  ],
+  [
+   "33013:governing_board:3",
+   "nh:beth-s-richards",
+   "Beth S. Richards"
+  ],
+  [
+   "33013:governing_board:30",
+   "nh:michael-i-moffett",
+   "Michael I Moffett"
+  ],
+  [
+   "33013:governing_board:31",
+   "nh:muriel-c-hall",
+   "Muriel C Hall"
+  ],
+  [
+   "33013:governing_board:32",
+   "nh:nathan-giffard",
+   "Nathan Giffard"
+  ],
+  [
+   "33013:governing_board:33",
+   "nh:stephanie-r-payeur",
+   "Stephanie R Payeur"
+  ],
+  [
+   "33013:governing_board:34",
+   "nh:thomas-c-schamberg",
+   "Thomas C Schamberg"
+  ],
+  [
+   "33013:governing_board:35",
+   "nh:thomas-c-walsh",
+   "Thomas C Walsh"
+  ],
+  [
+   "33013:governing_board:36",
+   "nh:thomas-j-ware",
+   "Thomas J. Ware"
+  ],
+  [
+   "33013:governing_board:37",
+   "nh:timothy-a-soucy",
+   "Timothy A. Soucy"
+  ],
+  [
+   "33013:governing_board:38",
+   "nh:tony-m-caplan",
+   "Tony M Caplan"
+  ],
+  [
+   "33013:governing_board:39",
+   "nh:tracy-anne-bricchi",
+   "Tracy Anne Bricchi"
+  ],
+  [
+   "33013:governing_board:4",
+   "nh:clayton-d-wood",
+   "Clayton D Wood"
+  ],
+  [
+   "33013:governing_board:40",
+   "nh:vanessa-p-poulin",
+   "Vanessa P Poulin"
+  ],
+  [
+   "33013:governing_board:41",
+   "nh:vivian-marie-hall",
+   "Vivian Marie Hall"
+  ],
+  [
+   "33013:governing_board:42",
+   "nh:william-patrick-lynch",
+   "William Patrick Lynch"
+  ],
+  [
+   "33013:governing_board:5",
+   "nh:cody-w-york",
+   "Cody W York"
+  ],
+  [
+   "33013:governing_board:6",
+   "nh:cody-w-york",
+   "Cody W York"
+  ],
+  [
+   "33013:governing_board:7",
+   "nh:connie-boyles-lane",
+   "Connie Boyles Lane"
+  ],
+  [
+   "33013:governing_board:8",
+   "nh:david-j-luneau",
+   "David J. Luneau"
+  ],
+  [
+   "33013:governing_board:9",
+   "nh:eileen-s-kelly",
+   "Eileen S Kelly"
+  ],
+  [
+   "33015:governing_board:1",
+   "nh:aboul-b-khan",
+   "Aboul B Khan"
+  ],
+  [
+   "33015:governing_board:10",
+   "nh:carrie-sorensen",
+   "Carrie Sorensen"
+  ],
+  [
+   "33015:governing_board:11",
+   "nh:charles-e-mcmahon",
+   "Charles E McMahon"
+  ],
+  [
+   "33015:governing_board:12",
+   "nh:charles-h-foote",
+   "Charles H Foote"
+  ],
+  [
+   "33015:governing_board:13",
+   "nh:cindy-lynn-bennett",
+   "Cindy Lynn Bennett"
+  ],
+  [
+   "33015:governing_board:14",
+   "nh:daniel-popovici-muller",
+   "Daniel Popovici-Muller"
+  ],
+  [
+   "33015:governing_board:15",
+   "nh:david-c-lundgren",
+   "David C Lundgren"
+  ],
+  [
+   "33015:governing_board:16",
+   "nh:david-provencher",
+   "David Provencher"
+  ],
+  [
+   "33015:governing_board:17",
+   "nh:debra-l-desimone",
+   "Debra L DeSimone"
+  ],
+  [
+   "33015:governing_board:18",
+   "nh:dennis-j-malloy",
+   "Dennis J Malloy"
+  ],
+  [
+   "33015:governing_board:19",
+   "nh:dennis-j-mannion",
+   "Dennis J Mannion"
+  ],
+  [
+   "33015:governing_board:2",
+   "nh:alexis-h-simpson",
+   "Alexis H Simpson"
+  ],
+  [
+   "33015:governing_board:20",
+   "nh:donna-danis",
+   "Donna Danis"
+  ],
+  [
+   "33015:governing_board:21",
+   "nh:donna-loranger",
+   "Donna Loranger"
+  ],
+  [
+   "33015:governing_board:22",
+   "nh:ellen-d-read",
+   "Ellen D Read"
+  ],
+  [
+   "33015:governing_board:23",
+   "nh:enna-grazier",
+   "Enna Grazier"
+  ],
+  [
+   "33015:governing_board:24",
+   "nh:eric-s-turer",
+   "Eric S Turer"
+  ],
+  [
+   "33015:governing_board:25",
+   "nh:george-i-kassas",
+   "George I. Kassas"
+  ],
+  [
+   "33015:governing_board:26",
+   "nh:gerald-w-r-ward",
+   "Gerald W.R. Ward"
+  ],
+  [
+   "33015:governing_board:27",
+   "nh:haley-carreau",
+   "Haley Carreau"
+  ],
+  [
+   "33015:governing_board:28",
+   "nh:hollie-hesse",
+   "Hollie Hesse"
+  ],
+  [
+   "33015:governing_board:29",
+   "nh:isaac-fernandez",
+   "Isaac Fernandez"
+  ],
+  [
+   "33015:governing_board:3",
+   "nh:allison-knab",
+   "Allison Knab"
+  ],
+  [
+   "33015:governing_board:30",
+   "nh:james-a-spillane",
+   "James A Spillane"
+  ],
+  [
+   "33015:governing_board:31",
+   "nh:james-summers",
+   "James Summers"
+  ],
+  [
+   "33015:governing_board:32",
+   "nh:jamie-carreau",
+   "Jamie Carreau"
+  ],
+  [
+   "33015:governing_board:33",
+   "nh:jane-cooper",
+   "Jane Cooper"
+  ],
+  [
+   "33015:governing_board:34",
+   "nh:jason-m-osborne",
+   "Jason M. Osborne"
+  ],
+  [
+   "33015:governing_board:35",
+   "nh:jay-d-markell",
+   "Jay D Markell"
+  ],
+  [
+   "33015:governing_board:36",
+   "nh:jd-bernardy",
+   "JD Bernardy"
+  ],
+  [
+   "33015:governing_board:37",
+   "nh:jess-c-edwards",
+   "Jess C Edwards"
+  ],
+  [
+   "33015:governing_board:38",
+   "nh:jim-j-marshall",
+   "Jim J Marshall"
+  ],
+  [
+   "33015:governing_board:39",
+   "nh:jim-v-maggiore",
+   "Jim V. Maggiore"
+  ],
+  [
+   "33015:governing_board:4",
+   "nh:anna-e-howard",
+   "Anna E Howard"
+  ],
+  [
+   "33015:governing_board:40",
+   "nh:joe-f-sweeney",
+   "Joe F Sweeney"
+  ],
+  [
+   "33015:governing_board:41",
+   "nh:john-c-janigian",
+   "John C Janigian"
+  ],
+  [
+   "33015:governing_board:42",
+   "nh:john-j-sytek",
+   "John J Sytek"
+  ],
+  [
+   "33015:governing_board:43",
+   "nh:john-scully",
+   "John Scully"
+  ],
+  [
+   "33015:governing_board:44",
+   "nh:joseph-a-guthrie",
+   "Joseph A. Guthrie"
+  ],
+  [
+   "33015:governing_board:45",
+   "nh:julie-d-gilman",
+   "Julie D Gilman"
+  ],
+  [
+   "33015:governing_board:46",
+   "nh:justin-gregory-packard",
+   "Justin Gregory Packard"
+  ],
+  [
+   "33015:governing_board:47",
+   "nh:kate-c-cook",
+   "Kate C Cook"
+  ],
+  [
+   "33015:governing_board:48",
+   "nh:katelyn-t-kuttab",
+   "Katelyn T Kuttab"
+  ],
+  [
+   "33015:governing_board:49",
+   "nh:kenneth-l-weyler",
+   "Kenneth L Weyler"
+  ],
+  [
+   "33015:governing_board:5",
+   "nh:barbara-m-ward",
+   "Barbara M. Ward"
+  ],
+  [
+   "33015:governing_board:50",
+   "nh:kevin-m-major",
+   "Kevin M Major"
+  ],
+  [
+   "33015:governing_board:51",
+   "nh:kristine-m-trow",
+   "Kristine M Trow"
+  ],
+  [
+   "33015:governing_board:52",
+   "nh:laurence-a-miner",
+   "Laurence A Miner"
+  ],
+  [
+   "33015:governing_board:53",
+   "nh:lilli-m-walsh",
+   "Lilli M Walsh"
+  ],
+  [
+   "33015:governing_board:54",
+   "nh:lorie-ball",
+   "Lorie Ball"
+  ],
+  [
+   "33015:governing_board:55",
+   "nh:mark-a-pearson",
+   "Mark A Pearson"
+  ],
+  [
+   "33015:governing_board:56",
+   "nh:mark-a-vallone",
+   "Mark A Vallone"
+  ],
+  [
+   "33015:governing_board:57",
+   "nh:mark-paige",
+   "Mark Paige"
+  ],
+  [
+   "33015:governing_board:58",
+   "nh:mary-j-ford",
+   "Mary J Ford"
+  ],
+  [
+   "33015:governing_board:59",
+   "nh:matthew-c-brooks",
+   "Matthew C Brooks"
+  ],
+  [
+   "33015:governing_board:6",
+   "nh:bob-j-cote",
+   "Bob J Cote"
+  ],
+  [
+   "33015:governing_board:60",
+   "nh:matthew-glavin",
+   "Matthew Glavin"
+  ],
+  [
+   "33015:governing_board:61",
+   "nh:melissa-a-litchfield",
+   "Melissa A. Litchfield"
+  ],
+  [
+   "33015:governing_board:62",
+   "nh:michael-d-cahill",
+   "Michael D Cahill"
+  ],
+  [
+   "33015:governing_board:63",
+   "nh:michael-j-moody",
+   "Michael J Moody"
+  ],
+  [
+   "33015:governing_board:64",
+   "nh:michela-hites",
+   "Michela Hites"
+  ],
+  [
+   "33015:governing_board:65",
+   "nh:michelle-stith",
+   "Michelle Stith"
+  ],
+  [
+   "33015:governing_board:66",
+   "nh:mike-drago",
+   "Mike Drago"
+  ],
+  [
+   "33015:governing_board:67",
+   "nh:molly-mccoy",
+   "Molly McCoy"
+  ],
+  [
+   "33015:governing_board:68",
+   "nh:nathan-andrew-riggs",
+   "Nathan Andrew Riggs"
+  ],
+  [
+   "33015:governing_board:69",
+   "nh:pamela-sanderson",
+   "Pamela Sanderson"
+  ],
+  [
+   "33015:governing_board:7",
+   "nh:bob-j-lynn",
+   "Bob J. Lynn"
+  ],
+  [
+   "33015:governing_board:70",
+   "nh:paul-c-paone",
+   "Paul C Paone"
+  ],
+  [
+   "33015:governing_board:71",
+   "nh:paul-t-skudlarek",
+   "Paul T Skudlarek"
+  ],
+  [
+   "33015:governing_board:72",
+   "nh:paula-mahon-d-entremont",
+   "Paula Mahon d'Entremont"
+  ],
+  [
+   "33015:governing_board:73",
+   "nh:peggy-balboni",
+   "Peggy Balboni"
+  ],
+  [
+   "33015:governing_board:74",
+   "nh:rebecca-lapierre",
+   "Rebecca LaPierre"
+  ],
+  [
+   "33015:governing_board:75",
+   "nh:rebecca-t-audet",
+   "Rebecca T Audet"
+  ],
+  [
+   "33015:governing_board:76",
+   "nh:rick-a-faulconer",
+   "Rick A Faulconer"
+  ],
+  [
+   "33015:governing_board:77",
+   "nh:robert-d-harb",
+   "Robert D Harb"
+  ],
+  [
+   "33015:governing_board:78",
+   "nh:sayra-lynn-devito",
+   "Sayra Lynn DeVito"
+  ],
+  [
+   "33015:governing_board:79",
+   "nh:steven-c-jones",
+   "Steven C Jones"
+  ],
+  [
+   "33015:governing_board:8",
+   "nh:brian-g-nadeau",
+   "Brian G Nadeau"
+  ],
+  [
+   "33015:governing_board:80",
+   "nh:susan-j-vandecasteele",
+   "Susan J Vandecasteele"
+  ],
+  [
+   "33015:governing_board:81",
+   "nh:susan-m-porcelli",
+   "Susan M Porcelli"
+  ],
+  [
+   "33015:governing_board:82",
+   "nh:ted-s-combes",
+   "Ted S Combes"
+  ],
+  [
+   "33015:governing_board:83",
+   "nh:terry-w-roy",
+   "Terry W Roy"
+  ],
+  [
+   "33015:governing_board:84",
+   "nh:valerie-e-mcdonnell",
+   "Valerie E McDonnell"
+  ],
+  [
+   "33015:governing_board:85",
+   "nh:ward-g-galanis",
+   "Ward G Galanis"
+  ],
+  [
+   "33015:governing_board:86",
+   "nh:will-huebner",
+   "Will Huebner"
+  ],
+  [
+   "33015:governing_board:87",
+   "nh:zoe-r-manos",
+   "Zoe R Manos"
+  ],
+  [
+   "33015:governing_board:9",
+   "nh:buzz-scherr",
+   "Buzz Scherr"
+  ],
+  [
+   "33017:governing_board:1",
+   "nh:alice-c-wade",
+   "Alice C Wade"
+  ],
+  [
+   "33017:governing_board:10",
+   "nh:janet-g-wall",
+   "Janet G Wall"
+  ],
+  [
+   "33017:governing_board:11",
+   "nh:jessica-finn-lamontagne",
+   "Jessica Finn LaMontagne"
+  ],
+  [
+   "33017:governing_board:12",
+   "nh:john-h-larochelle",
+   "John H Larochelle"
+  ],
+  [
+   "33017:governing_board:13",
+   "nh:jonathan-j-king",
+   "Jonathan J King"
+  ],
+  [
+   "33017:governing_board:14",
+   "nh:justin-mcisaac",
+   "Justin McIsaac"
+  ],
+  [
+   "33017:governing_board:15",
+   "nh:kimberly-mcglinchey",
+   "Kimberly McGlinchey"
+  ],
+  [
+   "33017:governing_board:16",
+   "nh:loren-selig",
+   "Loren Selig"
+  ],
+  [
+   "33017:governing_board:17",
+   "nh:michael-d-harrington",
+   "Michael D Harrington"
+  ],
+  [
+   "33017:governing_board:18",
+   "nh:michael-e-granger",
+   "Michael E Granger"
+  ],
+  [
+   "33017:governing_board:19",
+   "nh:myles-o-england",
+   "Myles O England"
+  ],
+  [
+   "33017:governing_board:2",
+   "nh:allan-howland",
+   "Allan Howland"
+  ],
+  [
+   "33017:governing_board:20",
+   "nh:nevin-dexter",
+   "Nevin Dexter"
+  ],
+  [
+   "33017:governing_board:21",
+   "nh:nick-d-paul",
+   "Nick D Paul"
+  ],
+  [
+   "33017:governing_board:22",
+   "nh:peter-b-schmidt",
+   "Peter B Schmidt"
+  ],
+  [
+   "33017:governing_board:23",
+   "nh:peter-w-bixby",
+   "Peter W Bixby"
+  ],
+  [
+   "33017:governing_board:24",
+   "nh:samuel-chouinard",
+   "Samuel Chouinard"
+  ],
+  [
+   "33017:governing_board:25",
+   "nh:seth-b-miller",
+   "Seth B Miller"
+  ],
+  [
+   "33017:governing_board:26",
+   "nh:siena-r-schaier",
+   "Siena R Schaier"
+  ],
+  [
+   "33017:governing_board:27",
+   "nh:susan-g-deroy",
+   "Susan G DeRoy"
+  ],
+  [
+   "33017:governing_board:28",
+   "nh:thomas-l-southworth",
+   "Thomas L Southworth"
+  ],
+  [
+   "33017:governing_board:29",
+   "nh:timothy-o-horrigan",
+   "Timothy O. Horrigan"
+  ],
+  [
+   "33017:governing_board:3",
+   "nh:andy-n-dow",
+   "Andy N Dow"
+  ],
+  [
+   "33017:governing_board:30",
+   "nh:ty-c-wyman",
+   "Ty C. Wyman"
+  ],
+  [
+   "33017:governing_board:31",
+   "nh:wayne-c-pearson",
+   "Wayne C Pearson"
+  ],
+  [
+   "33017:governing_board:32",
+   "nh:wayne-m-burton",
+   "Wayne M. Burton"
+  ],
+  [
+   "33017:governing_board:33",
+   "nh:will-hurley",
+   "Will Hurley"
+  ],
+  [
+   "33017:governing_board:34",
+   "nh:william-f-fessenden",
+   "William F Fessenden"
+  ],
+  [
+   "33017:governing_board:4",
+   "nh:billie-butler",
+   "Billie Butler"
+  ],
+  [
+   "33017:governing_board:5",
+   "nh:erik-r-johnson",
+   "Erik R Johnson"
+  ],
+  [
+   "33017:governing_board:6",
+   "nh:gary-r-gilmore",
+   "Gary R Gilmore"
+  ],
+  [
+   "33017:governing_board:7",
+   "nh:geoffrey-smith",
+   "Geoffrey Smith"
+  ],
+  [
+   "33017:governing_board:8",
+   "nh:ginna-w-schonwald",
+   "Ginna W Schonwald"
+  ],
+  [
+   "33017:governing_board:9",
+   "nh:glenn-bailey",
+   "Glenn Bailey"
+  ],
+  [
+   "33019:governing_board:1",
+   "nh:brian-m-sullivan",
+   "Brian M Sullivan"
+  ],
+  [
+   "33019:governing_board:10",
+   "nh:samuel-e-deering",
+   "Samuel E Deering"
+  ],
+  [
+   "33019:governing_board:11",
+   "nh:skip-a-rollins",
+   "Skip A. Rollins"
+  ],
+  [
+   "33019:governing_board:12",
+   "nh:steven-d-smith",
+   "Steven D Smith"
+  ],
+  [
+   "33019:governing_board:13",
+   "nh:walter-g-spilsbury",
+   "Walter G Spilsbury"
+  ],
+  [
+   "33019:governing_board:2",
+   "nh:chris-f-cogswell",
+   "Chris F Cogswell"
+  ],
+  [
+   "33019:governing_board:3",
+   "nh:hope-e-damon",
+   "Hope E Damon"
+  ],
+  [
+   "33019:governing_board:4",
+   "nh:jenny-l-ramsey",
+   "Jenny L Ramsey"
+  ],
+  [
+   "33019:governing_board:5",
+   "nh:john-r-cloutier",
+   "John R Cloutier"
+  ],
+  [
+   "33019:governing_board:6",
+   "nh:judith-m-thackaberry",
+   "Judith M Thackaberry"
+  ],
+  [
+   "33019:governing_board:7",
+   "nh:lawrence-a-schissel",
+   "Lawrence A Schissel"
+  ],
+  [
+   "33019:governing_board:8",
+   "nh:lisa-r-gosselin",
+   "Lisa R Gosselin"
+  ],
+  [
+   "33019:governing_board:9",
+   "nh:ron-rule",
+   "Ron Rule"
+  ]
+ ]
+}

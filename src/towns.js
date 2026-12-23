@@ -1,6 +1,7 @@
 const muCredit=()=>external('https://mytown.theboringparts.com/','MyTown · The Boring Parts')+' · '+external('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')+' · '+tr('会议记录经筛选并关联地理代码','Filtered records matched to GEOIDs','Actas filtradas y asociadas a GEOID','Extraits reliés aux codes GEOID')
 function townCountyEntry(c){
  const units=townsByCounty.get(c.id)||[]
+ if(c.id==='11001'&&units.length===1)return muLink(units[0],icon('local')+`<b>${units[0].members.length}</b><span>${bi('townTeam')}</span><em>${units[0].council.length} ${t('muAssembly')}</em>`+icon('arrow'),'coArea muEnter')
  return units.length?link('towns',{fips:c.id},icon('local')+`<b>${units.length}</b><span>${bi('towns')}</span><em>${units.filter(x=>x.members.length).length} ${t('muRoster')}</em>`+icon('arrow'),'coArea muEnter'):''
 }
 function townSearchRows(q,max=40){
@@ -65,7 +66,7 @@ function muMap(c,list,g){
  <span id="muTip">${h(muText(g))}</span><small>${muDB.vintage} · Census</small></div>`
 }
 function muRows(g,q=''){
- const a=g.members.filter(x=>!g.council.includes(x)),b=g.council
+ const a=g.members.filter(x=>!g.council.includes(x)&&!muService(x)),b=g.council,services=g.members.filter(muService)
  const sort=(x,y)=>String(x.district||'').localeCompare(String(y.district||''),'en',{numeric:true})||(x.title||'').localeCompare(y.title||'','en',{numeric:true})||x.name.localeCompare(y.name,'en')
  const district=q.trim().match(/^(?:district|ward|distrito|第|#)\s*([0-9]+[a-z]?)\s*区?$/i)
  const make=(list,label)=>{
@@ -73,7 +74,7 @@ function muRows(g,q=''){
   if(!show.length)return ''
   return `<div class="muSection"><h3>${bi(label)}</h3><strong>${show.length}</strong></div>${show.map(p=>row(p,`<span>${h(muPosition(p))}</span>${p.title&&t(office(p))!==p.title?`<small>${h(p.title)} ${h(muDistrict(p,1))}</small>`:''}`)).join('')}`
  }
- return make(a,'muOffices')+make([...b].sort(sort),'muAssembly')||`<p class="empty">${bi(q?'empty':'muAbsent')}</p>`
+ return make(a,'muOffices')+make([...b].sort(sort),'muAssembly')+make(services.sort(sort),'muServices')||`<p class="empty">${bi(q?'empty':'muAbsent')}</p>`
 }
 function muMinutes(m){
  return m?`<details class="muMinutes"><summary>${t('municipal_minutes')} · ${h(m.date)}　${m.names.length}</summary><p>${bi('muMinutesNote')}</p>${external(m.url,h(m.body))}${m.names.map(([n,r])=>`<div><b>${h(n)}</b><span>${h(r)}</span></div>`).join('')}<p>${muCredit()}</p></details>`:''

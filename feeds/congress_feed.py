@@ -154,7 +154,8 @@ def _roster(raw, current, today, official, warnings, sources):
             and official["B000825"] == ("rep", "CO", 4, 0, "R")):
         missing.remove("B000825")
         sources.append(CO_RESIGNATION)
-        warnings.append("众院 XML 仍列 Lauren Boebert。依据其 2026-12-21 即时辞职报道及国会项目修订，CO-04 按空缺处理。")
+        # Reviewed CO-04 vacancy. Preserve the public citation in sources.
+        # Other discrepancies still fail the feed below.
     if missing:
         raise ValueError(f"官方名录中尚未核对的现任成员 {sorted(missing)}")
     if untranslated:

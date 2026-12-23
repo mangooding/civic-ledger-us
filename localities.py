@@ -84,7 +84,10 @@ def validate(bundle):
 
 def load_part(k):
     part=json.loads((ROOT/'data'/('county_'+k+'.json')).read_bytes())
-    return combine(part,{},None) if k=='people' else part
+    if k!='people':return part
+    from feeds.nh_review import offline
+    offline(part)
+    return combine(part,{},None)
 
 def combine(main,prior,day):
     """Keep the mainland checksum cache separate from territorial sources."""
@@ -112,7 +115,44 @@ def combine(main,prior,day):
         main['rows'].update(extra['rows'])
         main.setdefault('warnings',[]).extend(extra.get('warnings',[]))
         main['sources'].extend(extra['sources'])
+    attach_directories(main,prior,day)
     return main
+
+def attach_directories(main,prior,day):
+    from feeds import county_supplement as supplement
+    seed=json.loads((ROOT/'data/county_supplement.json').read_bytes())
+    old=prior.get('directories') or seed
+    if old['checked']<=seed['checked'] and set(old['sources'])!=set(seed['sources']):old=seed
+    try:
+        extra=supplement.refresh(old,day) if day else old
+        check_part('people',extra,day or P.eastern())
+        P.require(extra['checked']>=old['checked'],'补充名录日期回退')
+        P.require(sum(map(len,extra['rows'].values()))>=.94*sum(map(len,old['rows'].values())),'补充名录异常缩减')
+    except Exception as exc:
+        extra=old
+        main.setdefault('warnings',[]).append('补充名录读取失败，保留原记录 · '+str(exc)[:120])
+    main['directories']=extra
+    main['sources']=list(dict.fromkeys(main['sources']+extra['sources']))
+    main.setdefault('warnings',[]).extend(extra.get('warnings',[]))
+    for code,items in extra['rows'].items():
+        dest=main['rows'].setdefault(code,[])
+        known={(supplement._norm(p['name']),p['role']) for p in dest}
+        roles={p['role'] for p in dest}
+        for p in items:
+            key=(supplement._norm(p['name']),p['role'])
+            if key in known:continue
+            if p['role'] in roles and p['role']!='governing_board':continue
+            known.add(key)
+            dest.append(p)
+
+def pending_changes(old,data,changes):
+    '''Skip only reviewed NH seats and the initial checked-in directory additions.'''
+    from feeds.nh_review import pending_changes as check_nh
+    changes=check_nh(old,data,changes)
+    before=old['counties']['people'].get('directories',{}).get('rows',{})
+    seed=json.loads((ROOT/'data/county_supplement.json').read_bytes())
+    initial={(f,r['id']) for f,ps in seed['rows'].items() if f not in before for r in ps}
+    return [r for r in changes if not (r[0]=='县级新增' and (r[4],r[5]) in initial)]
 
 def refresh(k,old,day,congress=119):
     previous=deepcopy(old.get(k)) if old else None
@@ -120,8 +160,13 @@ def refresh(k,old,day,congress=119):
     refresh_part=import_module('feeds.county_'+k).refresh
     if k=='people':
         prefixes=sum(TERRITORIES.values(),())
-        core={**previous,'rows':{c:r for c,r in previous['rows'].items() if not c.startswith(prefixes)}}
+        # Avoid re-dating independent directory rows on a WhoGoverns checksum hit.
+        extras={p['id'] for ps in previous.get('directories',{}).get('rows',{}).values() for p in ps}
+        rows={c:[p for p in items if p['id'] not in extras] for c,items in previous['rows'].items() if not c.startswith(prefixes)}
+        core={**previous,'rows':{c:r for c,r in rows.items() if r}}
+        from feeds.nh_review import reconcile
         result=refresh_part(core,day)
+        reconcile(previous,result,day)
         return combine(result,previous,day)
     return refresh_part(previous,day,congress) if k=='geo' else refresh_part(previous,day)
 

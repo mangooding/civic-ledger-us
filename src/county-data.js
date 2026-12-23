@@ -9,6 +9,9 @@ countyRep 州与国会代表|State & Congress|Estado y Congreso|État et Congrè
 coPick 选择县或同级区域|Select a county or equivalent|Elegir un condado o equivalente|Choisir un comté ou équivalent
 coSearch 搜全国县名或 FIPS 代码|County name or FIPS code|Condado o código FIPS|Comté ou code FIPS
 coSites 地方网站|Local website|Sitio local|Site local
+coBoard 同一县级议事机构|Same county board|Misma junta del condado|Même conseil de comté
+coDelegation 同一州众院选区|Same state House district|Mismo distrito estatal|Même circonscription législative
+coConvention 县代表会议成员兼州众议员|County convention and state House member|Miembro de la convención del condado y representante estatal|Membre de la convention du comté et député de l’État
 coSame 同县名录|Same county roster|Mismo condado|Même comté
 coSeat 选区覆盖|District overlap|Distrito compartido|Circonscription concernée
 coState 同州管辖范围|Statewide office|Cargo estatal|Mandat à l’échelle de l’État
@@ -110,7 +113,7 @@ function indexCounties(){
   for(const r of records){
    const pid=r.personId||r.id
    if(!byId.has(pid)){
-    const p={id:pid,name:r.name,zh:r.zh||r.name,state:c.state,county:id,group:'countyTeam',party:'',office:coRole(r.role),url:r.url,roles:[]}
+    const p={id:pid,name:r.name,zh:r.zh||r.name,state:c.state,county:id,group:'countyTeam',party:'',office:r.nhDistrict?'coConvention':coRole(r.role),url:r.url,roles:[]}
     byId.set(pid,p)
     who[p.id]=p
     c.members.push(p)
@@ -118,7 +121,7 @@ function indexCounties(){
    byId.get(pid).roles.push(r)
   }
   for(const p of c.members){
-   p.key=normalize([p.name,p.zh,p.id,...p.roles.flatMap(r=>[r.title,...dict[coRole(r.role)]])].join('|'))+'|'+c.key
+   p.key=normalize([p.name,p.zh,p.id,...dict[p.office],...p.roles.flatMap(r=>[r.title,...dict[coRole(r.role)]])].join('|'))+'|'+c.key
   }
   c.members.sort((a,b)=>coSort(a)-coSort(b)||a.name.localeCompare(b.name,'en'))
   c.reps.sort((a,b)=>(['gov','mayor','sen','rep','delegate'].indexOf(a.office)-['gov','mayor','sen','rep','delegate'].indexOf(b.office))||a.district-b.district)
@@ -142,7 +145,15 @@ function countyLinks(id){
  for(const c of p.county?[coPart(p)]:countyForOfficial.get(id)||[]){
   for(const peer of p.county?[...c.members,...c.reps]:c.members){
    if(peer.id===id)continue
-   edges.push({id:peer.id,facts:[{kind:coKind(p,peer),county:c.id}]})
+   const facts=[{kind:coKind(p,peer),county:c.id}]
+   if(p.county&&peer.county){
+    const a=p.roles.find(r=>r.role==='governing_board'),b=peer.roles.find(r=>r.role==='governing_board')
+    if(a&&b){
+     facts.unshift({kind:'coBoard',county:c.id})
+     if(a.nhDistrict&&a.nhDistrict===b.nhDistrict)facts.unshift({kind:'coDelegation',county:c.id,district:a.nhDistrict})
+    }
+   }
+   edges.push({id:peer.id,facts})
   }
  }
  return edges

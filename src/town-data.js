@@ -18,6 +18,19 @@ mu_board 委员会成员|Board member|Miembro de la junta|Membre du conseil
 mu_council 市议员|City council member|Concejal municipal|Conseiller municipal
 mu_townCouncil 镇议员|Town council member|Concejal|Conseiller communal
 mu_manager 行政主管|Municipal manager|Gerencia municipal|Direction des services
+mu_clerk 市镇书记官|Municipal clerk|Secretaría municipal|Greffe municipal
+mu_treasurer 司库|Treasurer|Tesorería|Trésorier
+mu_clerk_treasurer 书记官兼司库|Clerk and treasurer|Secretaría y tesorería|Greffe et trésorerie
+mu_fiscal 财务官|Fiscal officer|Responsable fiscal|Responsable des finances
+mu_attorney 市镇法律顾问|Municipal attorney|Asesoría jurídica municipal|Conseil juridique municipal
+mu_judge 市镇法院法官|Municipal judge|Juez municipal|Juge municipal
+mu_fire_chief 消防局长|Fire chief|Jefatura de bomberos|Chef des pompiers
+mu_police_chief 警察局长|Police chief|Jefatura de policía|Chef de la police
+mu_finance 财政主管|Finance director|Dirección financiera|Direction financière
+mu_works 公共工程主管|Public works director|Dirección de obras públicas|Direction des travaux publics
+muServices 市镇公共部门|Municipal services|Servicios municipales|Services municipaux
+mu_officePresident 村镇行政首长|Village or town president|Presidencia municipal|Présidence municipale
+mu_atlarge 全区议员|At-large council member|Concejal general|Conseiller élu au suffrage général
 muOffices 首长及行政主管|Executive offices|Cargos ejecutivos|Exécutif
 muAssembly 议会及委员会|Council & board|Concejo y junta|Conseil et commission
 muSearch 搜全美市镇名或地理代码|Find a place or GEOID|Buscar municipio o GEOID|Chercher un lieu ou GEOID
@@ -46,12 +59,15 @@ const muText=g=>li()===0?g.zh||g.stem:li()===2?g.es||g.stem:li()===3?g.fr||g.ste
 const muTitle=g=>dual()&&g.zh?pair(g.zh,g.name):h(muText(g))
 const muLink=(g,txt,cls='')=>link('towns',{id:g.id},txt||muTitle(g),cls)
 const muLeader=r=>['mayor','executive','supervisor'].includes(r.role)
+const muService=p=>['clerk','treasurer','clerk_treasurer','fiscal','attorney','judge','fire_chief','police_chief','finance','works'].includes(p.role)
 const muBoardRole=r=>['chair','vicechair','council','board'].includes(r.role)||r.role==='deputy'&&/pro tem|council/i.test(r.title)
-const muDistrict=(p,i=li())=>p.town&&p.district?['第'+p.district+'区',(p.town==='p1714000'?'Ward ':'District ')+p.district,'Distrito '+p.district,'District '+p.district][i]:''
+const muDistrict=(p,i=li())=>p.town&&p.district?['第'+p.district+'区',(['p1714000','p1150000'].includes(p.town)?'Ward ':'District ')+p.district,'Distrito '+p.district,'District '+p.district][i]:''
 const muPosition=p=>[t(office(p)),muDistrict(p)].filter(Boolean).join(' · ')
 function muOfficeKey(g,r){
  const town=g.kind==='town'||g.kind==='township'
  if(r.role==='mayor')return town?'mu_townMayor':g.kind==='village'?'mu_villageMayor':'mu_mayor'
+ if(r.role==='executive'&&r.title==='President')return 'mu_officePresident'
+ if(r.role==='council'&&r.title==='At-Large Councilmember')return 'mu_atlarge'
  if(r.role==='council'&&town)return 'mu_townCouncil'
  if(r.role==='deputy'&&/pro tem/i.test(r.title))return 'mu_protem'
  return 'mu_'+r.role
@@ -91,7 +107,8 @@ function townLinks(id){
  if(g){
   for(const q of g.members){
    const kind=g.council.includes(p)&&g.council.includes(q)?'muBoard':
-    (g.leaders.includes(p)&&g.council.includes(q)||g.council.includes(p)&&g.leaders.includes(q))?'muLead':'muOffice'
+    (g.leaders.includes(p)&&g.council.includes(q)||g.council.includes(p)&&g.leaders.includes(q))?'muLead':
+    (muService(p)||muService(q))?'muDepartment':'muOffice'
    add(q,{kind,town:g.id})
   }
   for(const f of g.counties)for(const q of muCountyPeople(countyById.get(f)))add(q,{kind:'muArea',town:g.id,county:f})

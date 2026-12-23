@@ -152,6 +152,8 @@ function sources(){
  ...(townUnits.length?[
   ['municipal_geo','U.S. Census Bureau · '+muDB.vintage,'https://www.census.gov/geographies/reference-files/2025/geo/gazetteer-file.html'],
   ['municipal_names','Wikidata · P774','https://www.wikidata.org/wiki/Property:P774'],
+  ['municipal_people','Council of the District of Columbia','https://dccouncil.gov/councilmembers/'],
+  ['municipal_people','Kentucky Department for Local Government','https://kydlgweb.ky.gov/Cities/16_CityHome.cfm'],
   ['municipal_people','Municipal Directory','https://www.municipaldirectory.org/positions/'],
   ['municipal_people','CivicPatch · Open Data','https://github.com/CivicPatch/open-data'],
   ['municipal_people','Pennsylvania DCED','https://apps.dced.pa.gov/munstats-public/ReportInformation2.aspx?report=LocalOfficial_Excel'],
@@ -161,6 +163,8 @@ function sources(){
  ...(countyUnits.length?[
   ['county_geo','U.S. Census Bureau · '+countyGeo.vintage+' · CD'+countyGeo.congress,'https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.'+countyGeo.vintage+'.html'],
   ['county_names','Wikidata · P882','https://www.wikidata.org/wiki/Property:P882'],
+  ['county_people','Open States · New Hampshire','https://github.com/openstates/people/tree/main/data/nh/legislature'],
+  ['county_people','NH RSA 24 · County Conventions','https://gc.nh.gov/rsa/html/II/24/24-mrg.htm'],
   ['county_people','WhoGoverns · CC0','https://whogoverns.org/data']
  ]:[])
  ]
@@ -168,6 +172,8 @@ function sources(){
  <p>${bi('note')} · ${asof} ET</p>
  ${countyUnits.length?`<p>${t("countyTeam")} · ${countyPeople.length}　${countyUnits.filter(c=>c.members.length).length} / ${countyUnits.length} ${t("countyUnits")}</p><p>${bi("coDisclaimer")}</p>`:""}
  ${townUnits.length?`<p>${bi('townTeam')} · ${townPeople.length}　${townUnits.filter(g=>g.members.length).length} / ${townUnits.length} ${t('muUnits')}</p><p>${bi('muNote')}</p><p>${muCredit()}</p>`:''}
+ ${muDB.retry?.length?`<p class="hint">${tr('以下官网未能自动核对，人员卡保留上次核验日期，次日重试。','Automatic checks are pending for these sources. Profile dates reflect the last verification. Daily retries continue.','Fuentes pendientes de comprobación automática. Se conservan las fechas de verificación y se reintenta cada día.','Sources en attente de vérification automatique. Les dates de contrôle sont conservées et un nouvel essai a lieu chaque jour.')} ${muDB.retry.map(u=>external(u,h(new URL(u).hostname))).join(' · ')}</p>`:''}
+ ${(DB.meta.sources?.congress||[]).filter(u=>u.includes('lauren-boebert-resigns-congress')).map(u=>external(u,'CO-04 · '+tr('席位空缺','Vacant seat','Escaño vacante','Siège vacant')+' · 2026-12-21')).join('')}
  <div class="stateGrid checks">${Object.entries(DB.meta.checked).map(([k,d])=>`<div>${bi(k==='federal'?'exec':k==='governors'?'local':k)}<b>${d}</b>${DB.meta.stale?.includes(k)||DB.meta.review?.includes(k)?t('partial'):''}</div>`).join('')}</div>
  <p>${tr('国会图表按有表决权的席位统计。众院另列无表决权代表。委员会和内阁确认表决为选录。中文姓名含参考音译。','Chamber charts show voting seats. Non-voting delegates are listed separately. Committees and confirmation votes are selected. Chinese names include transliterations.','Los gráficos muestran escaños con voto. Se indican aparte los delegados sin voto. Se incluyen comités y votaciones seleccionados.','Les graphiques montrent les sièges avec droit de vote. Les délégués sans vote sont comptés séparément. Sélection de commissions et de votes.')}</p>
  <p>${tr('日期为美东核对日。原始名册可能滞后，出现来源冲突或缺少任职日期时保留已核实资料，等待复核。','Dates are Eastern Time checks. Published directories can lag. Conflicts and unverified dates require review.','Fechas de consulta en hora del Este. Los directorios pueden tener retrasos. Las discrepancias requieren revisión.','Dates de consultation en heure de l’Est. Les listes peuvent être en retard. Les divergences nécessitent un examen.')}</p>

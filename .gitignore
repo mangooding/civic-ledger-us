@@ -5,6 +5,7 @@
 /index.html
 /data/current.json
 /data/municipal_directory.json
+/data/municipal_offices.json
 /civic-ledger-us-*.json
 *.log
 *.sqlite*

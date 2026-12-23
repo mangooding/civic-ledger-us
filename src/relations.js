@@ -12,10 +12,11 @@ const relationKinds={com:'relCom',vote:'relVote',appoint:'relAppoint',seat:'relS
 Object.assign(dict,{
  muLead:['首长与议员','Mayor and council','Alcaldía y concejo','Maire et conseil'],
  muBoard:['同一议会','Same council','Mismo concejo','Même conseil'],
+ muDepartment:['同一市镇公共服务','Shared municipal services','Servicios del mismo municipio','Services de la même commune'],
  muOffice:['同一市镇','Same municipality','Mismo municipio','Même commune'],
  muArea:['辖区关联','Shared jurisdiction','Jurisdicción común','Territoire commun']
 })
-for(const k of ['coSame','coSeat','coState','muLead','muBoard','muOffice','muArea'])relationKinds[k]=k
+for(const k of ['coDelegation','coBoard','coSame','coSeat','coState','muLead','muBoard','muDepartment','muOffice','muArea'])relationKinds[k]=k
 const nfName=(p)=>li()?p.name:p.zh||p.name
 const netOffice=p=>{
  const town=graphTown(p)
@@ -29,7 +30,10 @@ const netLink=(id,txt,cls='')=>link('network',networkTarget(id),txt,cls)
 const netCenter=()=>graph.canonical(params.person)||people.find(p=>p.office==='potus')?.id||graph.ids[0]
 const relationTag=(kind)=>`<span class="netTag rel-${kind}"><i></i>${t(relationKinds[kind])}</span>`
 const netFactKind=(edge,k)=>edge.facts.find(f=>f.kind===k)?.kind||edge.facts[0].kind
-const namedSource=(p)=>external(p.url,h(nfName(p)))
+const namedSource=(p)=>{
+ const day=p.checked||p.roles?.find(r=>r.url===p.url)?.checked
+ return external(p.url,h(nfName(p)+(day?' · '+day:'')))
+}
 function netCounts(edges){
  const counts={}
  for(const {facts} of edges){
@@ -116,6 +120,7 @@ function evidence(f,left,right){
   const c=countyById.get(f.county)
   headline=coTitle(c)
   context=[t(office(a)),t(office(b))].join(' · ')+' · '+c.state+' · FIPS '+c.id
+  if(f.kind==='coDelegation')context+=' · '+f.district
   if(f.kind==='coSeat')context+=' · '+shortSeat(a.county?b:a)+' · '+t('coMapNote')
   refs=coLink(c,t('counties')+icon('next'))+namedSource(a)+namedSource(b)
  }else if(f.kind==='com'){

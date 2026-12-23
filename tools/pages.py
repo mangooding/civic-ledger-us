@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import collector
 import municipal
+import localities
 import portal as P
 from tools import build
 
@@ -46,9 +47,17 @@ def public_input(data):
 def coverage(data):
     county=data['counties']['people']['rows']
     town=municipal.stats(data)
+    nh=data['counties']['people'].get('nhReview',{})
+    al=data['municipal']['al']
     return {'as_of': data['meta']['date'],
             'checked':{**data['meta']['checked'],**{'municipal_'+k:v['checked'] for k,v in data['municipal'].items() if v['checked']}},
             'counts':{'national':len(P.people(data)), 'county_offices':sum(map(len,county.values())),**town},
+            'verification':{
+                'nh_conventions':{k:nh[k] for k in ('checked','counties','seats','districts','matched','supplemented','expired','duplicates','held') if k in nh},
+                'local_sources_to_retry':[url for url,status in al.get('monitor',{}).items() if status in ('unavailable','check')],
+                'local_sources_reviewed':al.get('reviewed',[]),
+                'co04_vacancy':any('lauren-boebert-resigns-congress' in u for u in data['meta']['sources'].get('congress',[]))
+            },
             'held_county_states':data['meta'].get('heldCountyStates',[]),
             'parishes_checked':len(data['municipal']['mayor'].get('parishChecks',{})),
             'stale': sorted(set(data['meta'].get('stale',[]))),
@@ -65,6 +74,7 @@ def compare(current, previous):
 
 def guard_counties(old,data,changes):
     """Quarantine large county roster replacements at the state boundary."""
+    changes=localities.pending_changes(old,data,changes)
     states=Counter(row[4][:2] for row in changes if row[0].startswith('县级'))
     if sum(states.values())<=70:return
     held={state for state,n in states.items() if n>70}
@@ -77,7 +87,7 @@ def guard_counties(old,data,changes):
     # Never stamp retained rows as freshly verified on the next manifest cache hit.
     data['counties']['people']={**current,'rows':rows,'manifest':{}}
     data['meta']['review']=sorted(set(data['meta']['review'])|{'county_people'})
-    data['meta']['heldCountyStates']=sorted(held)
+    data['meta']['heldCountyStates']=sorted(set(data['meta'].get('heldCountyStates',[]))|held)
     print('Retained previous county roster for state FIPS',sorted(held))
 
 
@@ -101,9 +111,8 @@ def refresh(old):
     starting=old['municipal']['directory'].get('pending') or len(old['municipal']['mayor']['rows'])<=2
     national=[r for r in report['changes'] if not r[0].startswith(('县级','市镇'))]
     P.require(len(national)<=70,'Large national revision needs review')
-    data['meta'].pop('heldCountyStates',None)
     guard_counties(old,data,report['changes'])
-    if not starting:P.require(changes<=1800,'Large municipal revision needs review')
+    if not starting:P.require(changes-report.get('initialMunicipalAdditions',0)<=1800,'Large municipal revision needs review')
     validate(data)
     print('Checked changes',len(report['changes']),'pending official reviews',len(reviews))
     return data
@@ -137,6 +146,11 @@ def main():
     data=build.seed()
     if args.refresh and CACHE.exists():
         data=json.loads(gzip.decompress(CACHE.read_bytes()))
+        # Cached releases predate the new source keys. Bootstrap from the
+        # checked-in public rosters before validation and diff the new index
+        # independently. Never touch a local editor database.
+        for k in ('states','offices'):
+            if k not in data['municipal']:data['municipal'][k]=municipal.load_part(k)
         print('Loaded the last validated cloud data')
     validate(data)
     baseline=coverage(data)

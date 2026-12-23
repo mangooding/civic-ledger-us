@@ -9,7 +9,7 @@ function coProfileLinks(p,compact=false){
 }
 function coProfile(p){
  const c=coPart(p)
- const roles=p.roles.map(r=>`<div class="coPost"><b>${bi(coRole(r.role))}</b><span>${h(r.title||'')}${r.chair?' · '+t('coChair'):''}${r.interim?' · '+t('coInterim'):''}</span>
+ const roles=p.roles.map(r=>`<div class="coPost"><b>${bi(r.nhDistrict?'coConvention':coRole(r.role))}</b><span>${h(r.title||'')}${r.chair?' · '+t('coChair'):''}${r.interim?' · '+t('coInterim'):''}</span>
  ${r.endYear?`<span>${t('coEnd')} · ${h(r.endYear)}</span>`:''}<small>${r.asOf?t('coEdition')+' · '+h(r.asOf)+'　':''}${t('note')} · ${h(r.checked||countyRoster.checked)}</small>${external(r.url)}</div>`).join('')
  return `<div class="dHead"><b>${bi('record')}</b>${button('close',icon('close'),'iconBtn',t('close'))}</div>
  <div class="body"><div class="profileTop"><h1>${personName(p)}</h1>${button('save',icon('book')+t(saved.has(p.id)?'saved':'save'),'btn'+(saved.has(p.id)?' on':''))}</div>

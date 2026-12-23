@@ -50,11 +50,11 @@ def compatible(code,g,p):
         return p['title']=='Supervisor'
     return True
 
-def clean_rows(rows,geo):
+def clean_rows(rows,geo,*,exact=False):
     groups=defaultdict(set)
     cleaned={}
     for code,items in rows.items():
-        valid=[p for p in items if compatible(code,geo[code],p)]
+        valid=[p for p in items if (not NON_PERSON.search(p['name']) if exact else compatible(code,geo[code],p))]
         if valid:cleaned[code]=valid
         for p in valid:groups[key(p['name'])].add(code)
     # A shared name alone is insufficient evidence of a bad match. When
@@ -83,7 +83,7 @@ def lookup_index(rows):
             idx[(c['state'],key(name))].add(code)
     return idx
 
-def parse(files,day,geo):
+def parse(files,day,geo,*,classify=None):
     idx=lookup_index(geo)
     out=defaultdict(dict)
     for slug,body in files:
@@ -115,6 +115,9 @@ def parse(files,day,geo):
                 role='board'
             if slug in ('select-board','selectman','selectperson'):role='board'
             if slug=='council-vice-president':role='vicechair'
+            if classify:
+                role=classify(slug,name,municipality,geo[code])
+                if not role:continue
             url=BASE.rstrip('/')+path
             if re.search(r'[\s\\"<>]',url):continue
             p={'name':name,'title':title,'role':role,'url':url,'checked':day}
@@ -127,6 +130,7 @@ def parse(files,day,geo):
         mayors=sum(p['role']=='mayor' for p in group.values())
         items=[p for p in group.values() if p['role']!='mayor' or mayors==1]
         if items:rows[code]=items
+    if classify:return rows
     rows=clean_rows(rows,geo)
     if len(rows)<7500 or sum(map(len,rows.values()))<33000:
         raise ValueError('市镇汇总名录出现大面积缺失')

@@ -8,11 +8,12 @@ import portal as P
 import localities
 
 ROOT=Path(__file__).resolve().parent
-PARTS=('geo','names','directory','council','mayor','al','minutes')
-SOURCES=('al','mayor','council','directory')
+PARTS=('geo','names','directory','council','mayor','al','minutes','states','offices')
+SOURCES=('al','mayor','states','council','directory','offices')
 LEAD={'mayor','executive','supervisor'}
 BOARD={'council','board','deputy','chair','vicechair'}
-ROLES=LEAD|BOARD|{'manager'}
+STAFF=('clerk','treasurer','clerk_treasurer','fiscal','attorney','judge','finance','works','fire_chief','police_chief')
+ROLES=LEAD|BOARD|{'manager',*STAFF}
 DISTRICTS={'p3651000','p1714000','p0644000'}
 PID=re.compile(r'(?:p\d{7}|s\d{10}|c\d{5})')
 def key(s):
@@ -21,7 +22,7 @@ def identity(code,p):
     name=key(p['name']) or p['name']
     return 'mu-'+code+'-'+hashlib.sha256(name.encode()).hexdigest()[:16]
 def load_part(k):
-    if k=='directory':
+    if k in ('directory','offices'):
         # This aggregate is a local acquisition only. No downloaded directory is shipped.
         return dict(pending=True,checked='',sources=[],rows={})
     return json.loads((ROOT/'data'/('municipal_'+k+'.json')).read_bytes())
@@ -38,7 +39,7 @@ def check_person(p):
     for k in ('zh','district','asOf','termEnd','body','since','end','endYear'):
         if p.get(k):P.clean(str(p[k]),280)
 def check_part(k,part,day,geo,county):
-    if k=='directory' and part.get('pending') and part['rows']=={} and not part['checked']:return
+    if k in ('directory','offices') and part.get('pending') and part['rows']=={} and not part['checked']:return
     P.check_date(part['checked'])
     P.require(part['checked']<=day,'市镇核对日期超前')
     for url in part['sources']:P.check_url(url)
@@ -64,7 +65,7 @@ def validate(data):
     b=data.get('municipal')
     if not b:return
     day=P.eastern()
-    for k in PARTS:check_part(k,b[k],day,b['geo']['rows'],data['counties']['geo']['rows'])
+    for k in PARTS:check_part(k,b[k] if k in b else load_part(k),day,b['geo']['rows'],data['counties']['geo']['rows'])
     for code,e in b.get('edits',{}).items():
         P.require(code in b['geo']['rows'],'市镇修订地点不符')
         if e.get('zh'):P.clean(e['zh'])
@@ -83,15 +84,15 @@ def county_leaders(data):
     return entries
 
 def candidates(b,c,shared):
-    groups={'lead':{},'board':{},'manager':{}}
+    groups={k:{} for k in ('lead','board','manager',*STAFF)}
     geo=b['geo']['rows'][c]
     for tag in ('linked',)+SOURCES:
-        src=shared.get(c,[]) if tag=='linked' else b[tag]['rows'].get(c,[])
+        src=shared.get(c,[]) if tag=='linked' else b.get(tag,{}).get('rows',{}).get(c,[])
         for raw in src:
             role=raw['role']
             if tag=='council' and role=='supervisor' and (geo['kind']=='city' or sum(x['role']=='supervisor' for x in src)>1):
                 role='board'
-            group='lead' if role in LEAD else 'board' if role in BOARD else 'manager'
+            group='lead' if role in LEAD else 'board' if role in BOARD else role
             if group=='lead' and tag in ('directory','council') and geo['state']=='PA' and geo['kind']=='township' and c in b['mayor']['rows'] and geo['stem']!='Bensalem':
                 continue
             p=dict(raw,id=raw.get('existing') or identity(c,raw),role=role,feed=tag)
@@ -105,10 +106,24 @@ def candidates(b,c,shared):
         elif family=='lead' and c=='p0644000':choice='council'
         else:choice=next(iter(pools))
         selected={p['id']:p for p in pools.get(choice,[])}
+        if family=='board' and choice=='directory':
+            # Numbered place listings are another index of the same directory.
+            for p in pools.get('offices',[]):
+                selected.setdefault(p['id'],p)
         if family=='lead':
             if len(selected)>1:selected={}
             other.extend(p for tag,rows in pools.items() for p in rows if p['id'] not in selected)
         primary.extend(selected.values())
+    # Higher-priority public rosters can list both duties together. Do not
+    # reinstate a separate clerk or treasurer from a secondary directory.
+    combined=[p for p in primary if p['role']=='clerk_treasurer']
+    if combined:
+        rank={k:i for i,k in enumerate(('linked',)+SOURCES)}
+        best=min(rank[p['feed']] for p in combined)
+        if any(p['role'] in ('clerk','treasurer') and rank[p['feed']]<best for p in primary):
+            primary=[p for p in primary if p['role']!='clerk_treasurer']
+        else:
+            primary=[p for p in primary if p['role'] not in ('clerk','treasurer') or rank[p['feed']]<=best]
     return list({p['id']:p for p in reversed(primary)}.values())[::-1],other
 
 def compose(b,c,shared):
@@ -191,11 +206,15 @@ def public(data):
         units[code]=unit
     meta=dict(data['meta'])
     issues=set(meta.get('stale',[]))
-    if any(b[k].get('warnings') or 'municipal_'+k in issues for k in SOURCES):
+    if any(b.get(k,{}).get('warnings') or 'municipal_'+k in issues for k in SOURCES):
         issues.add('municipal_people')
     meta['stale']=sorted(issues)
-    return {**data,'meta':meta,'municipal':{'rows':units,'projections':b['geo']['projections'],'vintage':b['geo']['vintage'],
-                                 'dates':{k:b[k]['checked'] for k in PARTS}}}
+    # Keep acquisition details outside of the public page. Display only
+    # public source URLs to explain a retained verification date.
+    monitor=b['al'].get('monitor',{})
+    retry=[u for u in b['al']['sources'] if monitor.get(u) in ('unavailable','check')]
+    return {**data,'meta':meta,'municipal':{'retry':retry,'rows':units,'projections':b['geo']['projections'],'vintage':b['geo']['vintage'],
+                                 'dates':{k:b[k]['checked'] for k in PARTS if k in b}}}
 
 def merge(data,old,jobs,report,today):
     base=old.get('municipal',{});b=dict(base)
@@ -224,13 +243,14 @@ def merge(data,old,jobs,report,today):
         occupants=[p for p in compose(b,code,shared)[0] if p['role'] in LEAD]
         if len(occupants)>1:
             for k in SOURCES:
-                prior=base[k]['rows'].get(code)
+                prior=base.get(k,{}).get('rows',{}).get(code)
                 if prior:b[k]['rows'][code]=prior
                 else:b[k]['rows'].pop(code,None)
             report['feeds']['municipal_'+(occupants[0]['feed'] if occupants[0]['feed'] in SOURCES else 'mayor')].setdefault('warnings',[]).append(code+' 首长与补录冲突，保留原记录')
     data['meta']['checked']['municipal_geo']=b['geo']['checked']
     data['meta']['checked']['municipal_people']=max(b[k]['checked'] for k in SOURCES)
     diff=0
+    imports=0
     if base:
         for c in b['geo']['rows']:
             if c not in base['geo']['rows']:continue
@@ -242,5 +262,8 @@ def merge(data,old,jobs,report,today):
                 action='新增' if pid not in a else '移出' if pid not in z else '变更'
                 p=z.get(pid) or a[pid]
                 report['changes'].append(['市镇'+action,p.get('zh',''),p['name'],p['title'],c,pid])
+                if action=='新增' and p['feed'] in ('states','offices') and not base.get(p['feed'],{}).get('rows'):
+                    imports+=1
                 diff+=1
     report['municipalChanges']=diff
+    report['initialMunicipalAdditions']=imports

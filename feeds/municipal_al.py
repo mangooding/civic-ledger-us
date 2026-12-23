@@ -1,4 +1,4 @@
-"""Chilton County (including cross-county Calera) and Guam's elected mayors.
+"""Chilton County (including cross-county Calera), Guam's elected mayors and the District of Columbia Council.
 
 Thorsby publishes a machine-readable roster. For less structured directories
 verify the named seats daily; a network error or change never advances the
@@ -23,7 +23,23 @@ GUAM = 'https://www.mcog.guam.gov/directory'
 JEMISON = 'https://www.municipaldirectory.org/cities/alabama-jemison/'
 RESULTS = ('https://webgen1files1.revize.com/jemisonal/September%2023rd%20Runoff%20Election%20Information/'
            'CITY%20OF%20JEMISON%20MUNICIPAL%20ELECTION%20RESULTS%20%281%29%20%281%29.pdf#page=1')
-SOURCES = [CALERA, CLANTON, PRICE, JEMISON, RESULTS, MAPLESVILLE, THORSBY, GUAM]
+DC = 'https://dccouncil.gov/councilmembers/'
+DC_SNAPSHOT = [
+    ('https://dccouncil.gov/council/phil-mendelson/', 'Chairman Phil Mendelson'),
+    ('https://dccouncil.gov/council/anita-bonds/', 'At-Large Councilmember Anita Bonds'),
+    ('https://dccouncil.gov/council/at-large-councilmember-christina-henderson/', 'At-Large Councilmember Christina Henderson'),
+    ('https://dccouncil.gov/council/elissa-silverman/', 'At-Large Councilmember Elissa Silverman'),
+    ('https://dccouncil.gov/council/at-large-councilmember-jamal-holt/', 'At-Large Councilmember Jamal Holtz'),
+    ('https://dccouncil.gov/council/brianne-nadeau/', 'Ward 1 Councilmember Brianne K. Nadeau'),
+    ('https://dccouncil.gov/council/ward-2-councilmember-brooke-pinto/', 'Ward 2 Councilmember Brooke Pinto'),
+    ('https://dccouncil.gov/council/ward-3-councilmember-matthew-frumin/', 'Ward 3 Councilmember Matthew Frumin'),
+    ('https://dccouncil.gov/council/ward-4-councilmember-janeese-lewis-george/', 'Ward 4 Councilmember Janeese Lewis George'),
+    ('https://dccouncil.gov/council/ward-5-councilmember-zachary-parker/', 'Ward 5 Councilmember Zachary Parker'),
+    ('https://dccouncil.gov/council/councilmember-allen/', 'Ward 6 Councilmember Charles Allen'),
+    ('https://dccouncil.gov/council/ward-7-councilmember-wendell-felder/', 'Ward 7 Councilmember Wendell Felder'),
+    ('https://dccouncil.gov/council/councilmember-trayon-white-sr/', 'Ward 8 Councilmember Trayon White, Sr.'),
+]
+SOURCES = [DC, CALERA, CLANTON, PRICE, JEMISON, RESULTS, MAPLESVILLE, THORSBY, GUAM]
 # Match each municipality to its own mayor and vice mayor. Do not associate
 # officials by their order on the website, which differs from GEOID order.
 GU_OFFICES = {
@@ -58,8 +74,23 @@ def _member(url, name, role='council', district=None, day=VERIFIED, title=None):
     return row
 
 
+def _district_council(links,day):
+    records=[]
+    for url,label in links:
+        m=re.fullmatch(r'(Chairman|At-Large Councilmember|Ward ([1-8]) Councilmember) (.+)',html.unescape(label))
+        if not m or not re.fullmatch(r"[\wÀ-ž ,.’'\-]{4,85}",m[3]):raise ValueError('DC member')
+        records.append(_member(url,m[3],'chair' if m[1]=='Chairman' else 'council',m[2],day,
+                               'Ward Councilmember' if m[2] else m[1]))
+    if (len(records)!=13 or len({p['name'] for p in records})!=13 or len({p['url'] for p in records})!=13 or
+            sorted(p['district'] for p in records if 'district' in p)!=list('12345678') or
+            sum(p['role']=='chair' for p in records)!=1):
+        raise ValueError('DC seat count')
+    return records
+
+
 def _initial():
     rows={
+        'p1150000': _district_council(DC_SNAPSHOT,VERIFIED),
         'p0111416': [_member(CALERA,'Drew Bradshaw','mayor'),_member(CALERA,'Debbie Byers','chair'),
                      *[_member(CALERA,n) for n in ('Chris Bunn','Henry Davis','Calvin Morgan','Kay Snowden Turner')]],
         'p0115136': [_member(PRICE,'Jeffrey Price','mayor'),
@@ -71,7 +102,9 @@ def _initial():
                                    (5,'Meredith Atchison Nunn')]]],
         'p0146504': [_member(MAPLESVILLE,'W. C. Hayes, Jr.','mayor'),_member(MAPLESVILLE,'John Caudle','deputy',1),
                      *[_member(MAPLESVILLE,n,district=i) for i,n in enumerate(
-                        ('John Moore','Hal Harrison','Ray Charles Mitchell','Tim Jones'),2)]],
+                        ('John Moore','Hal Harrison','Ray Charles Mitchell','Tim Jones'),2)],
+                     _member(MAPLESVILLE,'Dawn Smitherman','clerk',title='Town Clerk'),
+                     _member(MAPLESVILLE,'Josh Inman','attorney',title='Town Attorney')],
         'p0176080': [_member(THORSBY,'Robert Hight','mayor'),
                      *[_member(THORSBY,n,'deputy' if n=='Neil Benson' else 'council') for n in
                        ('David Kline','Logan Cohron','Marvin Crumpton','Neil Benson','Trent Ray')]],
@@ -143,6 +176,8 @@ def _same_office(page, member):
     if url==MAPLESVILLE:
         if member['role']=='mayor':
             return 'mayor'+name in page or name+'mayor' in page
+        if member['role'] in ('clerk','attorney'):
+            return 'townclerktownattorneydawnsmithermanjoshinman' in page
         district='district'+member['district']
         return (district+name in page or name+district in page) and (
             member['role']!='deputy' or name+'mayorprotem' in page or 'mayorprotem'+name in page)
@@ -150,16 +185,21 @@ def _same_office(page, member):
 
 
 def refresh(previous,day):
-    if previous and previous.get('checked')==day and previous.get('sources')==SOURCES:
+    if previous and previous.get('checked')==day and previous.get('sources')==SOURCES and not previous.get('warnings'):
         return previous
     rows=_initial()
     old=(previous or {}).get('rows',{})
     for code, people in rows.items():
+        if code=='p0146504' and len(old.get(code,[]))<len(people):continue
         if old.get(code) and all(x.get('checked','')>=VERIFIED for x in old[code]):
             rows[code]=[dict(p) for p in old[code]]
     def visit(url):
         try:
             page=_read(url)
+            if url==DC:
+                links=re.findall(r'<a href="(https://dccouncil.gov/council/[\w-]+/)" class="button-text-link text--large">([^<]+)</a>',page)
+                rows['p1150000']=_district_council(list(dict.fromkeys(links)),day)
+                return url,'imported'
             if url==THORSBY:
                 rows['p0176080']=_thorsby(page,day)
                 return url, 'imported'
@@ -178,8 +218,17 @@ def refresh(previous,day):
         status=dict(pool.map(visit,[u for u in SOURCES if u!=RESULTS]))
     status[RESULTS]='2025-election'
     warnings=[]
-    if 'unavailable' in status.values():
+    # An independent, dated review covers the exact same names on the
+    # review date only. Continue reporting outages and retry on the next run.
+    reviewed=[]
+    baseline=_initial()
+    for url in (CALERA,CLANTON,PRICE,GUAM,MAPLESVILLE,DC):
+        if status[url]!='unavailable' or day!=VERIFIED:continue
+        def roster(src):
+            return [(c,p) for c,people in src.items() for p in people if p['url']==url or (url==DC and c=='p1150000')]
+        if roster(rows)==roster(baseline):reviewed.append(url)
+    if any(s=='unavailable' and url not in reviewed for url,s in status.items()):
         warnings.append('部分市镇名录无法自动核对，沿用各记录所列的核验日期')
     if 'check' in status.values():
         warnings.append('市镇名录有变动或网页结构调整，相关席位待核实')
-    return dict(rows=rows,checked=day,sources=SOURCES,monitor=status,warnings=warnings)
+    return dict(rows=rows,checked=day,sources=SOURCES,monitor=status,reviewed=reviewed,warnings=warnings)

@@ -28,7 +28,7 @@ const pos=new Map(ids.map((id,i)=>[id,i]))
 assert.equal(pos.size,ids.length)
 assert(townPeople.length)
 for(const p of townPeople)assert(pos.has(p.id)&&townByPerson.get(p.id)?.id===p.town)
-const kinds=['muLead','muBoard','muOffice','muArea']
+const kinds=['muLead','muBoard','muOffice','muDepartment','muArea']
 for(const kind of kinds)assert.equal(dict[kind].length,4)
 
 // The oracle enumerates every published edge without applying path() pruning.
@@ -77,6 +77,25 @@ for(const kind of kinds){
   assert(html.includes('#towns?id='+f.town)&&html.includes('target="_blank"'))
   assert(!html.includes('undefined'))
  }
+}
+// NH co-membership must reflect an exact shared state House district.
+const delegation=[...countyById.values()].flatMap(c=>c.members.filter(p=>p.roles.some(r=>r.nhDistrict)))
+if(delegation.length){
+ assert.equal(delegation.length,400)
+ const byDistrict=new Map()
+ for(const p of delegation){
+  const d=p.roles.find(r=>r.nhDistrict).nhDistrict
+  if(!byDistrict.has(d))byDistrict.set(d,[])
+  byDistrict.get(d).push(p.id)
+ }
+ assert.equal(byDistrict.size,203)
+ for(const [district,members] of byDistrict)for(const a of members){
+  const peers=links(a).filter(e=>e.facts.some(f=>f.kind==='coDelegation'&&f.district===district))
+  assert.equal(peers.length,members.length-1)
+  assert(peers.every(e=>members.includes(e.id)&&e.facts.some(f=>f.kind==='coBoard')))
+ }
+ const [a,b]=[...byDistrict.values()].find(list=>list.length>1)
+ for(const k of ['coDelegation','coBoard'])assert.deepEqual(graph.path(a,b,k),[a,b])
 }
 const occupied=townUnits.filter(g=>g.members.length)
 const samples=['p3651000','p0644000','p1714000','p1150000'].map(k=>townById.get(k))

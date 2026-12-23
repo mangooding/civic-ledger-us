@@ -109,7 +109,7 @@ jobs:
         run: |
           set -euo pipefail
           api="repos/$GITHUB_REPOSITORY"
-          report=$(jq -eS '{as_of,checked,counts,held_county_states,parishes_checked,stale,review} | select(.counts.national > 0)' <<< "$COVERAGE")
+          report=$(jq -eS '{as_of,checked,counts,held_county_states,parishes_checked,stale,review,verification} | select(.counts.national > 0)' <<< "$COVERAGE")
           if [[ -n "$PREVIOUS" ]]; then
             before=$(gh api "$api/contents/coverage.json?ref=$PREVIOUS" --jq .content | base64 -d)
             if [[ "$before" == "$report" ]]; then exit 0; fi

@@ -101,6 +101,11 @@ def acquire(old,today,report):
     failures=[k for k,r in report['feeds'].items() if r.get('error') or any(any(term in w for term in ['保留原记录','读取失败','保留原资料','无法读取','未刷新']) for w in r.get('warnings',[]))]
     data['meta']['stale']=failures
     data['meta']['review']=sorted({key for key,_ in reviews})
+    data['meta'].pop('heldCountyStates',None)
+    if data.get('counties',{}).get('people',{}).get('nhReview',{}).get('held') or (
+            '33' in old['meta'].get('heldCountyStates',[]) and 'county_people' in failures):
+        data['meta']['heldCountyStates']=['33']
+        data['meta']['review']=sorted(set(data['meta']['review'])|{'county_people'})
     return data,reviews
 
 def collect(job,mode='manual'):
@@ -116,7 +121,8 @@ def collect(job,mode='manual'):
             P.require(db.execute('SELECT status FROM runs WHERE id=?',(rid,)).fetchone()[0]=='running','本次任务已超时')
             auto=P.flag(db,'schedule')['auto'] and mode!='preview'
             town_changes=report.get('municipalChanges',0)
-            if (len(report['changes'])-town_changes>70 or town_changes>1800):auto=False
+            ordinary=localities.pending_changes(old,data,report['changes']) if old.get('counties') else report['changes']
+            if len(ordinary)-town_changes>70 or town_changes-report.get('initialMunicipalAdditions',0)>1800:auto=False
             if not auto:
                 db.execute("UPDATE candidates SET status='expired',data=NULL WHERE status='pending' AND base=?",(base,))
                 db.execute("INSERT INTO candidates(at,base,status,label,summary,data) VALUES(?,?,'pending',?,?,?)",
