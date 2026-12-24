@@ -94,7 +94,9 @@ function muSources(g,c){
  for(const f of g.counties){
   const county=countyById.get(f)
   for(const [i,url] of (desk.officeDirectories?.[f]||[]).entries())add(url,'mu_officials',county.name+' '+(i+1))
-  add(desk.countyOffices?.[f],'mu_countyDesk')
+  add(desk.localOffices?.[f],'mu_localDesk',county.name)
+  add(desk.countyOffices?.[f],'mu_countyDesk',county.name)
+  add(desk.countyEntries?.[f],'mu_countyEntry',county.name)
   add(desk.countySites?.[f]||county.url,'mu_countySource',county.name)
  }
  add(desk.elections?.[g.state],'mu_elections',g.state)

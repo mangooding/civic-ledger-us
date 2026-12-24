@@ -63,17 +63,24 @@ def public(geo):
     doc=catalog()
     checks=geo.get('townshipIndex') or json.loads((ROOT/'data/township_portals.json').read_bytes())
     return dict(elections=doc['states'],countyOffices=doc['offices'],
+                localOffices=doc['local'],countyEntries=doc['indexed'],
                 countySites={f:'https://'+host+'/' for f,host in doc['registrations'].items()},
                 officeDirectories={f:entry['links'] for f,entry in checks['entries'].items()})
 
 
-def coverage(items,geo):
+def coverage(items,geo,websites=None):
     doc=catalog()
     original=set(doc['townships'])
     unit={i['id']:i for i in items if i['id'] in original}
     links=public(geo)
     states=Counter(i['state'] for i in unit.values() if not i['count'])
-    return dict(original=len(original),tracked=len(unit),still_empty=sum(states.values()),
+    counties={f for c in unit for f in geo['rows'][c]['counties']}
+    direct=set(links['countyOffices'])|set(links['countySites'])|set(links['localOffices'])|set(websites or {})
+    located=direct|set(links['countyEntries'])
+    return dict(counties=len(counties),counties_with_link=len(counties & located),
+        counties_index_only=len((counties & located)-direct),
+        county_links=sum(any(f in located for f in geo['rows'][c]['counties'])for c in unit),
+        original=len(original),tracked=len(unit),still_empty=sum(states.values()),
         no_records_by_state=dict(states),newly_listed=sum(i['count']>i['pendingRecords'] for i in unit.values()),
         provisional_only=sum(i['count']>0 and i['count']==i['pendingRecords'] for i in unit.values()),
         election_portal=sum(i['state'] in links['elections'] for i in unit.values()),

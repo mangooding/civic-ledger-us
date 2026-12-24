@@ -94,7 +94,7 @@ def coverage(data):
                     'without_roster':sum(i['id'] in sites['hosts'] and not i['count'] for i in items)},
                 'municipal_source_warnings':{k:len(v['warnings']) for k,v in b.items() if v.get('warnings')},
                 'towns_without_people_by_type':dict(Counter(i['kind'] for i in items if not i['count'])),
-                'township_cohort_6102':township_portals.coverage(items,b['geo']),
+                'township_cohort_6102':township_portals.coverage(items,b['geo'],data['counties']['people'].get('websites')),
                 'review_cohort_767':review_cohort(b,shared,'review_767.json'),
                 'review_cohort_710':review_cohort(b,shared,'review_mixed.json'),
                 'review_cohort_319':review_cohort(b,shared),

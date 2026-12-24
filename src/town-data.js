@@ -57,6 +57,8 @@ mu_sharedOffices 同一评估员服务的其他镇|Other towns served by this as
 mu_contract 县级服务清单|County service directory|Directorio de servicios del condado|Répertoire du comté
 mu_priorRoster 往期或索引名录，现任待核|Prior or indexed roster · current service unconfirmed|Directorio anterior o indexado · cargo sin confirmar|Annuaire antérieur ou indexé · mandat à vérifier
 mu_elections 县级选举机构查询|Find a county election office|Oficinas electorales del condado|Bureaux électoraux des comtés
+mu_localDesk 县政府与公职名录|County offices and directories|Oficinas y directorios del condado|Services et annuaires du comté
+mu_countyEntry 州名录中的县级办事处|County office in state directory|Oficina del condado en el directorio estatal|Bureau du comté dans l’annuaire de l’État
 mu_countyDesk 州选举部门列出的县级入口|County link from state election office|Enlace del condado según el estado|Lien du comté fourni par l’État
 mu_officials 名录与选举栏目|Offices and elections|Cargos y elecciones|Mandats et élections
 mu_sourceDesk 核查任职资料|Check office records|Consultar cargos|Vérifier les mandats

@@ -47,6 +47,25 @@ class DirectoryTests(unittest.TestCase):
         <a href="/public">Township officers</a>'''
         self.assertEqual(shortlist('example.gov',page),['https://example.gov/public'])
 
+    def test_township_portals(self):
+        from feeds.township_portals import catalog
+        data=catalog()
+        self.assertEqual(sum(f.startswith('39')for f in data['offices']),88)
+        self.assertIn('/adams/',data['offices']['39001'])
+        self.assertIn('Benson',data['indexed']['38005'])
+        self.assertIn('Auditors.aspx',data['indexed']['46003'])
+        self.assertIn('/elections/',data['local']['18041'])
+
+    def test_town_board_column_order(self):
+        from feeds.municipal_lakeside import _check_offices
+        doc=b'Trustee Board Member Board Member Clerk Baker - 2 T T B B A A C C'
+        g=[dict(name=n,title=t,role=r) for n,t,r in [
+            ('A A','Township Board Member','board'), ('T T','Township Trustee','board'),
+            ('C C','Township Clerk','clerk'), ('B B','Township Board Member','board')]]
+        _check_offices('Linn',doc,{'k':g},{'k':'Baker'})
+        with self.assertRaises(ValueError):
+            _check_offices('Linn',doc.replace(b'C C',b'Vacant'),{'k':g},{'k':'Baker'})
+
     def test_partial_michigan_recheck(self):
         class Cache:
             day='2026-12-24'
