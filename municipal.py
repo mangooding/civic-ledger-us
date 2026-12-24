@@ -8,7 +8,7 @@ import portal as P
 import localities
 
 ROOT=Path(__file__).resolve().parent
-LOCAL_REPORTS=('gopher','northstar','sunflower','nycheck','catskill','crossroads','bluebook','trustees','illini','sangamon','lincoln','hudson','uplands','frontier','hawkeye','buckeye','heartland','dakota','plains','river','cornbelt')
+LOCAL_REPORTS=('direct','gopher','northstar','sunflower','nycheck','catskill','crossroads','bluebook','trustees','illini','sangamon','lincoln','hudson','uplands','frontier','hawkeye','buckeye','heartland','dakota','plains','river','cornbelt')
 REGIONAL=('midwest','north','prairie','empire','lakes')+LOCAL_REPORTS
 PARTS=('geo','names','directory','council','mayor','al','minutes','states','offices')+REGIONAL
 SOURCES=('al','mayor','states','midwest','prairie',*LOCAL_REPORTS,'empire','council','directory','offices','north','lakes')
@@ -177,6 +177,9 @@ def candidates(b,c,shared):
             if group=='lead' and tag in ('directory','council') and geo['state']=='PA' and geo['kind']=='township' and c in b['mayor']['rows'] and geo['stem']!='Bensalem':
                 continue
             p=dict(raw,id=raw.get('existing') or identity(c,raw),role=role,feed=tag)
+            if tag=='direct':
+                p.pop('match',None)
+                p.pop('listOrder',None)
             # A township label and City Clerk title contradict one another.
             # Do not assign the clerk to a namesake city without a primary source.
             if tag=='offices' and geo['kind']=='township' and role=='clerk' and re.search(r'\bcity clerk\b',p['title'],re.I):
