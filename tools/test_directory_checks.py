@@ -86,6 +86,26 @@ class DirectoryTests(unittest.TestCase):
         self.assertTrue(all(p['checked']=='2026-12-24'for g in result['rows'].values()for p in g))
         self.assertTrue(refresh(result,'2027-01-01',blocked)['expired'])
 
+    def test_new_roster_does_not_restore_withdrawn_offices(self):
+        from feeds import municipal_direct as direct
+        import json
+        doc=json.loads((direct.ROOT/'data/municipal_direct.json').read_bytes())
+        old=deepcopy(doc)
+        code='s2606373160'
+        people=old['rows'].pop(code)
+        old['sources'].remove(people[0]['url'])
+        old['rows'].pop('s2613113520')
+        merged=direct.refresh(old,doc['checked'])
+        self.assertEqual(merged['rows'][code],people)
+        self.assertNotIn('s2613113520',merged['rows'])
+        self.assertNotIn(code,old['rows'])
+        def page(url):
+            if url==people[0]['url']:
+                return b'Sherman Township Huron County Township Board Trustees Martin Block Review Steven Schulte'
+            return b''
+        found=direct.refresh(merged,'2026-12-25',page)
+        self.assertEqual([p['name']for p in found['rows'][code]],['Martin Block'])
+
     def test_partial_michigan_recheck(self):
         class Cache:
             day='2026-12-24'

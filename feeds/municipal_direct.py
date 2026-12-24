@@ -15,6 +15,15 @@ import json
 import requests
 
 
+# These independently reviewed township sites are outside the automatic
+# .gov matcher. In particular, Michigan has several Sherman townships.
+TOWNSHIP_HOSTS = {
+    's2606373160': 'shermantwphuronmi.gov',
+    's2612785040': 'wearetownship.org',
+    's2613113520': 'carplaketwp.org',
+}
+
+
 def page(url):
     host=urlsplit(url).hostname.removeprefix('www.')
     for _ in range(4):
@@ -43,9 +52,19 @@ def visible(raw):
 
 
 def refresh(previous,day,reader=page):
-    if previous and previous.get('checked')==day:return previous
     manifest=json.loads((ROOT/'data/municipal_direct.json').read_bytes())
-    hosts=seed()['hosts']
+    if previous and previous.get('checked')==day:
+        # A second publication can introduce newly reviewed sites on the
+        # same day. Never restore a missing office on an already read site.
+        known=set(previous.get('sources',()))
+        additions={c:ps for c,ps in manifest['rows'].items()
+                   if c not in previous['rows'] and ps and all(
+                       p['url'] not in known and p['checked']==day and
+                       (not p.get('end') or day<=p['end']) for p in ps)}
+        if not additions:return previous
+        return dict(previous,rows={**previous['rows'],**additions},
+                    sources=sorted(known | {p['url'] for ps in additions.values() for p in ps}))
+    hosts={**seed()['hosts'],**TOWNSHIP_HOSTS}
     previous=previous or manifest
     def check(code):
         specs=manifest['rows'][code]
@@ -72,6 +91,11 @@ def refresh(previous,day,reader=page):
         for p in active:
             witness=p['match']
             if not all(_key(piece) in text for piece in witness):continue
+            if code=='s2606373160' and _key(p['name'])=='stevenschulte':
+                # The second trustee has no repeated title. Do not pick up
+                # the name from a different board further down the page.
+                if not re.search(r'trusteesmartinblock(?:(?!deputy|commission|review|assessor).){0,100}stevenschulte',text):
+                    continue
             if not any(_key(p['name']) in _key(piece) for piece in witness):continue
             found.append(dict(p,checked=day))
         return found,'' if len(found)==len(active) else 'roster changed'
