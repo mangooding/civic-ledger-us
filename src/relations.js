@@ -75,17 +75,18 @@ function netControls(center,target){
  ${target?netLink(center.id,icon('close')+`<span class="hiddenText">${t('netReset')}</span>`,'clearPair'):''}
  <button type="button" class="btn copyNet" data-net-copy>${icon('copy')}<span>${t('netCopy')}</span></button></div>`
 }
-function netPick(mode){
- const title=mode==='focus'?'center':'findPath'
+function netPick(mode,source=netCenter()){
+ const title=mode==='focus'?'center':mode==='extend'?'chainExtend':'findPath'
  lookup.innerHTML=`<div class="dHead"><b>${bi(title)}</b>${button('close',icon('close'),'iconBtn',t('close'))}</div>
- <div class="netLookup">${mode==='target'?`<p>${t('center')} · ${h(nfName(who[netCenter()]))}</p>`:''}
- <label class="q">${icon('search')}<input type="search" id="relFind" autocomplete="off" maxlength="80" data-pick="${mode}" aria-label="${t('choosePerson')}" placeholder="${t('choosePerson')}"></label>
+ <div class="netLookup">${mode!=='focus'?`<p>${t('center')} · ${h(nfName(who[source]))}</p>`:''}
+ ${mode==='extend'?`<label class="chainAvoid"><input type="checkbox" id="chainAvoid" checked>${t('chainAvoid')}</label><div role="status" id="chainReason"></div>`:''}
+ <label class="q">${icon('search')}<input type="search" id="relFind" autocomplete="off" maxlength="80" data-source="${source}" data-pick="${mode}" aria-label="${t('choosePerson')}" placeholder="${t('choosePerson')}"></label>
  <div id="netMatches"></div></div>`
  netSuggestions('',mode)
  lookup.showModal();$('#relFind').focus()
 }
 function netSuggestions(q,mode){
- const root=netCenter(),term=normalize(q)
+ const root=mode==='extend'?$('#relFind').dataset.source:netCenter(),term=normalize(q)
  const first=[...lastCenters,...saved,'us-potus','us-vpotus','us-state','us-roberts','gov-ca','S000033','J000299','T000250','gov-tx','us-defense']
  const ordered=term?graph.ids:[...new Set(first.map(id=>graph.canonical(id)).filter(Boolean))]
  const words=q.trim().split(/\s+/).map(normalize)
@@ -109,8 +110,11 @@ function netSuggestions(q,mode){
   if(buckets[0].length===60)break
  }
  const matches=buckets.flat()
- $('#netMatches').innerHTML=matches.slice(0,60).map(p=>link('network',mode==='target'?{person:root,to:p.id}:networkTarget(p.id),
- `${partyDot(p.party)}<b>${personName(p)}</b><span>${h(netOffice(p))}</span>${icon('next')}`,'chooseNet')).join('')+(!matches.length?`<p class="empty">${term&&[who[root].zh,who[root].name].map(normalize).includes(term)?t('netSame'):t('empty')}</p>`:'')
+ $('#netMatches').innerHTML=matches.slice(0,60).map(p=>{
+  const content=`${partyDot(p.party)}<b>${personName(p)}</b><span>${h(netOffice(p))}${p.evidence?' · '+t('mu_pending'):''}</span>${icon('next')}`
+  if(mode==='extend')return `<button type="button" class="chooseNet" data-cgoal="${p.id}">${content}</button>`
+  return link('network',mode==='target'?{person:root,to:p.id}:networkTarget(p.id),content,'chooseNet')
+ }).join('')+(!matches.length?`<p class="empty">${term&&[who[root].zh,who[root].name].map(normalize).includes(term)?t('netSame'):t('empty')}</p>`:'')
 }
 function evidence(f,left,right){
  const a=who[left],b=who[right]
@@ -123,7 +127,8 @@ function evidence(f,left,right){
   if(a.evidence==='filing'||b.evidence==='filing')context+=' · '+(a.unitCode||b.unitCode)+' · '+t('mu_filingNote')
   if(a.swis||b.swis)context+=' · SWIS '+[...new Set([a.swis,b.swis].filter(Boolean))].join(' / ')+' · '+t('mu_directoryNote')
   if(f.kind==='muTerm')context+=' · '+f.start+' – '+f.end
-  if([a,b].some(p=>p.evidence==='directory'&&!p.swis))context+=' · '+t('mu_otherNote')
+  if(a.unitConflict||b.unitConflict)context+=' · '+t('mu_conflict')
+  if([a,b].some(p=>p.evidence==='directory'&&!p.swis&&!p.unitConflict))context+=' · '+t('mu_otherNote')
   if(f.date)context+=' · '+f.date
   if(a.evidence==='election'||b.evidence==='election')context+=' · '+t('mu_evidence')
   refs=(c?coLink(c):'')+namedSource(a)+muSupportLink(a)+namedSource(b)+muSupportLink(b)

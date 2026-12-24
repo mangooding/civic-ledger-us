@@ -47,7 +47,12 @@ mu_support 两处来源相符|Two sources agree|Coinciden dos fuentes|Deux sourc
 mu_supportNote 第二个来源也列出相同辖区、姓名和职务。选举和申报记录仍需在任名册佐证。|Both sources list the same name, place and office. Election and filing records still require a current roster.|Ambas fuentes coinciden en el nombre, la localidad y el cargo. Los resultados y declaraciones aún requieren una lista vigente.|Le nom, la commune et la fonction concordent. Les résultats et déclarations restent à confirmer par une liste à jour.
 mu_supportLink 对照来源|Second source|Segunda fuente|Seconde source
 mu_other 待确认在任|Service unconfirmed|En ejercicio por confirmar|Mandat à confirmer
-mu_otherNote 县名录列有该职务，尚待核对当前任期。|The county lists this office. The current term remains unconfirmed.|El condado indica el cargo. Falta confirmar el mandato actual.|Le comté indique la fonction. Le mandat actuel reste à confirmer.
+mu_historical 早期名录，仅作历史参照|Earlier roster, historical reference only|Directorio anterior, solo para consulta histórica|Ancien répertoire, pour référence historique uniquement
+mu_conflict 名录的市级职务与乡镇标注不一致，辖区待核。|The city title conflicts with the township label. Jurisdiction is unconfirmed.|El cargo municipal no coincide con la entidad indicada. Jurisdicción por confirmar.|La fonction municipale et la localité indiquée divergent. Juridiction à confirmer.
+mu_otherNote 名录列有该职务，当前任职情况待核。|The directory lists this office. Current service is unconfirmed.|El directorio indica el cargo. Falta confirmar el mandato actual.|Le répertoire indique la fonction. Le mandat actuel reste à confirmer.
+mu_pending 待核|Unconfirmed|Por confirmar|À confirmer
+mu_partial 部分核实|Partly confirmed|Confirmación parcial|Confirmation partielle
+mu_listed 任职名录|Office rosters|Listas de cargos|Répertoires des fonctions
 mu_pendingOnly 仅有待核资料|Unconfirmed records only|Solo sin confirmar|À confirmer uniquement
 mu_filing 申报记录待核|Filing · unconfirmed|Declaración por confirmar|Déclaration à confirmer
 mu_filingNote 姓名和职务来自镇区向伊利诺伊州提交的报表，可能晚于人事变动，尚未独立确认在任。|Township filings with Illinois may lag staffing changes. Current service is unconfirmed.|Los informes de los municipios a Illinois pueden estar desfasados. No se ha confirmado el ejercicio actual.|Les déclarations des communes à l’Illinois peuvent être en décalage. Le mandat actuel reste à confirmer.

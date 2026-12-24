@@ -139,7 +139,9 @@ function chainInspector(node){
  <div class="chainMatches"></div></div>`:`<p>${t('netEmpty')}</p>`
  const facts=edge?`<div class="chainProof">${edge.facts.map(f=>evidence(f,parent.id,id)).join('')}</div>`:`<div class="factLinks">${namedSource(p)}${muSupportLink(p)}</div>`
  return `${summary}<h3>${personName(p)}</h3><p>${h(netOffice(p))}</p>
+ ${p.evidence?`<span class="chainPending">${bi('mu_pending')} · ${t(p.evidence==='filing'?'mu_filing':p.evidence==='election'?'mu_election':p.swis?'mu_directory':'mu_other')}</span>`:''}
  <div class="chainActs">${tools}<button class="btn" data-person="${id}">${t('netProfile')}</button></div>
+ <button type="button" class="chainExtend" data-ct="chainExtend">${icon('search')}${t('chainExtend')}</button>
  ${edge?`<button class="chainOnly" data-ct="chainNarrow">${icon('filter')}${t('chainNarrow')}</button>`:''}
  ${node.count===0?`<p>${t('chainEnd')}</p>`:''}${related}${facts}
  ${edge?`<div class="chainFooter">${netLink(id,h(t('focus'))+icon('next'))}${link('network',{person:parent.id,to:id},t('netShared')+icon('next'))}</div>`:''}`
@@ -152,7 +154,7 @@ function chainMatches(node,term,limit){
   const p=who[e.id],at=ancestors.indexOf(e.id)
   const action=at<0?`data-cadd="${e.id}"`:`data-cjump="${ancestors.slice(0,at+1).join('.')}"`
   return `<button class="lv${e.level}" ${action} title="${h(netOffice(p))}">
-   <span><strong>${personName(p)}</strong><small>${t(relationKinds[e.facts[0].kind])} · ${t(chainColor[e.level])}</small></span>
+   <span><strong>${personName(p)}</strong><small>${p.evidence?t('mu_pending')+' · ':''}${t(relationKinds[e.facts[0].kind])} · ${t(chainColor[e.level])}</small></span>
    <b aria-label="${t(at<0?'chainOpen':'chainBack')}">${at<0?'+':'↩'}</b></button>`
  }).join('')+(matches.length>limit?`<button data-ct="chainNext">${t('chainNext')} · ${matches.length-limit}</button>`:'')+(!matches.length?`<p>${t('empty')}</p>`:'')
 }
@@ -164,7 +166,7 @@ function chainCard(node,x,y,chosen){
  const terminal=node.count===0,caption=terminal?'chainEnd':expanded?'chainFold':'chainOpen',title=[nfName(p),netOffice(p),edge&&t(chainColor[edge.level])].filter(Boolean).join(' · ')
  return `<div class="chainCard ${parent?'lv'+edge.level:'chainRoot'} ${node.active?'onTrail':''}" style="left:${x}px;top:${y}px">
  <button data-cpick="${key}" title="${h(title)}" aria-pressed="${key===chosen}">
- <span class="chainKind">${label}</span><strong>${personName(p)}</strong><span class="chainOffice">${h(netOffice(p))}</span></button>
+ <span class="chainKind">${p.evidence?`<b class="chainPending">${t('mu_pending')}</b>`:''}${label}</span><strong>${personName(p)}</strong><span class="chainOffice">${h(netOffice(p))}</span></button>
  <button class="chainToggle" data-copen="${key}" ${terminal?'disabled':''} aria-expanded="${expanded}" title="${h(t(caption))}" aria-label="${h(t(caption)+' · '+nfName(p))}">${terminal?'✓':expanded?'−':'+'}</button>
  </div>`
 }
@@ -280,10 +282,50 @@ function mountChains(){
   host.querySelector('[data-ct="chainWide"]').setAttribute('aria-label',t(active?'chainSmall':'chainWide'))
   measure();reveal(selected());paint()
  }
+ function extend(e){
+  const goal=e.target.closest('[data-cgoal]')?.dataset.cgoal
+  if(!goal||!lookup.open)return
+  const from=e.target.closest('[data-cgoal]').dataset.cvia||state.pick
+  const previous=from.split('.'),ix=previous.indexOf(goal)
+  const avoid=$('#chainAvoid').checked,seen=new Set(previous)
+  const path=ix<0?graph.path(chainName(from),goal,'all',id=>seen.has(id)||avoid&&who[id].evidence):[]
+  if(ix<0&&!path.length){
+   const reason=$('#chainReason')
+   reason.textContent=t('chainBlocked')
+   const route=graph.path(chainName(from),goal,'all',id=>avoid&&who[id].evidence)
+   const joint=route.slice(1).reverse().find(id=>seen.has(id))
+   if(joint){
+    const key=previous.slice(0,previous.indexOf(joint)+1).join('.')
+    reason.insertAdjacentHTML('beforeend',`<button type="button" class="chainExtend" data-cgoal="${goal}" data-cvia="${key}">${icon('network')}${t('chainBranch')} · ${h(nfName(who[joint]))}</button>`)
+   }
+   return
+  }
+  const ids=ix<0?[...previous,...path.slice(1)]:previous.slice(0,ix+1)
+  if(ids.length>180||state.open.size+path.length>600){$('#chainReason').textContent=t('chainMany');return}
+  rememberChange()
+  // Pinned steps do not close siblings, even when the target lies on
+  // an already open branch. Keep this extension atomic for Undo.
+  for(let i=previous.length;i<ids.length;i++){
+   const key=ids.slice(0,i).join('.')
+   if(!state.open.has(key))state.open.set(key,'p')
+  }
+  state.pick=ids.join('.')
+  if(!state.open.has(state.pick))state.open.set(state.pick,'s')
+  lookup.close()
+  save();update(true,true)
+  if(matchMedia('(max-width:850px)').matches)canvas.scrollIntoView({block:'center'})
+ }
+ function clearRoute(){
+  const reason=$('#chainReason')
+  if(reason)reason.replaceChildren()
+ }
+ lookup.addEventListener('input',clearRoute)
+ lookup.addEventListener('click',extend)
  function act(e){
   const el=e.target.closest('[data-copen],[data-cpick],[data-cjump],[data-ct],[data-ca],[data-cadd]')
   if(!el)return
   const {copen,cpick,cjump,ct,ca,cadd}=el.dataset
+  if(ct==='chainExtend')return netPick('extend',selected().id)
   if(ct==='chainWide')return wide()
   if(ct==='chainNext'){limit+=40;matches();return}
   if(ct==='chainToRoot'){reveal(model.nodes[0]);paint();return}
@@ -349,5 +391,5 @@ function mountChains(){
  update(!!params.trail)
  const resizeObserver=new ResizeObserver(()=>{measure();schedule()})
  resizeObserver.observe(canvas)
- return ()=>{closed=true;resizeObserver.disconnect();cancelAnimationFrame(frame);document.removeEventListener('keydown',escape)}
+ return ()=>{closed=true;lookup.removeEventListener('input',clearRoute);lookup.removeEventListener('click',extend);resizeObserver.disconnect();cancelAnimationFrame(frame);document.removeEventListener('keydown',escape)}
 }

@@ -161,10 +161,13 @@ function buildConnections(locals=[],extraLinks=()=>[]){
    id:e.id,left:e.facts,right:right.get(e.id).facts
   }))
  }
- function path(from,to,kind='all'){
+ function path(from,to,kind='all',skip=null){
   const start=canonical(from),end=canonical(to)
   if(!start||!end||!(kind==='all'||Object.hasOwn(priority,kind)))return []
   if(start===end)return [start]
+  // Exclude previous steps and optionally provisional intermediaries.
+  // Keep the chosen endpoints and apply the same rule in both searches.
+  const blocked=id=>skip&&id!==start&&id!==end&&skip(id)
   // Every route from a local office into the core lands in its own state
   // delegation, which is a clique. A shortest path never leaves and re-enters
   // that clique. If the nearest delegate is d hops away, the first core hop
@@ -183,6 +186,7 @@ function buildConnections(locals=[],extraLinks=()=>[]){
    while(layer.length&&!reached){
     const next=[]
     for(const u of layer)for(const {id} of localEdges(u)){
+     if(blocked(id))continue
      if(ordered.has(id))reached=true
      else if(!seen.has(id)){seen.add(id);next.push(id)}
     }
@@ -218,7 +222,7 @@ function buildConnections(locals=[],extraLinks=()=>[]){
    const next=new Map(),parents=new Map()
    for(const [u,cost] of frontier){
     for(const {id:v,facts} of outgoing(u)){
-     if(previous.has(v))continue
+     if(previous.has(v)||blocked(v))continue
      const f=kind==='all'?facts[0]:facts.find(x=>x.kind===kind)
      if(!f)continue
      const total=cost+(f.kind==='region'?ids.length*10:priority[f.kind])

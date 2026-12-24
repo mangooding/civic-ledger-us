@@ -8,7 +8,7 @@ import portal as P
 import localities
 
 ROOT=Path(__file__).resolve().parent
-LOCAL_REPORTS=('gopher','sangamon','lincoln','hudson','buckeye','heartland','dakota','plains','river','cornbelt')
+LOCAL_REPORTS=('gopher','trustees','illini','sangamon','lincoln','hudson','uplands','frontier','hawkeye','buckeye','heartland','dakota','plains','river','cornbelt')
 REGIONAL=('midwest','north','prairie','empire','lakes')+LOCAL_REPORTS
 PARTS=('geo','names','directory','council','mayor','al','minutes','states','offices')+REGIONAL
 SOURCES=('al','mayor','states','midwest','prairie',*LOCAL_REPORTS,'empire','council','directory','offices','north','lakes')
@@ -109,13 +109,15 @@ def same_office(a,b):
 
 def supporting_record(b,c,p):
     tag=p['feed']
-    peer={'hudson':'empire','empire':'hudson','gopher':'north','river':'north','lincoln':'lakes','sangamon':'lakes',
+    peer={'trustees':'lakes','illini':'lincoln' if p.get('currentOffice') else 'lakes',
+          'uplands':'empire','lakes':'illini','hudson':'empire','empire':'hudson','gopher':'north','river':'north','lincoln':'lakes','sangamon':'lakes',
           'dakota':'directory'}.get(tag)
     if not peer:return
     group=b.get(peer,{}).get('rows',{}).get(c,[])
     if not group:return
     if tag=='empire':group=[q for q in group if q.get('corroborationOnly')]
-    if tag=='hudson':group=[q for q in group if q.get('swis')]
+    if tag=='lakes':group=[q for q in group if q.get('corroborationOnly') and not q.get('currentOffice')]
+    if tag in ('hudson','uplands'):group=[q for q in group if q.get('swis')]
     matches=[q for q in group if same_office(p,q) and p['url'].split('/')[2]!=q['url'].split('/')[2]]
     if len(matches)!=1:return
     q=matches[0]
@@ -130,13 +132,25 @@ def candidates(b,c,shared):
         # A town/city and its surrounding Indiana township can share a
         # name. Require a township roster instead of the general directory.
         if tag in ('directory','offices') and geo['state']=='IN' and geo['kind']=='township':continue
-        if tag in ('directory','offices') and c in ('s3106700275','s3114110145'):
+        if tag in ('directory','offices') and c in ('s3106700275','s3114110145','s2013177575'):
             # These references are a regional label and a city clerk, not township incumbents.
             continue
-        if tag=='lakes' and any(k not in ('lincoln','sangamon') for pool in groups.values() for k in pool):continue
+        if tag=='lakes' and any(k not in ('lincoln','sangamon','trustees','illini') for pool in groups.values() for k in pool):continue
         src=shared.get(c,[]) if tag=='linked' else b.get(tag,{}).get('rows',{}).get(c,[])
         for raw in src:
             if raw.get('corroborationOnly'):continue
+            if tag in ('directory','offices') and re.search(r'\bequipment operator\b',raw['name'],re.I):continue
+            if tag=='uplands' and raw['role'] in LEAD|BOARD and any(
+                not q.get('evidence') and q['role'] in (LEAD if raw['role'] in LEAD else BOARD)
+                for q in b.get('empire',{}).get('rows',{}).get(c,[])):
+                # A complete municipal board takes precedence over one election cycle.
+                continue
+            if tag=='empire' and raw.get('swis'):
+                ny=b.get('uplands',{}).get('rows',{}).get(c,[])
+                if raw['role']=='tax_collector' and any('Tax Collector' in q['title'] for q in ny):continue
+                if raw['role']=='attorney' and c.startswith('s36003') and ny:
+                    # A firm or an empty cell is not evidence of a named incumbent.
+                    continue
             # The county yearbook and state filing disagree on this seat.
             if tag=='lakes' and c=='s1712342093' and raw['role']=='supervisor':continue
             if c=='p3601286' and raw.get('swis') and raw['role']=='mayor' and b.get('hudson',{}).get('rows',{}).get(c):
@@ -150,6 +164,13 @@ def candidates(b,c,shared):
             if group=='lead' and tag in ('directory','council') and geo['state']=='PA' and geo['kind']=='township' and c in b['mayor']['rows'] and geo['stem']!='Bensalem':
                 continue
             p=dict(raw,id=raw.get('existing') or identity(c,raw),role=role,feed=tag)
+            # A township label and City Clerk title contradict one another.
+            # Do not assign the clerk to a namesake city without a primary source.
+            if tag=='offices' and geo['kind']=='township' and role=='clerk' and re.search(r'\bcity clerk\b',p['title'],re.I):
+                p.update(evidence='directory',unitConflict=True)
+            # County directory and municipal site disagree about this supervisor.
+            if tag=='sangamon' and c=='s1714323711' and role=='supervisor' and key(p['name'])=='conniedavis':
+                p['evidence']='directory'
             groups[group].setdefault(tag,[]).append(p)
     primary=[];other=[]
     for family,pools in groups.items():
@@ -168,6 +189,17 @@ def candidates(b,c,shared):
             if len(selected)>1:selected={}
             other.extend(p for tag,rows in pools.items() for p in rows if p['id'] not in selected)
         primary.extend(selected.values())
+    # A local official can be corroborated individually even when the source
+    # is not a complete board roster. Never replace the rest of that board.
+    if geo['state']=='IL':
+        roster=[q for q in b.get('illini',{}).get('rows',{}).get(c,[]) if q.get('currentOffice')]
+        for i,p in enumerate(primary):
+            if p['feed']!='lincoln' or not p.get('evidence'):continue
+            hits=[q for q in roster if same_office(p,q)]
+            if len(hits)==1 and sum(same_office(r,hits[0]) for r in primary)==1:
+                q=hits[0]
+                primary[i]={**{k:v for k,v in q.items() if k not in ('corroborationOnly','currentOffice')},
+                            'feed':'illini','currentOffice':True,'id':identity(c,q)}
     # Higher-priority public rosters can list both duties together. Do not
     # reinstate a separate clerk or treasurer from a secondary directory.
     combined=[p for p in primary if p['role']=='clerk_treasurer']
@@ -181,19 +213,24 @@ def candidates(b,c,shared):
     # A current county roster supersedes an earlier result for the same ID,
     # including a trustee who subsequently became a highway commissioner.
     if geo['state']=='IL':
-        official={p['id'] for p in primary if p['feed']=='sangamon' and not p.get('evidence')}
+        official={p['id'] for p in primary if p['feed'] in ('sangamon','trustees','illini') and not p.get('evidence')}
         if official:
             primary=[p for p in primary if not (p['id'] in official and p.get('evidence'))]
     chosen=list({p['id']:p for p in reversed(primary)}.values())[::-1]
     for p in chosen:
-        if p['feed'] in ('dakota','river'):
+        if c=='p2770708' and p['feed']=='north' and p.get('evidence')=='election':
+            historical={('mayor','jeffreylsnyder'):('2024-07','https://www.beltramicountymn.gov/media/evej1yad/township-officers-list.pdf#page=8'),
+                        ('treasurer','jessicalarson'):('2025-05','https://www.beltramicountymn.gov/media/wkgpj2od/town-officers-2025.pdf#page=9')}
+            old=historical.get((p['role'],key(p['name'])))
+            if old:p['historical']=dict(edition=old[0],url=old[1])
+        if p['feed'] in ('dakota','river','uplands','trustees','frontier','illini','hawkeye'):
             # Same public profile, same unit and spelling. Preserve each
             # additional office while retaining one graph node.
             extra=[{k:q[k] for k in ('role','title','url','checked')}
                    for q in primary if q['feed']==p['feed'] and q['id']==p['id'] and q['role']!=p['role']
                    and q['name'].casefold()==p['name'].casefold()]
             if extra:p['otherOffices']=extra
-        if p['feed'] in ('hudson','empire','gopher','sangamon','lincoln','dakota','river'):supporting_record(b,c,p)
+        if p['feed'] in ('hudson','empire','gopher','sangamon','lincoln','dakota','river','trustees','illini','lakes','uplands'):supporting_record(b,c,p)
     return chosen,other
 
 def compose(b,c,shared):
@@ -222,6 +259,7 @@ def index(data):
                         election=sum(p.get('evidence')=='election' for p in chosen),
                         filing=sum(p.get('evidence')=='filing' for p in chosen),
                         localContact=sum(p.get('evidence')=='directory' and not p.get('swis') for p in chosen),
+                        pendingRecords=sum(bool(p.get('evidence')) for p in chosen),
                         evidenceOnly=bool(chosen) and all(p.get('evidence') in ('election','directory','filing') for p in chosen),
                         pinned=code in b.get('edits',{}),conflict=bool(alt)))
     return out

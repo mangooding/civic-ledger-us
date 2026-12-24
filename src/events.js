@@ -92,13 +92,13 @@ document.addEventListener('input',e=>{if(e.target.matches('.q input')&&!e.isComp
 document.addEventListener('compositionend',e=>{if(e.target.matches('.q input'))runQuery(e.target)})
 document.addEventListener('keydown',e=>{
  if(e.key==='/'&&!detail.open&&!lookup.open&&!e.target.matches('input,select,textarea')){e.preventDefault();searchDialog()}
- if(e.key==='ArrowDown'&&e.target.id==='relFind') {e.preventDefault();$('#netMatches a')?.focus();return}
- if(e.target.matches('#netMatches a')&&['ArrowUp','ArrowDown'].includes(e.key)){
+ if(e.key==='ArrowDown'&&e.target.id==='relFind') {e.preventDefault();$('#netMatches .chooseNet')?.focus();return}
+ if(e.target.matches('#netMatches .chooseNet')&&['ArrowUp','ArrowDown'].includes(e.key)){
   e.preventDefault();const item=e.key==='ArrowDown'?e.target.nextElementSibling:e.target.previousElementSibling||$('#relFind')
   item?.focus();return
  }
  if(e.key==='Escape')$('nav')?.classList.remove('show')
- if(e.key==='Enter'&&e.target.id==='relFind'&&!e.isComposing){e.preventDefault();$('#netMatches a')?.click();return}
+ if(e.key==='Enter'&&e.target.id==='relFind'&&!e.isComposing){e.preventDefault();$('#netMatches .chooseNet')?.click();return}
  if(e.key==='Enter'&&e.target.matches('#lookup input')&&!e.isComposing){
   e.preventDefault()
   if($('#matches .muExact')&&!/^\d{5}$/.test(e.target.value.trim())){$('#matches .muExact').click();return}

@@ -127,6 +127,12 @@ assert(netMatch(nyc.council[0],nyc.council[0].name)&&netMatch(nyc.council[0],'Ne
 // Exercise the very same shared-URL and expansion logic as the public page.
 const route=graph.path(nyc.council[0].id,townById.get('p0644000').council[0].id)
 assert(route.length>2)
+// An extension can exclude already visited people without dropping either endpoint.
+const destination=route.at(-1)
+const detour=graph.path(route[0],destination,'all',id=>id===route[1]||!!who[id].evidence)
+assert(detour.length>2&&detour[0]===route[0]&&detour.at(-1)===destination)
+assert(!detour.slice(1,-1).some(id=>id===route[1]||who[id].evidence))
+assert.deepEqual(graph.path(route[0],destination,'all',()=>true),[])
 const seed=chainRoute(route,true)
 const state=chainState(route[0],seed)
 assert.equal(state.pick,route.join('.'))

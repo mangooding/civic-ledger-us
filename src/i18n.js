@@ -84,6 +84,10 @@ chainEnd 所有关联人物均已在这条路径上|All connections are already 
 chainHere 当前路径|Current path|Ruta actual|Chemin actuel
 chainDepth 层|levels|niveles|niveaux
 chainPeople 人|people|personas|personnes
+chainExtend 从此人延伸到…|Extend from here to…|Extender desde aquí hasta…|Prolonger vers…
+chainAvoid 跳过任职待核的中间人|Skip intermediaries with unconfirmed offices|Omitir intermediarios con cargos sin confirmar|Ignorer les intermédiaires aux fonctions non confirmées
+chainBranch 改从此人另开分支|Branch off at|Abrir una rama desde|Créer une branche à partir de
+chainBlocked 暂未找到符合条件且不折返的路径。可选择上游节点另开分支。|No matching path without backtracking. Select an earlier person to branch off.|No hay una ruta sin retroceder. Elige una persona anterior para crear otra rama.|Aucun chemin sans retour en arrière. Sélectionnez une personne précédente pour créer une branche.
 chainDirect 全部直接关系|All direct links|Todos los vínculos directos|Tous les liens directs
 chainBack 回到链上人物|Return to this person|Volver a la persona|Revenir à la personne
 chainNext 载入更多|Load more|Cargar más|Afficher la suite

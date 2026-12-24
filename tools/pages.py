@@ -44,6 +44,29 @@ def public_input(data):
     return {**data,'counties':clean}
 
 
+def review_cohort(bundle, shared):
+    """Track each original public ID and office, not just changes in town totals."""
+    cohort=json.loads((ROOT/'data/review_cohort.json').read_bytes())
+    stats=Counter(towns=len(cohort))
+    for code,original in cohort.items():
+        current,_=municipal.compose(bundle,code,shared)
+        pending=sum(bool(p.get('evidence')) for p in current)
+        stats['mixed' if 0<pending<len(current) else 'roster_only' if current and not pending else 'pending_or_empty']+=1
+        for suffix,role,provisional in original:
+            ident='mu-'+code+'-'+suffix
+            direct=[p for p in current if p['id']==ident]
+            # supporting_record already requires a unique same-office name match
+            # in this unit, with no incompatible term or district.
+            supported=[p for p in current if p.get('support') and municipal.identity(code,p['support'])==ident]
+            matches=[p for p in direct or supported if p['role']==role]
+            if len(matches)==1:
+                result='pending' if matches[0].get('evidence') else 'listed'
+            elif direct:result='different_role'
+            else:result='unmatched'
+            stats[('previously_pending_' if provisional else 'previously_listed_')+result]+=1
+    return dict(stats)
+
+
 def coverage(data):
     county=data['counties']['people']['rows']
     items=municipal.index(data)
@@ -62,6 +85,9 @@ def coverage(data):
             'verification':{
                 'towns_without_people_by_state':dict(sorted(Counter(i['state'] for i in items if not i['count']).items())),
                 'towns_with_only_election_or_state_contacts':sum(i['evidenceOnly'] for i in items),
+                'review_cohort_319':review_cohort(b,shared),
+                'towns_mixed_evidence':sum(0<i['pendingRecords']<i['count'] for i in items),
+                'municipal_records_needing_confirmation':sum(i['pendingRecords'] for i in items),
                 'il_filing_records':sum(i['filing'] for i in items),
                 'county_directory_leads':sum(i['localContact'] for i in items),
                 'manually_reviewed_records':sum(i['manualRows'] for i in items),

@@ -8,6 +8,8 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime
 import hashlib
+import json
+from pathlib import Path
 import io
 import re
 
@@ -34,14 +36,51 @@ SOURCES = {
 }
 
 
+def _red_text(page):
+    """A red space left by the PDF editor does not mark a nonresponse."""
+    fonts = page['/Resources']['/Font']
+    spaces = set()
+    for key, font in fonts.items():
+        cmap = font.get_object().get('/ToUnicode')
+        if cmap and re.search(rb'<0003>\s*<0020>', cmap.get_object().get_data()):
+            spaces.add(key)
+    red, font, stack = False, None, []
+    for args, op in page.get_contents().operations:
+        if op == b'q':
+            stack.append((red, font))
+        elif op == b'Q':
+            red, font = stack.pop()
+        elif op in (b'rg', b'g', b'k'):
+            red = op == b'rg' and args[0] > max(args[1:])
+        elif op == b'Tf':
+            font = args[0]
+        elif red and op in (b'Tj', b'TJ', b"'", b'"'):
+            for item in (args[0] if op == b'TJ' else args[-1:]):
+                if isinstance(item, (str, bytes)) and item:
+                    raw = getattr(item, 'original_bytes', item)
+                    if font not in spaces or not isinstance(raw, bytes) or not re.fullmatch(rb'(?:\x00\x03)+', raw):
+                        return True
+    return False
+
+
 def _pages(blob, exclude_red=False):
     from pypdf import PdfReader
     reader = PdfReader(io.BytesIO(blob))
     for number, page in enumerate(reader.pages, 1):
         # The Mahoning association marks unconfirmed responses in red.
-        if exclude_red and b'1.000000 0.000000 0.000000 rg' in page.get_contents().get_data():
+        if exclude_red and _red_text(page):
             continue
-        yield number, [_clean(line) for line in page.extract_text().splitlines() if line.strip()]
+        lines = [_clean(line) for line in page.extract_text().splitlines() if line.strip()]
+        if exclude_red and 'FISCAL OFFICER:' in lines:
+            # Some pages encode several left-hand labels before the right
+            # column. Use the actual fiscal officer row, not the next label.
+            i = lines.index('FISCAL OFFICER:') + 1
+            if i < len(lines) and lines[i].endswith(':'):
+                layout = page.extract_text(extraction_mode='layout')
+                match = re.search(r'(?m)^[ \t]*FISCAL OFFICER:[ \t]{2,}([^\n]+)', layout)
+                if match:
+                    lines.insert(i, re.split(r'\s{2,}', match[1].strip())[0])
+        yield number, lines
 
 
 def _date(value):
@@ -99,7 +138,7 @@ def _people(county, blob):
                 continue
             first, last = lines.index('TRUSTEES:') + 1, lines.index('FISCAL OFFICER:')
             for index in [*range(first, last), last + 1]:
-                name = lines[index]
+                name = re.sub(r'(?<=\b[A-Z]\.)(?=[A-Z][a-z])', ' ', lines[index])
                 if re.fullmatch(r"[A-Z][a-zA-Z .’'-]+ [A-Z][a-zA-Z .’'-]+", name):
                     yield lines[1][:-9], name, index > last, None, page, None
         elif county == 'Defiance':
@@ -237,7 +276,15 @@ def _indiana(county, blob):
 def refresh(previous, day):
     day = date.fromisoformat(str(day)).isoformat()
     previous = previous or {}
-    if previous.get('checked') == day and not previous.get('warnings') and previous.get('sources') == list(SOURCES.values()):
+    # Reparse the affected county once after the PDF color fix. An old
+    # cloud snapshot can have the same retrieval date and source bytes.
+    if previous and day<='2026-12-31' and previous.get('mahoningLayout')!=2:
+        seed=json.loads((Path(__file__).resolve().parents[1]/'data/municipal_buckeye.json').read_bytes())
+        source=SOURCES['Mahoning']
+        if previous.get('digests',{}).get(source)==seed.get('digests',{}).get(source):
+            corrected={c:ps for c,ps in seed['rows'].items() if ps[0]['url'].split('#')[0]==source}
+            previous=dict(previous,rows={**previous['rows'],**corrected},mahoningLayout=2)
+    if previous.get('mahoningLayout')==2 and previous.get('checked') == day and not previous.get('warnings') and previous.get('sources') == list(SOURCES.values()):
         return previous
     directory = Directory(day)
     rows = defaultdict(list)
@@ -291,4 +338,5 @@ def refresh(previous, day):
         raise ValueError('Township directories could not be updated')
     part = _package(rows, day, warnings, digests)
     part['sources'] = list(SOURCES.values())
+    if not any('Mahoning County' in w for w in warnings):part['mahoningLayout']=2
     return part

@@ -1,3 +1,11 @@
+.chainExtend,.chainAvoid{display:flex;gap:8px;align-items:center;margin:0 0 10px;font-size:13px}
+.chainExtend{width:100%;border:1px solid #bdcfda;color:#244966;background:#f2f7fa;padding:9px 10px;border-radius:6px;justify-content:center}
+.chainExtend:hover{background:#e1eff6}
+.chainExtend .icon{width:16px;height:16px}
+.chainPending{font-size:12px;color:#7f4415;background:#fff0cf;border-radius:3px;padding:2px 4px;line-height:1.25}
+.chainKind .chainPending{font-size:11px}
+#chainReason:not(:empty){color:#89441b;font-size:14px;margin-bottom:8px}
+button.chooseNet{text-align:left;width:100%}
 .chainOnly{display:flex;align-items:center;gap:6px;font-size:13px;color:#315e8c}
 .chainOnly:hover{text-decoration:underline}
 .netOrbit .wires g path:first-child{stroke:var(--wire);stroke-width:var(--stroke);stroke-dasharray:var(--dash,none);opacity:.72}
