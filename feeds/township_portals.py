@@ -16,27 +16,29 @@ def catalog():
     return json.loads((ROOT/'data/township_sources.json').read_bytes())
 
 
-def shortlist(host,raw):
+def shortlist(host,raw,origin=None):
     candidates={}
     for href,label in re.findall(r'''(?is)<a\s[^>]*?href=["']([^"']+)["'][^>]*>(.*?)</a>''',raw.decode('utf8','replace')):
         label=_plain(label)
-        if len(label)>70 or not re.search(r'(?i)\b(?:township(?:s| officials| officers| trustees)?|municipal officials|city officials|town boards?|municipal directory|elected officials|county directory|blue book|board of elections|election department)\b',label):continue
-        if re.search(r'(?i)propert|assess|budget|bid|news|funding|tax|sale|zoning|meeting|maps?|records request|forms?|school|drainage|boundar|minutes|notices?|permit|job|emergen|agenda|application|sample ballot|roads?|training|reports?|court|public hearing',label):continue
+        if len(label)>70 or not re.search(r'(?i)\b(?:township(?:s| officials| officers| trustees)?|trustees|officeholders?|county yearbook|town officers|public officials|municipal officials|city officials|town boards?|municipal directory|elected officials|county directory|blue book|board of elections|election department)\b',label):continue
+        if re.search(r'(?i)202[0-3]|precinct|support|propert|assess|budget|bid|news|funding|tax|sale|zoning|meeting|maps?|records request|forms?|school|drainage|boundar|minutes|notices?|permit|job|emergen|agenda|application|sample ballot|roads?|training|reports?|court|public hearing',label):continue
         path=html.unescape(href).strip()
         if not path or 'tourism' in path.lower() or path.startswith(('#','?','../')):continue
-        url=urljoin('https://'+host+'/',path).partition('#')[0]
+        url=urljoin(origin or 'https://'+host+'/',path).partition('#')[0]
         if len(url)>248 or not re.fullmatch(r'https://[A-Za-z0-9./_%~?&=,+!-]+',url):continue
         target=urlsplit(url)
-        if target.netloc not in (host,'www.'+host) or target.path=='/':continue
+        if target.netloc not in (host,'www.'+host) or target.path=='/' or url==origin:continue
         candidates[url]=bool(re.search('township|municipal|town boards?',label,re.I))
     return sorted(candidates,key=lambda u:(not candidates[u],len(u)))[:2]
 
 
 def refresh(geo,day,fetch=page):
     doc=catalog()
-    previous=geo.get('townshipIndex') or json.loads((ROOT/'data/township_portals.json').read_bytes())
+    seed=json.loads((ROOT/'data/township_portals.json').read_bytes())
+    previous=geo.get('townshipIndex') or seed
+    if previous.get('attempted','')<=seed['attempted']:previous=seed
     if previous.get('attempted')==day:return previous
-    hosts=doc['registrations']
+    hosts=doc['scan']
     priority=Counter(f for c in doc['townships'] for f in geo['rows'][c]['counties'] if f in hosts)
     # A bounded rolling check keeps the directory itself off the critical path.
     ordered=sorted(priority,key=lambda f:(previous.get('last',{}).get(f,''),-priority[f],f))
@@ -44,9 +46,18 @@ def refresh(geo,day,fetch=page):
     unreadable=set(previous.get('unreadable',[]))
     entries=previous.get('entries',{}).copy()
     def probe(f):
-        try:return shortlist(hosts[f],fetch('https://'+hosts[f]+'/'))
+        url=hosts[f]
+        host=urlsplit(url).hostname.removeprefix('www.')
+        if not re.fullmatch(r'[a-z0-9.-]+\.[a-z]{2,14}',host):return None
+        try:urls=shortlist(host,fetch(url),url)
         except Exception:return None
-    batch=ordered[:24]
+        found=[]
+        for dest in urls:
+            if re.search(r'(?i)\.(pdf|xlsx?|docx?)(?:\?|$)',dest):continue
+            try:found.extend(shortlist(host,fetch(dest),dest))
+            except Exception:continue
+        return [u for u in dict.fromkeys(urls+found) if u!=url][:3]
+    batch=ordered[:32]
     with ThreadPoolExecutor(4)as pool:
         for f,urls in zip(batch,pool.map(probe,batch)):
             last[f]=day
@@ -61,7 +72,9 @@ def refresh(geo,day,fetch=page):
 
 def public(geo):
     doc=catalog()
-    checks=geo.get('townshipIndex') or json.loads((ROOT/'data/township_portals.json').read_bytes())
+    seed=json.loads((ROOT/'data/township_portals.json').read_bytes())
+    checks=geo.get('townshipIndex') or seed
+    if checks.get('attempted','')<=seed['attempted']:checks=seed
     return dict(elections=doc['states'],countyOffices=doc['offices'],
                 localOffices=doc['local'],countyEntries=doc['indexed'],
                 countySites={f:'https://'+host+'/' for f,host in doc['registrations'].items()},

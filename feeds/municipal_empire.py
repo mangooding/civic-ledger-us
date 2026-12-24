@@ -218,6 +218,10 @@ def refresh(previous,day):
         stop.set()
     deadline=time.monotonic()+1300
     def collect(swis):
+        # Avoid re-querying confirmed units while an unrelated county or
+        # village source is being retried on the same day.
+        if prior.get(swis) and all(p.get('checked')==day for p in prior[swis]):
+            return prior[swis]
         if time.monotonic()>deadline:stop.set()
         if stop.is_set():return None
         try:

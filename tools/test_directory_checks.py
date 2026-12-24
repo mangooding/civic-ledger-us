@@ -66,6 +66,26 @@ class DirectoryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             _check_offices('Linn',doc.replace(b'C C',b'Vacant'),{'k':g},{'k':'Baker'})
 
+    def test_credential_is_not_an_office(self):
+        from feeds.municipal_midwest import _mi_name
+        card='Example Township Clerk</h2></div><div class="card-body">Jane Sample, MiPMC, Clerk<br/>'
+        self.assertEqual(_mi_name(card,dict(stem='Example'))[1],'clerk')
+        self.assertIsNone(_mi_name(card.replace('MiPMC','Former'),dict(stem='Example')))
+
+    def test_directory_subpages(self):
+        root='https://example.gov/county/office/'
+        self.assertEqual(shortlist('example.gov',b'<a href="officers">Township trustees</a>',root),
+                         [root+'officers'])
+        self.assertFalse(shortlist('example.gov',b'<a href="/jobs">Township training</a>',root))
+
+    def test_county_yearbook_expiry(self):
+        from feeds.municipal_yearbooks import refresh
+        def blocked(*args,**kwargs):raise ConnectionError('unavailable')
+        result=refresh(None,'2026-12-25',blocked)
+        self.assertTrue(result['warnings'])
+        self.assertTrue(all(p['checked']=='2026-12-24'for g in result['rows'].values()for p in g))
+        self.assertTrue(refresh(result,'2027-01-01',blocked)['expired'])
+
     def test_partial_michigan_recheck(self):
         class Cache:
             day='2026-12-24'

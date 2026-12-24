@@ -60,7 +60,7 @@ def review_cohort(bundle, shared,filename='review_cohort.json'):
             supported=[p for p in current if p.get('support') and municipal.identity(code,p['support'])==ident]
             matches=[p for p in direct or supported if p['role']==role]
             if len(matches)==1:
-                if filename in ('review_mixed.json','review_767.json'):
+                if filename!='review_cohort.json':
                     stats['with_secondary_source']+=int(bool(matches[0].get('support')))
                 result='pending' if matches[0].get('evidence') else 'listed'
             elif direct:result='different_role'
@@ -95,6 +95,8 @@ def coverage(data):
                 'municipal_source_warnings':{k:len(v['warnings']) for k,v in b.items() if v.get('warnings')},
                 'towns_without_people_by_type':dict(Counter(i['kind'] for i in items if not i['count'])),
                 'township_cohort_6102':township_portals.coverage(items,b['geo'],data['counties']['people'].get('websites')),
+                'review_cohort_885':review_cohort(b,shared,'review_885.json'),
+                'review_cohort_3068':review_cohort(b,shared,'review_3068.json'),
                 'review_cohort_767':review_cohort(b,shared,'review_767.json'),
                 'review_cohort_710':review_cohort(b,shared,'review_mixed.json'),
                 'review_cohort_319':review_cohort(b,shared),

@@ -218,10 +218,13 @@ def _mi_name(html,unit):
     if not match:return None
     raw=_clean(unescape(match[1]))
     name,_,suffix=raw.partition(',')
+    # Keep the state's credential in the existing public display name.
+    if _key(suffix)in ('mipmc','mipmcclerk','mipmctownshipclerk','mipmccityclerk'):
+        name,suffix=name+', Mipmc',''
     if suffix and _key(suffix) not in ('cityclerk','clerk','townshipclerk','deputyclerk','deputytownshipclerk','deputycityclerk'):
         return None
     name=_name(name)
-    if not name or not re.fullmatch(r"""[\w .'"’()\-]+""",name) or re.search(r'vacant|pending|administrator|department|not available|office of',name,re.I):return None
+    if not name or not re.fullmatch(r"""[\w .'"’()\-]+(?:, Mipmc)?""",name,re.I) or re.search(r'vacant|pending|administrator|department|not available|office of',name,re.I):return None
     return name,'deputy_clerk' if 'deputy' in suffix.lower() else 'clerk'
 
 
@@ -298,6 +301,14 @@ def refresh(previous,day):
             warnings.append('市镇名录读取失败，保留原记录 '+source+' ('+type(exc).__name__+')')
             result.update(prior[source])
     if index:
+        # Imported clerk data apply to precisely one state code, county,
+        # source and day. Retry all other units normally.
+        seed=json.loads((Path(__file__).resolve().parents[1]/'data/municipal_midwest.json').read_bytes())
+        for code,params in index.items():
+            if seed.get('miIndex',{}).get(code)!=params:continue
+            group=seed['rows'].get(code,[])
+            if len(group)==1 and group[0].get('url')==MI and group[0]['checked']==day:
+                prior[MI][code]=[dict(group[0])]
         if checks.get(MI)==day:
             result.update(prior[MI])
         else:

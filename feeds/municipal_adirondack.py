@@ -184,7 +184,7 @@ def parse(d,targets,source,raw):
 def refresh(previous,day,reader=None):
     seed=json.loads((ROOT/'data/municipal_adirondack.json').read_bytes())
     old=previous or seed
-    if old.get('checked')==day:return old
+    if old.get('checked')==day and not old.get('warnings'):return old
     warnings=[];rows=defaultdict(list);digests={}
     keep=(date.fromisoformat(day)-timedelta(days=35)).isoformat()
     def fetch(source):

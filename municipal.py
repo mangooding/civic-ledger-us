@@ -8,7 +8,7 @@ import portal as P
 import localities
 
 ROOT=Path(__file__).resolve().parent
-LOCAL_REPORTS=('direct','gopher','northstar','lakeside','sunflower','nycheck','adirondack','counsel','countycheck','scioto','catskill','crossroads','bluebook','trustees','illini','sangamon','lincoln','hudson','uplands','frontier','hawkeye','buckeye','heartland','dakota','plains','river','cornbelt','prairiesky')
+LOCAL_REPORTS=('direct','ohboards','cedar','countyroll','yearbooks','gopher','northstar','lakeside','sunflower','nycheck','adirondack','counsel','countycheck','scioto','catskill','crossroads','bluebook','trustees','illini','sangamon','lincoln','hudson','uplands','frontier','hawkeye','buckeye','heartland','dakota','plains','river','cornbelt','prairiesky')
 REGIONAL=('midwest','north','prairie','empire','lakes')+LOCAL_REPORTS
 PARTS=('geo','names','directory','council','mayor','al','minutes','states','offices')+REGIONAL
 SOURCES=('al','mayor','states','midwest','prairie',*LOCAL_REPORTS,'empire','council','directory','offices','north','lakes')
@@ -119,7 +119,7 @@ def same_office(a,b):
 
 def supporting_record(b,c,p):
     tag=p['feed']
-    peer={'counsel':'empire','countycheck':'lincoln','adirondack':'empire','lakeside':'north','bluebook':'lincoln','nycheck':'empire','crossroads':'lakes','catskill':'empire','northstar':'north','trustees':'lakes','illini':'lincoln' if p.get('currentOffice') else 'lakes',
+    peer={'yearbooks':'empire','cedar':'north','counsel':'empire','countycheck':'lincoln','adirondack':'empire','lakeside':'north','bluebook':'lincoln','nycheck':'empire','crossroads':'lakes','catskill':'empire','northstar':'north','trustees':'lakes','illini':'lincoln' if p.get('currentOffice') else 'lakes',
           'uplands':'empire','lakes':'illini','hudson':'empire','empire':'hudson','gopher':'north','river':'north','lincoln':'lakes','sangamon':'lakes',
           'dakota':'directory'}.get(tag)
     if not peer:return
@@ -128,7 +128,7 @@ def supporting_record(b,c,p):
         group=[q for k in ('hudson','catskill') for q in b.get(k,{}).get('rows',{}).get(c,[]) if q.get('corroborationOnly')]
     if not group:return
     if tag=='lakes':group=[q for q in group if q.get('corroborationOnly') and not q.get('currentOffice')]
-    if tag in ('hudson','uplands','catskill','nycheck','adirondack','counsel'):group=[q for q in group if q.get('swis')]
+    if tag in ('hudson','uplands','catskill','nycheck','adirondack','counsel','yearbooks'):group=[q for q in group if q.get('swis')]
     matches=[q for q in group if same_office(p,q) and p['url'].split('/')[2]!=q['url'].split('/')[2]]
     if len(matches)!=1:return
     q=matches[0]
@@ -220,7 +220,7 @@ def candidates(b,c,shared):
         primary.extend(selected.values())
     # A local official can be corroborated individually even when the source
     # is not a complete board roster. Never replace the rest of that board.
-    for source,prior in {'IL':(('illini','lincoln'),('countycheck','lincoln')),'MN':(('northstar','north'),('lakeside','north')),'NY':(('nycheck','empire'),('adirondack','empire'),('counsel','empire'))}.get(geo['state'],()):
+    for source,prior in {'IL':(('illini','lincoln'),('countycheck','lincoln'),('yearbooks','lincoln')),'MN':(('northstar','north'),('lakeside','north'),('cedar','north')),'NY':(('nycheck','empire'),('adirondack','empire'),('counsel','empire'),('yearbooks','empire'))}.get(geo['state'],()):
         roster=[q for q in b.get(source,{}).get('rows',{}).get(c,[]) if q.get('currentOffice')]
         if not roster:continue
         for i,p in enumerate(primary):
@@ -253,14 +253,14 @@ def candidates(b,c,shared):
                         ('treasurer','jessicalarson'):('2025-05','https://www.beltramicountymn.gov/media/wkgpj2od/town-officers-2025.pdf#page=9')}
             old=historical.get((p['role'],key(p['name'])))
             if old:p['historical']=dict(edition=old[0],url=old[1])
-        if p['feed'] in ('dakota','prairiesky','river','uplands','trustees','frontier','illini','hawkeye','northstar','sunflower','nycheck','adirondack','counsel','countycheck','lakeside','catskill','crossroads','bluebook'):
+        if p['feed'] in ('cedar','countyroll','dakota','prairiesky','river','uplands','trustees','frontier','illini','hawkeye','northstar','sunflower','nycheck','adirondack','counsel','countycheck','lakeside','catskill','crossroads','bluebook'):
             # Same public profile, same unit and spelling. Preserve each
             # additional office while retaining one graph node.
             extra=[{k:q[k] for k in ('role','title','url','checked')}
                    for q in primary if q['feed']==p['feed'] and q['id']==p['id'] and q['role']!=p['role']
                    and q['name'].casefold()==p['name'].casefold()]
             if extra:p['otherOffices']=extra
-        if p['feed'] in ('hudson','empire','gopher','sangamon','lincoln','dakota','river','trustees','illini','lakes','uplands','northstar','nycheck','adirondack','counsel','countycheck','lakeside','catskill','crossroads','bluebook'):supporting_record(b,c,p)
+        if p['feed'] in ('cedar','yearbooks','hudson','empire','gopher','sangamon','lincoln','dakota','river','trustees','illini','lakes','uplands','northstar','nycheck','adirondack','counsel','countycheck','lakeside','catskill','crossroads','bluebook'):supporting_record(b,c,p)
     return chosen,other
 
 def compose(b,c,shared):

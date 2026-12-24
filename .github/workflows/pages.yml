@@ -43,7 +43,9 @@ jobs:
       - name: Install public feed readers
         run: python -m pip install --disable-pip-version-check -q -r requirements.txt
       - name: Test public directory matching and recovery
-        run: python tools/test_directory_checks.py
+        run: |
+          python tools/test_directory_checks.py
+          python tools/test_dickinson.py
       - name: Read the previous public coverage report
         id: baseline
         env:

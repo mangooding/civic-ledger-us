@@ -53,6 +53,9 @@ mu_otherNote 名录列有该职务，当前任职情况待核。|The directory l
 mu_town_officer 乡镇理事或财政官（名录未分列）|Trustee or fiscal officer (grouped roster)|Síndico o responsable fiscal (lista conjunta)|Administrateur ou responsable financier (liste commune)
 mu_officialSite 市镇政府域名|Municipal .gov domain|Dominio .gov municipal|Domaine municipal .gov
 mu_countySource 县级网站|County website|Sitio del condado|Site du comté
+mu_joint 县监督委员会成员|County board of supervisors|Junta de supervisores del condado|Conseil des superviseurs du comté
+mu_contest 县选举计票表（核对参选职务）|County tally (office contested)|Escrutinio del condado (cargo disputado)|Résultats du comté (poste convoité)
+mu_joinLink 查看同县委员会成员|Follow a county board colleague|Ver otro miembro del consejo del condado|Voir un autre membre du conseil du comté
 mu_sharedOffices 同一评估员服务的其他镇|Other towns served by this assessor|Otros municipios del mismo asesor fiscal|Autres communes desservies par cet évaluateur
 mu_contract 县级服务清单|County service directory|Directorio de servicios del condado|Répertoire du comté
 mu_priorRoster 往期或索引名录，现任待核|Prior or indexed roster · current service unconfirmed|Directorio anterior o indexado · cargo sin confirmar|Annuaire antérieur ou indexé · mandat à vérifier
@@ -154,7 +157,21 @@ for(const [id,g] of Object.entries(muDB.rows||{})){
  }
 }
 const muMetroOfficials=[townById.get('p3651000'),...townUnits.filter(g=>g.parent==='p3651000'&&g.kind==='borough')].flatMap(g=>g?.leaders||[])
+const muJointMembers=new Map()
+for(const p of townPeople){
+ if(!p.jointBoard||!p.jointSource||p.evidence||p.role!=='supervisor'||!townByPerson.get(p.id)?.counties.includes(p.jointBoard))continue
+ const key=p.jointBoard+'|'+p.jointSource
+ if(!muJointMembers.has(key))muJointMembers.set(key,[])
+ muJointMembers.get(key).push(p)
+}
+function muColleagues(p){
+ return p.jointBoard?(muJointMembers.get(p.jointBoard+'|'+p.jointSource)||[]).filter(q=>q.id!==p.id):[]
+}
 function muSharedOffices(p){
+ const peers=muColleagues(p)
+ if(peers.length)return '<details class="muSources"><summary>'+t('mu_joint')+' · '+peers.length+'</summary><div>'+
+  external(p.jointSource,t('mu_joint'))+peers.map(q=>link('network',{person:q.id,layout:'chain'},h(q.name)+' · '+muTitle(townById.get(q.town)),'ext')).join('')+'</div></details>'
+
  if(!p.sharedOffices?.length||!p.contractSource)return ''
  const others=p.sharedOffices.map(id=>who[id]).filter(q=>q?.town&&q.contractSource===p.contractSource)
  if(!others.length)return ''
@@ -165,6 +182,7 @@ const muCovered=townUnits.filter(g=>g.members.length).length
 for(const list of townsByCounty.values())list.sort((a,b)=>a.name.localeCompare(b.name,'en'))
 const muCountyPeople=c=>c.members.length?c.members:c.reps.filter(p=>['gov','mayor','sen'].includes(p.office))
 function muSupportLink(p){
+ if(p?.contest)return external(p.contest,t('mu_contest'))
  const s=p?.support
  if(!s)return ''
  return external(s.url,h([t('mu_supportLink'),s.name,s.title,s.swis||s.unitCode,s.checked].filter(Boolean).join(' · ')))
@@ -191,6 +209,7 @@ function townLinks(id){
    if(p.evidence==='election'&&q.evidence==='election'&&p.asOf===q.asOf)
     add(q,{kind:'muElection',town:g.id,date:p.asOf})
   }
+  for(const q of muColleagues(p))add(q,{kind:'muJoint',county:p.jointBoard,source:p.jointSource})
   if(muMetroOfficials.includes(p))for(const q of muMetroOfficials)
    add(q,{kind:'muMetro',town:'p3651000'})
   for(const f of g.counties)for(const q of muCountyPeople(countyById.get(f)))add(q,{kind:'muArea',town:g.id,county:f})

@@ -41,13 +41,20 @@ for(const kind of kinds)assert.equal(dict[kind].length,4)
 
 // The oracle enumerates every published edge without applying path() pruning.
 // Keep only numeric peer indices, not a second graph of objects and evidence.
-let undirected=0
+let undirected=0,joint=0
 const examples=new Map()
 const neighbors=ids.map((id,i)=>{
  const edges=links(id)
  const peers=Int32Array.from(edges,e=>{
   const j=pos.get(e.id)
   assert(j!==undefined&&i!==j&&e.facts.length,`invalid edge ${id} -> ${e.id}`)
+  for(const f of e.facts)if(f.kind==='muJoint'){
+   const a=who[id],b=who[e.id]
+   assert(a.town!==b.town&&a.jointBoard===b.jointBoard&&a.jointBoard===f.county)
+   assert(!a.evidence&&!b.evidence&&a.role==='supervisor'&&b.role==='supervisor')
+   assert(a.jointSource===f.source&&b.jointSource===f.source)
+   if(i<j)joint++
+  }
   for(const f of e.facts)if(f.town){
    assert(townById.has(f.town)&&kinds.includes(f.kind))
    if(f.county)assert(townById.get(f.town).counties.includes(f.county)&&countyById.has(f.county))
@@ -178,5 +185,5 @@ for(const a of roots){
  }
 }
 times.sort((a,b)=>a-b)
-console.log(JSON.stringify({people:ids.length,municipal:townPeople.length,undirected,roots:roots.size,checked,maxDistance,
+console.log(JSON.stringify({people:ids.length,municipal:townPeople.length,undirected,joint,roots:roots.size,checked,maxDistance,
  p95ms:+times[Math.floor(times.length*.95)].toFixed(2),maxMs:+times.at(-1).toFixed(2)}))

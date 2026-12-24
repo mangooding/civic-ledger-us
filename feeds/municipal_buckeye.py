@@ -93,6 +93,30 @@ def _html(blob):
     return [item for piece in pieces if (item := _plain(piece))]
 
 
+class _EditionError(ValueError):
+    """Only fixed diagnostics are published, never source text or contacts."""
+
+
+def _noble(blob, year):
+    # One edition per page. WordPress may put the year, office label, name
+    # and contact fields in separate inline spans. Keep structural breaks.
+    raw = re.sub(r'(?is)<(script|style).*?</\1>', '', blob.decode('utf8', 'replace'))
+    raw = re.sub(r'(?i)</?(?:span|strong|b|em|a)\b[^>]*>', ' ', raw)
+    lines = _html(raw.encode('utf8'))
+    body = ' '.join(lines)
+    editions = set(re.findall(r'\bNoble County Township Officials\s+(20\d\d)\b', body, re.I))
+    if editions != {year}:
+        raise _EditionError('Noble edition missing or not current')
+    town = None
+    for line in lines:
+        if re.fullmatch(r'[A-Z]+', line):
+            town = line
+            continue
+        item = re.fullmatch(r"(Trustee|Fiscal Ofc\.?|Fiscal Officer)\s*:\s*(.+?)\s+(?:\(\d{3}\)|\d{3})[ .-]+\d{3}[ .-]+\d{4}", line, re.I)
+        if town and item:
+            yield town, item[2], item[1].lower() != 'trustee', None, None, None
+
+
 def _people(county, blob):
     """Yield township, officer, fiscal flag, date of term end, page and as-of."""
     if county == 'Wayne':
@@ -121,15 +145,7 @@ def _people(county, blob):
                 yield town, line, fiscal, None, None, None
         return
     if county == 'Noble':
-        lines = _html(blob)
-        if not any(x == 'Noble County Township Officials 2026' for x in lines):
-            raise ValueError('Noble County edition changed')
-        for i, town in enumerate(lines):
-            if re.fullmatch('[A-Z]+', town):
-                for line in lines[i + 1:i + 5]:
-                    item = re.fullmatch(r'(Trustee|Fiscal Ofc): (.+?) \d{3}-\d{3}-\d{4}', line)
-                    if item:
-                        yield town, item[2], item[1] != 'Trustee', None, None, None
+        yield from _noble(blob, '2026')
         return
 
     for page, lines in _pages(blob, county == 'Mahoning'):
@@ -230,6 +246,10 @@ IN_TOWNS = {
 
 def _indiana(county, blob):
     if county == 'Franklin':
+        if not blob.lstrip().startswith(b'%PDF-'):
+            raise _EditionError('Franklin expected a PDF')
+        if b'%%EOF' not in blob[-2048:]:
+            raise _EditionError('Franklin incomplete PDF')
         for page, lines in _pages(blob):
             town = None
             board = False
@@ -299,13 +319,14 @@ def refresh(previous, day):
             blob = pending[url].result()
             # Hold a fixed 2026 directory only for that edition. Indiana
             # township trustees require fresh evidence after the election.
-            if day>'2026-12-31' and county in ('Noble','Mahoning'):
+            if day>'2026-12-31' and county == 'Mahoning':
                 raise ValueError('new county edition required')
             if day>'2026-12-31' and county in IN_TOWNS and (not previous.get('digests',{}).get(url) or hashlib.sha256(blob).hexdigest()==previous.get('digests',{}).get(url)) and not any(p['checked']>'2026-12-31' and p['url'].split('#')[0]==url for group in previous.get('rows',{}).values() for p in group):
                 raise ValueError('Indiana transition needs new roster')
             indiana = county in IN_TOWNS
             get_people = _indiana if indiana else _people
-            for town, name, secondary, end, page, as_of in get_people(county, blob):
+            source_rows = _noble(blob, day[:4]) if county == 'Noble' else get_people(county, blob)
+            for town, name, secondary, end, page, as_of in source_rows:
                 if not re.fullmatch(r"[A-Za-zÀ-ÿ .,'’()-]{3,70}", name):
                     continue
                 code = directory.match('IN' if indiana else 'OH', town, 'township', county)
@@ -319,9 +340,16 @@ def refresh(previous, day):
                 p=directory.add(code, name, role, title, link, end=end, asOf=as_of)
                 if p and day<='2026-12-31' and (indiana or county in ('Noble','Mahoning')):
                     p['reviewBy']='2026-12-31'
+                if p and county == 'Noble':
+                    p['reviewBy']=day[:4]+'-12-31'
             minimum = max(2, len(IN_TOWNS[county]) - 2) if indiana else 6
             if len(directory.rows) < minimum:
                 raise ValueError('incomplete directory')
+            if county in ('Noble', 'Gallia', 'Warren', 'Franklin'):
+                prior = [p for group in previous.get('rows',{}).values() for p in group
+                         if p['url'].split('#')[0]==url and _fresh(p,day) and p.get('reviewBy',day)>=day]
+                if sum(map(len,directory.rows.values())) < .94*len(prior):
+                    raise _EditionError('incomplete township officer list')
             for group in directory.rows.values():
                 if sum(p['role'] == 'board' for p in group) > 3 or sum(p['role'] in ('fiscal', 'executive') for p in group) > 1:
                     raise ValueError('ambiguous township offices')
@@ -329,7 +357,8 @@ def refresh(previous, day):
             for code, group in directory.rows.items():
                 rows[code].extend(group)
         except Exception as exc:
-            warnings.append(f'{county} County 名录未能更新，仅保留未过期记录 ({issue(exc)})')
+            reason = str(exc) if isinstance(exc, _EditionError) else issue(exc)
+            warnings.append(f'{county} County 名录未能更新，仅保留未过期记录 ({reason})')
             for code, group in previous.get('rows', {}).items():
                 kept = [p for p in group if p['url'].split('#')[0] == url and _fresh(p, day) and p.get('reviewBy',day)>=day]
                 if kept:

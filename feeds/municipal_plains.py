@@ -116,26 +116,49 @@ def _stutsman_line(d,pg,line,year):
 
 
 def _dickinson(d,pages):
+    """Read each township's three rows, including unfilled offices.
+
+    The county sometimes prints the office and year in a single cell. The
+    township name is vertically centered on the middle line and Fragrant
+    Hill may be split across two rows. An empty office must not shift the
+    remaining names to a different role or drop the entire township.
+    """
+    pattern=re.compile(r'\b(TRUSTEE|TREASURER|CLERK)\s*\(\s*(20\d\d)\s*\)',re.I)
+    order=('TRUSTEE','TREASURER','CLERK')
     for pg,page in enumerate(pages,1):
-        if 'DICKINSON COUNTY TOWNSHIP OFFICERS' not in _clean(page):raise ValueError('Dickinson edition')
+        if 'dickinsoncountytownshipofficers' not in _key(page):
+            raise ValueError('Dickinson heading')
+        blocks=[]
         block=[]
-        label=None
         for line in page.splitlines():
-            cols=re.split(r'\s{2,}',line.strip())
-            m=next((i for i,c in enumerate(cols) if c in ('TRUSTEE','TREASURER','CLERK')),None)
-            if m is None:continue
-            role=cols[m]
-            if role=='TRUSTEE':
+            match=pattern.search(line)
+            if not match:continue
+            role=match[1].upper()
+            if role!=order[len(block)]:raise ValueError('Dickinson office sequence')
+            label=_clean(line[:match.start()])
+            if _key(label)=='maincontact':label=''
+            # Phone, street and PO box columns are never part of a name.
+            value=line[match.end():].strip()
+            name=re.split(r'\s{2,}|\s*(?=\d)|\s+\bP\.?\s*O\.?\s+BOX\b',value,maxsplit=1,flags=re.I)[0].strip()
+            name=re.sub(r',\s*(Jr\.?|Sr\.?)$',r', \1',name)
+            block.append((label,role,name,int(match[2])))
+            if role=='CLERK':
+                blocks.append(block)
                 block=[]
-                label=None
-            year=re.fullmatch(r'\((20\d\d)\)',cols[m+1]) if len(cols)>m+2 else None
-            if not year:continue
-            if m>0:label=' '.join(cols[:m])
-            block.append((role,cols[m+2],int(year[1])))
-            if role=='CLERK' and len(block)==3 and label:
-                for office,name,end in block:
+        if block:raise ValueError('Dickinson incomplete block')
+        blank=sum(not any(p[0]for p in group) for group in blocks)
+        for group in blocks:
+            labels=list(dict.fromkeys(p[0]for p in group if p[0]))
+            # Some PDF writers put the one multi-line label in the footer.
+            if not labels and blank==1 and re.search(r'(?i)\bFRAGRANT\s+HILL\b',page):
+                labels=['Fragrant Hill']
+            label=' '.join(labels)
+            if _key(label) in ('fragrant','hill') and re.search(r'(?i)\bFRAGRANT\b',page) and re.search(r'(?i)\bHILL\b',page):
+                label='Fragrant Hill'
+            if not label:raise ValueError('Dickinson missing township')
+            for _,office,name,end in group:
+                if name and not re.match(r'(?i)^(?:vacant|vacancy|open|TBD)$',name):
                     _add(d,'Dickinson',label,office,name,pg,endYear=end,reviewBy=f'{end}-12-31')
-                label=None
 
 
 def _ransom(d,html):
@@ -182,8 +205,22 @@ def _parse(base,county,blob):
         HTML[county](d,blob.decode('utf8','replace'))
     else:
         from pypdf import PdfReader
-        pages=[p.extract_text(extraction_mode='layout') for p in PdfReader(BytesIO(blob)).pages]
-        PDF[county](d,pages)
+        pdf=PdfReader(BytesIO(blob))
+        pages=[p.extract_text(extraction_mode='layout') for p in pdf.pages]
+        if county=='Dickinson':
+            # A cell with a wrapped value is sometimes displaced in layout
+            # mode. Retry the text stream, still checking all 24 townships.
+            for mode in ('layout','plain'):
+                d.rows=defaultdict(list)
+                try:
+                    _dickinson(d,pages)
+                    if len(d.rows)!=24:raise ValueError('Dickinson township coverage')
+                    _check(county,d.rows)
+                    break
+                except ValueError:
+                    if mode=='plain':raise
+                    pages=[p.extract_text() for p in pdf.pages]
+        else:PDF[county](d,pages)
     _check(county,d.rows)
     return d.rows
 
