@@ -82,6 +82,14 @@ function muMap(c,list,g){
  <title>${h(muText(u)+' · '+u.name)}</title><circle class="hit" cx="${x}" cy="${y}" r="${2.7*r}"/><circle cx="${x}" cy="${y}" r="${r*(u===g?1.6:list.length>50 ? .79 : 1.14)}"/></a>`).join('')}</svg>
  <span id="muTip">${h(muText(g))}</span><small>${muDB.vintage} · Census</small></div>`
 }
+function muSources(g,c){
+ const needs=!g.members.length||g.members.some(p=>p.evidence)
+ const links=[g.govSite&&external(g.govSite,h(t('mu_officialSite')+' · '+new URL(g.govSite).hostname)),
+  c.url&&external(c.url,h(t('mu_countySource')+' · '+c.name))].filter(Boolean)
+ if(!links.length)return ''
+ return `<details class="muSources" ${!g.members.length?'open':''}><summary>${bi('mu_sourceDesk')}</summary>
+  <div>${links.join('')}</div>${needs?`<p>${bi('mu_searchGuide')}</p>`:''}</details>`
+}
 function muRecordTabs(g){
  const pending=g.members.filter(p=>p.evidence).length
  if(!pending)return ''
@@ -126,6 +134,7 @@ function towns(){
  <button class="btn" id="muCopy">${icon('copy')}<span>${t('netCopy')}</span></button></div>
  <div class="coJump">${link('regions',{state},st(state),'ext')}${g.counties.map(f=>coLink(countyById.get(f),null,'coTag')).join('')}${g.parent&&townById.has(g.parent)?muLink(townById.get(g.parent),null,'coTag'):''}</div>
  ${actions}
+ ${muSources(g,c)}
  ${muRecordTabs(g)}
  ${g.members.length>9?`<label class="q coPersonQ">${icon('search')}<input id="muPerson" type="search" autocomplete="off" maxlength="80" placeholder="${t('coLookup')}" aria-label="${t('coLookup')}"></label>`:''}
  ${g.members.some(p=>p.evidence==='election')?`<p class="hint muEvidence">${bi('mu_evidence')}</p>`:''}

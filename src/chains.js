@@ -3,7 +3,7 @@
 const chainColor=['chainWeak','chainMedium','chainStrong']
 const chainMediumKinds=new Set(['com','bench','cabinet','seat','coDelegation','coBoard','muLead','muBoard','muMetro','muPlanning','muDepartment','muTerm'])
 function chainWeight(a,b,facts){
- if(who[a].evidence||who[b].evidence)return 0
+ if(who[a].evidence||who[b].evidence||who[a].groupedOffice||who[b].groupedOffice)return 0
  const kinds=new Set(facts.map(f=>f.kind))
  if(kinds.has('appoint')||kinds.has('vote')||
    kinds.has('muTerm')&&kinds.has('muBoard')||
@@ -129,8 +129,26 @@ function chainShell(){
  </div><aside class="chainAside"></aside></div>
  <p class="chainCaption">${bi('chainHint')}</p></div>`
 }
+function chainSteps(node){
+ if(!node.parent)return ''
+ const path=[]
+ for(let r=node;r;r=r.parent)path.unshift(r)
+ const steps=path.map((r,i)=>{
+  const p=who[r.id],tier=r.edge?.level
+  const connection=i?`<div class="stepRule lv${tier}">${chainStrength(tier)}<span>${r.edge.facts.map(f=>t(relationKinds[f.kind])+(f.kind==='muTerm'?' · '+f.start+' – '+f.end:'')).join(' · ')}</span></div>`:''
+  return `${connection}<div class="stepPerson">
+    <button type="button" data-cjump="${r.key}">${i+1}. ${h(nfName(p))}</button>
+    ${p.evidence?`<b class="chainPending">${t('mu_pending')}</b>`:''}
+    <small>${h(netOffice(p))}</small><div class="factLinks">${namedSource(p)}${muSupportLink(p)}</div>
+   </div>`
+ }).join('')
+ return `<details class="chainSteps"><summary>${t('chainReview')} · ${path.length-1}</summary>${steps}</details>`
+}
 function chainInspector(node){
  const {id,key,parent,edge,mode}=node,p=who[id],edges=chainEdges(id)
+ const stateID='gov-'+(p.state||'').toLowerCase()
+ const targets=[[stateID,'chainToState'],['us-potus','chainToNational']].filter(([next])=>who[next]&&!key.split('.').includes(next))
+ const jumps=targets.length?`<div class="chainJumps">${targets.map(([next,label])=>`<button type="button" data-ct="chainQuick" data-cgoal="${next}">${t(label)} ${icon('next')}</button>`).join('')}</div>`:''
  const summary=edge?`<div class="chainOrigin">${chainStrength(edge.level)}<button data-cjump="${parent.key}">${h(nfName(who[parent.id]))}</button>${icon('arrow')}</div>`:`<div class="chainOrigin">${bi('chainStart')}</div>`
  const tools=edges.length&&node.count!==0?`<button class="btn dark" data-ca="${key}">${mode==='f'?t('chainTidy'):t('chainFull')} · ${edges.length}</button>`:''
  const related=edges.length?`<div class="chainDirect">
@@ -142,6 +160,7 @@ function chainInspector(node){
  ${p.evidence?`<span class="chainPending">${bi('mu_pending')} · ${t(p.evidence==='filing'?'mu_filing':p.evidence==='election'?'mu_election':p.swis?'mu_directory':'mu_other')}</span>`:''}
  <div class="chainActs">${tools}<button class="btn" data-person="${id}">${t('netProfile')}</button></div>
  <button type="button" class="chainExtend" data-ct="chainExtend">${icon('search')}${t('chainExtend')}</button>
+ ${jumps}${chainSteps(node)}
  ${edge?`<button class="chainOnly" data-ct="chainNarrow">${icon('filter')}${t('chainNarrow')}</button>`:''}
  ${node.count===0?`<p>${t('chainEnd')}</p>`:''}${related}${facts}
  ${edge?`<div class="chainFooter">${netLink(id,h(t('focus'))+icon('next'))}${link('network',{person:parent.id,to:id},t('netShared')+icon('next'))}</div>`:''}`
@@ -284,12 +303,18 @@ function mountChains(){
  }
  function extend(e){
   const goal=e.target.closest('[data-cgoal]')?.dataset.cgoal
-  if(!goal||!lookup.open)return
+  const quick=!!e.target.closest('[data-ct="chainQuick"]')
+  if(!goal||(!lookup.open&&!quick))return
   const from=e.target.closest('[data-cgoal]').dataset.cvia||state.pick
   const previous=from.split('.'),ix=previous.indexOf(goal)
-  const avoid=$('#chainAvoid').checked,seen=new Set(previous)
+  const avoid=quick||$('#chainAvoid').checked,seen=new Set(previous)
   const path=ix<0?graph.path(chainName(from),goal,'all',id=>seen.has(id)||avoid&&who[id].evidence):[]
   if(ix<0&&!path.length){
+   if(quick){
+    netPick('extend',selected().id)
+    $('#relFind').value=who[goal].name
+    netSuggestions(who[goal].name,'extend')
+   }
    const reason=$('#chainReason')
    reason.textContent=t('chainBlocked')
    const route=graph.path(chainName(from),goal,'all',id=>avoid&&who[id].evidence)
@@ -301,7 +326,7 @@ function mountChains(){
    return
   }
   const ids=ix<0?[...previous,...path.slice(1)]:previous.slice(0,ix+1)
-  if(ids.length>180||state.open.size+path.length>600){$('#chainReason').textContent=t('chainMany');return}
+  if(ids.length>180||state.open.size+path.length>600){(quick?host.querySelector('.chainCount'):$('#chainReason')).textContent=t('chainMany');return}
   rememberChange()
   // Pinned steps do not close siblings, even when the target lies on
   // an already open branch. Keep this extension atomic for Undo.
@@ -313,6 +338,8 @@ function mountChains(){
   if(!state.open.has(state.pick))state.open.set(state.pick,'s')
   lookup.close()
   save();update(true,true)
+  if(quick&&canvas.clientWidth>850&&model.depth<7&&model.height*dy<canvas.clientHeight*1.45)
+   host.querySelector('[data-ct="chainFit"]').click()
   if(matchMedia('(max-width:850px)').matches)canvas.scrollIntoView({block:'center'})
  }
  function clearRoute(){
@@ -325,6 +352,7 @@ function mountChains(){
   const el=e.target.closest('[data-copen],[data-cpick],[data-cjump],[data-ct],[data-ca],[data-cadd]')
   if(!el)return
   const {copen,cpick,cjump,ct,ca,cadd}=el.dataset
+  if(ct==='chainQuick')return extend(e)
   if(ct==='chainExtend')return netPick('extend',selected().id)
   if(ct==='chainWide')return wide()
   if(ct==='chainNext'){limit+=40;matches();return}

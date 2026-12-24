@@ -44,9 +44,9 @@ def public_input(data):
     return {**data,'counties':clean}
 
 
-def review_cohort(bundle, shared):
+def review_cohort(bundle, shared,filename='review_cohort.json'):
     """Track each original public ID and office, not just changes in town totals."""
-    cohort=json.loads((ROOT/'data/review_cohort.json').read_bytes())
+    cohort=json.loads((ROOT/'data'/filename).read_bytes())
     stats=Counter(towns=len(cohort))
     for code,original in cohort.items():
         current,_=municipal.compose(bundle,code,shared)
@@ -60,6 +60,8 @@ def review_cohort(bundle, shared):
             supported=[p for p in current if p.get('support') and municipal.identity(code,p['support'])==ident]
             matches=[p for p in direct or supported if p['role']==role]
             if len(matches)==1:
+                if filename=='review_mixed.json':
+                    stats['with_secondary_source']+=int(bool(matches[0].get('support')))
                 result='pending' if matches[0].get('evidence') else 'listed'
             elif direct:result='different_role'
             else:result='unmatched'
@@ -77,6 +79,8 @@ def coverage(data):
     shared=municipal.county_leaders(data)
     def evidence(k,label):
         return [sum(p.get('evidence')==label for p in municipal.compose(b,c,shared)[0]) for c in b[k]['rows']]
+    from feeds import municipal_sites
+    sites=b['geo'].get('siteIndex') or municipal_sites.seed()
     election=[i['election'] for i in items]
     directory=evidence('empire','directory')
     return {'as_of': data['meta']['date'],
@@ -85,6 +89,12 @@ def coverage(data):
             'verification':{
                 'towns_without_people_by_state':dict(sorted(Counter(i['state'] for i in items if not i['count']).items())),
                 'towns_with_only_election_or_state_contacts':sum(i['evidenceOnly'] for i in items),
+                'municipal_gov_sites':{'checked':sites['checked'],'count':len(sites['hosts']),
+                    'retained':bool(sites.get('retained')),'source':sites['source'],
+                    'without_roster':sum(i['id'] in sites['hosts'] and not i['count'] for i in items)},
+                'municipal_source_warnings':{k:len(v['warnings']) for k,v in b.items() if v.get('warnings')},
+                'towns_without_people_by_type':dict(Counter(i['kind'] for i in items if not i['count'])),
+                'review_cohort_710':review_cohort(b,shared,'review_mixed.json'),
                 'review_cohort_319':review_cohort(b,shared),
                 'towns_mixed_evidence':sum(0<i['pendingRecords']<i['count'] for i in items),
                 'municipal_records_needing_confirmation':sum(i['pendingRecords'] for i in items),

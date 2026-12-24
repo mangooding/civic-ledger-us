@@ -28,6 +28,10 @@
 #muList .muActive{background:#f5eee6;box-shadow:inset 3px 0 var(--red);color:var(--red);padding-left:12px}
 #muList a:hover{background:#edf3f7}
 .muRoster .coJump{flex-wrap:wrap;margin:14px 0}
+.muSources{border-left:3px solid #42817b;background:#f1f6f5;padding:10px 13px;margin:10px 0;color:#284355;font-size:14px;overflow-wrap:anywhere}
+.muSources summary{cursor:pointer;font-weight:600}
+.muSources>div{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:7px}
+.muSources p{font-size:13px;line-height:1.65;margin:7px 0 0}
 .muRosters{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0}
 .muRosters button{padding:6px 11px;font-size:13px;color:#284863;border:1px solid #cbd8de;border-radius:18px}
 .muRosters button:hover{background:#edf4f7}

@@ -50,6 +50,11 @@ mu_other 待确认在任|Service unconfirmed|En ejercicio por confirmar|Mandat �
 mu_historical 早期名录，仅作历史参照|Earlier roster, historical reference only|Directorio anterior, solo para consulta histórica|Ancien répertoire, pour référence historique uniquement
 mu_conflict 名录的市级职务与乡镇标注不一致，辖区待核。|The city title conflicts with the township label. Jurisdiction is unconfirmed.|El cargo municipal no coincide con la entidad indicada. Jurisdicción por confirmar.|La fonction municipale et la localité indiquée divergent. Juridiction à confirmer.
 mu_otherNote 名录列有该职务，当前任职情况待核。|The directory lists this office. Current service is unconfirmed.|El directorio indica el cargo. Falta confirmar el mandato actual.|Le répertoire indique la fonction. Le mandat actuel reste à confirmer.
+mu_town_officer 乡镇理事或财政官（名录未分列）|Trustee or fiscal officer (grouped roster)|Síndico o responsable fiscal (lista conjunta)|Administrateur ou responsable financier (liste commune)
+mu_officialSite 市镇政府域名|Municipal .gov domain|Dominio .gov municipal|Domaine municipal .gov
+mu_countySource 县级网站|County website|Sitio del condado|Site du comté
+mu_sourceDesk 核查任职资料|Check office records|Consultar cargos|Vérifier les mandats
+mu_searchGuide 可从当地政府的议会名册、书记官年鉴或近期会议记录核对任职。域名登记只提供查找入口。|Look for council rosters, clerk directories or recent minutes. Domain registration alone cannot confirm service.|Consulte los concejos, anuarios o actas recientes. El dominio por sí solo no confirma el cargo.|Consultez les annuaires, le conseil ou les procès-verbaux récents. Un domaine seul ne confirme pas le mandat.
 mu_pending 待核|Unconfirmed|Por confirmar|À confirmer
 mu_partial 部分核实|Partly confirmed|Confirmación parcial|Confirmation partielle
 mu_listed 任职名录|Office rosters|Listas de cargos|Répertoires des fonctions
@@ -101,7 +106,7 @@ const muText=g=>li()===0?g.zh||g.stem:li()===2?g.es||g.stem:li()===3?g.fr||g.ste
 const muTitle=g=>dual()&&g.zh?pair(g.zh,g.name):h(muText(g))
 const muLink=(g,txt,cls='')=>link('towns',{id:g.id},txt||muTitle(g),cls)
 const muLeader=r=>['mayor','executive','supervisor'].includes(r.role)
-const muService=p=>['clerk','treasurer','clerk_treasurer','fiscal','attorney','judge','fire_chief','police_chief','finance','works','assistant_manager','deputy_clerk','court_clerk','court_admin','engineer','planning','hr','development','parks','library','planning_member','assessor','tax_collector','highways','auditor'].includes(p.role)
+const muService=p=>['clerk','treasurer','clerk_treasurer','fiscal','attorney','judge','fire_chief','police_chief','finance','works','assistant_manager','deputy_clerk','court_clerk','court_admin','engineer','planning','hr','development','parks','library','planning_member','assessor','tax_collector','highways','auditor','town_officer'].includes(p.role)
 const muBoardRole=r=>['chair','vicechair','council','board'].includes(r.role)||r.role==='deputy'&&/pro tem|council/i.test(r.title)
 const muDistrict=(p,i=li())=>p.town&&p.district?['第'+p.district+'区',(['p1714000','p1150000'].includes(p.town)?'Ward ':'District ')+p.district,'Distrito '+p.district,'District '+p.district][i]:''
 const muPosition=p=>[t(office(p)),muDistrict(p)].filter(Boolean).join(' · ')
@@ -158,7 +163,7 @@ function townLinks(id){
  }
  if(g){
   for(const q of g.members){
-   const kind=p.evidence||q.evidence?'muOffice':
+   const kind=p.evidence||q.evidence||p.groupedOffice||q.groupedOffice?'muOffice':
     g.council.includes(p)&&g.council.includes(q)?'muBoard':
     (g.leaders.includes(p)&&g.council.includes(q)||g.council.includes(p)&&g.leaders.includes(q))?'muLead':
     p.role==='planning_member'&&q.role==='planning_member'?'muPlanning':

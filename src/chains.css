@@ -1,3 +1,16 @@
+.chainSteps{font-size:13px;border-block:1px solid #d8e2e6;margin:10px 0;padding:8px 0}
+.chainSteps summary{cursor:pointer;color:#24546a;font-weight:600}
+.stepPerson{margin:9px 0;line-height:1.4}
+.stepPerson button{font-weight:650;text-align:left;color:#284761}
+.stepPerson button:hover{text-decoration:underline}
+.stepPerson small{display:block;color:#516979;font-size:12px}
+.stepPerson .factLinks{margin:3px 0;font-size:12px}
+.stepRule{border-left:var(--stroke) solid var(--wire);padding:3px 0 3px 10px;margin-left:4px;display:flex;gap:6px;align-items:center;font-size:12px;color:var(--tone)}
+.stepRule.lv0{border-left-style:dashed}
+.chainJumps{display:flex;gap:10px;flex-wrap:wrap}
+.chainJumps button{display:inline-flex;align-items:center;gap:2px;color:#165d61;font-size:13px;font-weight:600}
+.chainJumps button:hover{text-decoration:underline}
+.chainJumps .icon{width:13px;height:13px}
 .chainExtend,.chainAvoid{display:flex;gap:8px;align-items:center;margin:0 0 10px;font-size:13px}
 .chainExtend{width:100%;border:1px solid #bdcfda;color:#244966;background:#f2f7fa;padding:9px 10px;border-radius:6px;justify-content:center}
 .chainExtend:hover{background:#e1eff6}
