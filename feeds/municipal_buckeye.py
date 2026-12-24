@@ -273,6 +273,8 @@ def _indiana(county, blob):
                 yield town, item[1], False, None, None, None
 
 
+from feeds.http_client import issue
+
 def refresh(previous, day):
     day = date.fromisoformat(str(day)).isoformat()
     previous = previous or {}
@@ -327,7 +329,7 @@ def refresh(previous, day):
             for code, group in directory.rows.items():
                 rows[code].extend(group)
         except Exception as exc:
-            warnings.append(f'{county} County 名录未能更新，仅保留未过期记录 ({type(exc).__name__})')
+            warnings.append(f'{county} County 名录未能更新，仅保留未过期记录 ({issue(exc)})')
             for code, group in previous.get('rows', {}).items():
                 kept = [p for p in group if p['url'].split('#')[0] == url and _fresh(p, day) and p.get('reviewBy',day)>=day]
                 if kept:

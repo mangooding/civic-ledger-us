@@ -123,6 +123,8 @@ def _monitor(url, raw, cached, towns, day):
     return rows, missing
 
 
+from feeds.http_client import issue
+
 def refresh(previous, day, reader=_read):
     date.fromisoformat(day)
     previous = previous or {}
@@ -148,7 +150,7 @@ def refresh(previous, day, reader=_read):
             rows, missing = _monitor(url, raw, cached, towns, day)
             return rows, digest, f'{missing} offices need review' if missing else ''
         except Exception as error:
-            return cached, None, type(error).__name__
+            return cached, None, issue(error)
     result, warnings, digests = defaultdict(list), [], {}
     with ThreadPoolExecutor(4) as pool:
         for url, (rows, digest, warning) in zip(sources, pool.map(update, sources)):

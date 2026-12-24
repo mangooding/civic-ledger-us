@@ -160,6 +160,8 @@ def combine(d,by_swis,by_document,mapping,day,warnings,digests):
                 checksums=digests,codes=mapping,empty=sorted(k for k,v in by_swis.items() if not v))
 
 
+from feeds.http_client import issue
+
 def refresh(previous,day):
     from . import ny_villages
     docs=[CITY,ROCKLAND,*ny_boards.SOURCES.values(),*ny_villages.SOURCES.values(),*ny_local.SOURCES.values()]
@@ -201,9 +203,9 @@ def refresh(previous,day):
                 raise ValueError('incomplete NY government directory')
             hashes[url]=digest
             documentation[url]=records
-        except Exception:
+        except Exception as exc:
             documentation[url]=old_docs[url]
-            warnings.append(url+' 读取失败，保留原记录')
+            warnings.append(url+' 读取失败，保留原记录 ('+issue(exc)+')')
     mapping=previous['codes']
     stop=Event()
     try:

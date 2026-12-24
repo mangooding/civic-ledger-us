@@ -85,6 +85,8 @@ chainHere 当前路径|Current path|Ruta actual|Chemin actuel
 chainDepth 层|levels|niveles|niveaux
 chainPeople 人|people|personas|personnes
 chainReview 查看逐段依据|Review each step|Ver cada paso|Vérifier chaque étape
+chainToCounty 到县级官员|To county office|Al cargo del condado|Vers le comté
+chainToCouncil 到同一议会成员|To a council peer|Al concejo|Vers le conseil
 chainToState 到州长|To governor|Al gobernador|Au gouverneur
 chainToNational 到总统|To president|Al presidente|Au président
 chainExtend 从此人延伸到…|Extend from here to…|Extender desde aquí hasta…|Prolonger vers…

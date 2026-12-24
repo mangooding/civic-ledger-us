@@ -193,6 +193,7 @@ def refresh(previous,day):
         if code=='p0146504' and len(old.get(code,[]))<len(people):continue
         if old.get(code) and all(x.get('checked','')>=VERIFIED for x in old[code]):
             rows[code]=[dict(p) for p in old[code]]
+    failures={}
     def visit(url):
         try:
             page=_read(url)
@@ -211,7 +212,9 @@ def refresh(previous,day):
             for p in matches:
                 p['checked']=day
             return url,'verified'
-        except (requests.RequestException,ValueError,KeyError,IndexError,TypeError,AttributeError):
+        except (requests.RequestException,ValueError,KeyError,IndexError,TypeError,AttributeError) as exc:
+            from .http_client import issue
+            failures[url]=issue(exc)
             return url,'unavailable'
     # Results are a historical canvass, never use it to re-date an incumbent.
     with ThreadPoolExecutor(max_workers=3) as pool:
@@ -231,4 +234,4 @@ def refresh(previous,day):
         warnings.append('部分市镇名录无法自动核对，沿用各记录所列的核验日期')
     if 'check' in status.values():
         warnings.append('市镇名录有变动或网页结构调整，相关席位待核实')
-    return dict(rows=rows,checked=day,sources=SOURCES,monitor=status,reviewed=reviewed,warnings=warnings)
+    return dict(rows=rows,checked=day,sources=SOURCES,monitor=status,reviewed=reviewed,warnings=warnings,failedChecks=failures)

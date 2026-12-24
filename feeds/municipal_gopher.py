@@ -15,6 +15,7 @@ from datetime import date
 from hashlib import sha256
 from io import BytesIO
 import re
+import requests
 
 from .municipal_mayor import Directory, _clean, _key, _name, _package, _plain, _read
 
@@ -232,6 +233,34 @@ PARSERS = {'Norman': _norman, 'Pipestone': _pipestone, 'Swift': _swift,
            'Clearwater': _clearwater, 'Becker': _becker, 'Clay': _clay}
 
 
+# Same county pages also published under these official hostnames.
+# A denied request is final. Only an absent page can use the second host.
+ALTERNATE = {
+    'Clay': 'https://claycountymn.gov/277/Townships',
+    'Becker': 'https://co.becker.mn.us/dept/auditor_treasurer/twp_city_info.aspx?Entity=00&Info=OFF',
+}
+
+
+def _retrieve(county, reader):
+    url = URL[county]
+    try:
+        return reader(url), url
+    except requests.HTTPError as exc:
+        if county not in ALTERNATE or exc.response is None or exc.response.status_code != 404:
+            raise
+        other = ALTERNATE[county]
+        raw = reader(other)
+        if (county.lower() + ' county').encode() not in raw.lower():
+            raise ValueError('county heading changed')
+        return raw, other
+
+
+def _failure(county, exc):
+    status = getattr(getattr(exc, 'response', None), 'status_code', None)
+    reason = f'HTTP {status}' if status else type(exc).__name__
+    return f'MN {county} ({reason})'
+
+
 def refresh(previous, day, reader=_read):
     day = date.fromisoformat(str(day)).isoformat()
     d = Directory(day)
@@ -255,16 +284,16 @@ def refresh(previous, day, reader=_read):
                 if monitor.setdefault(county,observed)!=observed:
                     warnings.append(f'MN {county} edition changed, review pending')
             except Exception as exc:
-                warnings.append(f'MN {county} ({type(exc).__name__})')
-        downloads = {county: pool.submit(reader, url) for county, url in URL.items()}
+                warnings.append(_failure(county, exc))
+        downloads = {county: pool.submit(_retrieve, county, reader) for county in URL}
         for county, job in downloads.items():
-            cached = {k: [p for p in rows if p['url'].split('#')[0] == URL[county] and _current(p, day)]
+            cached = {k: [p for p in rows if p['url'].split('#')[0] in (URL[county], ALTERNATE.get(county)) and _current(p, day)]
                       for k, rows in prior.items()}
             try:
-                blob = job.result()
+                blob, actual = job.result()
                 fingerprint = sha256(blob).hexdigest()
                 # Rereading an unchanged annual file is not a new verification.
-                if digests.get(county) == fingerprint:
+                if digests.get(county) == fingerprint and all(p['url'].split('#')[0] == actual for group in cached.values() for p in group):
                     for k, rows in cached.items():
                         if rows:
                             d.rows[k].extend(rows)
@@ -275,11 +304,15 @@ def refresh(previous, day, reader=_read):
                 if len(local.rows) < max(1, sum(bool(v) for v in cached.values()) * .65):
                     raise ValueError('incomplete roster')
                 for k, rows in local.rows.items():
+                    if actual != URL[county]:
+                        for p in rows:
+                            p['url'] = actual
                     d.rows[k].extend(rows)
                 digests[county] = fingerprint
             except Exception as exc:
                 for k, rows in cached.items():
                     if rows:
                         d.rows[k].extend(rows)
-                warnings.append(f'MN {county} ({type(exc).__name__})')
-    return dict(_package(d.rows, day, warnings, digests), editions=monitor, sources=[*URL.values(), *MANUAL.values()])
+                warnings.append(_failure(county, exc))
+    aliases = sorted({p['url'] for group in d.rows.values() for p in group if p['url'] in ALTERNATE.values()})
+    return dict(_package(d.rows, day, warnings, digests), editions=monitor, sources=[*URL.values(), *MANUAL.values(), *aliases])

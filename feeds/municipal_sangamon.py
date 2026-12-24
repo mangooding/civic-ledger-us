@@ -150,6 +150,8 @@ def _parse(fips,role,raw,url,index,day):
     return {c:list(v.values()) for c,v in out.items()}
 
 
+from feeds.http_client import issue
+
 def refresh(previous,day,reader=_read):
     date.fromisoformat(day)
     previous=previous or {}
@@ -178,7 +180,7 @@ def refresh(previous,day,reader=_read):
                 raise ValueError('source must be renewed')
             return rows,digest,None
         except Exception as e:
-            return cached,None,f'IL {fips} {role} ({type(e).__name__})'
+            return cached,None,f'IL {fips} {role} ({issue(e)})'
     def monitor(item):
         fips,url=item
         cached=old.get(url,{})
@@ -198,7 +200,7 @@ def refresh(previous,day,reader=_read):
                     raise ValueError('government directory changed')
             return cached,digest,None
         except Exception as e:
-            return cached,None,f'IL {fips} reviewed edition ({type(e).__name__})'
+            return cached,None,f'IL {fips} reviewed edition ({issue(e)})'
     rows=defaultdict(list)
     with ThreadPoolExecutor(3) as pool:
         results=list(pool.map(load,SITES))+list(pool.map(monitor,REVIEWED.items()))

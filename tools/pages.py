@@ -60,7 +60,7 @@ def review_cohort(bundle, shared,filename='review_cohort.json'):
             supported=[p for p in current if p.get('support') and municipal.identity(code,p['support'])==ident]
             matches=[p for p in direct or supported if p['role']==role]
             if len(matches)==1:
-                if filename=='review_mixed.json':
+                if filename in ('review_mixed.json','review_767.json'):
                     stats['with_secondary_source']+=int(bool(matches[0].get('support')))
                 result='pending' if matches[0].get('evidence') else 'listed'
             elif direct:result='different_role'
@@ -79,7 +79,7 @@ def coverage(data):
     shared=municipal.county_leaders(data)
     def evidence(k,label):
         return [sum(p.get('evidence')==label for p in municipal.compose(b,c,shared)[0]) for c in b[k]['rows']]
-    from feeds import municipal_sites
+    from feeds import municipal_sites, township_portals
     sites=b['geo'].get('siteIndex') or municipal_sites.seed()
     election=[i['election'] for i in items]
     directory=evidence('empire','directory')
@@ -94,6 +94,8 @@ def coverage(data):
                     'without_roster':sum(i['id'] in sites['hosts'] and not i['count'] for i in items)},
                 'municipal_source_warnings':{k:len(v['warnings']) for k,v in b.items() if v.get('warnings')},
                 'towns_without_people_by_type':dict(Counter(i['kind'] for i in items if not i['count'])),
+                'township_cohort_6102':township_portals.coverage(items,b['geo']),
+                'review_cohort_767':review_cohort(b,shared,'review_767.json'),
                 'review_cohort_710':review_cohort(b,shared,'review_mixed.json'),
                 'review_cohort_319':review_cohort(b,shared),
                 'towns_mixed_evidence':sum(0<i['pendingRecords']<i['count'] for i in items),
@@ -112,6 +114,7 @@ def coverage(data):
                 'nh_conventions':{k:nh[k] for k in ('checked','counties','seats','districts','matched','supplemented','expired','duplicates','held') if k in nh},
                 'local_sources_to_retry':[url for url,status in al.get('monitor',{}).items() if status in ('unavailable','check')],
                 'local_sources_reviewed':al.get('reviewed',[]),
+                'local_source_errors':al.get('failedChecks',{}),
                 'co04_vacancy':any('lauren-boebert-resigns-congress' in u for u in data['meta']['sources'].get('congress',[]))
             },
             'held_county_states':data['meta'].get('heldCountyStates',[]),
@@ -147,13 +150,19 @@ def guard_counties(old,data,changes):
     print('Retained previous county roster for state FIPS',sorted(held))
 
 
-def refresh(old):
+def refresh(old,source_status=None):
     # Some readers use temporary workspaces. No local account or database is created.
     (ROOT/'var').mkdir(exist_ok=True)
     report={'feeds':{},'changes':[]}
     data,reviews=collector.acquire(old,P.eastern(),report)
     P.require(set(report['feeds'])==FEED_KEYS, 'Incomplete collection pass')
+    from feeds.directory_checks import reconcile
+    checks=reconcile(data,report,P.eastern())
+    if source_status is not None:source_status.update(checks)
     stale=set(data['meta']['stale'])
+    for name,check in checks.items():
+        if check.get('same_day_sources') and check.get('unresolved')==0:
+            stale.discard(name)
     for key,result in sorted(report['feeds'].items()):
         if result.get('warnings') or result.get('error'):stale.add(key)
         status='retained' if result.get('error') else 'check' if result.get('warnings') else 'ok'
@@ -210,9 +219,11 @@ def main():
         print('Loaded the last validated cloud data')
     validate(data)
     baseline=coverage(data)
+    directory_status={}
     if args.refresh:
-        data=refresh(data)
+        data=refresh(data,directory_status)
     metrics=coverage(data)
+    metrics['verification']['source_status']=directory_status
     compare(metrics,baseline)
     previous=STATE/'published.json'
     if args.refresh and previous.exists():

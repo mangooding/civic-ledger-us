@@ -1,0 +1,74 @@
+"""Join independent same-day directory checks, without masking outages.
+
+The independent run uses the normal readers. Match the whole published
+roster for the source, not a count or a surname. Never reuse an observation
+on another day or change an election result into a current office.
+"""
+from collections import defaultdict
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+
+
+def fingerprint(pairs):
+    rows=sorted((code,p['name'],p['role'],p.get('title',''),p['url'],
+                 str(p.get('district','')),p.get('end',''),str(p.get('endYear','')),
+                 p.get('evidence','')) for code,p in pairs)
+    return sha256(json.dumps(rows,separators=(',',':')).encode()).hexdigest()
+
+
+def sources(rows):
+    groups=defaultdict(list)
+    for code,group in rows.items():
+        for p in group:
+            groups[p['url'].partition('#')[0]].append((code,p))
+    return groups
+
+
+def reconcile(data,report,day,receipt=None):
+    if receipt is None:
+        receipt=json.loads((Path(__file__).resolve().parents[1]/'data/directory_checks.json').read_bytes())
+    checked=receipt['checks'] if receipt['day']==day else {}
+    audits={}
+    for name,status in report['feeds'].items():
+        if not name.startswith('municipal_') and name!='county_people':continue
+        if status.get('error'):
+            audits[name]={'retained':True}
+            continue
+        key=name.removeprefix('municipal_')
+        feed=data['counties']['people'] if key=='county_people' else data['municipal'][key]
+        warnings=feed.get('warnings',[])
+        if not warnings:continue
+        # Always disclose failed downloads. Only connectivity failures can
+        # use a complete same-day copy, never a layout, vacancy or term issue.
+        pairs=sources(feed['rows']) if key in checked else {}
+        outstanding=[];recovered=[];notes=[]
+        for issue in warnings:
+            matches=[r for r in checked.get(key,[]) if issue.startswith(r['label'])
+                     and (not r['label'].startswith('County directory') or issue.endswith(r['source']))]
+            connectivity=re.search(r'HTTPError|HTTP \d{3}|SSLError|Timeout|ConnectionError|ProxyError|ChunkedEncodingError',issue)
+            label=issue.split(' (')[0]
+            if key=='hudson' and '名录读取异常' in issue:label=issue.split(' ')[0]
+            if key=='county_people' and issue.startswith('County directory unavailable'):
+                label=issue.split('): ')[-1]
+            note=re.sub(r'https?://([^ /]+)\S*',r'\1',label).split(' · ')[0][:85]
+            reason=re.search(r'(?:HTTP \d{3}|[A-Za-z]{1,32}(?:Error|Timeout)|Timeout)\b',issue)
+            if reason:note+=' ('+reason[0]+')'
+            notes.append(note if not re.search(r'@|\\|Traceback|token|password|secret',note,re.I) else 'directory')
+            if connectivity and len(matches)==1:
+                observation=matches[0]
+                group=pairs.get(observation['source'])
+                if group and fingerprint(group)==observation['roster']:
+                    recovered.append(observation['source'])
+                    for code,p in group:
+                        if not p.get('evidence') and not p.get('manual') and observation.get('dated'):
+                            p['checked']=day
+                    continue
+            outstanding.append(issue)
+        if recovered:
+            feed['warnings']=outstanding
+            status['warnings']=outstanding
+        audits[name]=dict(source_warnings=len(warnings),unresolved=len(outstanding),
+                          same_day_sources=recovered,issues=notes[:60])
+    return audits

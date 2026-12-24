@@ -144,6 +144,8 @@ def parse(name,parts,day):
             raise ValueError('inconsistent office totals '+c)
     return dict(d.rows)
 
+from feeds.http_client import issue
+
 def refresh(previous,day):
     from pypdf import PdfReader
     old=previous or {}
@@ -177,8 +179,8 @@ def refresh(previous,day):
                 if len(rows)<.90*len(prior) or sum(map(len,rows.values()))<.86*sum(map(len,prior.values())):
                     raise ValueError('incomplete government directory')
                 retain(rows);digests[name]=digest
-            except Exception:
+            except Exception as exc:
                 retain(prior)
-                warnings.append(name+' 名录读取异常，保留未到期记录')
+                warnings.append(name+' 名录读取异常，保留未到期记录 ('+issue(exc)+')')
     if not digests:raise ValueError('no current local directory available')
     return dict(_package(result,day,warnings,digests),sources=list(SOURCES.values()))

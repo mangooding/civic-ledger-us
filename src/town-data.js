@@ -53,6 +53,12 @@ mu_otherNote 名录列有该职务，当前任职情况待核。|The directory l
 mu_town_officer 乡镇理事或财政官（名录未分列）|Trustee or fiscal officer (grouped roster)|Síndico o responsable fiscal (lista conjunta)|Administrateur ou responsable financier (liste commune)
 mu_officialSite 市镇政府域名|Municipal .gov domain|Dominio .gov municipal|Domaine municipal .gov
 mu_countySource 县级网站|County website|Sitio del condado|Site du comté
+mu_sharedOffices 同一评估员服务的其他镇|Other towns served by this assessor|Otros municipios del mismo asesor fiscal|Autres communes desservies par cet évaluateur
+mu_contract 县级服务清单|County service directory|Directorio de servicios del condado|Répertoire du comté
+mu_priorRoster 往期或索引名录，现任待核|Prior or indexed roster · current service unconfirmed|Directorio anterior o indexado · cargo sin confirmar|Annuaire antérieur ou indexé · mandat à vérifier
+mu_elections 县级选举机构查询|Find a county election office|Oficinas electorales del condado|Bureaux électoraux des comtés
+mu_countyDesk 州选举部门列出的县级入口|County link from state election office|Enlace del condado según el estado|Lien du comté fourni par l’État
+mu_officials 名录与选举栏目|Offices and elections|Cargos y elecciones|Mandats et élections
 mu_sourceDesk 核查任职资料|Check office records|Consultar cargos|Vérifier les mandats
 mu_searchGuide 可从当地政府的议会名册、书记官年鉴或近期会议记录核对任职。域名登记只提供查找入口。|Look for council rosters, clerk directories or recent minutes. Domain registration alone cannot confirm service.|Consulte los concejos, anuarios o actas recientes. El dominio por sí solo no confirma el cargo.|Consultez les annuaires, le conseil ou les procès-verbaux récents. Un domaine seul ne confirme pas le mandat.
 mu_pending 待核|Unconfirmed|Por confirmar|À confirmer
@@ -146,6 +152,13 @@ for(const [id,g] of Object.entries(muDB.rows||{})){
  }
 }
 const muMetroOfficials=[townById.get('p3651000'),...townUnits.filter(g=>g.parent==='p3651000'&&g.kind==='borough')].flatMap(g=>g?.leaders||[])
+function muSharedOffices(p){
+ if(!p.sharedOffices?.length||!p.contractSource)return ''
+ const others=p.sharedOffices.map(id=>who[id]).filter(q=>q?.town&&q.contractSource===p.contractSource)
+ if(!others.length)return ''
+ return '<details class="muSources"><summary>'+t('mu_sharedOffices')+' · '+others.length+'</summary><div>'+
+  external(p.contractSource,t('mu_contract'))+others.map(q=>link('network',{person:q.id,layout:'chain'},muTitle(townById.get(q.town)),'ext')).join('')+'</div></details>'
+}
 const muCovered=townUnits.filter(g=>g.members.length).length
 for(const list of townsByCounty.values())list.sort((a,b)=>a.name.localeCompare(b.name,'en'))
 const muCountyPeople=c=>c.members.length?c.members:c.reps.filter(p=>['gov','mayor','sen'].includes(p.office))

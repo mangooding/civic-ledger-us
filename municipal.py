@@ -8,7 +8,7 @@ import portal as P
 import localities
 
 ROOT=Path(__file__).resolve().parent
-LOCAL_REPORTS=('direct','gopher','northstar','sunflower','nycheck','catskill','crossroads','bluebook','trustees','illini','sangamon','lincoln','hudson','uplands','frontier','hawkeye','buckeye','heartland','dakota','plains','river','cornbelt')
+LOCAL_REPORTS=('direct','gopher','northstar','lakeside','sunflower','nycheck','adirondack','counsel','countycheck','scioto','catskill','crossroads','bluebook','trustees','illini','sangamon','lincoln','hudson','uplands','frontier','hawkeye','buckeye','heartland','dakota','plains','river','cornbelt','prairiesky')
 REGIONAL=('midwest','north','prairie','empire','lakes')+LOCAL_REPORTS
 PARTS=('geo','names','directory','council','mayor','al','minutes','states','offices')+REGIONAL
 SOURCES=('al','mayor','states','midwest','prairie',*LOCAL_REPORTS,'empire','council','directory','offices','north','lakes')
@@ -38,7 +38,9 @@ def refresh(k,bundle,day):
         except Exception:
             geo=dict(previous,warnings=['Census reference retained'])
         sites=municipal_sites.refresh(dict(geo,siteIndex=previous.get('siteIndex')),day)
-        return dict(geo,siteIndex=sites)
+        from feeds import township_portals
+        portals=township_portals.refresh(dict(geo,townshipIndex=previous.get('townshipIndex')),day)
+        return dict(geo,siteIndex=sites,townshipIndex=portals)
     return import_module('feeds.municipal_'+k).refresh(deepcopy(previous),day)
 
 def check_person(p):
@@ -117,7 +119,7 @@ def same_office(a,b):
 
 def supporting_record(b,c,p):
     tag=p['feed']
-    peer={'bluebook':'lincoln','nycheck':'empire','crossroads':'lakes','catskill':'empire','northstar':'north','trustees':'lakes','illini':'lincoln' if p.get('currentOffice') else 'lakes',
+    peer={'counsel':'empire','countycheck':'lincoln','adirondack':'empire','lakeside':'north','bluebook':'lincoln','nycheck':'empire','crossroads':'lakes','catskill':'empire','northstar':'north','trustees':'lakes','illini':'lincoln' if p.get('currentOffice') else 'lakes',
           'uplands':'empire','lakes':'illini','hudson':'empire','empire':'hudson','gopher':'north','river':'north','lincoln':'lakes','sangamon':'lakes',
           'dakota':'directory'}.get(tag)
     if not peer:return
@@ -126,7 +128,7 @@ def supporting_record(b,c,p):
         group=[q for k in ('hudson','catskill') for q in b.get(k,{}).get('rows',{}).get(c,[]) if q.get('corroborationOnly')]
     if not group:return
     if tag=='lakes':group=[q for q in group if q.get('corroborationOnly') and not q.get('currentOffice')]
-    if tag in ('hudson','uplands','catskill','nycheck'):group=[q for q in group if q.get('swis')]
+    if tag in ('hudson','uplands','catskill','nycheck','adirondack','counsel'):group=[q for q in group if q.get('swis')]
     matches=[q for q in group if same_office(p,q) and p['url'].split('/')[2]!=q['url'].split('/')[2]]
     if len(matches)!=1:return
     q=matches[0]
@@ -177,6 +179,9 @@ def candidates(b,c,shared):
             if group=='lead' and tag in ('directory','council') and geo['state']=='PA' and geo['kind']=='township' and c in b['mayor']['rows'] and geo['stem']!='Bensalem':
                 continue
             p=dict(raw,id=raw.get('existing') or identity(c,raw),role=role,feed=tag)
+            if tag=='scioto':
+                p.pop('publisher',None)
+                p.pop('townshipName',None)
             if tag=='direct':
                 p.pop('match',None)
                 p.pop('listOrder',None)
@@ -215,7 +220,7 @@ def candidates(b,c,shared):
         primary.extend(selected.values())
     # A local official can be corroborated individually even when the source
     # is not a complete board roster. Never replace the rest of that board.
-    for source,prior in {'IL':(('illini','lincoln'),),'MN':(('northstar','north'),),'NY':(('nycheck','empire'),)}.get(geo['state'],()):
+    for source,prior in {'IL':(('illini','lincoln'),('countycheck','lincoln')),'MN':(('northstar','north'),('lakeside','north')),'NY':(('nycheck','empire'),('adirondack','empire'),('counsel','empire'))}.get(geo['state'],()):
         roster=[q for q in b.get(source,{}).get('rows',{}).get(c,[]) if q.get('currentOffice')]
         if not roster:continue
         for i,p in enumerate(primary):
@@ -248,14 +253,14 @@ def candidates(b,c,shared):
                         ('treasurer','jessicalarson'):('2025-05','https://www.beltramicountymn.gov/media/wkgpj2od/town-officers-2025.pdf#page=9')}
             old=historical.get((p['role'],key(p['name'])))
             if old:p['historical']=dict(edition=old[0],url=old[1])
-        if p['feed'] in ('dakota','river','uplands','trustees','frontier','illini','hawkeye','northstar','sunflower','nycheck','catskill','crossroads','bluebook'):
+        if p['feed'] in ('dakota','prairiesky','river','uplands','trustees','frontier','illini','hawkeye','northstar','sunflower','nycheck','adirondack','counsel','countycheck','lakeside','catskill','crossroads','bluebook'):
             # Same public profile, same unit and spelling. Preserve each
             # additional office while retaining one graph node.
             extra=[{k:q[k] for k in ('role','title','url','checked')}
                    for q in primary if q['feed']==p['feed'] and q['id']==p['id'] and q['role']!=p['role']
                    and q['name'].casefold()==p['name'].casefold()]
             if extra:p['otherOffices']=extra
-        if p['feed'] in ('hudson','empire','gopher','sangamon','lincoln','dakota','river','trustees','illini','lakes','uplands','northstar','nycheck','catskill','crossroads','bluebook'):supporting_record(b,c,p)
+        if p['feed'] in ('hudson','empire','gopher','sangamon','lincoln','dakota','river','trustees','illini','lakes','uplands','northstar','nycheck','adirondack','counsel','countycheck','lakeside','catskill','crossroads','bluebook'):supporting_record(b,c,p)
     return chosen,other
 
 def compose(b,c,shared):
@@ -348,6 +353,15 @@ def public(data):
         if mt:
             unit['meeting']=dict(date=mt[0]['asOf'],body=mt[0]['body'],url=mt[0]['url'],names=[[p['name'],p['title']] for p in mt])
         units[code]=unit
+    # Group only posts on the verified county contract and staff directories.
+    from feeds.municipal_counsel import COUNTY,LIST
+    contracted=[p for u in units.values() for p in u.get('people',[])
+                if p['feed']=='counsel' and p['url']==COUNTY and p.get('support')
+                and p['role']=='assessor' and p['title'].endswith('shared assessment service')]
+    if len(contracted)>1 and len({p['name'] for p in contracted})==1:
+        for p in contracted:
+            p['contractSource']=LIST
+            p['sharedOffices']=[q['id'] for q in contracted if q is not p]
     meta=dict(data['meta'])
     issues=set(meta.get('stale',[]))
     if any(b.get(k,{}).get('warnings') or 'municipal_'+k in issues for k in SOURCES):
@@ -357,7 +371,8 @@ def public(data):
     # public source URLs to explain a retained verification date.
     monitor=b['al'].get('monitor',{})
     retry=[u for u in b['al']['sources'] if monitor.get(u) in ('unavailable','check')]
-    return {**data,'meta':meta,'municipal':{'retry':retry,'rows':units,'projections':b['geo']['projections'],'vintage':b['geo']['vintage'],
+    from feeds import township_portals
+    return {**data,'meta':meta,'municipal':{'portals':township_portals.public(b['geo']),'retry':retry,'rows':units,'projections':b['geo']['projections'],'vintage':b['geo']['vintage'],
                                  'dates':{k:b[k]['checked'] for k in PARTS if k in b}}}
 
 def unexpired(part,day,k=None):

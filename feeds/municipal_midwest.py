@@ -234,6 +234,8 @@ def _michigan(directory,index,old,warnings):
     directory.rows=defaultdict(list)
     def lookup(pair):
         code,params=pair
+        if old.get(code) and all(p.get('checked')==directory.day for p in old[code]):
+            return code,'already-checked'
         if stop.is_set():return code,''
         unit=directory.geo[code]
         if (unit['state']!='MI' or params['jurisdictionCode']!=code[-5:] or
@@ -251,7 +253,9 @@ def _michigan(directory,index,old,warnings):
             return code,''
     with ThreadPoolExecutor(4) as pool:
         for code,name in pool.map(lookup,index.items()):
-            if name:
+            if name=='already-checked':
+                directory.rows[code]=old[code]
+            elif name:
                 name,role=name
                 title='City Clerk' if directory.geo[code]['kind']=='city' else 'Township Clerk'
                 if role=='deputy_clerk':title='Deputy '+title
@@ -261,7 +265,7 @@ def _michigan(directory,index,old,warnings):
                 if old.get(code):directory.rows[code]=old[code]
                 if len(errors)>=20 and len(directory.rows)<30:stop.set()
     if errors:warnings.append('Michigan 部分书记官未核对，保留原记录 '+str(len(errors)))
-    return directory.rows,len(errors)<len(index)
+    return directory.rows,not errors
 
 
 def refresh(previous,day):

@@ -3,6 +3,10 @@ import threading,time
 import requests
 gate=threading.BoundedSemaphore(4)
 local=threading.local()
+def issue(exc):
+    response=getattr(exc,'response',None)
+    return 'HTTP '+str(response.status_code) if response is not None else type(exc).__name__
+
 def get(url,**kwargs):
     if not hasattr(local,"pool"):local.pool=requests.Session()
     for attempt in range(3):

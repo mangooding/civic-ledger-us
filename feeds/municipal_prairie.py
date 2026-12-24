@@ -180,6 +180,8 @@ def _rows(code,site,raw,index,day):
     return rows
 
 
+from feeds.http_client import issue
+
 def refresh(previous,day):
     previous=previous or {}
     sources=[u for _,u in SITES.values()]
@@ -204,7 +206,7 @@ def refresh(previous,day):
                 raise ValueError('incomplete township list')
             return rows,digest,None
         except Exception as exc:
-            return old,'',fips+' 读取失败，保留原记录 ('+type(exc).__name__+')'
+            return old,'',fips+' 读取失败，保留原记录 ('+issue(exc)+')'
     rows,warnings,digests={},[],{}
     with ThreadPoolExecutor(4) as pool:
         for fips,(group,digest,problem) in zip(SITES,pool.map(load,SITES)):

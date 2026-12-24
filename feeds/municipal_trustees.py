@@ -116,6 +116,8 @@ def _olio(raw):
     section=body.split('oliotownship',1)[1].split('clerk',1)[0]
     if 'supervisorronaldlhartter' not in section:raise ValueError('yearbook changed')
 
+from feeds.http_client import issue
+
 def refresh(previous,day,reader=_read):
     if not previous:
         previous=json.loads((Path(__file__).resolve().parents[1]/'data'/'municipal_trustees.json').read_bytes())
@@ -161,7 +163,7 @@ def refresh(previous,day,reader=_read):
             digest=sha256(json.dumps(sorted((c,p['name'],p['role']) for c,p in rows)).encode()).hexdigest()
             return rows,digest,warning
         except Exception as e:
-            return cached,None,county+' '+type(e).__name__
+            return cached,None,county+' '+issue(e)
     rows=defaultdict(list)
     warnings=[]
     digests={}

@@ -147,7 +147,11 @@ function chainSteps(node){
 function chainInspector(node){
  const {id,key,parent,edge,mode}=node,p=who[id],edges=chainEdges(id)
  const stateID='gov-'+(p.state||'').toLowerCase()
- const targets=[[stateID,'chainToState'],['us-potus','chainToNational']].filter(([next])=>who[next]&&!key.split('.').includes(next))
+ const visited=new Set(key.split('.'))
+ const nextLocal=types=>edges.find(e=>!visited.has(e.id)&&!who[e.id].evidence&&e.facts.some(f=>types.includes(f.kind)))?.id
+ const county=p.town&&nextLocal(['muArea'])
+ const council=p.town&&nextLocal(['muBoard'])
+ const targets=[[council,'chainToCouncil'],[county,'chainToCounty'],[stateID,'chainToState'],['us-potus','chainToNational']].filter(([next])=>next&&who[next]&&!visited.has(next))
  const jumps=targets.length?`<div class="chainJumps">${targets.map(([next,label])=>`<button type="button" data-ct="chainQuick" data-cgoal="${next}">${t(label)} ${icon('next')}</button>`).join('')}</div>`:''
  const summary=edge?`<div class="chainOrigin">${chainStrength(edge.level)}<button data-cjump="${parent.key}">${h(nfName(who[parent.id]))}</button>${icon('arrow')}</div>`:`<div class="chainOrigin">${bi('chainStart')}</div>`
  const tools=edges.length&&node.count!==0?`<button class="btn dark" data-ca="${key}">${mode==='f'?t('chainTidy'):t('chainFull')} · ${edges.length}</button>`:''
@@ -156,7 +160,7 @@ function chainInspector(node){
  <label class="q">${icon('search')}<input type="search" id="chainFind" maxlength="80" aria-label="${h(t('netFilter'))}" placeholder="${h(t('netFilter'))}"></label>
  <div class="chainMatches"></div></div>`:`<p>${t('netEmpty')}</p>`
  const facts=edge?`<div class="chainProof">${edge.facts.map(f=>evidence(f,parent.id,id)).join('')}</div>`:`<div class="factLinks">${namedSource(p)}${muSupportLink(p)}</div>`
- return `${summary}<h3>${personName(p)}</h3><p>${h(netOffice(p))}</p>
+ return `${summary}<h3>${personName(p)}</h3><p>${h(netOffice(p))}</p>${muSharedOffices(p)}
  ${p.evidence?`<span class="chainPending">${bi('mu_pending')} · ${t(p.evidence==='filing'?'mu_filing':p.evidence==='election'?'mu_election':p.swis?'mu_directory':'mu_other')}</span>`:''}
  <div class="chainActs">${tools}<button class="btn" data-person="${id}">${t('netProfile')}</button></div>
  <button type="button" class="chainExtend" data-ct="chainExtend">${icon('search')}${t('chainExtend')}</button>

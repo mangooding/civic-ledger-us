@@ -311,6 +311,8 @@ def _plains(d,url,raw):
     if len(d.rows)<floor:raise ValueError('Township directory incomplete '+county)
 
 
+from feeds.http_client import issue
+
 def refresh(previous,day,reader=_read):
     previous=previous or {}
     urls=_urls(day)
@@ -341,5 +343,5 @@ def refresh(previous,day,reader=_read):
                 if not previous:raise
                 for code,group in previous['rows'].items():
                     if group[0]['url'].startswith(MN if region=='MN' else region):rows[code]=group
-                warnings.append(region+' 读取失败，保留原记录 · '+type(exc).__name__)
+                warnings.append(region+' 读取失败，保留原记录 · '+issue(exc))
     return dict(_package(rows,day,warnings),sources=sources)

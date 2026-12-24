@@ -197,6 +197,8 @@ def _check(county,rows):
             raise ValueError('office mismatch')
 
 
+from feeds.http_client import issue
+
 def refresh(previous,day,reader=_read):
     day=date.fromisoformat(day).isoformat()
     d=Directory(day)
@@ -222,6 +224,6 @@ def refresh(previous,day,reader=_read):
                 digests[county]=digest
                 d.rows.update(rows)
             except Exception as exc:
-                warnings.append(f'{county} ({type(exc).__name__})')
+                warnings.append(f'{county} ({issue(exc)})')
                 d.rows.update(saved)
     return dict(_package(d.rows,day,warnings,digests),sources=list(SOURCES.values()))

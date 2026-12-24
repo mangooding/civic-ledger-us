@@ -9,6 +9,7 @@ from datetime import date,timedelta
 from hashlib import sha256
 from io import BytesIO
 import re
+import requests
 
 from .municipal_mayor import _key,_name,_plain,_package,_read
 from .municipal_prairie import _index,_iowa,_town
@@ -20,6 +21,20 @@ SITES={
     '19067':'https://www.floydco.iowa.gov/388/Townships',
     '19175':'https://unioncountyiowa.gov/wp-content/uploads/2026/03/Clerk-trustees-3-2026.pdf',
 }
+
+# Independently linked county apex host. No retry on denied access.
+DALLAS_APEX='https://dallascountyiowa.gov/516/Elected-Officials'
+
+def _source(fips,reader):
+    url=SITES[fips]
+    try:
+        return reader(url),url
+    except requests.HTTPError as err:
+        if fips!='19049' or err.response is None or err.response.status_code!=404:
+            raise
+        raw=reader(DALLAS_APEX)
+        if b'dallas county' not in raw.lower():raise ValueError('wrong county')
+        return raw,DALLAS_APEX
 
 def _union(raw):
     from pypdf import PdfReader
@@ -150,14 +165,19 @@ def refresh(previous,day,reader=_read):
         url=SITES[fips]
         old=cached[fips]
         try:
-            raw=reader(url)
+            raw,actual=_source(fips,reader)
             digest=sha256(raw).hexdigest()
             rows=_rows(fips,_cards(fips,raw),index,day)
             if not rows or len(rows)<.85*len(old) or sum(map(len,rows.values()))<.85*sum(map(len,old.values())):
                 raise ValueError('partial directory')
+            if actual!=url:
+                for group in rows.values():
+                    for p in group:p['url']=actual
             return rows,digest,None
         except Exception as exc:
-            return old,None,f'IA {fips} ({type(exc).__name__})'
+            code=getattr(getattr(exc,'response',None),'status_code',None)
+            reason=f'HTTP {code}' if code else type(exc).__name__
+            return old,None,f'IA {fips} ({reason})'
     output={}
     warnings=[]
     digests={}
@@ -166,6 +186,7 @@ def refresh(previous,day,reader=_read):
             output.update(rows)
             if digest:digests[fips]=digest
             if warning:warnings.append(warning)
+    if any(p['url']==DALLAS_APEX for group in output.values() for p in group):sources.append(DALLAS_APEX)
     result=dict(_package(output,day,warnings,digests),sources=sources)
     if not output:result['expired']=True
     return result
