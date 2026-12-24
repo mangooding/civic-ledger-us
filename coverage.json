@@ -55,12 +55,12 @@
   "counts": {
     "county_offices": 32041,
     "municipal_geo": 37363,
-    "municipal_people": 143275,
+    "municipal_people": 143427,
     "national": 626,
     "towns_with_both": 12622,
-    "towns_with_council": 19480,
-    "towns_with_leaders": 18011,
-    "towns_with_people": 27788
+    "towns_with_council": 19511,
+    "towns_with_leaders": 18027,
+    "towns_with_people": 27846
   },
   "held_county_states": [],
   "parishes_checked": 64,
@@ -113,16 +113,16 @@
     "municipal_source_warnings": {
       "adirondack": 1,
       "al": 1,
-      "buckeye": 3,
-      "empire": 9,
+      "buckeye": 4,
+      "empire": 10,
       "gopher": 8,
       "hawkeye": 2,
-      "hudson": 2,
-      "illini": 18,
+      "hudson": 3,
+      "illini": 19,
       "midwest": 1,
       "plains": 1,
-      "sangamon": 6,
-      "trustees": 4
+      "sangamon": 7,
+      "trustees": 7
     },
     "municipal_units_with_second_source": 973,
     "nh_conventions": {
@@ -199,13 +199,14 @@
       },
       "municipal_buckeye": {
         "issues": [
+          "Noble County 名录未能更新，仅保留未过期记录 (ValueError)",
           "Gallia County 名录未能更新，仅保留未过期记录 (HTTP 403)",
           "Warren County 名录未能更新，仅保留未过期记录 (HTTP 403)",
-          "Franklin County 名录未能更新，仅保留未过期记录 (ValueError)"
+          "Franklin County 名录未能更新，仅保留未过期记录 (PdfStreamError)"
         ],
         "same_day_sources": [],
-        "source_warnings": 3,
-        "unresolved": 3
+        "source_warnings": 4,
+        "unresolved": 4
       },
       "municipal_empire": {
         "issues": [
@@ -216,12 +217,13 @@
           "www.tarrytownny.gov 读取失败，保留原记录 (ValueError)",
           "www.washingtonville-ny.gov 读取失败，保留原记录 (HTTP 403)",
           "www.tuxedogov.org 读取失败，保留原记录 (HTTP 404)",
+          "berneny.gov 读取失败，保留原记录 (ValueError)",
           "villageofgreenwichny.gov 读取失败，保留原记录 (HTTP 403)",
           "NY 1 个地区读取失败，保留原记录"
         ],
         "same_day_sources": [],
-        "source_warnings": 9,
-        "unresolved": 9
+        "source_warnings": 10,
+        "unresolved": 10
       },
       "municipal_gopher": {
         "issues": [
@@ -250,15 +252,17 @@
       "municipal_hudson": {
         "issues": [
           "Broome (HTTP 403)",
+          "Kirkwood (ValueError)",
           "GlensFalls (HTTP 404)"
         ],
         "same_day_sources": [],
-        "source_warnings": 2,
-        "unresolved": 2
+        "source_warnings": 3,
+        "unresolved": 3
       },
       "municipal_illini": {
         "issues": [
           "IL carbondaletownship.org (HTTP 403)",
+          "IL dekalbcountyclerkil.gov (PdfStreamError)",
           "IL jacksontownshipil.com (HTTP 403)",
           "IL makandatownship.org (HTTP 403)",
           "IL peotonetownship.org (HTTP 403)",
@@ -287,8 +291,8 @@
           "https://peotonetownship.org/officials/",
           "https://raymondtownship.org/officials/"
         ],
-        "source_warnings": 22,
-        "unresolved": 18
+        "source_warnings": 23,
+        "unresolved": 19
       },
       "municipal_midwest": {
         "issues": [
@@ -298,16 +302,6 @@
         "source_warnings": 1,
         "unresolved": 1
       },
-      "municipal_north": {
-        "issues": [
-          "www.co.dodge.wi.gov 读取失败，保留原记录 (HTTP 403)"
-        ],
-        "same_day_sources": [
-          "https://www.co.dodge.wi.gov/government/county-clerk/municipal-clerks"
-        ],
-        "source_warnings": 1,
-        "unresolved": 0
-      },
       "municipal_plains": {
         "issues": [
           "Dickinson (ValueError)"
@@ -316,18 +310,9 @@
         "source_warnings": 1,
         "unresolved": 1
       },
-      "municipal_prairie": {
-        "issues": [
-          "19043 读取失败，保留原记录 (HTTP 403)"
-        ],
-        "same_day_sources": [
-          "https://elections.claytoncountyia.gov/elected_officials/township/"
-        ],
-        "source_warnings": 1,
-        "unresolved": 0
-      },
       "municipal_sangamon": {
         "issues": [
+          "IL 17165 assessor (ValueError)",
           "IL 17099 highways (HTTP 403)",
           "IL 17053 reviewed edition (HTTP 403)",
           "IL 17149 reviewed edition (HTTP 403)",
@@ -339,22 +324,29 @@
         "same_day_sources": [
           "https://lasallecountyhighway.org/township-map-and-commissioners/"
         ],
-        "source_warnings": 7,
-        "unresolved": 6
+        "source_warnings": 8,
+        "unresolved": 7
       },
       "municipal_trustees": {
         "issues": [
           "IL woodfordcountyil.gov (HTTP 404)",
           "IL www.mchenrycountyil.gov (HTTP 403)",
+          "IL www.mchenrytownship.com (ValueError)",
+          "IL dunhamtownship.com (ConnectTimeout)",
+          "IL burtontwp.com (ValueError)",
+          "IL www.nundasupervisor.com (ConnectTimeout)",
           "IL graftontownship.us (ConnectionError)",
+          "IL www.mchenrytownship.com (ValueError)",
           "IL hartlandtownshipil.org (HTTP 403)",
           "IL graftontownship.us (ConnectionError)"
         ],
         "same_day_sources": [
+          "https://dunhamtownship.com/township-officials/",
+          "https://www.nundasupervisor.com/elected-officials/",
           "https://hartlandtownshipil.org/officials/"
         ],
-        "source_warnings": 5,
-        "unresolved": 4
+        "source_warnings": 10,
+        "unresolved": 7
       }
     },
     "towns_mixed_evidence": 885,
@@ -374,19 +366,19 @@
       "IA": 842,
       "ID": 88,
       "IL": 41,
-      "IN": 696,
-      "KS": 1390,
+      "IN": 680,
+      "KS": 1379,
       "KY": 5,
       "MA": 10,
       "MD": 28,
       "ME": 19,
       "MI": 101,
       "MN": 648,
-      "MO": 907,
+      "MO": 894,
       "MS": 7,
       "MT": 78,
       "NC": 192,
-      "ND": 743,
+      "ND": 725,
       "NE": 660,
       "NH": 39,
       "NM": 33,
@@ -413,23 +405,27 @@
       "municipality": 1,
       "plantation": 3,
       "town": 1721,
-      "township": 5651,
+      "township": 5593,
       "village": 682
     },
-    "towns_without_roster": 9575,
+    "towns_without_roster": 9517,
     "township_cohort_6102": {
+      "counties": 506,
+      "counties_index_only": 17,
+      "counties_with_link": 506,
+      "county_links": 6102,
       "directory_link": 48,
       "election_portal": 6102,
-      "newly_listed": 226,
+      "newly_listed": 284,
       "no_records_by_state": {
         "IA": 840,
         "IL": 35,
-        "IN": 328,
-        "KS": 946,
+        "IN": 312,
+        "KS": 935,
         "MI": 3,
         "MN": 628,
-        "MO": 236,
-        "ND": 741,
+        "MO": 223,
+        "ND": 723,
         "NE": 243,
         "OH": 818,
         "PA": 3,
@@ -438,7 +434,7 @@
       "original": 6102,
       "provisional_only": 225,
       "registered_county_site": 1729,
-      "still_empty": 5651,
+      "still_empty": 5593,
       "tracked": 6102
     },
     "wi_mds_clerks": 1368
