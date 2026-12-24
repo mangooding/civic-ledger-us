@@ -59,12 +59,12 @@
   "counts": {
     "county_offices": 32041,
     "municipal_geo": 37363,
-    "municipal_people": 146269,
+    "municipal_people": 146287,
     "national": 626,
-    "towns_with_both": 12622,
-    "towns_with_council": 20175,
-    "towns_with_leaders": 18048,
-    "towns_with_people": 28586
+    "towns_with_both": 12625,
+    "towns_with_council": 20178,
+    "towns_with_leaders": 18051,
+    "towns_with_people": 28589
   },
   "held_county_states": [],
   "parishes_checked": 64,
@@ -362,7 +362,7 @@
       "MA": 10,
       "MD": 28,
       "ME": 19,
-      "MI": 101,
+      "MI": 98,
       "MN": 592,
       "MO": 875,
       "MS": 7,
@@ -395,10 +395,10 @@
       "municipality": 1,
       "plantation": 3,
       "town": 1721,
-      "township": 4853,
+      "township": 4850,
       "village": 682
     },
-    "towns_without_roster": 8777,
+    "towns_without_roster": 8774,
     "township_cohort_6102": {
       "counties": 506,
       "counties_index_only": 17,
@@ -406,13 +406,12 @@
       "county_links": 6102,
       "directory_link": 485,
       "election_portal": 6102,
-      "newly_listed": 757,
+      "newly_listed": 760,
       "no_records_by_state": {
         "IA": 758,
         "IL": 35,
         "IN": 291,
         "KS": 815,
-        "MI": 3,
         "MN": 572,
         "MO": 204,
         "ND": 533,
@@ -424,7 +423,7 @@
       "original": 6102,
       "provisional_only": 492,
       "registered_county_site": 1729,
-      "still_empty": 4853,
+      "still_empty": 4850,
       "tracked": 6102
     },
     "wi_mds_clerks": 1368
