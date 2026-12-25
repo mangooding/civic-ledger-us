@@ -1,70 +1,70 @@
 {
-  "as_of": "2026-12-24",
+  "as_of": "2026-12-25",
   "checked": {
-    "congress": "2026-12-24",
-    "county_geo": "2026-12-24",
+    "congress": "2026-12-25",
+    "county_geo": "2026-12-25",
     "county_names": "2026-12-23",
-    "county_people": "2026-12-24",
-    "federal": "2026-12-24",
-    "governors": "2026-12-24",
-    "municipal_adirondack": "2026-12-24",
-    "municipal_al": "2026-12-24",
-    "municipal_bluebook": "2026-12-24",
-    "municipal_buckeye": "2026-12-24",
-    "municipal_catskill": "2026-12-24",
-    "municipal_cedar": "2026-12-24",
-    "municipal_cornbelt": "2026-12-24",
-    "municipal_council": "2026-12-24",
-    "municipal_counsel": "2026-12-24",
-    "municipal_countycheck": "2026-12-24",
-    "municipal_countyroll": "2026-12-24",
-    "municipal_crossroads": "2026-12-24",
-    "municipal_dakota": "2026-12-24",
-    "municipal_direct": "2026-12-24",
-    "municipal_directory": "2026-12-24",
-    "municipal_empire": "2026-12-24",
-    "municipal_frontier": "2026-12-24",
+    "county_people": "2026-12-25",
+    "federal": "2026-12-25",
+    "governors": "2026-12-25",
+    "municipal_adirondack": "2026-12-25",
+    "municipal_al": "2026-12-25",
+    "municipal_bluebook": "2026-12-25",
+    "municipal_buckeye": "2026-12-25",
+    "municipal_catskill": "2026-12-25",
+    "municipal_cedar": "2026-12-25",
+    "municipal_cornbelt": "2026-12-25",
+    "municipal_council": "2026-12-25",
+    "municipal_counsel": "2026-12-25",
+    "municipal_countycheck": "2026-12-25",
+    "municipal_countyroll": "2026-12-25",
+    "municipal_crossroads": "2026-12-25",
+    "municipal_dakota": "2026-12-25",
+    "municipal_direct": "2026-12-25",
+    "municipal_directory": "2026-12-25",
+    "municipal_empire": "2026-12-25",
+    "municipal_frontier": "2026-12-25",
     "municipal_geo": "2026-12-23",
-    "municipal_gopher": "2026-12-24",
-    "municipal_hawkeye": "2026-12-24",
-    "municipal_heartland": "2026-12-24",
-    "municipal_hudson": "2026-12-24",
-    "municipal_illini": "2026-12-24",
-    "municipal_lakes": "2026-12-24",
-    "municipal_lakeside": "2026-12-24",
-    "municipal_lincoln": "2026-12-24",
-    "municipal_mayor": "2026-12-24",
-    "municipal_midwest": "2026-12-24",
-    "municipal_minutes": "2026-12-24",
+    "municipal_gopher": "2026-12-25",
+    "municipal_hawkeye": "2026-12-25",
+    "municipal_heartland": "2026-12-25",
+    "municipal_hudson": "2026-12-25",
+    "municipal_illini": "2026-12-25",
+    "municipal_lakes": "2026-12-25",
+    "municipal_lakeside": "2026-12-25",
+    "municipal_lincoln": "2026-12-25",
+    "municipal_mayor": "2026-12-25",
+    "municipal_midwest": "2026-12-25",
+    "municipal_minutes": "2026-12-25",
     "municipal_names": "2026-12-23",
-    "municipal_north": "2026-12-24",
-    "municipal_northstar": "2026-12-24",
-    "municipal_nycheck": "2026-12-24",
-    "municipal_offices": "2026-12-24",
-    "municipal_ohboards": "2026-12-24",
-    "municipal_people": "2026-12-24",
-    "municipal_plains": "2026-12-24",
-    "municipal_prairie": "2026-12-24",
-    "municipal_prairiesky": "2026-12-24",
-    "municipal_river": "2026-12-24",
-    "municipal_sangamon": "2026-12-24",
-    "municipal_scioto": "2026-12-24",
-    "municipal_states": "2026-12-24",
-    "municipal_sunflower": "2026-12-24",
-    "municipal_trustees": "2026-12-24",
-    "municipal_uplands": "2026-12-24",
-    "municipal_yearbooks": "2026-12-24",
-    "votes": "2026-12-24"
+    "municipal_north": "2026-12-25",
+    "municipal_northstar": "2026-12-25",
+    "municipal_nycheck": "2026-12-25",
+    "municipal_offices": "2026-12-25",
+    "municipal_ohboards": "2026-12-25",
+    "municipal_people": "2026-12-25",
+    "municipal_plains": "2026-12-25",
+    "municipal_prairie": "2026-12-25",
+    "municipal_prairiesky": "2026-12-25",
+    "municipal_river": "2026-12-25",
+    "municipal_sangamon": "2026-12-25",
+    "municipal_scioto": "2026-12-25",
+    "municipal_states": "2026-12-25",
+    "municipal_sunflower": "2026-12-25",
+    "municipal_trustees": "2026-12-25",
+    "municipal_uplands": "2026-12-25",
+    "municipal_yearbooks": "2026-12-25",
+    "votes": "2026-12-25"
   },
   "counts": {
     "county_offices": 32041,
     "municipal_geo": 37363,
-    "municipal_people": 146287,
+    "municipal_people": 146273,
     "national": 626,
     "towns_with_both": 12625,
     "towns_with_council": 20178,
-    "towns_with_leaders": 18051,
-    "towns_with_people": 28589
+    "towns_with_leaders": 18040,
+    "towns_with_people": 28578
   },
   "held_county_states": [],
   "parishes_checked": 64,
@@ -74,13 +74,28 @@
     "municipal_adirondack",
     "municipal_al",
     "municipal_buckeye",
+    "municipal_cedar",
+    "municipal_countyroll",
+    "municipal_crossroads",
     "municipal_empire",
     "municipal_gopher",
     "municipal_hawkeye",
     "municipal_hudson",
     "municipal_illini",
+    "municipal_lakeside",
+    "municipal_midwest",
+    "municipal_north",
+    "municipal_northstar",
+    "municipal_nycheck",
+    "municipal_ohboards",
+    "municipal_prairie",
+    "municipal_prairiesky",
     "municipal_sangamon",
-    "municipal_trustees"
+    "municipal_scioto",
+    "municipal_sunflower",
+    "municipal_trustees",
+    "municipal_uplands",
+    "municipal_yearbooks"
   ],
   "verification": {
     "co04_vacancy": true,
@@ -104,8 +119,8 @@
     "manually_reviewed_records": 2625,
     "municipal_election_records": 4523,
     "municipal_gov_sites": {
-      "checked": "2026-12-24",
-      "count": 6331,
+      "checked": "2026-12-25",
+      "count": 6335,
       "retained": false,
       "source": "https://get.gov/about/data/",
       "without_roster": 495
@@ -116,17 +131,32 @@
       "adirondack": 1,
       "al": 1,
       "buckeye": 3,
-      "empire": 8,
+      "cedar": 6,
+      "countyroll": 7,
+      "crossroads": 1,
+      "empire": 9,
       "gopher": 8,
       "hawkeye": 2,
-      "hudson": 2,
-      "illini": 18,
+      "hudson": 3,
+      "illini": 23,
+      "lakeside": 8,
+      "midwest": 1,
+      "north": 1,
+      "northstar": 3,
+      "nycheck": 1,
+      "ohboards": 3,
+      "prairie": 2,
+      "prairiesky": 2,
       "sangamon": 6,
-      "trustees": 4
+      "scioto": 5,
+      "sunflower": 7,
+      "trustees": 5,
+      "uplands": 1,
+      "yearbooks": 8
     },
     "municipal_units_with_second_source": 1105,
     "nh_conventions": {
-      "checked": "2026-12-24",
+      "checked": "2026-12-25",
       "counties": 10,
       "districts": 203,
       "duplicates": 1,
@@ -226,6 +256,41 @@
         "source_warnings": 3,
         "unresolved": 3
       },
+      "municipal_cedar": {
+        "issues": [
+          "elections.clintoncounty-ia.gov (HTTP 403)",
+          "www.decaturcountyiowa.gov (HTTP 403)",
+          "www.guthriecounty.gov (HTTP 403)",
+          "www.linncountyiowa.gov (HTTP 403)",
+          "ottertailcounty.gov (HTTP 403)",
+          "www.ricecountymn.gov (HTTP 403)"
+        ],
+        "same_day_sources": [],
+        "source_warnings": 6,
+        "unresolved": 6
+      },
+      "municipal_countyroll": {
+        "issues": [
+          "20057 (HTTP 404)",
+          "20151 (HTTP 404)",
+          "20177 (ValueError)",
+          "20197 (HTTP 404)",
+          "38061 (HTTP 404)",
+          "38071 (HTTP 404)",
+          "38103 (ValueError)"
+        ],
+        "same_day_sources": [],
+        "source_warnings": 7,
+        "unresolved": 7
+      },
+      "municipal_crossroads": {
+        "issues": [
+          "Mercer (HTTPError)"
+        ],
+        "same_day_sources": [],
+        "source_warnings": 1,
+        "unresolved": 1
+      },
       "municipal_empire": {
         "issues": [
           "www.rocklandcountyny.gov 读取失败，保留原记录 (HTTP 403)",
@@ -235,11 +300,12 @@
           "www.tarrytownny.gov 读取失败，保留原记录 (ValueError)",
           "www.washingtonville-ny.gov 读取失败，保留原记录 (HTTP 403)",
           "www.tuxedogov.org 读取失败，保留原记录 (HTTP 404)",
-          "villageofgreenwichny.gov 读取失败，保留原记录 (HTTP 403)"
+          "villageofgreenwichny.gov 读取失败，保留原记录 (HTTP 403)",
+          "NY 3 个地区读取失败，保留原记录"
         ],
         "same_day_sources": [],
-        "source_warnings": 8,
-        "unresolved": 8
+        "source_warnings": 9,
+        "unresolved": 9
       },
       "municipal_gopher": {
         "issues": [
@@ -267,12 +333,13 @@
       },
       "municipal_hudson": {
         "issues": [
+          "Allegany (ValueError)",
           "Broome (HTTP 403)",
           "GlensFalls (HTTP 404)"
         ],
         "same_day_sources": [],
-        "source_warnings": 2,
-        "unresolved": 2
+        "source_warnings": 3,
+        "unresolved": 3
       },
       "municipal_illini": {
         "issues": [
@@ -297,32 +364,128 @@
           "IL www.lasallecountyil.gov (HTTP 404)",
           "IL www.lasallecountyil.gov (HTTP 404)",
           "IL www.lasallecountyil.gov (HTTP 404)",
-          "IL www.lasallecountyil.gov (HTTP 404)"
+          "IL www.lasallecountyil.gov (HTTP 404)",
+          "IL www.washingtontownshipil.com (HTTP 403)"
         ],
-        "same_day_sources": [
-          "https://carbondaletownship.org/officials/",
-          "https://makandatownship.org/officials/",
-          "https://peotonetownship.org/officials/",
-          "https://raymondtownship.org/officials/"
+        "same_day_sources": [],
+        "source_warnings": 23,
+        "unresolved": 23
+      },
+      "municipal_lakeside": {
+        "issues": [
+          "Sibley (HTTPError)",
+          "Mower (HTTPError)",
+          "Martin (HTTPError)",
+          "Lee (HTTPError)",
+          "Todd (ConnectTimeout)",
+          "Lawrence (HTTPError)",
+          "Graham (HTTPError)",
+          "Linn (HTTPError)"
         ],
-        "source_warnings": 22,
-        "unresolved": 18
+        "same_day_sources": [],
+        "source_warnings": 8,
+        "unresolved": 8
+      },
+      "municipal_midwest": {
+        "issues": [
+          "Michigan 部分书记官未核对，保留原记录 596"
+        ],
+        "same_day_sources": [],
+        "source_warnings": 1,
+        "unresolved": 1
+      },
+      "municipal_north": {
+        "issues": [
+          "www.co.dodge.wi.gov 读取失败，保留原记录 (HTTP 403)"
+        ],
+        "same_day_sources": [],
+        "source_warnings": 1,
+        "unresolved": 1
+      },
+      "municipal_northstar": {
+        "issues": [
+          "MN Cass (HTTPError)",
+          "MN Polk (HTTPError)",
+          "MN Fillmore (HTTPError)"
+        ],
+        "same_day_sources": [],
+        "source_warnings": 3,
+        "unresolved": 3
+      },
+      "municipal_nycheck": {
+        "issues": [
+          "Broome 佐证名录读取失败"
+        ],
+        "same_day_sources": [],
+        "source_warnings": 1,
+        "unresolved": 1
+      },
+      "municipal_ohboards": {
+        "issues": [
+          "OH 39175 (HTTP 403)",
+          "OH 39063 (HTTP 404)",
+          "OH 39085 (HTTP 403)"
+        ],
+        "same_day_sources": [],
+        "source_warnings": 3,
+        "unresolved": 3
+      },
+      "municipal_prairie": {
+        "issues": [
+          "19043 读取失败，保留原记录 (HTTP 403)",
+          "19101 读取失败，保留原记录 (ValueError)"
+        ],
+        "same_day_sources": [],
+        "source_warnings": 2,
+        "unresolved": 2
+      },
+      "municipal_prairiesky": {
+        "issues": [
+          "www.gfcounty.nd.gov (HTTPError)",
+          "Cass County indexed records awaiting direct office confirmation"
+        ],
+        "same_day_sources": [],
+        "source_warnings": 2,
+        "unresolved": 2
       },
       "municipal_sangamon": {
         "issues": [
           "IL 17099 highways (HTTP 403)",
           "IL 17053 reviewed edition (HTTP 403)",
-          "IL 17149 reviewed edition (HTTP 403)",
           "IL 17203 reviewed edition (HTTP 404)",
-          "IL 17037 reviewed edition (HTTP 403)",
+          "IL 17037 reviewed edition (ValueError)",
           "IL 17143 reviewed edition (ValueError)",
           "IL 17077 reviewed edition (HTTP 404)"
         ],
-        "same_day_sources": [
-          "https://lasallecountyhighway.org/township-map-and-commissioners/"
-        ],
-        "source_warnings": 7,
+        "same_day_sources": [],
+        "source_warnings": 6,
         "unresolved": 6
+      },
+      "municipal_scioto": {
+        "issues": [
+          "Columbiana (HTTPError)",
+          "Franklin (ValueError)",
+          "Huron (HTTPError)",
+          "Morgan (HTTPError)",
+          "Portage (HTTPError)"
+        ],
+        "same_day_sources": [],
+        "source_warnings": 5,
+        "unresolved": 5
+      },
+      "municipal_sunflower": {
+        "issues": [
+          "Riley (ValueError)",
+          "Butler (HTTPError)",
+          "Clark (HTTPError)",
+          "Franklin (HTTPError)",
+          "Minnehaha (ValueError)",
+          "McPherson (HTTPError)",
+          "Miami (HTTPError)"
+        ],
+        "same_day_sources": [],
+        "source_warnings": 7,
+        "unresolved": 7
       },
       "municipal_trustees": {
         "issues": [
@@ -332,11 +495,32 @@
           "IL hartlandtownshipil.org (HTTP 403)",
           "IL graftontownship.us (ConnectionError)"
         ],
-        "same_day_sources": [
-          "https://hartlandtownshipil.org/officials/"
-        ],
+        "same_day_sources": [],
         "source_warnings": 5,
-        "unresolved": 4
+        "unresolved": 5
+      },
+      "municipal_uplands": {
+        "issues": [
+          "Allegany 名录读取异常，保留未过期记录"
+        ],
+        "same_day_sources": [],
+        "source_warnings": 1,
+        "unresolved": 1
+      },
+      "municipal_yearbooks": {
+        "issues": [
+          "www.stlawco.gov (ValueError)",
+          "www.steubencountyny.gov (HTTP 404)",
+          "www.delcony.gov (ValueError)",
+          "www.herkimercountyny.gov (ValueError)",
+          "www.cayugacounty.gov (HTTP 403)",
+          "marshallcountyin.gov",
+          "pulaskionline.org",
+          "wellscounty.org"
+        ],
+        "same_day_sources": [],
+        "source_warnings": 8,
+        "unresolved": 8
       }
     },
     "towns_mixed_evidence": 1046,
@@ -356,7 +540,7 @@
       "IA": 760,
       "ID": 88,
       "IL": 41,
-      "IN": 659,
+      "IN": 670,
       "KS": 1259,
       "KY": 5,
       "MA": 10,
@@ -395,22 +579,22 @@
       "municipality": 1,
       "plantation": 3,
       "town": 1721,
-      "township": 4850,
+      "township": 4861,
       "village": 682
     },
-    "towns_without_roster": 8774,
+    "towns_without_roster": 8785,
     "township_cohort_6102": {
       "counties": 506,
       "counties_index_only": 17,
       "counties_with_link": 506,
       "county_links": 6102,
-      "directory_link": 485,
+      "directory_link": 557,
       "election_portal": 6102,
-      "newly_listed": 760,
+      "newly_listed": 749,
       "no_records_by_state": {
         "IA": 758,
         "IL": 35,
-        "IN": 291,
+        "IN": 302,
         "KS": 815,
         "MN": 572,
         "MO": 204,
@@ -423,7 +607,7 @@
       "original": 6102,
       "provisional_only": 492,
       "registered_county_site": 1729,
-      "still_empty": 4850,
+      "still_empty": 4861,
       "tracked": 6102
     },
     "wi_mds_clerks": 1368
