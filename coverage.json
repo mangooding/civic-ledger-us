@@ -85,7 +85,6 @@
     "municipal_empire",
     "municipal_gopher",
     "municipal_hawkeye",
-    "municipal_hudson",
     "municipal_illini",
     "municipal_lakeside",
     "municipal_northstar",
@@ -102,9 +101,9 @@
     "county_directory_leads": 2532,
     "il_filing_records": 1465,
     "local_source_errors": {
-      "https://cityofcalera.org/182/City-Council": "HTTP 404",
-      "https://www.clantonal.gov/228/Mayor-Jeffrey-Price-MD": "HTTP 404",
-      "https://www.clantonal.gov/231/City-Council": "HTTP 404",
+      "https://cityofcalera.org/182/City-Council": "ConnectTimeout",
+      "https://www.clantonal.gov/228/Mayor-Jeffrey-Price-MD": "ConnectTimeout",
+      "https://www.clantonal.gov/231/City-Council": "ConnectTimeout",
       "https://www.mcog.guam.gov/directory": "SSLError",
       "https://www.townofmaplesville.com/townGovernment.html": "SSLError"
     },
@@ -116,7 +115,7 @@
       "https://www.townofmaplesville.com/townGovernment.html",
       "https://www.mcog.guam.gov/directory"
     ],
-    "manually_reviewed_records": 3433,
+    "manually_reviewed_records": 3426,
     "municipal_election_records": 4698,
     "municipal_gov_sites": {
       "checked": "2026-12-25",
@@ -128,16 +127,15 @@
     "municipal_offices_with_second_source": 2098,
     "municipal_records_needing_confirmation": 12934,
     "municipal_source_warnings": {
-      "adirondack": 3,
+      "adirondack": 1,
       "al": 1,
       "buckeye": 3,
       "cedar": 6,
       "countyroll": 7,
       "crossroads": 1,
-      "empire": 9,
+      "empire": 8,
       "gopher": 8,
       "hawkeye": 2,
-      "hudson": 1,
       "illini": 17,
       "lakeside": 8,
       "northstar": 3,
@@ -145,7 +143,7 @@
       "prairiesky": 2,
       "sangamon": 6,
       "scioto": 5,
-      "sunflower": 8,
+      "sunflower": 7,
       "trustees": 4,
       "yearbooks": 5
     },
@@ -234,11 +232,11 @@
       "county_people": {
         "issues": [
           "upc.utah.gov (HTTPError)",
-          "countyofficials.org (HTTPError)",
+          "countyofficials.org (ConnectTimeout)",
           "sosmt.gov (HTTPError)",
           "boe.cuyahogacounty.gov (PdfStreamError)",
           "explore.pinal.gov (HTTPError)",
-          "www.lapaz.gov (HTTPError)",
+          "www.lapaz.gov (ConnectTimeout)",
           "www.navajocountyaz.gov (HTTPError)",
           "www.santacruzcountyaz.gov (HTTPError)"
         ],
@@ -248,13 +246,11 @@
       },
       "municipal_adirondack": {
         "issues": [
-          "Chenango (HTTPError)",
-          "s3600934946 (HTTPError)",
-          "s3604556209 (HTTPError)"
+          "Chenango (HTTPError)"
         ],
         "same_day_sources": [],
-        "source_warnings": 3,
-        "unresolved": 3
+        "source_warnings": 1,
+        "unresolved": 1
       },
       "municipal_al": {
         "issues": [
@@ -313,28 +309,27 @@
         "issues": [
           "www.rocklandcountyny.gov 读取失败，保留原记录 (HTTP 403)",
           "www.dobbsferry.gov 读取失败，保留原记录 (HTTP 403)",
-          "www.hastingsgov.org 读取失败，保留原记录 (HTTP 404)",
+          "www.hastingsgov.org 读取失败，保留原记录 (ConnectTimeout)",
           "www.villageofnassau.gov 读取失败，保留原记录 (HTTP 403)",
           "www.tarrytownny.gov 读取失败，保留原记录 (ValueError)",
           "www.washingtonville-ny.gov 读取失败，保留原记录 (HTTP 403)",
-          "www.townofalexandriany.gov 读取失败，保留原记录 (HTTP 429)",
-          "www.tuxedogov.org 读取失败，保留原记录 (HTTP 404)",
+          "www.tuxedogov.org 读取失败，保留原记录 (ConnectTimeout)",
           "villageofgreenwichny.gov 读取失败，保留原记录 (HTTP 403)"
         ],
         "same_day_sources": [],
-        "source_warnings": 9,
-        "unresolved": 9
+        "source_warnings": 8,
+        "unresolved": 8
       },
       "municipal_gopher": {
         "issues": [
           "MN Renville (HTTP 403)",
           "MN Murray (HTTP 403)",
           "MN Cass (HTTP 403)",
-          "MN Benton (HTTP 404)",
-          "MN Morrison (HTTP 404)",
-          "MN Meeker (HTTP 404)",
-          "MN Stevens (HTTP 404)",
-          "MN Clay (HTTP 404)"
+          "MN Benton (ConnectTimeout)",
+          "MN Morrison (ConnectTimeout)",
+          "MN Meeker (ConnectTimeout)",
+          "MN Stevens (ConnectTimeout)",
+          "MN Clay (ConnectTimeout)"
         ],
         "same_day_sources": [],
         "source_warnings": 8,
@@ -342,23 +337,12 @@
       },
       "municipal_hawkeye": {
         "issues": [
-          "IA 19049 (HTTP 404)",
-          "IA 19067 (HTTP 404)"
+          "IA 19049 (ConnectTimeout)",
+          "IA 19067 (ConnectTimeout)"
         ],
         "same_day_sources": [],
         "source_warnings": 2,
         "unresolved": 2
-      },
-      "municipal_hudson": {
-        "issues": [
-          "GlensFalls (HTTP 404)",
-          "EastOtto (HTTP 429)"
-        ],
-        "same_day_sources": [
-          "https://www.townofeastotto.gov/officials.html"
-        ],
-        "source_warnings": 2,
-        "unresolved": 1
       },
       "municipal_illini": {
         "issues": [
@@ -383,18 +367,16 @@
           "IL www.lasallecountyil.gov (HTTP 404)",
           "IL www.lasallecountyil.gov (HTTP 404)",
           "IL www.lasallecountyil.gov (HTTP 404)",
-          "IL www.lasallecountyil.gov (HTTP 404)",
-          "IL www.wiltontownship.org (HTTP 429)"
+          "IL www.lasallecountyil.gov (HTTP 404)"
         ],
         "same_day_sources": [
           "https://carbondaletownship.org/officials/",
           "https://jacksontownshipil.com/township-offices/",
           "https://makandatownship.org/officials/",
           "https://peotonetownship.org/officials/",
-          "https://raymondtownship.org/officials/",
-          "https://www.wiltontownship.org/contact-wilton-township.html"
+          "https://raymondtownship.org/officials/"
         ],
-        "source_warnings": 23,
+        "source_warnings": 22,
         "unresolved": 17
       },
       "municipal_lakeside": {
@@ -411,16 +393,6 @@
         "same_day_sources": [],
         "source_warnings": 8,
         "unresolved": 8
-      },
-      "municipal_north": {
-        "issues": [
-          "www.co.dodge.wi.gov 读取失败，保留原记录 (HTTP 403)"
-        ],
-        "same_day_sources": [
-          "https://www.co.dodge.wi.gov/government/county-clerk/municipal-clerks"
-        ],
-        "source_warnings": 1,
-        "unresolved": 0
       },
       "municipal_northstar": {
         "issues": [
@@ -442,16 +414,6 @@
         "source_warnings": 3,
         "unresolved": 3
       },
-      "municipal_prairie": {
-        "issues": [
-          "19043 读取失败，保留原记录 (HTTP 403)"
-        ],
-        "same_day_sources": [
-          "https://elections.claytoncountyia.gov/elected_officials/township/"
-        ],
-        "source_warnings": 1,
-        "unresolved": 0
-      },
       "municipal_prairiesky": {
         "issues": [
           "www.gfcounty.nd.gov (HTTPError)",
@@ -466,7 +428,7 @@
           "IL 17099 highways (HTTP 403)",
           "IL 17053 reviewed edition (HTTP 403)",
           "IL 17149 reviewed edition (HTTP 403)",
-          "IL 17203 reviewed edition (HTTP 404)",
+          "IL 17203 reviewed edition (ConnectTimeout)",
           "IL 17037 reviewed edition (HTTP 403)",
           "IL 17143 reviewed edition (ValueError)",
           "IL 17077 reviewed edition (HTTP 404)"
@@ -492,21 +454,20 @@
       "municipal_sunflower": {
         "issues": [
           "Riley (ValueError)",
-          "Butler (HTTPError)",
+          "Butler (ConnectTimeout)",
           "Clark (HTTPError)",
-          "Thomas (ValueError)",
-          "Franklin (HTTPError)",
+          "Franklin (ConnectTimeout)",
           "Minnehaha (HTTPError)",
-          "McPherson (HTTPError)",
-          "Miami (HTTPError)"
+          "McPherson (ConnectTimeout)",
+          "Miami (ConnectTimeout)"
         ],
         "same_day_sources": [],
-        "source_warnings": 8,
-        "unresolved": 8
+        "source_warnings": 7,
+        "unresolved": 7
       },
       "municipal_trustees": {
         "issues": [
-          "IL woodfordcountyil.gov (HTTP 404)",
+          "IL woodfordcountyil.gov (ConnectTimeout)",
           "IL www.mchenrycountyil.gov (HTTP 403)",
           "IL graftontownship.us (ConnectionError)",
           "IL hartlandtownshipil.org (HTTP 403)",
@@ -521,7 +482,7 @@
       "municipal_yearbooks": {
         "issues": [
           "www.stlawco.gov (ValueError)",
-          "www.steubencountyny.gov (HTTP 404)",
+          "www.steubencountyny.gov (ConnectTimeout)",
           "www.delcony.gov (ValueError)",
           "www.herkimercountyny.gov (ValueError)",
           "www.cayugacounty.gov (HTTP 403)"
