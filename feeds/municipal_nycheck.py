@@ -117,9 +117,10 @@ def refresh(previous,day,reader=_read):
                     if not group and cached:raise ValueError('source layout')
                     if sum(map(len,group.values()))<sum(map(len,cached.values())):warnings.append(county+' 部分职务需复核')
                 digests[county]=digest
-            except Exception:
+            except Exception as exc:
+                from .http_client import issue
                 group=cached
-                warnings.append(county+' 佐证名录读取失败')
+                warnings.append(county+' 佐证名录读取失败 ('+issue(exc)+')')
             for c,ps in group.items():rows[c].extend(ps)
     result=dict(_package(rows,day,warnings,digests),sources=list(URL.values()))
     if not result['rows']:result['expired']=True

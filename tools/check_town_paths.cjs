@@ -41,15 +41,24 @@ for(const kind of kinds)assert.equal(dict[kind].length,4)
 
 // The oracle enumerates every published edge without applying path() pruning.
 // Keep only numeric peer indices, not a second graph of objects and evidence.
-let undirected=0,joint=0
+let undirected=0,joint=0,transport=0,postings=0
 const examples=new Map()
 const neighbors=ids.map((id,i)=>{
  const edges=links(id)
  const peers=Int32Array.from(edges,e=>{
   const j=pos.get(e.id)
   assert(j!==undefined&&i!==j&&e.facts.length,`invalid edge ${id} -> ${e.id}`)
-  for(const f of e.facts)if(f.kind==='muJoint'){
-   const a=who[id],b=who[e.id]
+  const a=who[id],b=who[e.id]
+  for(const f of e.facts)if(f.kind==='muPosting'){
+   assert(a.town!==b.town&&a.role==='assessor'&&b.role==='assessor'&&a.name===b.name)
+   assert(a.sharedOffices.includes(b.id)&&b.sharedOffices.includes(a.id))
+   assert(a.contractSource===f.source&&b.contractSource===f.source&&!a.evidence&&!b.evidence)
+   if(i<j)postings++
+  }else if(f.kind==='muTransport'){
+   assert(a.town!==b.town&&a.votingBody==='DCTC'&&b.votingBody==='DCTC')
+   assert(a.votingSource===f.source&&b.votingSource===f.source&&!a.evidence&&!b.evidence)
+   if(i<j)transport++
+  }else if(f.kind==='muJoint'){
    assert(a.town!==b.town&&a.jointBoard===b.jointBoard&&a.jointBoard===f.county)
    assert(!a.evidence&&!b.evidence&&a.role==='supervisor'&&b.role==='supervisor')
    assert(a.jointSource===f.source&&b.jointSource===f.source)
@@ -185,5 +194,5 @@ for(const a of roots){
  }
 }
 times.sort((a,b)=>a-b)
-console.log(JSON.stringify({people:ids.length,municipal:townPeople.length,undirected,joint,roots:roots.size,checked,maxDistance,
+console.log(JSON.stringify({people:ids.length,municipal:townPeople.length,undirected,joint,transport,postings,roots:roots.size,checked,maxDistance,
  p95ms:+times[Math.floor(times.length*.95)].toFixed(2),maxMs:+times.at(-1).toFixed(2)}))

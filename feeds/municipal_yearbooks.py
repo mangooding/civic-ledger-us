@@ -9,10 +9,11 @@ from datetime import date
 from hashlib import sha256
 from io import BytesIO
 import json
+import re
 from urllib.parse import urlsplit
 
 from .http_client import issue
-from .municipal_mayor import ROOT, _key, _package, _read
+from .municipal_mayor import ROOT, _key, _package, _read, _plain
 
 
 def confirm_document(blob, records):
@@ -25,11 +26,27 @@ def confirm_document(blob, records):
         raise ValueError('new edition requires review')
 
 
+def trustee_roster(raw, records):
+    # These live HTML rosters carry changing CMS metadata. Require the
+    # township name in the same row as the trustee, never a page-wide hit.
+    text=_key(_plain(re.sub(r'(?is)<(script|style).*?</\1>', ' ',raw.decode('utf8','replace'))))
+    if 'trustee' not in text or 'township' not in text:
+        raise ValueError('Not a trustee roster')
+    matched=[]
+    for c,p in records:
+        label=p.get('townLabel')
+        if not label or not c.startswith('s18') or p['title']!='Township Trustee':
+            raise ValueError('Missing township mapping')
+        if _key(label+p['name']) in text:
+            matched.append((c,p))
+    return matched
+
+
 def refresh(previous,day,reader=_read):
     date.fromisoformat(day)
     seed=json.loads((ROOT/'data/municipal_yearbooks.json').read_bytes())
     old=previous or seed
-    if day==old['checked']:return old
+    if day==old['checked'] and not old.get('warnings'):return old
     books=defaultdict(list)
     rows=defaultdict(list)
     for code,ps in seed['rows'].items():
@@ -38,9 +55,17 @@ def refresh(previous,day,reader=_read):
                 books[p['url'].partition('#')[0]].append((code,p))
     digests={**seed['digests'],**old.get('digests',{})}
     warnings=[]
+    observed={}
     def check(url):
         try:
+            group=books[url]
+            if all(p['checked']==day for c,p in group) and url in seed['digests']:
+                return seed['digests'][url],None
             blob=reader(url,limit=28_000_000)
+            if group[0][1].get('townLabel'):
+                observed[url]=trustee_roster(blob,group)
+                if len(observed[url])!=len(group):return None,'roster changed'
+                return sha256(blob).hexdigest(),None
             digest=sha256(blob).hexdigest()
             if url not in digests:
                 confirm_document(blob,books[url])
@@ -56,7 +81,16 @@ def refresh(previous,day,reader=_read):
                 warnings.append(f'{urlsplit(u).hostname} ({warning})')
                 if warning=='edition changed':continue
             else:digests[u]=digest
-            for code,p in books[u]:rows[code].append(p)
+            live=books[u][0][1].get('townLabel')
+            source=observed.get(u,books[u])
+            if warning and live and u not in observed:
+                # Preserve a previous withdrawal when the next read fails.
+                source=[(c,p) for c,people in old['rows'].items() for p in people
+                        if p['url']==u and p['reviewBy']>=day]
+            for code,p in source:
+                entry=dict(p)
+                if live and (u in observed or not warning):entry['checked']=day
+                rows[code].append(entry)
     if not books:warnings.append('2026 county editions expired')
     result=dict(_package(rows,day,warnings,digests),sources=seed['sources'])
     if not rows:result['expired']=True

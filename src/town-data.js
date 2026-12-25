@@ -53,6 +53,9 @@ mu_otherNote 名录列有该职务，当前任职情况待核。|The directory l
 mu_town_officer 乡镇理事或财政官（名录未分列）|Trustee or fiscal officer (grouped roster)|Síndico o responsable fiscal (lista conjunta)|Administrateur ou responsable financier (liste commune)
 mu_officialSite 市镇政府域名|Municipal .gov domain|Dominio .gov municipal|Domaine municipal .gov
 mu_countySource 县级网站|County website|Sitio del condado|Site du comté
+mu_voteRoll 达切斯县交通委员会表决成员|Dutchess County Transportation Council voting members|Miembros con voto del Consejo de Transporte de Dutchess|Membres votants du Conseil des transports de Dutchess
+mu_jumpVote 查看同一交通委员会成员|Follow a voting member|Ver otro miembro con voto|Voir un autre membre votant
+mu_jumpPost 查看另一任职地|Follow another posting|Ver otro destino|Voir une autre affectation
 mu_joint 县监督委员会成员|County board of supervisors|Junta de supervisores del condado|Conseil des superviseurs du comté
 mu_contest 县选举计票表（核对参选职务）|County tally (office contested)|Escrutinio del condado (cargo disputado)|Résultats du comté (poste convoité)
 mu_joinLink 查看同县委员会成员|Follow a county board colleague|Ver otro miembro del consejo del condado|Voir un autre membre du conseil du comté
@@ -60,6 +63,9 @@ mu_sharedOffices 同一评估员服务的其他镇|Other towns served by this as
 mu_contract 县级服务清单|County service directory|Directorio de servicios del condado|Répertoire du comté
 mu_priorRoster 往期或索引名录，现任待核|Prior or indexed roster · current service unconfirmed|Directorio anterior o indexado · cargo sin confirmar|Annuaire antérieur ou indexé · mandat à vérifier
 mu_elections 县级选举机构查询|Find a county election office|Oficinas electorales del condado|Bureaux électoraux des comtés
+mu_fedGuide 县选举办公室 · 联邦指南|County election office · FVAP|Oficina electoral del condado · FVAP|Bureau électoral du comté · FVAP
+mu_fedFull 联邦指南完整版|Full federal guide|Guía federal completa|Guide fédéral complet
+mu_areaList 县公职人员名录|County officials|Autoridades del condado|Responsables du comté
 mu_localDesk 县政府与公职名录|County offices and directories|Oficinas y directorios del condado|Services et annuaires du comté
 mu_countyEntry 州名录中的县级办事处|County office in state directory|Oficina del condado en el directorio estatal|Bureau du comté dans l’annuaire de l’État
 mu_countyDesk 州选举部门列出的县级入口|County link from state election office|Enlace del condado según el estado|Lien du comté fourni par l’État
@@ -117,11 +123,13 @@ const muText=g=>li()===0?g.zh||g.stem:li()===2?g.es||g.stem:li()===3?g.fr||g.ste
 const muTitle=g=>dual()&&g.zh?pair(g.zh,g.name):h(muText(g))
 const muLink=(g,txt,cls='')=>link('towns',{id:g.id},txt||muTitle(g),cls)
 const muLeader=r=>['mayor','executive','supervisor'].includes(r.role)
-const muService=p=>['clerk','treasurer','clerk_treasurer','fiscal','attorney','judge','fire_chief','police_chief','finance','works','assistant_manager','deputy_clerk','court_clerk','court_admin','engineer','planning','hr','development','parks','library','planning_member','assessor','tax_collector','highways','auditor','town_officer'].includes(p.role)
-const muBoardRole=r=>['chair','vicechair','council','board'].includes(r.role)||r.role==='deputy'&&/pro tem|council/i.test(r.title)
+const muNamedBoard=r=>r.role==='town_officer'&&r.currentOffice&&!r.evidence&&['Township Supervisor','Township Board Chair'].includes(r.title)
+const muService=p=>!muNamedBoard(p)&&['clerk','treasurer','clerk_treasurer','fiscal','attorney','judge','fire_chief','police_chief','finance','works','assistant_manager','deputy_clerk','court_clerk','court_admin','engineer','planning','hr','development','parks','library','planning_member','assessor','tax_collector','highways','auditor','town_officer'].includes(p.role)
+const muBoardRole=r=>muNamedBoard(r)||['chair','vicechair','council','board'].includes(r.role)||r.role==='deputy'&&/pro tem|council/i.test(r.title)
 const muDistrict=(p,i=li())=>p.town&&p.district?['第'+p.district+'区',(['p1714000','p1150000'].includes(p.town)?'Ward ':'District ')+p.district,'Distrito '+p.district,'District '+p.district][i]:''
 const muPosition=p=>[t(office(p)),muDistrict(p)].filter(Boolean).join(' · ')
 function muOfficeKey(g,r){
+ if(muNamedBoard(r))return r.title==='Township Board Chair'?'mu_chair':'mu_boardSupervisor'
  const town=g.kind==='town'||g.kind==='township'
  if(r.role==='executive'&&r.title==='Borough President')return 'mu_boroughPresident'
  if(r.role==='executive'&&r.title==='Township Trustee')return 'mu_trustee'
@@ -157,6 +165,7 @@ for(const [id,g] of Object.entries(muDB.rows||{})){
  }
 }
 const muMetroOfficials=[townById.get('p3651000'),...townUnits.filter(g=>g.parent==='p3651000'&&g.kind==='borough')].flatMap(g=>g?.leaders||[])
+const muVoters=townPeople.filter(p=>p.votingBody==='DCTC'&&p.votingSource&&!p.evidence&&townByPerson.get(p.id)?.counties.includes('36027'))
 const muJointMembers=new Map()
 for(const p of townPeople){
  if(!p.jointBoard||!p.jointSource||p.evidence||p.role!=='supervisor'||!townByPerson.get(p.id)?.counties.includes(p.jointBoard))continue
@@ -168,6 +177,8 @@ function muColleagues(p){
  return p.jointBoard?(muJointMembers.get(p.jointBoard+'|'+p.jointSource)||[]).filter(q=>q.id!==p.id):[]
 }
 function muSharedOffices(p){
+ if(muVoters.includes(p))return '<details class="muSources"><summary>'+t('mu_voteRoll')+' · '+muVoters.length+'</summary><div>'+
+  external(p.votingSource,t('mu_voteRoll'))+muVoters.filter(q=>q!==p&&p.votingSource===q.votingSource).map(q=>link('network',{person:q.id,layout:'chain'},h(q.name)+' · '+muTitle(townById.get(q.town)),'ext')).join('')+'</div></details>'
  const peers=muColleagues(p)
  if(peers.length)return '<details class="muSources"><summary>'+t('mu_joint')+' · '+peers.length+'</summary><div>'+
   external(p.jointSource,t('mu_joint'))+peers.map(q=>link('network',{person:q.id,layout:'chain'},h(q.name)+' · '+muTitle(townById.get(q.town)),'ext')).join('')+'</div></details>'
@@ -210,6 +221,13 @@ function townLinks(id){
     add(q,{kind:'muElection',town:g.id,date:p.asOf})
   }
   for(const q of muColleagues(p))add(q,{kind:'muJoint',county:p.jointBoard,source:p.jointSource})
+  if(muVoters.includes(p))for(const q of muVoters)if(p.votingSource===q.votingSource)
+   add(q,{kind:'muTransport',county:'36027',source:p.votingSource})
+  if(!p.evidence&&p.contractSource)for(const office of p.sharedOffices||[]){
+   const q=who[office]
+   if(q?.town&&q.town!==p.town&&q.contractSource===p.contractSource&&q.name===p.name&&!q.evidence&&q.sharedOffices?.includes(p.id))
+    add(q,{kind:'muPosting',county:g.counties[0],source:p.contractSource})
+  }
   if(muMetroOfficials.includes(p))for(const q of muMetroOfficials)
    add(q,{kind:'muMetro',town:'p3651000'})
   for(const f of g.counties)for(const q of muCountyPeople(countyById.get(f)))add(q,{kind:'muArea',town:g.id,county:f})

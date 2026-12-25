@@ -81,9 +81,13 @@ class DirectoryTests(unittest.TestCase):
     def test_county_yearbook_expiry(self):
         from feeds.municipal_yearbooks import refresh
         def blocked(*args,**kwargs):raise ConnectionError('unavailable')
-        result=refresh(None,'2026-12-25',blocked)
+        from feeds.municipal_mayor import ROOT
+        import json
+        original=json.loads((ROOT/'data/municipal_yearbooks.json').read_bytes())
+        result=refresh(None,'2026-12-26',blocked)
         self.assertTrue(result['warnings'])
-        self.assertTrue(all(p['checked']=='2026-12-24'for g in result['rows'].values()for p in g))
+        self.assertEqual(sorted((c,p['name'],p['checked'])for c,g in result['rows'].items()for p in g),
+                         sorted((c,p['name'],p['checked'])for c,g in original['rows'].items()for p in g))
         self.assertTrue(refresh(result,'2027-01-01',blocked)['expired'])
 
     def test_new_roster_does_not_restore_withdrawn_offices(self):
@@ -105,6 +109,24 @@ class DirectoryTests(unittest.TestCase):
             return b''
         found=direct.refresh(merged,'2026-12-25',page)
         self.assertEqual([p['name']for p in found['rows'][code]],['Martin Block'])
+
+    def test_federal_locator_is_page_specific(self):
+        from feeds import election_guides as guides
+        book=guides.edition()
+        status=guides.refresh({},book['checked'])
+        both=guides.public(dict(guides=status))
+        self.assertEqual(len(both),506)
+        self.assertTrue(all(len(v)==2 and all('#page=' in u for u in v)for v in both.values()))
+        status['available']=['US']
+        self.assertTrue(all(len(v)==1 and 'eVAG.pdf' in v[0] for v in guides.public(dict(guides=status)).values()))
+        self.assertFalse(guides.public(dict(guides=guides.refresh({},'2028-01-01'))))
+
+    def test_trustee_changed_county_html(self):
+        from feeds.municipal_yearbooks import trustee_roster
+        person=dict(title='Township Trustee',name='Taylor Test',townLabel='Green Township')
+        records=[('s1809929178',person)]
+        self.assertEqual(trustee_roster(b'Trustees: Green Township: Taylor Test',records),records)
+        self.assertEqual(trustee_roster(b'Trustees: Green Township: Pat Lane; North Township: Taylor Test',records),[])
 
     def test_partial_michigan_recheck(self):
         class Cache:

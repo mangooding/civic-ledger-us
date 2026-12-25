@@ -117,8 +117,9 @@ def refresh(previous,day,reader=_read):
                 if sum(map(len,rows.values()))<.9*sum(map(len,prior.values())):raise ValueError('truncated')
                 digests[key]=digest
                 sources.append(url)
-            except Exception:
-                warnings.append(key+' 名录读取异常，保留未过期记录')
+            except Exception as exc:
+                from .http_client import issue
+                warnings.append(key+' 名录读取异常，保留未过期记录 ('+issue(exc)+')')
                 rows=prior
                 sources.extend(sorted({p['url'].split('#')[0] for ps in prior.values() for p in ps}))
             result.update(rows)

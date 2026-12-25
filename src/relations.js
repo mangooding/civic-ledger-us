@@ -15,13 +15,15 @@ Object.assign(dict,{
  muDepartment:['市镇部门关联','Municipal staff','Personal municipal','Personnel communal'],
  muTerm:['任期重叠','Overlapping terms','Mandatos coincidentes','Mandats concomitants'],
  muElection:['同地同届选举','Same local election','Misma elección local','Même scrutin local'],
+ muPosting:['同一评估员跨镇任职','Same assessor in another town','Mismo asesor en otra localidad','Même évaluateur dans une autre commune'],
+ muTransport:['同为交通委员会表决成员','Transportation council voting members','Con voto en el consejo de transporte','Membres votants du conseil des transports'],
  muJoint:['同县监督委员会','Same county board of supervisors','Misma junta de supervisores del condado','Même conseil de superviseurs du comté'],
  muMetro:['纽约市及区级首长','NYC and borough leaders','Autoridades de Nueva York y sus distritos','Responsables de New York et des arrondissements'],
  muPlanning:['同一规划委员会','Same planning commission','Misma comisión de urbanismo','Même commission d’urbanisme'],
  muOffice:['同一市镇','Same municipality','Mismo municipio','Même commune'],
  muArea:['辖区关联','Shared jurisdiction','Jurisdicción común','Territoire commun']
 })
-for(const k of ['coDelegation','coBoard','coSame','coSeat','coState','muLead','muBoard','muPlanning','muElection','muTerm','muJoint','muMetro','muDepartment','muOffice','muArea'])relationKinds[k]=k
+for(const k of ['coDelegation','coBoard','coSame','coSeat','coState','muLead','muBoard','muPlanning','muElection','muTerm','muJoint','muPosting','muTransport','muMetro','muDepartment','muOffice','muArea'])relationKinds[k]=k
 const nfName=(p)=>li()?p.name:p.zh||p.name
 const netOffice=p=>{
  const town=graphTown(p)
@@ -120,11 +122,11 @@ function netSuggestions(q,mode){
 function evidence(f,left,right){
  const a=who[left],b=who[right]
  let headline='',context='',refs=''
- if(f.kind==='muJoint'){
+ if(['muJoint','muPosting','muTransport'].includes(f.kind)){
   const county=countyById.get(f.county)
   headline=coLink(county)
   context=[a,b].map(x=>muText(graphTown(x))+' · '+muPosition(x)).join(' / ')
-  refs=external(f.source,t('mu_joint'))+namedSource(a)+namedSource(b)
+  refs=external(f.source,t(f.kind==='muPosting'?'mu_contract':f.kind==='muTransport'?'mu_voteRoll':'mu_joint'))+namedSource(a)+namedSource(b)
  }else if(f.town){
   const town=townById.get(f.town),c=countyById.get(f.county)
   headline=muLink(town)

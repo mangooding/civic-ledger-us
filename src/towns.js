@@ -94,6 +94,12 @@ function muSources(g,c){
  for(const f of g.counties){
   const county=countyById.get(f)
   for(const [i,url] of (desk.officeDirectories?.[f]||[]).entries())add(url,'mu_officials',county.name+' '+(i+1))
+  const guides=desk.electionGuides?.[f]||[]
+  for(const url of guides){
+   const full=url.includes('/eVAG.pdf#')
+   add(url,full?'mu_fedFull':'mu_fedGuide',county.name+' · 2026–27 · p. '+url.split('#page=')[1])
+  }
+  if(guides.length&&county.members.length)links.push(coLink(county,h(t('mu_areaList')+' · '+county.name+' ('+county.members.length+')'),'ext'))
   add(desk.localOffices?.[f],'mu_localDesk',county.name)
   add(desk.countyOffices?.[f],'mu_countyDesk',county.name)
   add(desk.countyEntries?.[f],'mu_countyEntry',county.name)

@@ -8,6 +8,7 @@ import re
 from urllib.parse import urljoin,urlsplit
 
 from .municipal_direct import page
+from . import election_guides
 from .municipal_mayor import ROOT, _plain
 
 
@@ -37,7 +38,8 @@ def refresh(geo,day,fetch=page):
     seed=json.loads((ROOT/'data/township_portals.json').read_bytes())
     previous=geo.get('townshipIndex') or seed
     if previous.get('attempted','')<=seed['attempted']:previous=seed
-    if previous.get('attempted')==day:return previous
+    guides=election_guides.refresh(previous.get('guides',{}),day)
+    if previous.get('attempted')==day:return dict(previous,guides=guides)
     hosts=doc['scan']
     priority=Counter(f for c in doc['townships'] for f in geo['rows'][c]['counties'] if f in hosts)
     # A bounded rolling check keeps the directory itself off the critical path.
@@ -57,7 +59,11 @@ def refresh(geo,day,fetch=page):
             try:found.extend(shortlist(host,fetch(dest),dest))
             except Exception:continue
         return [u for u in dict.fromkeys(urls+found) if u!=url][:3]
-    batch=ordered[:32]
+    alternates=doc.get('alternate',{})
+    # Recheck an alternate after a failed original county site, then return
+    # to the normal daily rotation rather than probing a dead URL first.
+    ordered.sort(key=lambda f:not(f in alternates and f in unreadable))
+    batch=ordered[:48]
     with ThreadPoolExecutor(4)as pool:
         for f,urls in zip(batch,pool.map(probe,batch)):
             last[f]=day
@@ -67,15 +73,15 @@ def refresh(geo,day,fetch=page):
             unreadable.discard(f)
             if urls:entries[f]=dict(checked=day,links=urls)
             else:entries.pop(f,None)
-    return dict(attempted=day,entries=entries,last=last,unreadable=sorted(unreadable))
+    return dict(attempted=day,guides=guides,entries=entries,last=last,unreadable=sorted(unreadable))
 
 
 def public(geo):
     doc=catalog()
     seed=json.loads((ROOT/'data/township_portals.json').read_bytes())
     checks=geo.get('townshipIndex') or seed
-    if checks.get('attempted','')<=seed['attempted']:checks=seed
-    return dict(elections=doc['states'],countyOffices=doc['offices'],
+    if checks.get('attempted','')<seed['attempted']:checks=seed
+    return dict(electionGuides=election_guides.public(checks),elections=doc['states'],countyOffices=doc['offices'],
                 localOffices=doc['local'],countyEntries=doc['indexed'],
                 countySites={f:'https://'+host+'/' for f,host in doc['registrations'].items()},
                 officeDirectories={f:entry['links'] for f,entry in checks['entries'].items()})
@@ -90,7 +96,8 @@ def coverage(items,geo,websites=None):
     counties={f for c in unit for f in geo['rows'][c]['counties']}
     direct=set(links['countyOffices'])|set(links['countySites'])|set(links['localOffices'])|set(websites or {})
     located=direct|set(links['countyEntries'])
-    return dict(counties=len(counties),counties_with_link=len(counties & located),
+    return dict(counties=len(counties),counties_with_federal_guide=len(counties & set(links['electionGuides'])),
+        counties_with_link=len(counties & located),
         counties_index_only=len((counties & located)-direct),
         county_links=sum(any(f in located for f in geo['rows'][c]['counties'])for c in unit),
         original=len(original),tracked=len(unit),still_empty=sum(states.values()),
