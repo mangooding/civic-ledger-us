@@ -11,6 +11,7 @@
     "municipal_al": "2026-12-25",
     "municipal_bluebook": "2026-12-25",
     "municipal_buckeye": "2026-12-25",
+    "municipal_canal": "2026-12-25",
     "municipal_catskill": "2026-12-25",
     "municipal_cedar": "2026-12-25",
     "municipal_cornbelt": "2026-12-25",
@@ -23,8 +24,11 @@
     "municipal_direct": "2026-12-25",
     "municipal_directory": "2026-12-25",
     "municipal_empire": "2026-12-25",
+    "municipal_erie": "2026-12-25",
+    "municipal_flint": "2026-12-25",
     "municipal_frontier": "2026-12-25",
     "municipal_geo": "2026-12-23",
+    "municipal_glacier": "2026-12-25",
     "municipal_gopher": "2026-12-25",
     "municipal_hawkeye": "2026-12-25",
     "municipal_heartland": "2026-12-25",
@@ -53,18 +57,19 @@
     "municipal_sunflower": "2026-12-25",
     "municipal_trustees": "2026-12-25",
     "municipal_uplands": "2026-12-25",
+    "municipal_wabash": "2026-12-25",
     "municipal_yearbooks": "2026-12-25",
     "votes": "2026-12-25"
   },
   "counts": {
     "county_offices": 32041,
     "municipal_geo": 37363,
-    "municipal_people": 146273,
+    "municipal_people": 148702,
     "national": 626,
-    "towns_with_both": 12625,
-    "towns_with_council": 20178,
-    "towns_with_leaders": 18040,
-    "towns_with_people": 28578
+    "towns_with_both": 12646,
+    "towns_with_council": 20915,
+    "towns_with_leaders": 18116,
+    "towns_with_people": 29325
   },
   "held_county_states": [],
   "parishes_checked": 64,
@@ -83,23 +88,18 @@
     "municipal_hudson",
     "municipal_illini",
     "municipal_lakeside",
-    "municipal_midwest",
-    "municipal_north",
     "municipal_northstar",
-    "municipal_nycheck",
     "municipal_ohboards",
-    "municipal_prairie",
     "municipal_prairiesky",
     "municipal_sangamon",
     "municipal_scioto",
     "municipal_sunflower",
     "municipal_trustees",
-    "municipal_uplands",
     "municipal_yearbooks"
   ],
   "verification": {
     "co04_vacancy": true,
-    "county_directory_leads": 2223,
+    "county_directory_leads": 2532,
     "il_filing_records": 1465,
     "local_source_errors": {
       "https://cityofcalera.org/182/City-Council": "HTTP 404",
@@ -116,19 +116,19 @@
       "https://www.townofmaplesville.com/townGovernment.html",
       "https://www.mcog.guam.gov/directory"
     ],
-    "manually_reviewed_records": 2625,
-    "municipal_election_records": 4523,
+    "manually_reviewed_records": 3433,
+    "municipal_election_records": 4698,
     "municipal_gov_sites": {
       "checked": "2026-12-25",
       "count": 6335,
       "retained": false,
       "source": "https://get.gov/about/data/",
-      "without_roster": 495
+      "without_roster": 483
     },
-    "municipal_offices_with_second_source": 2056,
-    "municipal_records_needing_confirmation": 12472,
+    "municipal_offices_with_second_source": 2098,
+    "municipal_records_needing_confirmation": 12934,
     "municipal_source_warnings": {
-      "adirondack": 1,
+      "adirondack": 3,
       "al": 1,
       "buckeye": 3,
       "cedar": 6,
@@ -137,24 +137,19 @@
       "empire": 9,
       "gopher": 8,
       "hawkeye": 2,
-      "hudson": 3,
-      "illini": 23,
+      "hudson": 1,
+      "illini": 17,
       "lakeside": 8,
-      "midwest": 1,
-      "north": 1,
       "northstar": 3,
-      "nycheck": 1,
       "ohboards": 3,
-      "prairie": 2,
       "prairiesky": 2,
       "sangamon": 6,
       "scioto": 5,
-      "sunflower": 7,
-      "trustees": 5,
-      "uplands": 1,
-      "yearbooks": 8
+      "sunflower": 8,
+      "trustees": 4,
+      "yearbooks": 5
     },
-    "municipal_units_with_second_source": 1105,
+    "municipal_units_with_second_source": 1123,
     "nh_conventions": {
       "checked": "2026-12-25",
       "counties": 10,
@@ -165,16 +160,37 @@
       "seats": 400,
       "supplemented": 32
     },
-    "ny_state_contact_records": 4261,
+    "ny_state_contact_records": 4239,
+    "review_cohort_1046": {
+      "mixed": 1045,
+      "previously_listed_listed": 3856,
+      "previously_pending_listed": 12,
+      "previously_pending_pending": 2019,
+      "roster_only": 1,
+      "towns": 1046,
+      "with_secondary_source": 1102
+    },
     "review_cohort_3068": {
-      "mixed": 162,
-      "pending_or_empty": 2889,
-      "previously_pending_listed": 454,
-      "previously_pending_pending": 9693,
-      "previously_pending_unmatched": 1,
-      "roster_only": 17,
+      "mixed": 183,
+      "pending_or_empty": 2866,
+      "previously_pending_different_role": 1,
+      "previously_pending_listed": 484,
+      "previously_pending_pending": 9655,
+      "previously_pending_unmatched": 8,
+      "roster_only": 19,
       "towns": 3068,
-      "with_secondary_source": 383
+      "with_secondary_source": 413
+    },
+    "review_cohort_3156": {
+      "mixed": 27,
+      "pending_or_empty": 3084,
+      "previously_pending_different_role": 1,
+      "previously_pending_listed": 169,
+      "previously_pending_pending": 10264,
+      "previously_pending_unmatched": 7,
+      "roster_only": 45,
+      "towns": 3156,
+      "with_secondary_source": 113
     },
     "review_cohort_319": {
       "mixed": 230,
@@ -190,29 +206,29 @@
     "review_cohort_710": {
       "mixed": 666,
       "previously_listed_listed": 2442,
-      "previously_pending_listed": 268,
-      "previously_pending_pending": 1228,
+      "previously_pending_listed": 277,
+      "previously_pending_pending": 1219,
       "roster_only": 44,
       "towns": 710,
-      "with_secondary_source": 612
+      "with_secondary_source": 621
     },
     "review_cohort_767": {
       "mixed": 761,
       "previously_listed_listed": 3054,
-      "previously_pending_listed": 95,
-      "previously_pending_pending": 1379,
+      "previously_pending_listed": 104,
+      "previously_pending_pending": 1370,
       "roster_only": 6,
       "towns": 767,
-      "with_secondary_source": 634
+      "with_secondary_source": 643
     },
     "review_cohort_885": {
-      "mixed": 884,
+      "mixed": 883,
       "previously_listed_listed": 3489,
-      "previously_pending_listed": 1,
-      "previously_pending_pending": 1661,
-      "roster_only": 1,
+      "previously_pending_listed": 13,
+      "previously_pending_pending": 1649,
+      "roster_only": 2,
       "towns": 885,
-      "with_secondary_source": 832
+      "with_secondary_source": 844
     },
     "source_status": {
       "county_people": {
@@ -232,11 +248,13 @@
       },
       "municipal_adirondack": {
         "issues": [
-          "Chenango (HTTPError)"
+          "Chenango (HTTPError)",
+          "s3600934946 (HTTPError)",
+          "s3604556209 (HTTPError)"
         ],
         "same_day_sources": [],
-        "source_warnings": 1,
-        "unresolved": 1
+        "source_warnings": 3,
+        "unresolved": 3
       },
       "municipal_al": {
         "issues": [
@@ -299,9 +317,9 @@
           "www.villageofnassau.gov 读取失败，保留原记录 (HTTP 403)",
           "www.tarrytownny.gov 读取失败，保留原记录 (ValueError)",
           "www.washingtonville-ny.gov 读取失败，保留原记录 (HTTP 403)",
+          "www.townofalexandriany.gov 读取失败，保留原记录 (HTTP 429)",
           "www.tuxedogov.org 读取失败，保留原记录 (HTTP 404)",
-          "villageofgreenwichny.gov 读取失败，保留原记录 (HTTP 403)",
-          "NY 3 个地区读取失败，保留原记录"
+          "villageofgreenwichny.gov 读取失败，保留原记录 (HTTP 403)"
         ],
         "same_day_sources": [],
         "source_warnings": 9,
@@ -333,13 +351,14 @@
       },
       "municipal_hudson": {
         "issues": [
-          "Allegany (ValueError)",
-          "Broome (HTTP 403)",
-          "GlensFalls (HTTP 404)"
+          "GlensFalls (HTTP 404)",
+          "EastOtto (HTTP 429)"
         ],
-        "same_day_sources": [],
-        "source_warnings": 3,
-        "unresolved": 3
+        "same_day_sources": [
+          "https://www.townofeastotto.gov/officials.html"
+        ],
+        "source_warnings": 2,
+        "unresolved": 1
       },
       "municipal_illini": {
         "issues": [
@@ -365,11 +384,18 @@
           "IL www.lasallecountyil.gov (HTTP 404)",
           "IL www.lasallecountyil.gov (HTTP 404)",
           "IL www.lasallecountyil.gov (HTTP 404)",
-          "IL www.washingtontownshipil.com (HTTP 403)"
+          "IL www.wiltontownship.org (HTTP 429)"
         ],
-        "same_day_sources": [],
+        "same_day_sources": [
+          "https://carbondaletownship.org/officials/",
+          "https://jacksontownshipil.com/township-offices/",
+          "https://makandatownship.org/officials/",
+          "https://peotonetownship.org/officials/",
+          "https://raymondtownship.org/officials/",
+          "https://www.wiltontownship.org/contact-wilton-township.html"
+        ],
         "source_warnings": 23,
-        "unresolved": 23
+        "unresolved": 17
       },
       "municipal_lakeside": {
         "issues": [
@@ -386,21 +412,15 @@
         "source_warnings": 8,
         "unresolved": 8
       },
-      "municipal_midwest": {
-        "issues": [
-          "Michigan 部分书记官未核对，保留原记录 596"
-        ],
-        "same_day_sources": [],
-        "source_warnings": 1,
-        "unresolved": 1
-      },
       "municipal_north": {
         "issues": [
           "www.co.dodge.wi.gov 读取失败，保留原记录 (HTTP 403)"
         ],
-        "same_day_sources": [],
+        "same_day_sources": [
+          "https://www.co.dodge.wi.gov/government/county-clerk/municipal-clerks"
+        ],
         "source_warnings": 1,
-        "unresolved": 1
+        "unresolved": 0
       },
       "municipal_northstar": {
         "issues": [
@@ -411,14 +431,6 @@
         "same_day_sources": [],
         "source_warnings": 3,
         "unresolved": 3
-      },
-      "municipal_nycheck": {
-        "issues": [
-          "Broome 佐证名录读取失败"
-        ],
-        "same_day_sources": [],
-        "source_warnings": 1,
-        "unresolved": 1
       },
       "municipal_ohboards": {
         "issues": [
@@ -432,12 +444,13 @@
       },
       "municipal_prairie": {
         "issues": [
-          "19043 读取失败，保留原记录 (HTTP 403)",
-          "19101 读取失败，保留原记录 (ValueError)"
+          "19043 读取失败，保留原记录 (HTTP 403)"
         ],
-        "same_day_sources": [],
-        "source_warnings": 2,
-        "unresolved": 2
+        "same_day_sources": [
+          "https://elections.claytoncountyia.gov/elected_officials/township/"
+        ],
+        "source_warnings": 1,
+        "unresolved": 0
       },
       "municipal_prairiesky": {
         "issues": [
@@ -452,13 +465,16 @@
         "issues": [
           "IL 17099 highways (HTTP 403)",
           "IL 17053 reviewed edition (HTTP 403)",
+          "IL 17149 reviewed edition (HTTP 403)",
           "IL 17203 reviewed edition (HTTP 404)",
-          "IL 17037 reviewed edition (ValueError)",
+          "IL 17037 reviewed edition (HTTP 403)",
           "IL 17143 reviewed edition (ValueError)",
           "IL 17077 reviewed edition (HTTP 404)"
         ],
-        "same_day_sources": [],
-        "source_warnings": 6,
+        "same_day_sources": [
+          "https://lasallecountyhighway.org/township-map-and-commissioners/"
+        ],
+        "source_warnings": 7,
         "unresolved": 6
       },
       "municipal_scioto": {
@@ -478,14 +494,15 @@
           "Riley (ValueError)",
           "Butler (HTTPError)",
           "Clark (HTTPError)",
+          "Thomas (ValueError)",
           "Franklin (HTTPError)",
-          "Minnehaha (ValueError)",
+          "Minnehaha (HTTPError)",
           "McPherson (HTTPError)",
           "Miami (HTTPError)"
         ],
         "same_day_sources": [],
-        "source_warnings": 7,
-        "unresolved": 7
+        "source_warnings": 8,
+        "unresolved": 8
       },
       "municipal_trustees": {
         "issues": [
@@ -495,17 +512,11 @@
           "IL hartlandtownshipil.org (HTTP 403)",
           "IL graftontownship.us (ConnectionError)"
         ],
-        "same_day_sources": [],
-        "source_warnings": 5,
-        "unresolved": 5
-      },
-      "municipal_uplands": {
-        "issues": [
-          "Allegany 名录读取异常，保留未过期记录"
+        "same_day_sources": [
+          "https://hartlandtownshipil.org/officials/"
         ],
-        "same_day_sources": [],
-        "source_warnings": 1,
-        "unresolved": 1
+        "source_warnings": 5,
+        "unresolved": 4
       },
       "municipal_yearbooks": {
         "issues": [
@@ -513,19 +524,16 @@
           "www.steubencountyny.gov (HTTP 404)",
           "www.delcony.gov (ValueError)",
           "www.herkimercountyny.gov (ValueError)",
-          "www.cayugacounty.gov (HTTP 403)",
-          "marshallcountyin.gov",
-          "pulaskionline.org",
-          "wellscounty.org"
+          "www.cayugacounty.gov (HTTP 403)"
         ],
         "same_day_sources": [],
-        "source_warnings": 8,
-        "unresolved": 8
+        "source_warnings": 5,
+        "unresolved": 5
       }
     },
-    "towns_mixed_evidence": 1046,
-    "towns_with_election_evidence": 1257,
-    "towns_with_only_election_or_state_contacts": 3156,
+    "towns_mixed_evidence": 1073,
+    "towns_with_election_evidence": 1359,
+    "towns_with_only_election_or_state_contacts": 3301,
     "towns_without_people_by_state": {
       "AK": 4,
       "AL": 22,
@@ -537,33 +545,33 @@
       "FL": 3,
       "GA": 3,
       "HI": 1,
-      "IA": 760,
+      "IA": 657,
       "ID": 88,
       "IL": 41,
-      "IN": 670,
-      "KS": 1259,
+      "IN": 592,
+      "KS": 1239,
       "KY": 5,
       "MA": 10,
       "MD": 28,
       "ME": 19,
       "MI": 98,
-      "MN": 592,
+      "MN": 484,
       "MO": 875,
       "MS": 7,
       "MT": 78,
       "NC": 192,
-      "ND": 535,
+      "ND": 427,
       "NE": 660,
       "NH": 39,
       "NM": 33,
       "NV": 2,
       "NY": 1,
-      "OH": 686,
+      "OH": 377,
       "OK": 452,
       "OR": 7,
       "PA": 5,
       "RI": 16,
-      "SD": 979,
+      "SD": 958,
       "TX": 84,
       "UT": 111,
       "VA": 110,
@@ -579,35 +587,36 @@
       "municipality": 1,
       "plantation": 3,
       "town": 1721,
-      "township": 4861,
+      "township": 4114,
       "village": 682
     },
-    "towns_without_roster": 8785,
+    "towns_without_roster": 8038,
     "township_cohort_6102": {
       "counties": 506,
       "counties_index_only": 17,
+      "counties_with_federal_guide": 506,
       "counties_with_link": 506,
       "county_links": 6102,
       "directory_link": 557,
       "election_portal": 6102,
-      "newly_listed": 749,
+      "newly_listed": 1328,
       "no_records_by_state": {
-        "IA": 758,
+        "IA": 655,
         "IL": 35,
-        "IN": 302,
-        "KS": 815,
-        "MN": 572,
+        "IN": 224,
+        "KS": 795,
+        "MN": 464,
         "MO": 204,
-        "ND": 533,
+        "ND": 425,
         "NE": 243,
-        "OH": 669,
+        "OH": 360,
         "PA": 3,
-        "SD": 727
+        "SD": 706
       },
       "original": 6102,
-      "provisional_only": 492,
+      "provisional_only": 660,
       "registered_county_site": 1729,
-      "still_empty": 4861,
+      "still_empty": 4114,
       "tracked": 6102
     },
     "wi_mds_clerks": 1368
