@@ -121,6 +121,17 @@ class DirectoryTests(unittest.TestCase):
         self.assertTrue(all(len(v)==1 and 'eVAG.pdf' in v[0] for v in guides.public(dict(guides=status)).values()))
         self.assertFalse(guides.public(dict(guides=guides.refresh({},'2028-01-01'))))
 
+    def test_county_election_roll_requires_correct_district(self):
+        from feeds import municipal_hudson
+        seats=['CITY MAYOR 4 X DIANA M PALMER','CITY COUNCIL MEMBER AT LARGE 4 X MARY B GOODEN']
+        seats.extend('WARD '+str(n)+' WARD COUNCIL MEMBER 4 X '+name for n,name in enumerate(
+            ('DANIEL E DONOHUE','ROBERT LANDRY','DANIEL A RICE','BENJAMIN LAPHAM','SEAN P PALLADINO'),1))
+        page='\n'.join('GLENS FALLS '+seat+' 1/1/2026 12/31/2029' for seat in seats)
+        parse=lambda body:municipal_hudson.parse('GlensFalls',[body],'2026-12-25')
+        self.assertEqual(len(parse(page)['p3629333']),7)
+        with self.assertRaises(ValueError):
+            parse(page.replace('WARD 2','WARD 1'))
+
     def test_trustee_changed_county_html(self):
         from feeds.municipal_yearbooks import trustee_roster
         person=dict(title='Township Trustee',name='Taylor Test',townLabel='Green Township')

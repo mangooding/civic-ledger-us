@@ -13,6 +13,7 @@ from .municipal_mayor import Directory,_clean,_key,_plain,_name,_package,_read
 
 SOURCES={
     **ny_yearbooks.URL,
+    'GlensFalls':'https://www.warrencountyny.gov/sites/default/files/boe/election/2026/ELECTED%20OFFICIALS%20WARREN%20COUNTY%202026%20UPDATE%203.pdf',
     'EastOtto':'https://www.townofeastotto.gov/officials.html',
     'Oneida':'https://oneidacountynyvotes.gov/wp-content/uploads/2026/01/1.23.26_UltimateUltimateOfficeHolderReport.pdf',
     'Cattaraugus':'https://www.cattco.gov/sites/default/files/downloads/county-directory-20260303.pdf',
@@ -130,9 +131,33 @@ def _onondaga(d,docs):
             p=d.add(code,name,role,title,SOURCES['Onondaga']+'#page=4')
             if p:p['corroborationOnly']=True
 
+def glens_roll(d,pages):
+    """Validate the mayor and six seats against the BOE, excluding county supervisors."""
+    code=d.match('NY','Glens Falls','city','Warren')
+    # Keep the city's public display names and stable IDs. The county
+    # publishes fuller given names. No fuzzy alias or surname matching.
+    legal={'Diana Palmer':'DIANA M PALMER','Dan Donohue':'DANIEL E DONOHUE',
+           'Bob Landry':'ROBERT LANDRY','Daniel Rice':'DANIEL A RICE',
+           'Ben Lapham':'BENJAMIN LAPHAM','Sean Palladino':'SEAN P PALLADINO',
+           'Mary Gooden':'MARY B GOODEN'}
+    for name,ward,label in ny_yearbooks.GLENS_FALLS:
+        office=('WARD '+ward+' WARD COUNCIL MEMBER' if ward else
+                'CITY MAYOR' if label=='Mayor' else 'CITY COUNCIL MEMBER AT LARGE')
+        pattern=(r'GLENS FALLS '+office+r' 4 [A-Z0-9]+ '+legal[name]+
+                 r' 1/1/2026 12/31/2029(?: |$)')
+        hit=[i for i,page in enumerate(pages,1) for line in page.splitlines()
+             if re.match(pattern,' '.join(line.split()))]
+        if len(hit)!=1:raise ValueError('City election roster changed')
+        d.add(code,name,'mayor' if label=='Mayor' else 'council',label,
+              SOURCES['GlensFalls']+'#page='+str(hit[0]),district=ward,
+              start='2026-01-01',end='2029-12-31')
+
+
 def parse(name,parts,day):
     d=Directory(day)
-    if name in ny_yearbooks.YEARBOOKS:
+    if name=='GlensFalls':
+        glens_roll(d,parts)
+    elif name in ny_yearbooks.YEARBOOKS:
         ny_yearbooks.parse(d,name,parts)
     elif name in ny_yearbooks.URL:
         ny_yearbooks.local(d,name,parts)
@@ -172,7 +197,7 @@ def refresh(previous,day):
                     rows=prior if name in ny_yearbooks.YEARBOOKS else {
                         c:[dict(p,checked=day) for p in group] for c,group in prior.items()}
                 else:
-                    doc=raw.decode('utf8') if name in ('Genesee','EastOtto','GlensFalls','Kirkwood') else [
+                    doc=raw.decode('utf8') if name in ('Genesee','EastOtto','Kirkwood') else [
                         p.extract_text(extraction_mode='layout' if name=='Allegany' else 'plain')
                         for p in PdfReader(BytesIO(raw)).pages]
                     rows=parse(name,doc,day)

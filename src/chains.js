@@ -283,7 +283,12 @@ function mountChains(){
   paint()
   host.querySelector('.chainCount').textContent=state.stale?t('chainStale'):`${model.people.toLocaleString()} ${t('chainPeople')} · ${model.depth} ${t('chainDepth')}`
   host.querySelector('[data-ct="chainUndo"]').disabled=!undo.length
-  trail.innerHTML=ids.map((id,i)=>`<button data-cjump="${ids.slice(0,i+1).join('.')}">${h(nfName(who[id]))}</button>`).join(icon('next'))
+  const trailName=(id,i)=>{
+   const p=who[id]
+   const adjacent=[ids[i-1],ids[i+1]].some(x=>p.sharedOffices?.includes(x))
+   return adjacent&&p.town?nfName(p)+' · '+muText(townById.get(p.town)):nfName(p)
+  }
+  trail.innerHTML=ids.map((id,i)=>`<button data-cjump="${ids.slice(0,i+1).join('.')}">${h(trailName(id,i))}</button>`).join(icon('next'))
   trail.scrollLeft=trail.scrollWidth
   aside.innerHTML=chainInspector(row)
   limit=12;matches();aside.scrollTop=0

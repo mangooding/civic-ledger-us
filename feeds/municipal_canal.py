@@ -15,6 +15,8 @@ def refresh(previous,day,reader=_read):
     date.fromisoformat(day)
     seed=json.loads((ROOT/'data/municipal_canal.json').read_bytes())
     old=previous or seed
+    if seed['checked']==day and old.get('sources')==seed['sources']:
+        return seed
     if old.get('checked')==day:return old
     rows={}
     warnings=[]
