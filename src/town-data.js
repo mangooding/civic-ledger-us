@@ -54,6 +54,8 @@ mu_town_officer 乡镇理事或财政官（名录未分列）|Trustee or fiscal 
 mu_officialSite 市镇政府域名|Municipal .gov domain|Dominio .gov municipal|Domaine municipal .gov
 mu_countySource 县级网站|County website|Sitio del condado|Site du comté
 mu_voteRoll 达切斯县交通委员会表决成员|Dutchess County Transportation Council voting members|Miembros con voto del Consejo de Transporte de Dutchess|Membres votants du Conseil des transports de Dutchess
+mu_jumpPolicy 查其他地区代表|Find another delegate|Ver otro delegado|Voir un autre délégué
+mu_policyList 西皮德蒙特政府理事会政策委员会正式代表|Western Piedmont Council of Governments policy board delegates|Delegados de la junta de políticas del Consejo de Gobiernos de Western Piedmont|Délégués au comité directeur du Conseil des gouvernements du Western Piedmont
 mu_jumpVote 查看同一交通委员会成员|Follow a voting member|Ver otro miembro con voto|Voir un autre membre votant
 mu_backupSite 备用县政府网站|Alternate county website|Sitio alternativo del condado|Autre site officiel du comté
 mu_routeDesk 县选务岗位|County election office|Oficina electoral del condado|Bureau électoral du comté
@@ -175,6 +177,7 @@ for(const [id,g] of Object.entries(muDB.rows||{})){
  }
 }
 const muMetroOfficials=[townById.get('p3651000'),...townUnits.filter(g=>g.parent==='p3651000'&&g.kind==='borough')].flatMap(g=>g?.leaders||[])
+const muDelegates=townPeople.filter(p=>p.policySource&&!p.evidence&&p.state==='NC')
 const muVoters=townPeople.filter(p=>p.votingBody==='DCTC'&&p.votingSource&&!p.evidence&&townByPerson.get(p.id)?.counties.includes('36027'))
 const muJointMembers=new Map()
 for(const p of townPeople){
@@ -187,6 +190,8 @@ function muColleagues(p){
  return p.jointBoard?(muJointMembers.get(p.jointBoard+'|'+p.jointSource)||[]).filter(q=>q.id!==p.id):[]
 }
 function muSharedOffices(p){
+ if(muDelegates.includes(p))return '<details class="muSources muPolicyList"><summary>'+t('mu_policyList')+' · '+muDelegates.length+'</summary><div>'+
+  external(p.policySource,t('mu_policyList'))+muDelegates.filter(q=>q!==p).map(q=>link('network',{person:q.id,layout:'chain'},h(q.name)+' · '+muTitle(townById.get(q.town)),'ext')).join('')+'</div></details>'
  if(muVoters.includes(p))return '<details class="muSources"><summary>'+t('mu_voteRoll')+' · '+muVoters.length+'</summary><div>'+
   external(p.votingSource,t('mu_voteRoll'))+muVoters.filter(q=>q!==p&&p.votingSource===q.votingSource).map(q=>link('network',{person:q.id,layout:'chain'},h(q.name)+' · '+muTitle(townById.get(q.town)),'ext')).join('')+'</div></details>'
  const peers=muColleagues(p)
@@ -251,6 +256,8 @@ function townLinks(id){
     add(q,{kind:'muElection',town:g.id,date:p.asOf})
   }
   for(const q of muColleagues(p))add(q,{kind:'muJoint',county:p.jointBoard,source:p.jointSource})
+  if(muDelegates.includes(p))for(const q of muDelegates)if(q.town!==p.town&&q.policySource.split('#')[0]===p.policySource.split('#')[0])
+   add(q,{kind:'muPolicy'})
   if(muVoters.includes(p))for(const q of muVoters)if(p.votingSource===q.votingSource)
    add(q,{kind:'muTransport',county:'36027',source:p.votingSource})
   if(!p.evidence&&p.contractSource)for(const office of p.sharedOffices||[]){

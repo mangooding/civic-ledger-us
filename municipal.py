@@ -8,7 +8,7 @@ import portal as P
 import localities
 
 ROOT=Path(__file__).resolve().parent
-LOCAL_REPORTS=('direct','registers','utica','valley','range','grain','summit','bluffs','bison','wabash','flint','erie','glacier','canal','ohboards','cedar','countyroll','yearbooks','gopher','northstar','lakeside','sunflower','nycheck','adirondack','counsel','countycheck','scioto','catskill','crossroads','bluebook','trustees','illini','sangamon','lincoln','hudson','uplands','frontier','hawkeye','buckeye','heartland','dakota','plains','river','cornbelt','prairiesky')
+LOCAL_REPORTS=('piedmont','direct','registers','utica','valley','range','grain','summit','bluffs','bison','wabash','flint','erie','glacier','canal','ohboards','cedar','countyroll','yearbooks','gopher','northstar','lakeside','sunflower','nycheck','adirondack','counsel','countycheck','scioto','catskill','crossroads','bluebook','trustees','illini','sangamon','lincoln','hudson','uplands','frontier','hawkeye','buckeye','heartland','dakota','plains','river','cornbelt','prairiesky')
 REGIONAL=('midwest','north','prairie','empire','lakes')+LOCAL_REPORTS
 PARTS=('geo','names','directory','council','mayor','al','minutes','states','offices')+REGIONAL
 SOURCES=('al','mayor','states','midwest','prairie',*LOCAL_REPORTS,'empire','council','directory','offices','north','lakes')
@@ -402,6 +402,14 @@ def public(data):
         for p in clerk_posts:
             p['contractSource']=p['url'].split('#')[0]
             p['sharedOffices']=[q['id'] for q in clerk_posts if q is not p]
+    # The published delegate list names one representative per town.
+    # Alternates and unconfirmed identities are not linked.
+    for code,group in b.get('piedmont',{}).get('rows',{}).items():
+        reps=[x for x in group if x.get('policySource')]
+        if len(reps)!=1:continue
+        matches=[p for p in units[code].get('people',[]) if not p.get('evidence')
+                 and p['role']==reps[0]['role'] and key(p['name'])==key(reps[0]['name'])]
+        if len(matches)==1:matches[0]['policySource']=reps[0]['policySource']
     # A previously verified local mayor may have priority over this roster.
     # Link only a matching person in the identical municipality and office.
     for code,group in b.get('canal',{}).get('rows',{}).items():

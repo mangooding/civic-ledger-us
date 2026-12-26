@@ -43,7 +43,7 @@ def check_secondary(index, day, fetch=page):
     previous=index.get('secondary',{})
     def check(f):
         prior=previous.get(f,{})
-        if prior.get('date')==day and (prior.get('status')=='found' or prior.get('routes')==routes[f]):return prior
+        if prior.get('date')==day and (prior.get('status')=='found' and prior.get('url') in routes[f] or prior.get('routes')==routes[f]):return prior
         result={'date':day,'status':'no_candidate','routes':routes[f]}
         for url in routes[f]:
             host=urlsplit(url).hostname.removeprefix('www.')
@@ -52,6 +52,8 @@ def check_secondary(index, day, fetch=page):
             # local office's own domain, restricted to its root page.
             canonical=urlsplit(catalog()['scan'].get(f,'')).hostname
             local=canonical and host==canonical.removeprefix('www.') and urlsplit(url).path=='/'
+            if f=='39129' and host=='pickaway.org' and urlsplit(url).path=='/':local=True
+            if re.search('twp|township',host):continue
             if (not re.fullmatch(r'https://[A-Za-z0-9./_%~!-]+',url)
                     or not local and not host.endswith(('.gov','.'+county['state'].lower()+'.us'))):continue
             try:
