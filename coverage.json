@@ -111,7 +111,6 @@
     "municipal_range",
     "municipal_sangamon",
     "municipal_scioto",
-    "municipal_summit",
     "municipal_sunflower",
     "municipal_trustees",
     "municipal_valley",
@@ -146,28 +145,28 @@
       "source": "https://get.gov/about/data/",
       "without_roster": 478
     },
-    "municipal_offices_with_second_source": 2641,
-    "municipal_records_needing_confirmation": 12220,
+    "municipal_offices_with_second_source": 2640,
+    "municipal_records_needing_confirmation": 12221,
     "municipal_source_warnings": {
-      "adirondack": 2,
+      "adirondack": 3,
       "al": 1,
       "bison": 2,
       "bluffs": 37,
       "buckeye": 3,
       "cedar": 6,
       "countyroll": 6,
-      "crossroads": 1,
-      "empire": 9,
+      "crossroads": 2,
+      "empire": 10,
       "erie": 10,
-      "flint": 5,
+      "flint": 4,
       "glacier": 11,
       "gopher": 8,
       "grain": 18,
       "hawkeye": 2,
-      "illini": 24,
+      "illini": 18,
       "lakeside": 8,
       "midwest": 1,
-      "north": 1,
+      "north": 2,
       "northstar": 3,
       "ohboards": 3,
       "prairie": 1,
@@ -175,9 +174,8 @@
       "range": 1,
       "sangamon": 7,
       "scioto": 5,
-      "summit": 1,
-      "sunflower": 7,
-      "trustees": 5,
+      "sunflower": 6,
+      "trustees": 10,
       "valley": 1,
       "wabash": 4,
       "yearbooks": 5
@@ -193,33 +191,36 @@
       "seats": 400,
       "supplemented": 32
     },
-    "ny_state_contact_records": 4092,
+    "ny_state_contact_records": 4093,
     "review_cohort_1046": {
       "mixed": 1034,
-      "previously_listed_listed": 3856,
+      "previously_listed_listed": 3855,
+      "previously_listed_pending": 1,
       "previously_pending_listed": 61,
       "previously_pending_pending": 1970,
       "roster_only": 12,
       "towns": 1046,
-      "with_secondary_source": 1151
+      "with_secondary_source": 1150
     },
     "review_cohort_1073": {
       "mixed": 1062,
-      "previously_listed_listed": 3922,
+      "previously_listed_listed": 3921,
+      "previously_listed_pending": 1,
       "previously_pending_listed": 49,
       "previously_pending_pending": 2032,
       "roster_only": 11,
       "towns": 1073,
-      "with_secondary_source": 1171
+      "with_secondary_source": 1170
     },
     "review_cohort_1181": {
       "mixed": 1172,
-      "previously_listed_listed": 4410,
+      "previously_listed_listed": 4409,
+      "previously_listed_pending": 1,
       "previously_pending_listed": 44,
       "previously_pending_pending": 2233,
       "roster_only": 9,
       "towns": 1181,
-      "with_secondary_source": 1368
+      "with_secondary_source": 1367
     },
     "review_cohort_3068": {
       "mixed": 317,
@@ -287,20 +288,21 @@
     "review_cohort_767": {
       "mixed": 756,
       "previously_listed_listed": 3054,
-      "previously_pending_listed": 116,
-      "previously_pending_pending": 1358,
+      "previously_pending_listed": 115,
+      "previously_pending_pending": 1359,
       "roster_only": 11,
       "towns": 767,
-      "with_secondary_source": 655
+      "with_secondary_source": 654
     },
     "review_cohort_885": {
       "mixed": 872,
-      "previously_listed_listed": 3489,
+      "previously_listed_listed": 3488,
+      "previously_listed_pending": 1,
       "previously_pending_listed": 62,
       "previously_pending_pending": 1600,
       "roster_only": 13,
       "towns": 885,
-      "with_secondary_source": 893
+      "with_secondary_source": 892
     },
     "review_flow": {
       "baseline": "8c8a120",
@@ -308,7 +310,7 @@
         "election": 4245,
         "filing": 1464,
         "local_directory": 2419,
-        "state_directory": 4092
+        "state_directory": 4093
       },
       "town_transitions": {
         "empty": {
@@ -386,6 +388,7 @@
       "municipal_adirondack": {
         "issues": [
           "Chenango (HTTPError)",
+          "s3602923415 changed",
           "s3604556209 (HTTPError)"
         ],
         "remaining": [
@@ -394,16 +397,21 @@
             "reason": "transport"
           },
           {
+            "label": "s3602923415 changed",
+            "reason": "content_review"
+          },
+          {
             "label": "s3604556209 (HTTPError)",
             "reason": "transport"
           }
         ],
         "remaining_by_reason": {
+          "content_review": 1,
           "transport": 2
         },
         "same_day_sources": [],
-        "source_warnings": 2,
-        "unresolved": 2
+        "source_warnings": 3,
+        "unresolved": 3
       },
       "municipal_al": {
         "issues": [
@@ -449,38 +457,38 @@
           "p2701252 (HTTP 404)",
           "s1902792319 (HTTP 403)",
           "s2700100478 (HTTP 403)",
-          "s2700103358 (HTTP 403)",
-          "s2700103412 (HTTP 403)",
-          "s2700104384 (HTTP 403)",
-          "s2700111620 (HTTP 403)",
-          "s2700113330 (HTTP 403)",
+          "s2700103358 (deferred)",
+          "s2700103412 (deferred)",
+          "s2700104384 (deferred)",
+          "s2700111620 (deferred)",
+          "s2700113330 (deferred)",
           "s2700121230 (HTTP 403)",
-          "s2700127602 (HTTP 403)",
-          "s2700128052 (HTTP 403)",
-          "s2700130788 (HTTP 403)",
-          "s2700131958 (HTTP 403)",
-          "s2700133218 (HTTP 403)",
-          "s2700134982 (HTTP 403)",
-          "s2700136152 (HTTP 403)",
-          "s2700136908 (HTTP 403)",
-          "s2700139032 (HTTP 403)",
-          "s2700139212 (HTTP 403)",
-          "s2700139590 (HTTP 403)",
-          "s2700144278 (HTTP 403)",
-          "s2700146546 (HTTP 403)",
-          "s2700151694 (HTTP 403)",
-          "s2700154106 (HTTP 403)",
-          "s2700158270 (HTTP 403)",
-          "s2700159134 (HTTP 403)",
-          "s2700159368 (HTTP 403)",
-          "s2700161546 (HTTP 403)",
-          "s2700165722 (HTTP 403)",
-          "s2700166748 (HTTP 403)",
-          "s2700167540 (HTTP 403)",
-          "s2700168692 (HTTP 403)",
-          "s2700170132 (HTTP 403)",
-          "s2700170384 (HTTP 403)",
-          "s2700171716 (HTTP 403)",
+          "s2700127602 (deferred)",
+          "s2700128052 (deferred)",
+          "s2700130788 (deferred)",
+          "s2700131958 (deferred)",
+          "s2700133218 (deferred)",
+          "s2700134982 (deferred)",
+          "s2700136152 (deferred)",
+          "s2700136908 (deferred)",
+          "s2700139032 (deferred)",
+          "s2700139212 (deferred)",
+          "s2700139590 (deferred)",
+          "s2700144278 (deferred)",
+          "s2700146546 (deferred)",
+          "s2700151694 (deferred)",
+          "s2700154106 (deferred)",
+          "s2700158270 (deferred)",
+          "s2700159134 (deferred)",
+          "s2700159368 (deferred)",
+          "s2700161546 (deferred)",
+          "s2700165722 (deferred)",
+          "s2700166748 (deferred)",
+          "s2700167540 (deferred)",
+          "s2700168692 (deferred)",
+          "s2700170132 (deferred)",
+          "s2700170384 (deferred)",
+          "s2700171716 (deferred)",
           "s2701702656 (HTTP 404)",
           "s2709506850 (HTTP 404)"
         ],
@@ -498,132 +506,132 @@
             "reason": "http_403"
           },
           {
-            "label": "s2700103358 (HTTP 403)",
-            "reason": "http_403"
+            "label": "s2700103358 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2700103412 (HTTP 403)",
-            "reason": "http_403"
+            "label": "s2700103412 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2700104384 (HTTP 403)",
-            "reason": "http_403"
+            "label": "s2700104384 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2700111620 (HTTP 403)",
-            "reason": "http_403"
+            "label": "s2700111620 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2700113330 (HTTP 403)",
-            "reason": "http_403"
+            "label": "s2700113330 (deferred)",
+            "reason": "deferred_host"
           },
           {
             "label": "s2700121230 (HTTP 403)",
             "reason": "http_403"
           },
           {
-            "label": "s2700127602 (HTTP 403)",
-            "reason": "http_403"
+            "label": "s2700127602 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2700128052 (HTTP 403)",
-            "reason": "http_403"
+            "label": "s2700128052 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2700130788 (HTTP 403)",
-            "reason": "http_403"
+            "label": "s2700130788 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2700131958 (HTTP 403)",
-            "reason": "http_403"
+            "label": "s2700131958 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2700133218 (HTTP 403)",
-            "reason": "http_403"
+            "label": "s2700133218 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2700134982 (HTTP 403)",
-            "reason": "http_403"
+            "label": "s2700134982 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2700136152 (HTTP 403)",
-            "reason": "http_403"
+            "label": "s2700136152 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2700136908 (HTTP 403)",
-            "reason": "http_403"
+            "label": "s2700136908 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2700139032 (HTTP 403)",
-            "reason": "http_403"
+            "label": "s2700139032 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2700139212 (HTTP 403)",
-            "reason": "http_403"
+            "label": "s2700139212 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2700139590 (HTTP 403)",
-            "reason": "http_403"
+            "label": "s2700139590 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2700144278 (HTTP 403)",
-            "reason": "http_403"
+            "label": "s2700144278 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2700146546 (HTTP 403)",
-            "reason": "http_403"
+            "label": "s2700146546 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2700151694 (HTTP 403)",
-            "reason": "http_403"
+            "label": "s2700151694 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2700154106 (HTTP 403)",
-            "reason": "http_403"
+            "label": "s2700154106 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2700158270 (HTTP 403)",
-            "reason": "http_403"
+            "label": "s2700158270 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2700159134 (HTTP 403)",
-            "reason": "http_403"
+            "label": "s2700159134 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2700159368 (HTTP 403)",
-            "reason": "http_403"
+            "label": "s2700159368 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2700161546 (HTTP 403)",
-            "reason": "http_403"
+            "label": "s2700161546 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2700165722 (HTTP 403)",
-            "reason": "http_403"
+            "label": "s2700165722 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2700166748 (HTTP 403)",
-            "reason": "http_403"
+            "label": "s2700166748 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2700167540 (HTTP 403)",
-            "reason": "http_403"
+            "label": "s2700167540 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2700168692 (HTTP 403)",
-            "reason": "http_403"
+            "label": "s2700168692 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2700170132 (HTTP 403)",
-            "reason": "http_403"
+            "label": "s2700170132 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2700170384 (HTTP 403)",
-            "reason": "http_403"
+            "label": "s2700170384 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2700171716 (HTTP 403)",
-            "reason": "http_403"
+            "label": "s2700171716 (deferred)",
+            "reason": "deferred_host"
           },
           {
             "label": "s2701702656 (HTTP 404)",
@@ -635,7 +643,8 @@
           }
         ],
         "remaining_by_reason": {
-          "http_403": 34,
+          "deferred_host": 31,
+          "http_403": 3,
           "http_404": 3
         },
         "same_day_sources": [],
@@ -757,20 +766,26 @@
       },
       "municipal_crossroads": {
         "issues": [
+          "Cass (PdfStreamError)",
           "Mercer (HTTPError)"
         ],
         "remaining": [
+          {
+            "label": "Cass (PdfStreamError)",
+            "reason": "content_review"
+          },
           {
             "label": "Mercer (HTTPError)",
             "reason": "transport"
           }
         ],
         "remaining_by_reason": {
+          "content_review": 1,
           "transport": 1
         },
         "same_day_sources": [],
-        "source_warnings": 1,
-        "unresolved": 1
+        "source_warnings": 2,
+        "unresolved": 2
       },
       "municipal_empire": {
         "issues": [
@@ -782,6 +797,7 @@
           "www.washingtonville-ny.gov 读取失败，保留原记录 (HTTP 403)",
           "www.townofalexandriany.gov 读取失败，保留原记录 (HTTP 429)",
           "www.tuxedogov.org 读取失败，保留原记录 (HTTP 404)",
+          "berneny.gov 读取失败，保留原记录 (ValueError)",
           "villageofgreenwichny.gov 读取失败，保留原记录 (HTTP 403)"
         ],
         "remaining": [
@@ -818,19 +834,23 @@
             "reason": "http_404"
           },
           {
+            "label": "berneny.gov 读取失败，保留原记录 (ValueError)",
+            "reason": "content_review"
+          },
+          {
             "label": "villageofgreenwichny.gov 读取失败，保留原记录 (HTTP 403)",
             "reason": "http_403"
           }
         ],
         "remaining_by_reason": {
-          "content_review": 1,
+          "content_review": 2,
           "http_403": 5,
           "http_404": 2,
           "http_429": 1
         },
         "same_day_sources": [],
-        "source_warnings": 9,
-        "unresolved": 9
+        "source_warnings": 10,
+        "unresolved": 10
       },
       "municipal_erie": {
         "issues": [
@@ -899,7 +919,6 @@
       "municipal_flint": {
         "issues": [
           "20149 (HTTP 404)",
-          "38077 (AttributeError)",
           "38097 (HTTP 404)",
           "46011 (HTTP 404)",
           "p4607580 (HTTP 404)"
@@ -908,10 +927,6 @@
           {
             "label": "20149 (HTTP 404)",
             "reason": "http_404"
-          },
-          {
-            "label": "38077 (AttributeError)",
-            "reason": "other"
           },
           {
             "label": "38097 (HTTP 404)",
@@ -927,12 +942,11 @@
           }
         ],
         "remaining_by_reason": {
-          "http_404": 4,
-          "other": 1
+          "http_404": 4
         },
         "same_day_sources": [],
-        "source_warnings": 5,
-        "unresolved": 5
+        "source_warnings": 4,
+        "unresolved": 4
       },
       "municipal_glacier": {
         "issues": [
@@ -1062,21 +1076,21 @@
           "s2704700856 (ConnectionError)",
           "s2706701990 (HTTP 403)",
           "s2715900910 (HTTP 404)",
-          "s2715906670",
-          "s2715908542",
-          "s2715930536",
-          "s2715936026",
-          "s2715938852",
-          "s2715941336",
-          "s2715946978",
-          "s2715948688",
-          "s2715955150",
-          "s2715959530",
-          "s2715964624",
-          "s2715967522",
-          "s2715970906",
+          "s2715906670 (deferred)",
+          "s2715908542 (deferred)",
+          "s2715930536 (deferred)",
+          "s2715936026 (deferred)",
+          "s2715938852 (deferred)",
+          "s2715941336 (deferred)",
+          "s2715946978 (deferred)",
+          "s2715948688 (deferred)",
+          "s2715955150 (deferred)",
+          "s2715959530 (deferred)",
+          "s2715964624 (deferred)",
+          "s2715967522 (deferred)",
+          "s2715970906 (deferred)",
           "s2716916408 (HTTP 404)",
-          "s2716945592"
+          "s2716945592 (deferred)"
         ],
         "remaining": [
           {
@@ -1092,70 +1106,70 @@
             "reason": "http_404"
           },
           {
-            "label": "s2715906670",
-            "reason": "other"
+            "label": "s2715906670 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2715908542",
-            "reason": "other"
+            "label": "s2715908542 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2715930536",
-            "reason": "other"
+            "label": "s2715930536 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2715936026",
-            "reason": "other"
+            "label": "s2715936026 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2715938852",
-            "reason": "other"
+            "label": "s2715938852 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2715941336",
-            "reason": "other"
+            "label": "s2715941336 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2715946978",
-            "reason": "other"
+            "label": "s2715946978 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2715948688",
-            "reason": "other"
+            "label": "s2715948688 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2715955150",
-            "reason": "other"
+            "label": "s2715955150 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2715959530",
-            "reason": "other"
+            "label": "s2715959530 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2715964624",
-            "reason": "other"
+            "label": "s2715964624 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2715967522",
-            "reason": "other"
+            "label": "s2715967522 (deferred)",
+            "reason": "deferred_host"
           },
           {
-            "label": "s2715970906",
-            "reason": "other"
+            "label": "s2715970906 (deferred)",
+            "reason": "deferred_host"
           },
           {
             "label": "s2716916408 (HTTP 404)",
             "reason": "http_404"
           },
           {
-            "label": "s2716945592",
-            "reason": "other"
+            "label": "s2716945592 (deferred)",
+            "reason": "deferred_host"
           }
         ],
         "remaining_by_reason": {
+          "deferred_host": 14,
           "http_403": 1,
           "http_404": 2,
-          "other": 14,
           "transport": 1
         },
         "same_day_sources": [],
@@ -1165,7 +1179,8 @@
       "municipal_hawkeye": {
         "issues": [
           "IA 19049 (HTTP 404)",
-          "IA 19067 (HTTP 404)"
+          "IA 19067 (HTTP 404)",
+          "IA 19175 (ConnectTimeout)"
         ],
         "remaining": [
           {
@@ -1180,18 +1195,22 @@
         "remaining_by_reason": {
           "http_404": 2
         },
-        "same_day_sources": [],
-        "source_warnings": 2,
+        "same_day_sources": [
+          "https://unioncountyiowa.gov/wp-content/uploads/2026/03/Clerk-trustees-3-2026.pdf"
+        ],
+        "source_warnings": 3,
         "unresolved": 2
       },
       "municipal_illini": {
         "issues": [
           "IL brucetownshipil.org (HTTP 403)",
           "IL carbondaletownship.org (HTTP 403)",
+          "IL dekalbcountyclerkil.gov (PdfStreamError)",
           "IL elmwoodtownshp.com (HTTP 500)",
           "IL jacksontownshipil.com (HTTP 403)",
           "IL makandatownship.org (HTTP 403)",
           "IL peotonetownship.org (HTTP 403)",
+          "IL perutownshipil.com (ValueError)",
           "IL raymondtownship.org (HTTP 403)",
           "IL rutlandtownshipil.org (HTTP 403)",
           "IL wheatlandtownship.com (HTTP 403)",
@@ -1207,18 +1226,12 @@
           "IL www.lasallecountyil.gov (HTTP 404)",
           "IL www.lasallecountyil.gov (HTTP 404)",
           "IL www.lasallecountyil.gov (HTTP 404)",
-          "IL www.lasallecountyil.gov (HTTP 404)",
-          "IL www.washingtontownshipil.com (HTTP 403)",
-          "IL www.wiltontownship.org (HTTP 429)"
+          "IL www.lasallecountyil.gov (HTTP 404)"
         ],
         "remaining": [
           {
-            "label": "IL brucetownshipil.org (HTTP 403)",
-            "reason": "http_403"
-          },
-          {
-            "label": "IL carbondaletownship.org (HTTP 403)",
-            "reason": "http_403"
+            "label": "IL dekalbcountyclerkil.gov (PdfStreamError)",
+            "reason": "content_review"
           },
           {
             "label": "IL elmwoodtownshp.com (HTTP 500)",
@@ -1229,20 +1242,8 @@
             "reason": "http_403"
           },
           {
-            "label": "IL makandatownship.org (HTTP 403)",
-            "reason": "http_403"
-          },
-          {
-            "label": "IL peotonetownship.org (HTTP 403)",
-            "reason": "http_403"
-          },
-          {
-            "label": "IL raymondtownship.org (HTTP 403)",
-            "reason": "http_403"
-          },
-          {
-            "label": "IL rutlandtownshipil.org (HTTP 403)",
-            "reason": "http_403"
+            "label": "IL perutownshipil.com (ValueError)",
+            "reason": "content_review"
           },
           {
             "label": "IL wheatlandtownship.com (HTTP 403)",
@@ -1299,25 +1300,24 @@
           {
             "label": "IL www.lasallecountyil.gov (HTTP 404)",
             "reason": "http_404"
-          },
-          {
-            "label": "IL www.washingtontownshipil.com (HTTP 403)",
-            "reason": "http_403"
-          },
-          {
-            "label": "IL www.wiltontownship.org (HTTP 429)",
-            "reason": "http_429"
           }
         ],
         "remaining_by_reason": {
-          "http_403": 9,
+          "content_review": 2,
+          "http_403": 2,
           "http_404": 13,
-          "http_429": 1,
           "http_500": 1
         },
-        "same_day_sources": [],
+        "same_day_sources": [
+          "https://brucetownshipil.org/officials/",
+          "https://carbondaletownship.org/officials/",
+          "https://makandatownship.org/officials/",
+          "https://peotonetownship.org/officials/",
+          "https://raymondtownship.org/officials/",
+          "https://rutlandtownshipil.org/officials/"
+        ],
         "source_warnings": 24,
-        "unresolved": 24
+        "unresolved": 18
       },
       "municipal_lakeside": {
         "issues": [
@@ -1392,20 +1392,29 @@
       },
       "municipal_north": {
         "issues": [
-          "www.co.dodge.wi.gov 读取失败，保留原记录 (HTTP 403)"
+          "www.co.dodge.wi.gov 读取失败，保留原记录 (HTTP 403)",
+          "hamlinco.us 读取失败，保留原记录 (ValueError)",
+          "www.staffordcounty.org 读取失败，保留原记录 (HTTP 429)"
         ],
         "remaining": [
           {
-            "label": "www.co.dodge.wi.gov 读取失败，保留原记录 (HTTP 403)",
-            "reason": "http_403"
+            "label": "hamlinco.us 读取失败，保留原记录 (ValueError)",
+            "reason": "content_review"
+          },
+          {
+            "label": "www.staffordcounty.org 读取失败，保留原记录 (HTTP 429)",
+            "reason": "http_429"
           }
         ],
         "remaining_by_reason": {
-          "http_403": 1
+          "content_review": 1,
+          "http_429": 1
         },
-        "same_day_sources": [],
-        "source_warnings": 1,
-        "unresolved": 1
+        "same_day_sources": [
+          "https://www.co.dodge.wi.gov/government/county-clerk/municipal-clerks"
+        ],
+        "source_warnings": 3,
+        "unresolved": 2
       },
       "municipal_northstar": {
         "issues": [
@@ -1465,19 +1474,22 @@
       },
       "municipal_prairie": {
         "issues": [
+          "17121 读取失败，保留原记录 (ConnectTimeout)",
           "19043 读取失败，保留原记录 (HTTP 403)"
         ],
         "remaining": [
           {
-            "label": "19043 读取失败，保留原记录 (HTTP 403)",
-            "reason": "http_403"
+            "label": "17121 读取失败，保留原记录 (ConnectTimeout)",
+            "reason": "timeout"
           }
         ],
         "remaining_by_reason": {
-          "http_403": 1
+          "timeout": 1
         },
-        "same_day_sources": [],
-        "source_warnings": 1,
+        "same_day_sources": [
+          "https://elections.claytoncountyia.gov/elected_officials/township/"
+        ],
+        "source_warnings": 2,
         "unresolved": 1
       },
       "municipal_prairiesky": {
@@ -1522,6 +1534,7 @@
       },
       "municipal_sangamon": {
         "issues": [
+          "IL 17165 assessor (ValueError)",
           "IL 17099 highways (HTTP 403)",
           "IL 17053 reviewed edition (HTTP 403)",
           "IL 17149 reviewed edition (HTTP 403)",
@@ -1532,8 +1545,8 @@
         ],
         "remaining": [
           {
-            "label": "IL 17099 highways (HTTP 403)",
-            "reason": "http_403"
+            "label": "IL 17165 assessor (ValueError)",
+            "reason": "content_review"
           },
           {
             "label": "IL 17053 reviewed edition (HTTP 403)",
@@ -1561,12 +1574,14 @@
           }
         ],
         "remaining_by_reason": {
-          "content_review": 1,
-          "http_403": 4,
+          "content_review": 2,
+          "http_403": 3,
           "http_404": 2
         },
-        "same_day_sources": [],
-        "source_warnings": 7,
+        "same_day_sources": [
+          "https://lasallecountyhighway.org/township-map-and-commissioners/"
+        ],
+        "source_warnings": 8,
         "unresolved": 7
       },
       "municipal_scioto": {
@@ -1611,24 +1626,18 @@
         "issues": [
           "www.hartsgrove.org (HTTP 403)"
         ],
-        "remaining": [
-          {
-            "label": "www.hartsgrove.org (HTTP 403)",
-            "reason": "http_403"
-          }
+        "remaining": [],
+        "remaining_by_reason": {},
+        "same_day_sources": [
+          "https://www.hartsgrove.org/trustees.php"
         ],
-        "remaining_by_reason": {
-          "http_403": 1
-        },
-        "same_day_sources": [],
         "source_warnings": 1,
-        "unresolved": 1
+        "unresolved": 0
       },
       "municipal_sunflower": {
         "issues": [
           "Butler (HTTP 404)",
           "Clark (HTTP 403)",
-          "Thomas (ValueError)",
           "Franklin (HTTP 404)",
           "Minnehaha (HTTP 403)",
           "McPherson (HTTP 404)",
@@ -1642,10 +1651,6 @@
           {
             "label": "Clark (HTTP 403)",
             "reason": "http_403"
-          },
-          {
-            "label": "Thomas (ValueError)",
-            "reason": "content_review"
           },
           {
             "label": "Franklin (HTTP 404)",
@@ -1665,19 +1670,23 @@
           }
         ],
         "remaining_by_reason": {
-          "content_review": 1,
           "http_403": 2,
           "http_404": 4
         },
         "same_day_sources": [],
-        "source_warnings": 7,
-        "unresolved": 7
+        "source_warnings": 6,
+        "unresolved": 6
       },
       "municipal_trustees": {
         "issues": [
           "IL woodfordcountyil.gov (HTTP 404)",
           "IL www.mchenrycountyil.gov (HTTP 403)",
+          "IL www.mchenrytownship.com (ValueError)",
+          "IL dunhamtownship.com (ConnectTimeout)",
+          "IL burtontwp.com (ValueError)",
+          "IL www.nundasupervisor.com (ConnectTimeout)",
           "IL graftontownship.us (ConnectionError)",
+          "IL www.mchenrytownship.com (ValueError)",
           "IL hartlandtownshipil.org (HTTP 403)",
           "IL graftontownship.us (ConnectionError)"
         ],
@@ -1691,8 +1700,28 @@
             "reason": "http_403"
           },
           {
+            "label": "IL www.mchenrytownship.com (ValueError)",
+            "reason": "content_review"
+          },
+          {
+            "label": "IL dunhamtownship.com (ConnectTimeout)",
+            "reason": "timeout"
+          },
+          {
+            "label": "IL burtontwp.com (ValueError)",
+            "reason": "content_review"
+          },
+          {
+            "label": "IL www.nundasupervisor.com (ConnectTimeout)",
+            "reason": "timeout"
+          },
+          {
             "label": "IL graftontownship.us (ConnectionError)",
             "reason": "transport"
+          },
+          {
+            "label": "IL www.mchenrytownship.com (ValueError)",
+            "reason": "content_review"
           },
           {
             "label": "IL hartlandtownshipil.org (HTTP 403)",
@@ -1704,13 +1733,15 @@
           }
         ],
         "remaining_by_reason": {
+          "content_review": 3,
           "http_403": 2,
           "http_404": 1,
+          "timeout": 2,
           "transport": 2
         },
         "same_day_sources": [],
-        "source_warnings": 5,
-        "unresolved": 5
+        "source_warnings": 10,
+        "unresolved": 10
       },
       "municipal_valley": {
         "issues": [
@@ -1868,7 +1899,7 @@
       "counties_with_federal_guide": 506,
       "counties_with_guide_role": 351,
       "counties_with_link": 506,
-      "counties_without_readable_local_route": 255,
+      "counties_without_readable_local_route": 254,
       "county_links": 6102,
       "direct_county_hosts": 489,
       "direct_unreadable_fips": [
@@ -2286,7 +2317,9 @@
         "20061": "404",
         "20065": "SSLError",
         "20069": "403",
+        "20075": "ConnectionError",
         "20081": "SSLError",
+        "20083": "ConnectionError",
         "20087": "404",
         "20089": "ConnectionError",
         "20093": "SSLError",
@@ -2452,6 +2485,7 @@
         "46085": "SSLError",
         "46089": "403",
         "46095": "403",
+        "46101": "found",
         "46103": "ConnectTimeout",
         "46109": "403",
         "46111": "ConnectionError",
@@ -2462,7 +2496,7 @@
       },
       "still_empty": 3834,
       "tracked": 6102,
-      "verified_alternate_hosts": 28
+      "verified_alternate_hosts": 29
     },
     "wi_mds_clerks": 1368
   }
