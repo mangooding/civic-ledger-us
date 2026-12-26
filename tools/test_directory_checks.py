@@ -89,6 +89,22 @@ class DirectoryTests(unittest.TestCase):
                     page.replace('January','Elm Treasurer January')):
             with self.assertRaises(ValueError):_riley(geo,[bad],rows)
 
+    def test_registers_do_not_cross_town_boundaries(self):
+        from feeds.municipal_registers import check_sac, davison
+        geo={'s1':{'stem':'Bay'}}
+        seats={'s1':[dict(name='Anne Example',title='Township Clerk',endYear=2028)]}
+        good=b'<h2>Bay</h2>Anne Example Clerk Term Ends: 2028'
+        check_sac(good,seats,geo)
+        for bad in (good.replace(b'2028',b'2026'),good.replace(b'Bay',b'Bay</h2><h2>Lake')):
+            with self.assertRaises(ValueError):check_sac(bad,seats,geo)
+        jobs=['Clerk','Supervisor','Supervisor','Chairman','Treasurer']
+        body='Township Board Members<tr><td>Bay Township</td></tr>'+''.join(
+            '<tr><td>John '+n+', '+r+'</td><td>Not exported</td></tr>' for n,r in zip('ABCDE',jobs))
+        records=davison(body.encode(),{'bay':'s1'},'2026-12-25')
+        self.assertEqual(len(records['s1']),5)
+        self.assertNotIn('Not exported',str(records))
+        with self.assertRaises(ValueError):davison(body.replace('Clerk','Supervisor').encode(),{'bay':'s1'},'2026-12-25')
+
     def test_township_portals(self):
         from feeds.township_portals import catalog
         data=catalog()
