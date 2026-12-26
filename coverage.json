@@ -52,6 +52,7 @@
     "municipal_plains": "2026-12-25",
     "municipal_prairie": "2026-12-25",
     "municipal_prairiesky": "2026-12-25",
+    "municipal_registers": "2026-12-25",
     "municipal_river": "2026-12-25",
     "municipal_sangamon": "2026-12-25",
     "municipal_scioto": "2026-12-25",
@@ -68,12 +69,12 @@
   "counts": {
     "county_offices": 32041,
     "municipal_geo": 37363,
-    "municipal_people": 149302,
+    "municipal_people": 149424,
     "national": 626,
     "towns_with_both": 12697,
-    "towns_with_council": 21029,
+    "towns_with_council": 21057,
     "towns_with_leaders": 18118,
-    "towns_with_people": 29389
+    "towns_with_people": 29417
   },
   "held_county_states": [],
   "parishes_checked": 64,
@@ -147,7 +148,7 @@
       "prairiesky": 2,
       "sangamon": 6,
       "scioto": 5,
-      "sunflower": 6,
+      "sunflower": 7,
       "trustees": 4,
       "yearbooks": 5
     },
@@ -262,8 +263,8 @@
       },
       "town_transitions": {
         "empty": {
-          "empty": 7974,
-          "listed": 64
+          "empty": 7946,
+          "listed": 92
         },
         "listed": {
           "listed": 24951
@@ -389,15 +390,15 @@
           "www.villageofnassau.gov 读取失败，保留原记录 (HTTP 403)",
           "www.tarrytownny.gov 读取失败，保留原记录 (ValueError)",
           "www.washingtonville-ny.gov 读取失败，保留原记录 (HTTP 403)",
+          "www.townofalexandriany.gov 读取失败，保留原记录 (HTTP 429)",
           "www.tuxedogov.org 读取失败，保留原记录 (HTTP 404)",
-          "berneny.gov 读取失败，保留原记录 (ConnectTimeout)",
           "villageofgreenwichny.gov 读取失败，保留原记录 (HTTP 403)"
         ],
         "remaining_by_reason": {
           "content_review": 1,
           "http_403": 5,
           "http_404": 2,
-          "timeout": 1
+          "http_429": 1
         },
         "same_day_sources": [],
         "source_warnings": 9,
@@ -457,7 +458,8 @@
           "IL www.lasallecountyil.gov (HTTP 404)",
           "IL www.lasallecountyil.gov (HTTP 404)",
           "IL www.lasallecountyil.gov (HTTP 404)",
-          "IL www.lasallecountyil.gov (HTTP 404)"
+          "IL www.lasallecountyil.gov (HTTP 404)",
+          "IL www.wiltontownship.org (HTTP 429)"
         ],
         "remaining_by_reason": {
           "http_403": 1,
@@ -468,9 +470,10 @@
           "https://jacksontownshipil.com/township-offices/",
           "https://makandatownship.org/officials/",
           "https://peotonetownship.org/officials/",
-          "https://raymondtownship.org/officials/"
+          "https://raymondtownship.org/officials/",
+          "https://www.wiltontownship.org/contact-wilton-township.html"
         ],
-        "source_warnings": 22,
+        "source_warnings": 23,
         "unresolved": 17
       },
       "municipal_lakeside": {
@@ -534,7 +537,6 @@
       },
       "municipal_sangamon": {
         "issues": [
-          "IL 17165 assessor (ConnectionError)",
           "IL 17099 highways (HTTP 403)",
           "IL 17053 reviewed edition (HTTP 403)",
           "IL 17149 reviewed edition (HTTP 403)",
@@ -549,10 +551,9 @@
           "http_404": 2
         },
         "same_day_sources": [
-          "https://salinecounty.illinois.gov/assessor/township-assessors/",
           "https://lasallecountyhighway.org/township-map-and-commissioners/"
         ],
-        "source_warnings": 8,
+        "source_warnings": 7,
         "unresolved": 6
       },
       "municipal_scioto": {
@@ -575,39 +576,38 @@
         "issues": [
           "Butler (HTTP 404)",
           "Clark (HTTP 403)",
+          "Thomas (ValueError)",
           "Franklin (HTTP 404)",
           "Minnehaha (HTTP 403)",
           "McPherson (HTTP 404)",
           "Miami (HTTP 404)"
         ],
         "remaining_by_reason": {
+          "content_review": 1,
           "http_403": 2,
           "http_404": 4
         },
         "same_day_sources": [],
-        "source_warnings": 6,
-        "unresolved": 6
+        "source_warnings": 7,
+        "unresolved": 7
       },
       "municipal_trustees": {
         "issues": [
           "IL woodfordcountyil.gov (HTTP 404)",
           "IL www.mchenrycountyil.gov (HTTP 403)",
-          "IL burtontwp.com (ConnectTimeout)",
-          "IL graftontownship.us (ConnectTimeout)",
+          "IL graftontownship.us (ConnectionError)",
           "IL hartlandtownshipil.org (HTTP 403)",
           "IL graftontownship.us (ConnectionError)"
         ],
         "remaining_by_reason": {
           "http_403": 1,
           "http_404": 1,
-          "timeout": 1,
-          "transport": 1
+          "transport": 2
         },
         "same_day_sources": [
-          "https://burtontwp.com/elected-officials-2/",
           "https://hartlandtownshipil.org/officials/"
         ],
-        "source_warnings": 6,
+        "source_warnings": 5,
         "unresolved": 4
       },
       "municipal_yearbooks": {
@@ -642,7 +642,7 @@
       "FL": 3,
       "GA": 3,
       "HI": 1,
-      "IA": 653,
+      "IA": 637,
       "ID": 88,
       "IL": 41,
       "IN": 592,
@@ -663,12 +663,12 @@
       "NM": 33,
       "NV": 2,
       "NY": 1,
-      "OH": 364,
+      "OH": 363,
       "OK": 452,
       "OR": 7,
       "PA": 5,
       "RI": 16,
-      "SD": 943,
+      "SD": 932,
       "TX": 84,
       "UT": 111,
       "VA": 110,
@@ -684,10 +684,10 @@
       "municipality": 1,
       "plantation": 3,
       "town": 1721,
-      "township": 4051,
+      "township": 4023,
       "village": 682
     },
-    "towns_without_roster": 7974,
+    "towns_without_roster": 7946,
     "township_cohort_6102": {
       "counties": 506,
       "counties_index_only": 17,
@@ -700,9 +700,9 @@
       "election_portal": 6102,
       "hosts_attempted": 489,
       "hosts_unreadable": 280,
-      "newly_listed": 1442,
+      "newly_listed": 1470,
       "no_records_by_state": {
-        "IA": 651,
+        "IA": 635,
         "IL": 35,
         "IN": 224,
         "KS": 795,
@@ -710,15 +710,15 @@
         "MO": 204,
         "ND": 425,
         "NE": 243,
-        "OH": 347,
+        "OH": 346,
         "PA": 3,
-        "SD": 691
+        "SD": 680
       },
       "original": 6102,
       "provisional_only": 609,
       "registered_county_site": 1729,
       "scan_date": "2026-12-25",
-      "still_empty": 4051,
+      "still_empty": 4023,
       "tracked": 6102
     },
     "wi_mds_clerks": 1368
