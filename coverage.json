@@ -137,7 +137,7 @@
       "cedar": 6,
       "countyroll": 7,
       "crossroads": 1,
-      "empire": 8,
+      "empire": 9,
       "gopher": 8,
       "hawkeye": 2,
       "illini": 17,
@@ -147,7 +147,7 @@
       "prairiesky": 2,
       "sangamon": 6,
       "scioto": 5,
-      "sunflower": 8,
+      "sunflower": 6,
       "trustees": 4,
       "yearbooks": 5
     },
@@ -354,16 +354,17 @@
       "municipal_countyroll": {
         "issues": [
           "20057 (HTTP 404)",
+          "20073 (ConnectTimeout)",
           "20151 (HTTP 404)",
           "20177 (ValueError)",
           "20197 (HTTP 404)",
-          "38061 (HTTP 404)",
           "38071 (HTTP 404)",
           "38103 (ValueError)"
         ],
         "remaining_by_reason": {
           "content_review": 2,
-          "http_404": 5
+          "http_404": 4,
+          "timeout": 1
         },
         "same_day_sources": [],
         "source_warnings": 7,
@@ -389,16 +390,18 @@
           "www.tarrytownny.gov 读取失败，保留原记录 (ValueError)",
           "www.washingtonville-ny.gov 读取失败，保留原记录 (HTTP 403)",
           "www.tuxedogov.org 读取失败，保留原记录 (HTTP 404)",
+          "berneny.gov 读取失败，保留原记录 (ConnectTimeout)",
           "villageofgreenwichny.gov 读取失败，保留原记录 (HTTP 403)"
         ],
         "remaining_by_reason": {
           "content_review": 1,
           "http_403": 5,
-          "http_404": 2
+          "http_404": 2,
+          "timeout": 1
         },
         "same_day_sources": [],
-        "source_warnings": 8,
-        "unresolved": 8
+        "source_warnings": 9,
+        "unresolved": 9
       },
       "municipal_gopher": {
         "issues": [
@@ -454,8 +457,7 @@
           "IL www.lasallecountyil.gov (HTTP 404)",
           "IL www.lasallecountyil.gov (HTTP 404)",
           "IL www.lasallecountyil.gov (HTTP 404)",
-          "IL www.lasallecountyil.gov (HTTP 404)",
-          "IL www.washingtontownshipil.com (HTTP 403)"
+          "IL www.lasallecountyil.gov (HTTP 404)"
         ],
         "remaining_by_reason": {
           "http_403": 1,
@@ -466,10 +468,9 @@
           "https://jacksontownshipil.com/township-offices/",
           "https://makandatownship.org/officials/",
           "https://peotonetownship.org/officials/",
-          "https://raymondtownship.org/officials/",
-          "https://www.washingtontownshipil.com/contact-us"
+          "https://raymondtownship.org/officials/"
         ],
-        "source_warnings": 23,
+        "source_warnings": 22,
         "unresolved": 17
       },
       "municipal_lakeside": {
@@ -533,6 +534,7 @@
       },
       "municipal_sangamon": {
         "issues": [
+          "IL 17165 assessor (ConnectionError)",
           "IL 17099 highways (HTTP 403)",
           "IL 17053 reviewed edition (HTTP 403)",
           "IL 17149 reviewed edition (HTTP 403)",
@@ -547,9 +549,10 @@
           "http_404": 2
         },
         "same_day_sources": [
+          "https://salinecounty.illinois.gov/assessor/township-assessors/",
           "https://lasallecountyhighway.org/township-map-and-commissioners/"
         ],
-        "source_warnings": 7,
+        "source_warnings": 8,
         "unresolved": 6
       },
       "municipal_scioto": {
@@ -570,40 +573,41 @@
       },
       "municipal_sunflower": {
         "issues": [
-          "Riley (ValueError)",
-          "Butler (HTTPError)",
-          "Clark (HTTPError)",
-          "Thomas (ValueError)",
-          "Franklin (HTTPError)",
-          "Minnehaha (HTTPError)",
-          "McPherson (HTTPError)",
-          "Miami (HTTPError)"
+          "Butler (HTTP 404)",
+          "Clark (HTTP 403)",
+          "Franklin (HTTP 404)",
+          "Minnehaha (HTTP 403)",
+          "McPherson (HTTP 404)",
+          "Miami (HTTP 404)"
         ],
         "remaining_by_reason": {
-          "content_review": 2,
-          "transport": 6
+          "http_403": 2,
+          "http_404": 4
         },
         "same_day_sources": [],
-        "source_warnings": 8,
-        "unresolved": 8
+        "source_warnings": 6,
+        "unresolved": 6
       },
       "municipal_trustees": {
         "issues": [
           "IL woodfordcountyil.gov (HTTP 404)",
           "IL www.mchenrycountyil.gov (HTTP 403)",
-          "IL graftontownship.us (ConnectionError)",
+          "IL burtontwp.com (ConnectTimeout)",
+          "IL graftontownship.us (ConnectTimeout)",
           "IL hartlandtownshipil.org (HTTP 403)",
           "IL graftontownship.us (ConnectionError)"
         ],
         "remaining_by_reason": {
           "http_403": 1,
           "http_404": 1,
-          "transport": 2
+          "timeout": 1,
+          "transport": 1
         },
         "same_day_sources": [
+          "https://burtontwp.com/elected-officials-2/",
           "https://hartlandtownshipil.org/officials/"
         ],
-        "source_warnings": 5,
+        "source_warnings": 6,
         "unresolved": 4
       },
       "municipal_yearbooks": {
@@ -692,10 +696,10 @@
       "counties_with_link": 506,
       "county_links": 6102,
       "direct_county_hosts": 489,
-      "directory_link": 557,
+      "directory_link": 871,
       "election_portal": 6102,
-      "hosts_attempted": 32,
-      "hosts_unreadable": 16,
+      "hosts_attempted": 489,
+      "hosts_unreadable": 280,
       "newly_listed": 1442,
       "no_records_by_state": {
         "IA": 651,
