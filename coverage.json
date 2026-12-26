@@ -43,6 +43,7 @@
     "municipal_lakeside": "2026-12-26",
     "municipal_league": "2026-12-26",
     "municipal_lincoln": "2026-12-26",
+    "municipal_localroll": "2026-12-26",
     "municipal_maple": "2026-12-26",
     "municipal_mayor": "2026-12-26",
     "municipal_midwest": "2026-12-26",
@@ -79,12 +80,12 @@
   "counts": {
     "county_offices": 32041,
     "municipal_geo": 37363,
-    "municipal_people": 151410,
+    "municipal_people": 151424,
     "national": 626,
-    "towns_with_both": 12836,
-    "towns_with_council": 21408,
-    "towns_with_leaders": 18139,
-    "towns_with_people": 29861
+    "towns_with_both": 12838,
+    "towns_with_council": 21410,
+    "towns_with_leaders": 18140,
+    "towns_with_people": 29862
   },
   "held_county_states": [],
   "parishes_checked": 64,
@@ -123,24 +124,24 @@
   ],
   "verification": {
     "alert_change": {
-      "baseline": "135a222a185314383f9063d2babe7f78b6a955ad",
+      "baseline": "03b0c11181df8a14d28e7647ed38fb2884987eba",
       "deferred": 45,
-      "direct_or_review": 144,
-      "from_baseline": 188,
+      "direct_or_review": 145,
+      "from_baseline": 189,
       "newly_seen": 1,
-      "not_repeated": 4,
+      "not_repeated": 0,
       "uncompared": 0,
-      "unresolved": 189
+      "unresolved": 190
     },
     "alert_flow": {
       "baseline": "807a31e",
       "deferred": 45,
-      "direct_or_review": 144,
-      "from_baseline": 188,
+      "direct_or_review": 145,
+      "from_baseline": 189,
       "newly_seen": 1,
-      "not_repeated": 4,
+      "not_repeated": 3,
       "uncompared": 0,
-      "unresolved": 189
+      "unresolved": 190
     },
     "co04_vacancy": true,
     "county_directory_leads": 2419,
@@ -161,7 +162,7 @@
       "https://www.mcog.guam.gov/directory"
     ],
     "manually_reviewed_records": 3423,
-    "municipal_election_records": 4244,
+    "municipal_election_records": 4194,
     "municipal_gov_sites": {
       "checked": "2026-12-26",
       "count": 6335,
@@ -169,8 +170,8 @@
       "source": "https://get.gov/about/data/",
       "without_roster": 427
     },
-    "municipal_offices_with_second_source": 2686,
-    "municipal_records_needing_confirmation": 12151,
+    "municipal_offices_with_second_source": 2749,
+    "municipal_records_needing_confirmation": 12088,
     "municipal_source_warnings": {
       "adirondack": 1,
       "al": 1,
@@ -196,13 +197,13 @@
       "range": 1,
       "sangamon": 6,
       "scioto": 5,
-      "sunflower": 6,
+      "sunflower": 7,
       "trustees": 5,
       "valley": 1,
       "wabash": 4,
       "yearbooks": 5
     },
-    "municipal_units_with_second_source": 1344,
+    "municipal_units_with_second_source": 1391,
     "nh_conventions": {
       "checked": "2026-12-26",
       "counties": 10,
@@ -213,40 +214,42 @@
       "seats": 400,
       "supplemented": 32
     },
-    "ny_state_contact_records": 4024,
+    "ny_state_contact_records": 4011,
     "review_cohort_1046": {
-      "mixed": 1034,
+      "mixed": 993,
       "previously_listed_listed": 3856,
-      "previously_pending_listed": 61,
-      "previously_pending_pending": 1970,
-      "roster_only": 12,
+      "previously_pending_listed": 124,
+      "previously_pending_pending": 1907,
+      "roster_only": 53,
       "towns": 1046,
-      "with_secondary_source": 1151
+      "with_secondary_source": 1214
     },
     "review_cohort_1073": {
-      "mixed": 1062,
+      "mixed": 1021,
       "previously_listed_listed": 3922,
-      "previously_pending_listed": 49,
-      "previously_pending_pending": 2032,
-      "roster_only": 11,
+      "previously_pending_listed": 112,
+      "previously_pending_pending": 1969,
+      "roster_only": 52,
       "towns": 1073,
-      "with_secondary_source": 1171
+      "with_secondary_source": 1234
     },
     "review_cohort_1181": {
-      "mixed": 1172,
+      "mixed": 1131,
       "previously_listed_listed": 4410,
-      "previously_pending_listed": 44,
-      "previously_pending_pending": 2233,
-      "roster_only": 9,
+      "previously_pending_listed": 107,
+      "previously_pending_pending": 2170,
+      "roster_only": 50,
       "towns": 1181,
-      "with_secondary_source": 1368
+      "with_secondary_source": 1431
     },
     "review_cohort_1216": {
-      "mixed": 1216,
+      "mixed": 1175,
       "previously_listed_listed": 4847,
-      "previously_pending_pending": 2333,
+      "previously_pending_listed": 63,
+      "previously_pending_pending": 2270,
+      "roster_only": 41,
       "towns": 1216,
-      "with_secondary_source": 1407
+      "with_secondary_source": 1470
     },
     "review_cohort_3046": {
       "mixed": 31,
@@ -312,39 +315,39 @@
       "with_secondary_source": 622
     },
     "review_cohort_710": {
-      "mixed": 661,
+      "mixed": 622,
       "previously_listed_listed": 2442,
-      "previously_pending_listed": 289,
-      "previously_pending_pending": 1207,
-      "roster_only": 49,
+      "previously_pending_listed": 347,
+      "previously_pending_pending": 1149,
+      "roster_only": 88,
       "towns": 710,
-      "with_secondary_source": 633
+      "with_secondary_source": 691
     },
     "review_cohort_767": {
-      "mixed": 756,
+      "mixed": 717,
       "previously_listed_listed": 3054,
-      "previously_pending_listed": 116,
-      "previously_pending_pending": 1358,
-      "roster_only": 11,
+      "previously_pending_listed": 174,
+      "previously_pending_pending": 1300,
+      "roster_only": 50,
       "towns": 767,
-      "with_secondary_source": 655
+      "with_secondary_source": 713
     },
     "review_cohort_885": {
-      "mixed": 872,
+      "mixed": 831,
       "previously_listed_listed": 3489,
-      "previously_pending_listed": 62,
-      "previously_pending_pending": 1600,
-      "roster_only": 13,
+      "previously_pending_listed": 125,
+      "previously_pending_pending": 1537,
+      "roster_only": 54,
       "towns": 885,
-      "with_secondary_source": 893
+      "with_secondary_source": 956
     },
     "review_flow": {
       "baseline": "807a31e",
       "pending_records": {
-        "election": 4244,
+        "election": 4194,
         "filing": 1464,
         "local_directory": 2419,
-        "state_directory": 4024
+        "state_directory": 4011
       },
       "town_transitions": {
         "empty": {
@@ -352,11 +355,11 @@
           "listed": 253
         },
         "listed": {
-          "empty": 1,
-          "listed": 25346
+          "listed": 25347
         },
         "mixed": {
-          "mixed": 1216
+          "listed": 41,
+          "mixed": 1175
         },
         "unconfirmed": {
           "mixed": 31,
@@ -748,7 +751,6 @@
       "municipal_countyroll": {
         "issues": [
           "20057 (HTTP 404)",
-          "20073 (ConnectTimeout)",
           "20151 (HTTP 404)",
           "20197 (HTTP 404)",
           "38071 (HTTP 404)"
@@ -774,10 +776,8 @@
         "remaining_by_reason": {
           "http_404": 4
         },
-        "same_day_sources": [
-          "https://www.greenwoodcounty.org/townships/"
-        ],
-        "source_warnings": 5,
+        "same_day_sources": [],
+        "source_warnings": 4,
         "unresolved": 4
       },
       "municipal_crossroads": {
@@ -1555,6 +1555,7 @@
         "issues": [
           "Butler (HTTP 404)",
           "Clark (HTTP 403)",
+          "Thomas (ValueError)",
           "Franklin (HTTP 404)",
           "Minnehaha (HTTP 403)",
           "McPherson (HTTP 404)",
@@ -1568,6 +1569,10 @@
           {
             "label": "Clark (HTTP 403)",
             "reason": "http_403"
+          },
+          {
+            "label": "Thomas (ValueError)",
+            "reason": "content_review"
           },
           {
             "label": "Franklin (HTTP 404)",
@@ -1587,12 +1592,13 @@
           }
         ],
         "remaining_by_reason": {
+          "content_review": 1,
           "http_403": 2,
           "http_404": 4
         },
         "same_day_sources": [],
-        "source_warnings": 6,
-        "unresolved": 6
+        "source_warnings": 7,
+        "unresolved": 7
       },
       "municipal_trustees": {
         "issues": [
@@ -1687,7 +1693,7 @@
         "issues": [
           "www.stlawco.gov (ValueError)",
           "www.steubencountyny.gov (HTTP 404)",
-          "www.herkimercountyny.gov (ValueError)",
+          "www.herkimercountyny.gov (ConnectTimeout)",
           "www.cayugacounty.gov (HTTP 403)",
           "www.wyomingcountyny.gov (HTTP 404)"
         ],
@@ -1701,8 +1707,8 @@
             "reason": "http_404"
           },
           {
-            "label": "www.herkimercountyny.gov (ValueError)",
-            "reason": "content_review"
+            "label": "www.herkimercountyny.gov (ConnectTimeout)",
+            "reason": "timeout"
           },
           {
             "label": "www.cayugacounty.gov (HTTP 403)",
@@ -1714,17 +1720,18 @@
           }
         ],
         "remaining_by_reason": {
-          "content_review": 2,
+          "content_review": 1,
           "http_403": 1,
-          "http_404": 2
+          "http_404": 2,
+          "timeout": 1
         },
         "same_day_sources": [],
         "source_warnings": 5,
         "unresolved": 5
       }
     },
-    "towns_mixed_evidence": 1247,
-    "towns_with_election_evidence": 1287,
+    "towns_mixed_evidence": 1206,
+    "towns_with_election_evidence": 1248,
     "towns_with_only_election_or_state_contacts": 3015,
     "towns_without_people_by_state": {
       "AK": 4,
@@ -1748,7 +1755,7 @@
       "ME": 19,
       "MI": 98,
       "MN": 349,
-      "MO": 876,
+      "MO": 875,
       "MS": 7,
       "MT": 78,
       "NC": 189,
@@ -1774,14 +1781,14 @@
     },
     "towns_without_people_by_type": {
       "borough": 3,
-      "city": 1457,
+      "city": 1456,
       "county": 14,
       "plantation": 3,
       "town": 1570,
       "township": 3776,
       "village": 679
     },
-    "towns_without_roster": 7502,
+    "towns_without_roster": 7501,
     "township_cohort_6102": {
       "counties": 506,
       "counties_index_only": 17,
