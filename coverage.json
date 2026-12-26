@@ -9,7 +9,9 @@
     "governors": "2026-12-25",
     "municipal_adirondack": "2026-12-25",
     "municipal_al": "2026-12-25",
+    "municipal_bison": "2026-12-25",
     "municipal_bluebook": "2026-12-25",
+    "municipal_bluffs": "2026-12-25",
     "municipal_buckeye": "2026-12-25",
     "municipal_canal": "2026-12-25",
     "municipal_catskill": "2026-12-25",
@@ -54,9 +56,11 @@
     "municipal_sangamon": "2026-12-25",
     "municipal_scioto": "2026-12-25",
     "municipal_states": "2026-12-25",
+    "municipal_summit": "2026-12-25",
     "municipal_sunflower": "2026-12-25",
     "municipal_trustees": "2026-12-25",
     "municipal_uplands": "2026-12-25",
+    "municipal_utica": "2026-12-25",
     "municipal_wabash": "2026-12-25",
     "municipal_yearbooks": "2026-12-25",
     "votes": "2026-12-25"
@@ -64,12 +68,12 @@
   "counts": {
     "county_offices": 32041,
     "municipal_geo": 37363,
-    "municipal_people": 148702,
+    "municipal_people": 149302,
     "national": 626,
-    "towns_with_both": 12646,
-    "towns_with_council": 20915,
-    "towns_with_leaders": 18116,
-    "towns_with_people": 29325
+    "towns_with_both": 12697,
+    "towns_with_council": 21029,
+    "towns_with_leaders": 18118,
+    "towns_with_people": 29389
   },
   "held_county_states": [],
   "parishes_checked": 64,
@@ -98,12 +102,12 @@
   ],
   "verification": {
     "co04_vacancy": true,
-    "county_directory_leads": 2532,
+    "county_directory_leads": 2419,
     "il_filing_records": 1465,
     "local_source_errors": {
-      "https://cityofcalera.org/182/City-Council": "ConnectTimeout",
-      "https://www.clantonal.gov/228/Mayor-Jeffrey-Price-MD": "ConnectTimeout",
-      "https://www.clantonal.gov/231/City-Council": "ConnectTimeout",
+      "https://cityofcalera.org/182/City-Council": "HTTP 404",
+      "https://www.clantonal.gov/228/Mayor-Jeffrey-Price-MD": "HTTP 404",
+      "https://www.clantonal.gov/231/City-Council": "HTTP 404",
       "https://www.mcog.guam.gov/directory": "SSLError",
       "https://www.townofmaplesville.com/townGovernment.html": "SSLError"
     },
@@ -115,17 +119,17 @@
       "https://www.townofmaplesville.com/townGovernment.html",
       "https://www.mcog.guam.gov/directory"
     ],
-    "manually_reviewed_records": 3426,
-    "municipal_election_records": 4698,
+    "manually_reviewed_records": 3423,
+    "municipal_election_records": 4364,
     "municipal_gov_sites": {
       "checked": "2026-12-25",
       "count": 6335,
       "retained": false,
       "source": "https://get.gov/about/data/",
-      "without_roster": 483
+      "without_roster": 482
     },
-    "municipal_offices_with_second_source": 2098,
-    "municipal_records_needing_confirmation": 12934,
+    "municipal_offices_with_second_source": 2494,
+    "municipal_records_needing_confirmation": 12368,
     "municipal_source_warnings": {
       "adirondack": 1,
       "al": 1,
@@ -143,11 +147,11 @@
       "prairiesky": 2,
       "sangamon": 6,
       "scioto": 5,
-      "sunflower": 7,
+      "sunflower": 8,
       "trustees": 4,
       "yearbooks": 5
     },
-    "municipal_units_with_second_source": 1123,
+    "municipal_units_with_second_source": 1269,
     "nh_conventions": {
       "checked": "2026-12-25",
       "counties": 10,
@@ -158,37 +162,46 @@
       "seats": 400,
       "supplemented": 32
     },
-    "ny_state_contact_records": 4239,
+    "ny_state_contact_records": 4120,
     "review_cohort_1046": {
-      "mixed": 1045,
+      "mixed": 1043,
       "previously_listed_listed": 3856,
-      "previously_pending_listed": 12,
-      "previously_pending_pending": 2019,
-      "roster_only": 1,
+      "previously_pending_listed": 17,
+      "previously_pending_pending": 2014,
+      "roster_only": 3,
       "towns": 1046,
-      "with_secondary_source": 1102
+      "with_secondary_source": 1107
+    },
+    "review_cohort_1073": {
+      "mixed": 1071,
+      "previously_listed_listed": 3922,
+      "previously_pending_listed": 5,
+      "previously_pending_pending": 2076,
+      "roster_only": 2,
+      "towns": 1073,
+      "with_secondary_source": 1127
     },
     "review_cohort_3068": {
-      "mixed": 183,
-      "pending_or_empty": 2866,
-      "previously_pending_different_role": 1,
-      "previously_pending_listed": 484,
-      "previously_pending_pending": 9655,
-      "previously_pending_unmatched": 8,
-      "roster_only": 19,
+      "mixed": 275,
+      "pending_or_empty": 2717,
+      "previously_pending_different_role": 2,
+      "previously_pending_listed": 862,
+      "previously_pending_pending": 9228,
+      "previously_pending_unmatched": 56,
+      "roster_only": 76,
       "towns": 3068,
-      "with_secondary_source": 413
+      "with_secondary_source": 780
     },
     "review_cohort_3156": {
-      "mixed": 27,
-      "pending_or_empty": 3084,
-      "previously_pending_different_role": 1,
-      "previously_pending_listed": 169,
-      "previously_pending_pending": 10264,
-      "previously_pending_unmatched": 7,
-      "roster_only": 45,
+      "mixed": 119,
+      "pending_or_empty": 2907,
+      "previously_pending_different_role": 29,
+      "previously_pending_listed": 614,
+      "previously_pending_pending": 9727,
+      "previously_pending_unmatched": 71,
+      "roster_only": 130,
       "towns": 3156,
-      "with_secondary_source": 113
+      "with_secondary_source": 480
     },
     "review_cohort_319": {
       "mixed": 230,
@@ -201,45 +214,87 @@
       "roster_only": 89,
       "towns": 319
     },
+    "review_cohort_3301": {
+      "mixed": 110,
+      "pending_or_empty": 3101,
+      "previously_pending_different_role": 28,
+      "previously_pending_listed": 469,
+      "previously_pending_pending": 10292,
+      "previously_pending_unmatched": 64,
+      "roster_only": 90,
+      "towns": 3301,
+      "with_secondary_source": 474
+    },
     "review_cohort_710": {
-      "mixed": 666,
+      "mixed": 664,
       "previously_listed_listed": 2442,
-      "previously_pending_listed": 277,
-      "previously_pending_pending": 1219,
-      "roster_only": 44,
+      "previously_pending_listed": 282,
+      "previously_pending_pending": 1214,
+      "roster_only": 46,
       "towns": 710,
-      "with_secondary_source": 621
+      "with_secondary_source": 626
     },
     "review_cohort_767": {
-      "mixed": 761,
+      "mixed": 759,
       "previously_listed_listed": 3054,
-      "previously_pending_listed": 104,
-      "previously_pending_pending": 1370,
-      "roster_only": 6,
+      "previously_pending_listed": 109,
+      "previously_pending_pending": 1365,
+      "roster_only": 8,
       "towns": 767,
-      "with_secondary_source": 643
+      "with_secondary_source": 648
     },
     "review_cohort_885": {
-      "mixed": 883,
+      "mixed": 881,
       "previously_listed_listed": 3489,
-      "previously_pending_listed": 13,
-      "previously_pending_pending": 1649,
-      "roster_only": 2,
+      "previously_pending_listed": 18,
+      "previously_pending_pending": 1644,
+      "roster_only": 4,
       "towns": 885,
-      "with_secondary_source": 844
+      "with_secondary_source": 849
+    },
+    "review_flow": {
+      "baseline": "50a6663",
+      "pending_records": {
+        "election": 4364,
+        "filing": 1465,
+        "local_directory": 2419,
+        "state_directory": 4120
+      },
+      "town_transitions": {
+        "empty": {
+          "empty": 7974,
+          "listed": 64
+        },
+        "listed": {
+          "listed": 24951
+        },
+        "mixed": {
+          "listed": 2,
+          "mixed": 1071
+        },
+        "unconfirmed": {
+          "listed": 90,
+          "mixed": 110,
+          "unconfirmed": 3101
+        }
+      }
     },
     "source_status": {
       "county_people": {
         "issues": [
           "upc.utah.gov (HTTPError)",
-          "countyofficials.org (ConnectTimeout)",
+          "countyofficials.org (HTTPError)",
           "sosmt.gov (HTTPError)",
           "boe.cuyahogacounty.gov (PdfStreamError)",
           "explore.pinal.gov (HTTPError)",
-          "www.lapaz.gov (ConnectTimeout)",
+          "www.lapaz.gov (HTTPError)",
           "www.navajocountyaz.gov (HTTPError)",
           "www.santacruzcountyaz.gov (HTTPError)"
         ],
+        "remaining_by_reason": {
+          "content_review": 1,
+          "transport": 7
+        },
         "same_day_sources": [],
         "source_warnings": 8,
         "unresolved": 8
@@ -248,6 +303,9 @@
         "issues": [
           "Chenango (HTTPError)"
         ],
+        "remaining_by_reason": {
+          "transport": 1
+        },
         "same_day_sources": [],
         "source_warnings": 1,
         "unresolved": 1
@@ -256,6 +314,9 @@
         "issues": [
           "部分市镇名录无法自动核对，沿用各记录所列的核验日期"
         ],
+        "remaining_by_reason": {
+          "other": 1
+        },
         "same_day_sources": [],
         "source_warnings": 1,
         "unresolved": 1
@@ -266,6 +327,10 @@
           "Warren County 名录未能更新，仅保留未过期记录 (HTTP 403)",
           "Franklin County 名录未能更新，仅保留未过期记录"
         ],
+        "remaining_by_reason": {
+          "http_403": 2,
+          "other": 1
+        },
         "same_day_sources": [],
         "source_warnings": 3,
         "unresolved": 3
@@ -279,6 +344,9 @@
           "ottertailcounty.gov (HTTP 403)",
           "www.ricecountymn.gov (HTTP 403)"
         ],
+        "remaining_by_reason": {
+          "http_403": 6
+        },
         "same_day_sources": [],
         "source_warnings": 6,
         "unresolved": 6
@@ -293,6 +361,10 @@
           "38071 (HTTP 404)",
           "38103 (ValueError)"
         ],
+        "remaining_by_reason": {
+          "content_review": 2,
+          "http_404": 5
+        },
         "same_day_sources": [],
         "source_warnings": 7,
         "unresolved": 7
@@ -301,6 +373,9 @@
         "issues": [
           "Mercer (HTTPError)"
         ],
+        "remaining_by_reason": {
+          "transport": 1
+        },
         "same_day_sources": [],
         "source_warnings": 1,
         "unresolved": 1
@@ -309,13 +384,18 @@
         "issues": [
           "www.rocklandcountyny.gov 读取失败，保留原记录 (HTTP 403)",
           "www.dobbsferry.gov 读取失败，保留原记录 (HTTP 403)",
-          "www.hastingsgov.org 读取失败，保留原记录 (ConnectTimeout)",
+          "www.hastingsgov.org 读取失败，保留原记录 (HTTP 404)",
           "www.villageofnassau.gov 读取失败，保留原记录 (HTTP 403)",
           "www.tarrytownny.gov 读取失败，保留原记录 (ValueError)",
           "www.washingtonville-ny.gov 读取失败，保留原记录 (HTTP 403)",
-          "www.tuxedogov.org 读取失败，保留原记录 (ConnectTimeout)",
+          "www.tuxedogov.org 读取失败，保留原记录 (HTTP 404)",
           "villageofgreenwichny.gov 读取失败，保留原记录 (HTTP 403)"
         ],
+        "remaining_by_reason": {
+          "content_review": 1,
+          "http_403": 5,
+          "http_404": 2
+        },
         "same_day_sources": [],
         "source_warnings": 8,
         "unresolved": 8
@@ -325,21 +405,28 @@
           "MN Renville (HTTP 403)",
           "MN Murray (HTTP 403)",
           "MN Cass (HTTP 403)",
-          "MN Benton (ConnectTimeout)",
-          "MN Morrison (ConnectTimeout)",
-          "MN Meeker (ConnectTimeout)",
-          "MN Stevens (ConnectTimeout)",
-          "MN Clay (ConnectTimeout)"
+          "MN Benton (HTTP 404)",
+          "MN Morrison (HTTP 404)",
+          "MN Meeker (HTTP 404)",
+          "MN Stevens (HTTP 404)",
+          "MN Clay (HTTP 404)"
         ],
+        "remaining_by_reason": {
+          "http_403": 3,
+          "http_404": 5
+        },
         "same_day_sources": [],
         "source_warnings": 8,
         "unresolved": 8
       },
       "municipal_hawkeye": {
         "issues": [
-          "IA 19049 (ConnectTimeout)",
-          "IA 19067 (ConnectTimeout)"
+          "IA 19049 (HTTP 404)",
+          "IA 19067 (HTTP 404)"
         ],
+        "remaining_by_reason": {
+          "http_404": 2
+        },
         "same_day_sources": [],
         "source_warnings": 2,
         "unresolved": 2
@@ -367,16 +454,22 @@
           "IL www.lasallecountyil.gov (HTTP 404)",
           "IL www.lasallecountyil.gov (HTTP 404)",
           "IL www.lasallecountyil.gov (HTTP 404)",
-          "IL www.lasallecountyil.gov (HTTP 404)"
+          "IL www.lasallecountyil.gov (HTTP 404)",
+          "IL www.washingtontownshipil.com (HTTP 403)"
         ],
+        "remaining_by_reason": {
+          "http_403": 1,
+          "http_404": 16
+        },
         "same_day_sources": [
           "https://carbondaletownship.org/officials/",
           "https://jacksontownshipil.com/township-offices/",
           "https://makandatownship.org/officials/",
           "https://peotonetownship.org/officials/",
-          "https://raymondtownship.org/officials/"
+          "https://raymondtownship.org/officials/",
+          "https://www.washingtontownshipil.com/contact-us"
         ],
-        "source_warnings": 22,
+        "source_warnings": 23,
         "unresolved": 17
       },
       "municipal_lakeside": {
@@ -390,6 +483,10 @@
           "Graham (HTTPError)",
           "Linn (HTTPError)"
         ],
+        "remaining_by_reason": {
+          "timeout": 1,
+          "transport": 7
+        },
         "same_day_sources": [],
         "source_warnings": 8,
         "unresolved": 8
@@ -400,6 +497,9 @@
           "MN Polk (HTTPError)",
           "MN Fillmore (HTTPError)"
         ],
+        "remaining_by_reason": {
+          "transport": 3
+        },
         "same_day_sources": [],
         "source_warnings": 3,
         "unresolved": 3
@@ -410,6 +510,10 @@
           "OH 39063 (HTTP 404)",
           "OH 39085 (HTTP 403)"
         ],
+        "remaining_by_reason": {
+          "http_403": 2,
+          "http_404": 1
+        },
         "same_day_sources": [],
         "source_warnings": 3,
         "unresolved": 3
@@ -419,6 +523,10 @@
           "www.gfcounty.nd.gov (HTTPError)",
           "Cass County indexed records awaiting direct office confirmation"
         ],
+        "remaining_by_reason": {
+          "other": 1,
+          "transport": 1
+        },
         "same_day_sources": [],
         "source_warnings": 2,
         "unresolved": 2
@@ -428,11 +536,16 @@
           "IL 17099 highways (HTTP 403)",
           "IL 17053 reviewed edition (HTTP 403)",
           "IL 17149 reviewed edition (HTTP 403)",
-          "IL 17203 reviewed edition (ConnectTimeout)",
+          "IL 17203 reviewed edition (HTTP 404)",
           "IL 17037 reviewed edition (HTTP 403)",
           "IL 17143 reviewed edition (ValueError)",
           "IL 17077 reviewed edition (HTTP 404)"
         ],
+        "remaining_by_reason": {
+          "content_review": 1,
+          "http_403": 3,
+          "http_404": 2
+        },
         "same_day_sources": [
           "https://lasallecountyhighway.org/township-map-and-commissioners/"
         ],
@@ -447,6 +560,10 @@
           "Morgan (HTTPError)",
           "Portage (HTTPError)"
         ],
+        "remaining_by_reason": {
+          "content_review": 1,
+          "transport": 4
+        },
         "same_day_sources": [],
         "source_warnings": 5,
         "unresolved": 5
@@ -454,25 +571,35 @@
       "municipal_sunflower": {
         "issues": [
           "Riley (ValueError)",
-          "Butler (ConnectTimeout)",
+          "Butler (HTTPError)",
           "Clark (HTTPError)",
-          "Franklin (ConnectTimeout)",
+          "Thomas (ValueError)",
+          "Franklin (HTTPError)",
           "Minnehaha (HTTPError)",
-          "McPherson (ConnectTimeout)",
-          "Miami (ConnectTimeout)"
+          "McPherson (HTTPError)",
+          "Miami (HTTPError)"
         ],
+        "remaining_by_reason": {
+          "content_review": 2,
+          "transport": 6
+        },
         "same_day_sources": [],
-        "source_warnings": 7,
-        "unresolved": 7
+        "source_warnings": 8,
+        "unresolved": 8
       },
       "municipal_trustees": {
         "issues": [
-          "IL woodfordcountyil.gov (ConnectTimeout)",
+          "IL woodfordcountyil.gov (HTTP 404)",
           "IL www.mchenrycountyil.gov (HTTP 403)",
           "IL graftontownship.us (ConnectionError)",
           "IL hartlandtownshipil.org (HTTP 403)",
           "IL graftontownship.us (ConnectionError)"
         ],
+        "remaining_by_reason": {
+          "http_403": 1,
+          "http_404": 1,
+          "transport": 2
+        },
         "same_day_sources": [
           "https://hartlandtownshipil.org/officials/"
         ],
@@ -482,19 +609,24 @@
       "municipal_yearbooks": {
         "issues": [
           "www.stlawco.gov (ValueError)",
-          "www.steubencountyny.gov (ConnectTimeout)",
+          "www.steubencountyny.gov (HTTP 404)",
           "www.delcony.gov (ValueError)",
           "www.herkimercountyny.gov (ValueError)",
           "www.cayugacounty.gov (HTTP 403)"
         ],
+        "remaining_by_reason": {
+          "content_review": 3,
+          "http_403": 1,
+          "http_404": 1
+        },
         "same_day_sources": [],
         "source_warnings": 5,
         "unresolved": 5
       }
     },
-    "towns_mixed_evidence": 1073,
-    "towns_with_election_evidence": 1359,
-    "towns_with_only_election_or_state_contacts": 3301,
+    "towns_mixed_evidence": 1181,
+    "towns_with_election_evidence": 1305,
+    "towns_with_only_election_or_state_contacts": 3101,
     "towns_without_people_by_state": {
       "AK": 4,
       "AL": 22,
@@ -506,7 +638,7 @@
       "FL": 3,
       "GA": 3,
       "HI": 1,
-      "IA": 657,
+      "IA": 653,
       "ID": 88,
       "IL": 41,
       "IN": 592,
@@ -516,7 +648,7 @@
       "MD": 28,
       "ME": 19,
       "MI": 98,
-      "MN": 484,
+      "MN": 452,
       "MO": 875,
       "MS": 7,
       "MT": 78,
@@ -527,12 +659,12 @@
       "NM": 33,
       "NV": 2,
       "NY": 1,
-      "OH": 377,
+      "OH": 364,
       "OK": 452,
       "OR": 7,
       "PA": 5,
       "RI": 16,
-      "SD": 958,
+      "SD": 943,
       "TX": 84,
       "UT": 111,
       "VA": 110,
@@ -543,41 +675,46 @@
     },
     "towns_without_people_by_type": {
       "borough": 3,
-      "city": 1500,
+      "city": 1499,
       "county": 14,
       "municipality": 1,
       "plantation": 3,
       "town": 1721,
-      "township": 4114,
+      "township": 4051,
       "village": 682
     },
-    "towns_without_roster": 8038,
+    "towns_without_roster": 7974,
     "township_cohort_6102": {
       "counties": 506,
       "counties_index_only": 17,
       "counties_with_federal_guide": 506,
+      "counties_with_guide_role": 351,
       "counties_with_link": 506,
       "county_links": 6102,
+      "direct_county_hosts": 489,
       "directory_link": 557,
       "election_portal": 6102,
-      "newly_listed": 1328,
+      "hosts_attempted": 32,
+      "hosts_unreadable": 16,
+      "newly_listed": 1442,
       "no_records_by_state": {
-        "IA": 655,
+        "IA": 651,
         "IL": 35,
         "IN": 224,
         "KS": 795,
-        "MN": 464,
+        "MN": 433,
         "MO": 204,
         "ND": 425,
         "NE": 243,
-        "OH": 360,
+        "OH": 347,
         "PA": 3,
-        "SD": 706
+        "SD": 691
       },
       "original": 6102,
-      "provisional_only": 660,
+      "provisional_only": 609,
       "registered_county_site": 1729,
-      "still_empty": 4114,
+      "scan_date": "2026-12-25",
+      "still_empty": 4051,
       "tracked": 6102
     },
     "wi_mds_clerks": 1368
