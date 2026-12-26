@@ -50,6 +50,7 @@
     "municipal_offices": "2026-12-26",
     "municipal_ohboards": "2026-12-26",
     "municipal_people": "2026-12-26",
+    "municipal_piedmont": "2026-12-26",
     "municipal_plains": "2026-12-26",
     "municipal_prairie": "2026-12-26",
     "municipal_prairiesky": "2026-12-26",
@@ -72,12 +73,12 @@
   "counts": {
     "county_offices": 32041,
     "municipal_geo": 37363,
-    "municipal_people": 150549,
+    "municipal_people": 150576,
     "national": 626,
-    "towns_with_both": 12797,
-    "towns_with_council": 21317,
-    "towns_with_leaders": 18119,
-    "towns_with_people": 29606
+    "towns_with_both": 12802,
+    "towns_with_council": 21322,
+    "towns_with_leaders": 18123,
+    "towns_with_people": 29609
   },
   "held_county_states": [],
   "parishes_checked": 64,
@@ -92,7 +93,6 @@
     "municipal_cedar",
     "municipal_countyroll",
     "municipal_crossroads",
-    "municipal_dakota",
     "municipal_empire",
     "municipal_erie",
     "municipal_flint",
@@ -144,12 +144,12 @@
       "count": 6335,
       "retained": false,
       "source": "https://get.gov/about/data/",
-      "without_roster": 479
+      "without_roster": 478
     },
     "municipal_offices_with_second_source": 2641,
     "municipal_records_needing_confirmation": 12220,
     "municipal_source_warnings": {
-      "adirondack": 1,
+      "adirondack": 2,
       "al": 1,
       "bison": 2,
       "bluffs": 37,
@@ -157,7 +157,6 @@
       "cedar": 6,
       "countyroll": 6,
       "crossroads": 1,
-      "dakota": 1,
       "empire": 9,
       "erie": 10,
       "flint": 5,
@@ -165,7 +164,7 @@
       "gopher": 8,
       "grain": 18,
       "hawkeye": 2,
-      "illini": 21,
+      "illini": 24,
       "lakeside": 8,
       "midwest": 1,
       "north": 1,
@@ -177,11 +176,11 @@
       "sangamon": 7,
       "scioto": 5,
       "summit": 1,
-      "sunflower": 6,
+      "sunflower": 7,
       "trustees": 5,
       "valley": 1,
       "wabash": 4,
-      "yearbooks": 6
+      "yearbooks": 5
     },
     "municipal_units_with_second_source": 1317,
     "nh_conventions": {
@@ -313,8 +312,8 @@
       },
       "town_transitions": {
         "empty": {
-          "empty": 7757,
-          "listed": 189
+          "empty": 7754,
+          "listed": 192
         },
         "listed": {
           "listed": 25135
@@ -386,20 +385,25 @@
       },
       "municipal_adirondack": {
         "issues": [
-          "Chenango (HTTPError)"
+          "Chenango (HTTPError)",
+          "s3604556209 (HTTPError)"
         ],
         "remaining": [
           {
             "label": "Chenango (HTTPError)",
             "reason": "transport"
+          },
+          {
+            "label": "s3604556209 (HTTPError)",
+            "reason": "transport"
           }
         ],
         "remaining_by_reason": {
-          "transport": 1
+          "transport": 2
         },
         "same_day_sources": [],
-        "source_warnings": 1,
-        "unresolved": 1
+        "source_warnings": 2,
+        "unresolved": 2
       },
       "municipal_al": {
         "issues": [
@@ -768,23 +772,6 @@
         "source_warnings": 1,
         "unresolved": 1
       },
-      "municipal_dakota": {
-        "issues": [
-          "ND 城市索引未能更新"
-        ],
-        "remaining": [
-          {
-            "label": "ND 城市索引未能更新",
-            "reason": "other"
-          }
-        ],
-        "remaining_by_reason": {
-          "other": 1
-        },
-        "same_day_sources": [],
-        "source_warnings": 1,
-        "unresolved": 1
-      },
       "municipal_empire": {
         "issues": [
           "www.rocklandcountyny.gov 读取失败，保留原记录 (HTTP 403)",
@@ -793,9 +780,9 @@
           "www.villageofnassau.gov 读取失败，保留原记录 (HTTP 403)",
           "www.tarrytownny.gov 读取失败，保留原记录 (ValueError)",
           "www.washingtonville-ny.gov 读取失败，保留原记录 (HTTP 403)",
+          "www.townofalexandriany.gov 读取失败，保留原记录 (HTTP 429)",
           "www.tuxedogov.org 读取失败，保留原记录 (HTTP 404)",
-          "villageofgreenwichny.gov 读取失败，保留原记录 (HTTP 403)",
-          "NY 1 个地区读取失败，保留原记录"
+          "villageofgreenwichny.gov 读取失败，保留原记录 (HTTP 403)"
         ],
         "remaining": [
           {
@@ -823,23 +810,23 @@
             "reason": "http_403"
           },
           {
+            "label": "www.townofalexandriany.gov 读取失败，保留原记录 (HTTP 429)",
+            "reason": "http_429"
+          },
+          {
             "label": "www.tuxedogov.org 读取失败，保留原记录 (HTTP 404)",
             "reason": "http_404"
           },
           {
             "label": "villageofgreenwichny.gov 读取失败，保留原记录 (HTTP 403)",
             "reason": "http_403"
-          },
-          {
-            "label": "NY 1 个地区读取失败，保留原记录",
-            "reason": "other"
           }
         ],
         "remaining_by_reason": {
           "content_review": 1,
           "http_403": 5,
           "http_404": 2,
-          "other": 1
+          "http_429": 1
         },
         "same_day_sources": [],
         "source_warnings": 9,
@@ -1201,6 +1188,7 @@
         "issues": [
           "IL brucetownshipil.org (HTTP 403)",
           "IL carbondaletownship.org (HTTP 403)",
+          "IL elmwoodtownshp.com (HTTP 500)",
           "IL jacksontownshipil.com (HTTP 403)",
           "IL makandatownship.org (HTTP 403)",
           "IL peotonetownship.org (HTTP 403)",
@@ -1219,7 +1207,9 @@
           "IL www.lasallecountyil.gov (HTTP 404)",
           "IL www.lasallecountyil.gov (HTTP 404)",
           "IL www.lasallecountyil.gov (HTTP 404)",
-          "IL www.lasallecountyil.gov (HTTP 404)"
+          "IL www.lasallecountyil.gov (HTTP 404)",
+          "IL www.washingtontownshipil.com (HTTP 403)",
+          "IL www.wiltontownship.org (HTTP 429)"
         ],
         "remaining": [
           {
@@ -1229,6 +1219,10 @@
           {
             "label": "IL carbondaletownship.org (HTTP 403)",
             "reason": "http_403"
+          },
+          {
+            "label": "IL elmwoodtownshp.com (HTTP 500)",
+            "reason": "http_500"
           },
           {
             "label": "IL jacksontownshipil.com (HTTP 403)",
@@ -1305,15 +1299,25 @@
           {
             "label": "IL www.lasallecountyil.gov (HTTP 404)",
             "reason": "http_404"
+          },
+          {
+            "label": "IL www.washingtontownshipil.com (HTTP 403)",
+            "reason": "http_403"
+          },
+          {
+            "label": "IL www.wiltontownship.org (HTTP 429)",
+            "reason": "http_429"
           }
         ],
         "remaining_by_reason": {
-          "http_403": 8,
-          "http_404": 13
+          "http_403": 9,
+          "http_404": 13,
+          "http_429": 1,
+          "http_500": 1
         },
         "same_day_sources": [],
-        "source_warnings": 21,
-        "unresolved": 21
+        "source_warnings": 24,
+        "unresolved": 24
       },
       "municipal_lakeside": {
         "issues": [
@@ -1624,6 +1628,7 @@
         "issues": [
           "Butler (HTTP 404)",
           "Clark (HTTP 403)",
+          "Thomas (ValueError)",
           "Franklin (HTTP 404)",
           "Minnehaha (HTTP 403)",
           "McPherson (HTTP 404)",
@@ -1637,6 +1642,10 @@
           {
             "label": "Clark (HTTP 403)",
             "reason": "http_403"
+          },
+          {
+            "label": "Thomas (ValueError)",
+            "reason": "content_review"
           },
           {
             "label": "Franklin (HTTP 404)",
@@ -1656,12 +1665,13 @@
           }
         ],
         "remaining_by_reason": {
+          "content_review": 1,
           "http_403": 2,
           "http_404": 4
         },
         "same_day_sources": [],
-        "source_warnings": 6,
-        "unresolved": 6
+        "source_warnings": 7,
+        "unresolved": 7
       },
       "municipal_trustees": {
         "issues": [
@@ -1758,7 +1768,6 @@
           "www.steubencountyny.gov (HTTP 404)",
           "www.herkimercountyny.gov (ValueError)",
           "www.cayugacounty.gov (HTTP 403)",
-          "www.steubencountyny.gov (HTTP 404)",
           "www.wyomingcountyny.gov (HTTP 404)"
         ],
         "remaining": [
@@ -1779,10 +1788,6 @@
             "reason": "http_403"
           },
           {
-            "label": "www.steubencountyny.gov (HTTP 404)",
-            "reason": "http_404"
-          },
-          {
             "label": "www.wyomingcountyny.gov (HTTP 404)",
             "reason": "http_404"
           }
@@ -1790,11 +1795,11 @@
         "remaining_by_reason": {
           "content_review": 2,
           "http_403": 1,
-          "http_404": 3
+          "http_404": 2
         },
         "same_day_sources": [],
-        "source_warnings": 6,
-        "unresolved": 6
+        "source_warnings": 5,
+        "unresolved": 5
       }
     },
     "towns_mixed_evidence": 1216,
@@ -1825,7 +1830,7 @@
       "MO": 875,
       "MS": 7,
       "MT": 78,
-      "NC": 192,
+      "NC": 189,
       "ND": 371,
       "NE": 660,
       "NH": 39,
@@ -1852,18 +1857,18 @@
       "county": 14,
       "municipality": 1,
       "plantation": 3,
-      "town": 1721,
+      "town": 1718,
       "township": 3834,
       "village": 682
     },
-    "towns_without_roster": 7757,
+    "towns_without_roster": 7754,
     "township_cohort_6102": {
       "counties": 506,
       "counties_index_only": 17,
       "counties_with_federal_guide": 506,
       "counties_with_guide_role": 351,
       "counties_with_link": 506,
-      "counties_without_readable_local_route": 254,
+      "counties_without_readable_local_route": 255,
       "county_links": 6102,
       "direct_county_hosts": 489,
       "direct_unreadable_fips": [
@@ -2151,7 +2156,7 @@
         "46127",
         "46135"
       ],
-      "directory_link": 1004,
+      "directory_link": 990,
       "election_portal": 6102,
       "hosts_attempted": 489,
       "hosts_unreadable": 283,
@@ -2412,7 +2417,7 @@
         "39113": "ConnectionError",
         "39115": "403",
         "39127": "ConnectionError",
-        "39129": "found",
+        "39129": "ValueError",
         "39131": "403",
         "39133": "SSLError",
         "39137": "403",
@@ -2457,7 +2462,7 @@
       },
       "still_empty": 3834,
       "tracked": 6102,
-      "verified_alternate_hosts": 29
+      "verified_alternate_hosts": 28
     },
     "wi_mds_clerks": 1368
   }
