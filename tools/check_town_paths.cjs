@@ -30,6 +30,7 @@ assert(townPeople.length)
 for(const p of townPeople)assert(pos.has(p.id)&&townByPerson.get(p.id)?.id===p.town)
 const kinds=['muLead','muBoard','muOffice','muDepartment','muArea']
 if(townUnits.some(g=>g.members.filter(p=>p.role==='planning_member').length>1))kinds.push('muPlanning')
+if(townUnits.some(g=>g.kind==='township'&&g.members.length&&g.counties.some(f=>countyById.get(f).members.filter(p=>p.roles.some(r=>r.role===DB.municipal.portals?.guideRoles?.[f])).length===1)))kinds.push('muDesk')
 if(townUnits.some(g=>g.members.filter(p=>p.since&&p.end&&!p.evidence).length>=2))kinds.push('muTerm')
 for(const p of townPeople)if(p.support){
  assert.notEqual(new URL(p.url).hostname,new URL(p.support.url).hostname)
@@ -49,7 +50,18 @@ const neighbors=ids.map((id,i)=>{
   const j=pos.get(e.id)
   assert(j!==undefined&&i!==j&&e.facts.length,`invalid edge ${id} -> ${e.id}`)
   const a=who[id],b=who[e.id]
-  for(const f of e.facts)if(f.kind==='muPosting'){
+  for(const f of e.facts)if(f.kind==='muDesk'){
+   const county=a.county?a:b,town=townById.get(f.town)
+   assert(town.kind==='township'&&town.counties.includes(county.county))
+   assert(county.county===f.county&&county.roles.some(r=>r.role===DB.municipal.portals.guideRoles[f.county]))
+   assert(DB.municipal.portals.electionGuides[f.county].includes(f.source))
+   assert.equal(chainWeight(a.id,b.id,e.facts),0)
+  }else if(f.kind==='muClerk'){
+   assert(a.town!==b.town&&a.name===b.name&&a.postingGroup&&a.postingGroup===b.postingGroup)
+   assert(a.sharedOffices.includes(b.id)&&b.sharedOffices.includes(a.id))
+   assert(a.contractSource===f.source&&b.contractSource===f.source&&!a.evidence&&!b.evidence)
+   assert.equal(chainWeight(a.id,b.id,e.facts),1)
+  }else if(f.kind==='muPosting'){
    assert(a.town!==b.town&&a.role==='assessor'&&b.role==='assessor'&&a.name===b.name)
    assert(a.sharedOffices.includes(b.id)&&b.sharedOffices.includes(a.id))
    assert(a.contractSource===f.source&&b.contractSource===f.source&&!a.evidence&&!b.evidence)

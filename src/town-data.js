@@ -55,10 +55,16 @@ mu_officialSite 市镇政府域名|Municipal .gov domain|Dominio .gov municipal|
 mu_countySource 县级网站|County website|Sitio del condado|Site du comté
 mu_voteRoll 达切斯县交通委员会表决成员|Dutchess County Transportation Council voting members|Miembros con voto del Consejo de Transporte de Dutchess|Membres votants du Conseil des transports de Dutchess
 mu_jumpVote 查看同一交通委员会成员|Follow a voting member|Ver otro miembro con voto|Voir un autre membre votant
+mu_routeDesk 县选务岗位|County election office|Oficina electoral del condado|Bureau électoral du comté
+mu_jumpDesk 查县选务岗位|Find county election office|Ver oficina electoral|Voir le bureau électoral
+mu_deskNote 联邦指南列出办事岗位，人员来自县级名录。这条线只表示同一辖区。|The federal guide identifies the office. The county roster supplies the name. This link shows a shared jurisdiction only.|La guía federal identifica el cargo y el directorio del condado indica el nombre. Solo comparten jurisdicción.|Le guide fédéral indique le poste et le répertoire du comté fournit le nom. Seul le territoire est commun.
+mu_reviewWhy 待核记录从哪里来|Why records await confirmation|Por qué hay fichas sin confirmar|Pourquoi ces fiches restent à confirmer
+mu_reviewWhyText 新发现的选举结果、备案或联系表可能让空白市镇转为待核。只有一部分人员有在任依据时，该市镇列为部分核实。以下按全国待核人员记录统计。|Election results, filings or contact lists can move a place from empty to unconfirmed. If only some officials have evidence of current service, the place is partially verified. Counts below are unconfirmed records nationwide.|Los resultados, registros o directorios pueden hacer que una localidad sin datos pase a tener fichas por confirmar. Si solo se confirma parte del personal, la verificación es parcial. Se cuentan las fichas pendientes de todo el país.|Les résultats, déclarations ou annuaires peuvent faire passer une commune sans données dans la catégorie à confirmer. Si seuls certains mandats sont attestés, la vérification est partielle. Les chiffres portent sur les fiches à confirmer dans tout le pays.
 mu_jumpPost 查看另一任职地|Follow another posting|Ver otro destino|Voir une autre affectation
 mu_joint 县监督委员会成员|County board of supervisors|Junta de supervisores del condado|Conseil des superviseurs du comté
 mu_contest 县选举计票表（核对参选职务）|County tally (office contested)|Escrutinio del condado (cargo disputado)|Résultats du comté (poste convoité)
 mu_joinLink 查看同县委员会成员|Follow a county board colleague|Ver otro miembro del consejo del condado|Voir un autre membre du conseil du comté
+mu_moreClerk 其他任职乡镇|Other township posts|Otros cargos municipales|Autres postes communaux
 mu_sharedOffices 同一评估员服务的其他镇|Other towns served by this assessor|Otros municipios del mismo asesor fiscal|Autres communes desservies par cet évaluateur
 mu_contract 县级服务清单|County service directory|Directorio de servicios del condado|Répertoire du comté
 mu_priorRoster 往期或索引名录，现任待核|Prior or indexed roster · current service unconfirmed|Directorio anterior o indexado · cargo sin confirmar|Annuaire antérieur ou indexé · mandat à vérifier
@@ -186,7 +192,7 @@ function muSharedOffices(p){
  if(!p.sharedOffices?.length||!p.contractSource)return ''
  const others=p.sharedOffices.map(id=>who[id]).filter(q=>q?.town&&q.contractSource===p.contractSource)
  if(!others.length)return ''
- return '<details class="muSources"><summary>'+t('mu_sharedOffices')+' · '+others.length+'</summary><div>'+
+ return '<details class="muSources"><summary>'+t(p.postingGroup?'mu_moreClerk':'mu_sharedOffices')+' · '+others.length+'</summary><div>'+
   external(p.contractSource,t('mu_contract'))+others.map(q=>link('network',{person:q.id,layout:'chain'},muTitle(townById.get(q.town)),'ext')).join('')+'</div></details>'
 }
 const muCovered=townUnits.filter(g=>g.members.length).length
@@ -197,6 +203,18 @@ function muSupportLink(p){
  const s=p?.support
  if(!s)return ''
  return external(s.url,h([t('mu_supportLink'),s.name,s.title,s.swis||s.unitCode,s.checked].filter(Boolean).join(' · ')))
+}
+const muDesks=new Map()
+for(const [f,role] of Object.entries(muDB.portals?.guideRoles||{})){
+ const county=countyById.get(f),url=muDB.portals.electionGuides?.[f]?.[0]
+ const matches=(county?.members||[]).filter(p=>!p.evidence&&p.roles.some(r=>r.role===role&&!r.evidence&&r.url))
+ if(url&&matches.length===1)muDesks.set(f,{person:matches[0],url,role})
+}
+function muAreaFact(g,q,f){
+ const desk=muDesks.get(f)
+ return g.kind==='township'&&desk?.person.id===q.id
+  ?{kind:'muDesk',town:g.id,county:f,source:desk.url}
+  :{kind:'muArea',town:g.id,county:f}
 }
 function townLinks(id){
  const p=who[id],g=townByPerson.get(id),links=new Map()
@@ -226,15 +244,15 @@ function townLinks(id){
   if(!p.evidence&&p.contractSource)for(const office of p.sharedOffices||[]){
    const q=who[office]
    if(q?.town&&q.town!==p.town&&q.contractSource===p.contractSource&&q.name===p.name&&!q.evidence&&q.sharedOffices?.includes(p.id))
-    add(q,{kind:'muPosting',county:g.counties[0],source:p.contractSource})
+    add(q,{kind:p.postingGroup?'muClerk':'muPosting',county:g.counties[0],source:p.contractSource})
   }
   if(muMetroOfficials.includes(p))for(const q of muMetroOfficials)
    add(q,{kind:'muMetro',town:'p3651000'})
-  for(const f of g.counties)for(const q of muCountyPeople(countyById.get(f)))add(q,{kind:'muArea',town:g.id,county:f})
+  for(const f of g.counties)for(const q of muCountyPeople(countyById.get(f)))add(q,muAreaFact(g,q,f))
  }
  for(const c of p?.county?[coPart(p)]:countyForOfficial.get(id)||[]){
   if(!muCountyPeople(c).includes(p))continue
-  for(const place of townsByCounty.get(c.id)||[])for(const q of place.members)add(q,{kind:'muArea',town:place.id,county:c.id})
+  for(const place of townsByCounty.get(c.id)||[])for(const q of place.members)add(q,muAreaFact(place,p,c.id))
  }
  return [...links.values()]
 }

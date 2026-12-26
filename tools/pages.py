@@ -69,6 +69,26 @@ def review_cohort(bundle, shared,filename='review_cohort.json'):
     return dict(stats)
 
 
+def review_flow(items):
+    """Keep denominator changes separate from loss or gain of evidence."""
+    start={}
+    for state,number in [('empty',8038),('unconfirmed',3301),('mixed',1073)]:
+        codes=json.loads((ROOT/'data'/f'review_{number}.json').read_bytes())
+        P.require(len(codes)==number and start.keys().isdisjoint(codes),'Overlapping review cohorts')
+        start.update(dict.fromkeys(codes,state))
+    flows={s:Counter() for s in ('empty','unconfirmed','mixed','listed')}
+    reasons=Counter()
+    for item in items:
+        n,p=item['count'],item['pendingRecords']
+        status='empty' if not n else 'unconfirmed' if p==n else 'mixed' if p else 'listed'
+        flows[start.get(item['id'],'listed')][status]+=1
+        reasons['election']+=item['election']
+        reasons['filing']+=item['filing']
+        reasons['local_directory']+=item['localContact']
+        reasons['state_directory']+=p-item['election']-item['filing']-item['localContact']
+    return dict(baseline='50a6663',town_transitions=flows,pending_records=reasons)
+
+
 def coverage(data):
     county=data['counties']['people']['rows']
     items=municipal.index(data)
@@ -95,6 +115,9 @@ def coverage(data):
                 'municipal_source_warnings':{k:len(v['warnings']) for k,v in b.items() if v.get('warnings')},
                 'towns_without_people_by_type':dict(Counter(i['kind'] for i in items if not i['count'])),
                 'township_cohort_6102':township_portals.coverage(items,b['geo'],data['counties']['people'].get('websites')),
+                'review_flow':review_flow(items),
+                'review_cohort_1073':review_cohort(b,shared,'review_1073.json'),
+                'review_cohort_3301':review_cohort(b,shared,'review_3301.json'),
                 'review_cohort_1046':review_cohort(b,shared,'review_1046.json'),
                 'review_cohort_3156':review_cohort(b,shared,'review_3156.json'),
                 'review_cohort_885':review_cohort(b,shared,'review_885.json'),

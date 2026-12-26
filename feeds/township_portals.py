@@ -5,6 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 import html
 import re
+import time
 from urllib.parse import urljoin,urlsplit
 
 from .municipal_direct import page
@@ -42,12 +43,16 @@ def refresh(geo,day,fetch=page):
     if previous.get('attempted')==day:return dict(previous,guides=guides)
     hosts=doc['scan']
     priority=Counter(f for c in doc['townships'] for f in geo['rows'][c]['counties'] if f in hosts)
-    # A bounded rolling check keeps the directory itself off the critical path.
+    # Each direct county host is distinct. Attempt all of them daily. If a
+    # widespread outage consumes the budget, resume with the unvisited ones.
+    stop=time.monotonic()+15*60
+    deferred=object()
     ordered=sorted(priority,key=lambda f:(previous.get('last',{}).get(f,''),-priority[f],f))
     last=previous.get('last',{}).copy()
     unreadable=set(previous.get('unreadable',[]))
     entries=previous.get('entries',{}).copy()
     def probe(f):
+        if time.monotonic()>=stop:return deferred
         url=hosts[f]
         host=urlsplit(url).hostname.removeprefix('www.')
         if not re.fullmatch(r'[a-z0-9.-]+\.[a-z]{2,14}',host):return None
@@ -63,9 +68,10 @@ def refresh(geo,day,fetch=page):
     # Recheck an alternate after a failed original county site, then return
     # to the normal daily rotation rather than probing a dead URL first.
     ordered.sort(key=lambda f:not(f in alternates and f in unreadable))
-    batch=ordered[:48]
-    with ThreadPoolExecutor(4)as pool:
+    batch=ordered
+    with ThreadPoolExecutor(8)as pool:
         for f,urls in zip(batch,pool.map(probe,batch)):
+            if urls is deferred:continue
             last[f]=day
             if urls is None:
                 unreadable.add(f)
@@ -81,7 +87,11 @@ def public(geo):
     seed=json.loads((ROOT/'data/township_portals.json').read_bytes())
     checks=geo.get('townshipIndex') or seed
     if checks.get('attempted','')<seed['attempted']:checks=seed
-    return dict(electionGuides=election_guides.public(checks),elections=doc['states'],countyOffices=doc['offices'],
+    guides=election_guides.public(checks)
+    # The guide identifies an office, never the person. Discard the link if
+    # both reviewed editions have changed or are no longer available.
+    roles={f:role for f,role in election_guides.edition()['roles'].items() if f in guides}
+    return dict(electionGuides=guides,guideRoles=roles,elections=doc['states'],countyOffices=doc['offices'],
                 localOffices=doc['local'],countyEntries=doc['indexed'],
                 countySites={f:'https://'+host+'/' for f,host in doc['registrations'].items()},
                 officeDirectories={f:entry['links'] for f,entry in checks['entries'].items()})
@@ -96,7 +106,12 @@ def coverage(items,geo,websites=None):
     counties={f for c in unit for f in geo['rows'][c]['counties']}
     direct=set(links['countyOffices'])|set(links['countySites'])|set(links['localOffices'])|set(websites or {})
     located=direct|set(links['countyEntries'])
-    return dict(counties=len(counties),counties_with_federal_guide=len(counties & set(links['electionGuides'])),
+    run=geo.get('townshipIndex') or {}
+    examined={f for f,when in run.get('last',{}).items() if when==run.get('attempted')}
+    return dict(direct_county_hosts=len(doc['scan']),hosts_attempted=len(examined),
+        hosts_unreadable=len(examined.intersection(run.get('unreadable',[]))),
+        scan_date=run.get('attempted'),counties=len(counties),counties_with_federal_guide=len(counties & set(links['electionGuides'])),
+        counties_with_guide_role=len(counties & set(links['guideRoles'])),
         counties_with_link=len(counties & located),
         counties_index_only=len((counties & located)-direct),
         county_links=sum(any(f in located for f in geo['rows'][c]['counties'])for c in unit),

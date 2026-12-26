@@ -12,8 +12,12 @@ from .http_client import issue
 
 
 def refresh(previous,day,reader=_read):
+    return check_roll('canal',previous,day,reader)
+
+
+def check_roll(tag,previous,day,reader):
     date.fromisoformat(day)
-    seed=json.loads((ROOT/'data/municipal_canal.json').read_bytes())
+    seed=json.loads((ROOT/f'data/municipal_{tag}.json').read_bytes())
     old=previous or seed
     if seed['checked']==day and old.get('sources')==seed['sources']:
         return seed

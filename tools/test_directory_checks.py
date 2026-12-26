@@ -47,6 +47,32 @@ class DirectoryTests(unittest.TestCase):
         <a href="/public">Township officers</a>'''
         self.assertEqual(shortlist('example.gov',page),['https://example.gov/public'])
 
+    def test_daily_portal_sweep(self):
+        import json
+        from feeds import township_portals as portals
+        from feeds.municipal_mayor import ROOT
+        geo=json.loads((ROOT/'data/municipal_geo.json').read_bytes())
+        seen=[]
+        def directory(u):
+            seen.append(u)
+            return b'<html>No links</html>'
+        day=portals.election_guides.edition()['checked']
+        index=portals.refresh(geo,day,directory)
+        expected=set(portals.catalog()['scan'])
+        self.assertEqual({f for f,v in index['last'].items() if v==day},expected)
+        self.assertEqual(len(seen),len(expected))
+        portals.refresh(dict(geo,townshipIndex=index),day,directory)
+        self.assertEqual(len(seen),len(expected))
+
+    def test_chenango_board_scope(self):
+        from feeds.municipal_adirondack import indexed_boards
+        from feeds.directory_checks import failure_reason
+        groups=indexed_boards('2026-12-25')
+        self.assertEqual((len(groups),sum(map(len,groups.values()))),(16,62))
+        self.assertFalse(indexed_boards('2027-01-01'))
+        self.assertEqual(failure_reason('Township (HTTP 403)'),'http_403')
+        self.assertEqual(failure_reason('Township (ValueError)'),'content_review')
+
     def test_township_portals(self):
         from feeds.township_portals import catalog
         data=catalog()

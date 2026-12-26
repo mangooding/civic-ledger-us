@@ -99,6 +99,8 @@ function muSources(g,c){
    const full=url.includes('/eVAG.pdf#')
    add(url,full?'mu_fedFull':'mu_fedGuide',county.name+' · 2026–27 · p. '+url.split('#page=')[1])
   }
+  const deskPerson=g.kind==='township'&&muDesks.get(f)?.person
+  if(deskPerson)links.push(link('network',{person:deskPerson.id,layout:'chain'},h(t('mu_routeDesk')+' · '+county.name+' · ')+personName(deskPerson),'ext muDeskLink'))
   if(guides.length&&county.members.length)links.push(coLink(county,h(t('mu_areaList')+' · '+county.name+' ('+county.members.length+')'),'ext'))
   add(desk.localOffices?.[f],'mu_localDesk',county.name)
   add(desk.countyOffices?.[f],'mu_countyDesk',county.name)
@@ -131,6 +133,15 @@ function muRows(g,q='',scope=''){
 function muMinutes(m){
  return m?`<details class="muMinutes"><summary>${t('municipal_minutes')} · ${h(m.date)}　${m.names.length}</summary><p>${bi('muMinutesNote')}</p>${external(m.url,h(m.body))}${m.names.map(([n,r])=>`<div><b>${h(n)}</b><span>${h(r)}</span></div>`).join('')}<p>${muCredit()}</p></details>`:''
 }
+let muPendingTotals
+function muReviewNote(){
+ if(!muPendingTotals){
+  muPendingTotals={mu_election:0,mu_filing:0,mu_directory:0,mu_other:0}
+  for(const p of townPeople)if(p.evidence)
+   muPendingTotals[p.evidence==='election'?'mu_election':p.evidence==='filing'?'mu_filing':p.swis?'mu_directory':'mu_other']++
+ }
+ return `<details class="muSources muReview"><summary>${bi('mu_reviewWhy')}</summary><p>${bi('mu_reviewWhyText')}</p><div>${Object.entries(muPendingTotals).map(([k,n])=>`<span>${t(k)} · <b>${n.toLocaleString('en-US')}</b></span>`).join('')}</div></details>`
+}
 function towns(){
  const {g,c,list,choices,state}=muCurrent()
  document.title=(g?muText(g):coText(c))+' · '+t('towns')+' · '+(li()?'Civic Ledger US':'公职图谱')
@@ -155,6 +166,7 @@ function towns(){
  <div class="coJump">${link('regions',{state},st(state),'ext')}${g.counties.map(f=>coLink(countyById.get(f),null,'coTag')).join('')}${g.parent&&townById.has(g.parent)?muLink(townById.get(g.parent),null,'coTag'):''}</div>
  ${actions}
  ${muSources(g,c)}
+ ${g.members.some(p=>p.evidence)?muReviewNote():''}
  ${muRecordTabs(g)}
  ${g.members.length>9?`<label class="q coPersonQ">${icon('search')}<input id="muPerson" type="search" autocomplete="off" maxlength="80" placeholder="${t('coLookup')}" aria-label="${t('coLookup')}"></label>`:''}
  ${g.members.some(p=>p.evidence==='election')?`<p class="hint muEvidence">${bi('mu_evidence')}</p>`:''}

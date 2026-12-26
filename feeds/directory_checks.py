@@ -4,7 +4,7 @@ The independent run uses the normal readers. Match the whole published
 roster for the source, not a count or a surname. Never reuse an observation
 on another day or change an election result into a current office.
 """
-from collections import defaultdict
+from collections import Counter, defaultdict
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -24,6 +24,16 @@ def sources(rows):
         for p in group:
             groups[p['url'].partition('#')[0]].append((code,p))
     return groups
+
+
+def failure_reason(issue):
+    match=re.search(r'HTTP (\d{3})',issue)
+    if match:return 'http_'+match[1]
+    if 'Timeout' in issue:return 'timeout'
+    if 'SSLError' in issue:return 'tls'
+    if re.search('ConnectionError|HTTPError|ProxyError|ChunkedEncodingError',issue):return 'transport'
+    if re.search('ValueError|edition|changed|PdfStreamError|format',issue,re.I):return 'content_review'
+    return 'other'
 
 
 def reconcile(data,report,day,receipt=None):
@@ -70,5 +80,6 @@ def reconcile(data,report,day,receipt=None):
             feed['warnings']=outstanding
             status['warnings']=outstanding
         audits[name]=dict(source_warnings=len(warnings),unresolved=len(outstanding),
-                          same_day_sources=recovered,issues=notes[:60])
+                          same_day_sources=recovered,issues=notes[:60],
+                          remaining_by_reason=dict(Counter(map(failure_reason,outstanding))))
     return audits

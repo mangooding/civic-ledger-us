@@ -141,6 +141,17 @@ LOCAL={
 
 URL.update({code:parts[0] for code,parts in LOCAL.items()})
 
+def indexed_boards(day):
+    # This edition was read through the official PDF's text index. The
+    # directory is a single source, even when accessed via another reader.
+    doc=json.loads((ROOT/'data/chenango_councils.json').read_bytes())
+    if not doc['checked']<=day<=doc['reviewBy']:return {}
+    return {c:[dict(name=n,role='council' if c.startswith('s') else 'board',
+                    title='Town Council Member' if c.startswith('s') else 'Village Trustee',
+                    url=URL['Chenango'],checked=doc['checked'],reviewBy=doc['reviewBy'],
+                    indexedRoll=True) for n in members] for c,members in doc['groups'].items()}
+
+
 def check_chenango(d,targets,pages):
     # The first review used the indexed June edition. A PDF can update
     # the check only if each office and name is in the same township.
@@ -157,8 +168,22 @@ def check_chenango(d,targets,pages):
             'appointedassessor':'assessor','townclerk':'clerk','villageclerk':'clerk','clerk':'clerk',
             'taxcollector':'tax_collector','clerktreasurer':'clerk_treasurer','treasurer':'treasurer'}
     rows=[]
+    boards=indexed_boards(d.day)
     for label,lines in sections:
+        kind,unit=label.split(' OF ',1)
+        code=d.match('NY',unit,kind.lower(),'Chenango')
         for pos,(_,v) in enumerate(lines[:-1]):
+            if code in boards and v in ('TOWN COUNCIL','TRUSTEES','VILLAGE TRUSTEES'):
+                # Never confirm from a surname elsewhere on the same page.
+                for pg,value in lines[pos+1:pos+17]:
+                    if value.isupper() and re.search('BOARD|MEETS|COURT|ASSESSOR|ATTORNEY',value):break
+                    name=clean(value)
+                    if not name:continue
+                    for seat in boards[code]:
+                        if _key(name)==_key(seat['name']):
+                            d.rows.setdefault(code,[]).append(dict(seat,checked=d.day,indexedRoll=False,
+                                url=URL['Chenango']+'#page='+str(pg)))
+                continue
             role=labels.get(_key(v))
             if v.startswith(('TOWN CLERK/', 'TOWN CLERK,','TAX COLLECTOR, TOWN CLERK')):role='clerk'
             if v.startswith(('VILLAGE CLERK/TREASURER','CLERK/TREASURER')):role='clerk_treasurer'
@@ -184,7 +209,8 @@ def parse(d,targets,source,raw):
 def refresh(previous,day,reader=None):
     seed=json.loads((ROOT/'data/municipal_adirondack.json').read_bytes())
     old=previous or seed
-    if old.get('checked')==day and not old.get('warnings'):return old
+    boards=indexed_boards(day)
+    if old.get('checked')==day and not old.get('warnings') and not boards:return old
     warnings=[];rows=defaultdict(list);digests={}
     keep=(date.fromisoformat(day)-timedelta(days=35)).isoformat()
     def fetch(source):
@@ -197,10 +223,14 @@ def refresh(previous,day,reader=None):
             cached={c:[p for p in ps if p['url'].split('#')[0]==url and p.get('reviewBy',day)>=day
                        and (p.get('reviewBy') or p['checked']>=keep)]for c,ps in old['rows'].items()}
             cached={c:ps for c,ps in cached.items()if ps}
+            if source=='Chenango' and old.get('checked','')<='2026-12-25':
+                for c,seats in boards.items():
+                    present={p['name'] for p in cached.get(c,[])}
+                    cached.setdefault(c,[]).extend(p for p in seats if p['name'] not in present)
             try:
                 raw=jobs[source].result()
                 digest=sha256(raw).hexdigest()
-                if cached and digest==old.get('digests',{}).get(source):
+                if cached and digest==old.get('digests',{}).get(source) and not any(p.get('indexedRoll') for ps in cached.values() for p in ps):
                     group={c:[dict(p,checked=day)for p in ps]for c,ps in cached.items()}
                 else:
                     d=Directory(day)
