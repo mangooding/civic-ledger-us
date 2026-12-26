@@ -39,6 +39,38 @@ class DirectoryTests(unittest.TestCase):
         self.data['municipal']['test']['warnings']=['Office (ValueError)']
         self.assertEqual(self.check()['unresolved'],1)
 
+    def test_alert_flow(self):
+        from feeds.directory_checks import compare_failures
+        old=dict(commit="previous",labels={"test":["A (HTTP 403)","A (HTTP 403)","B"],"offline":["X"]})
+        now={"test":{"remaining":[dict(label="A (Timeout)",reason="timeout"),
+                                  dict(label="C (deferred)",reason="deferred_host")]},
+             "offline":{"retained":True}}
+        self.assertEqual(compare_failures(now,old),dict(baseline="previous",from_baseline=1,
+            newly_seen=1,not_repeated=2,uncompared=1,unresolved=2,deferred=1,direct_or_review=1))
+
+    def test_register_joint_office(self):
+        from feeds.municipal_register import matches,wv_table
+        html=b"""<table><tr><th>City</th><th>County</th><th>Address</th><th>Clerk</th><th>Recorder</th></tr>
+        <tr><td>Town</td><td>Green</td><td></td><td>Jane Doe</td><td>Vacant</td></tr></table>"""
+        person={"name":"Jane Doe","role":"clerk_recorder"}
+        def proof(raw):return matches(person,wv_table(raw)[("town","green")])
+        self.assertFalse(proof(html))
+        self.assertTrue(proof(html.replace(b"Vacant",b"Jane Doe")))
+
+    def test_league_role_and_town(self):
+        from feeds.municipal_league import board
+        observed=board(b"<td>Mayor A. B. Smith, Union</td><td>Vacant</td>")
+        self.assertEqual(observed,{("mayor","absmith","union")})
+
+    def test_edition_deadlines(self):
+        from feeds import municipal_hills as hills
+        def offline(*a,**kw):raise TimeoutError()
+        self.assertTrue(hills.refresh({},"2027-02-01",offline)["expired"])
+        old=hills.refresh({},"2027-01-01",offline)
+        people=[q for group in old["rows"].values() for q in group]
+        self.assertGreater(len(people),40)
+        self.assertTrue(all(p["endYear"]>=2027 and p["checked"]<"2027-01-01" for p in people))
+
     def test_scope(self):
         page=b'''<a href="https://elsewhere.example/">Township Directory</a>
         <a href="/tourism/">Cities and Townships</a>

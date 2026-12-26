@@ -41,6 +41,8 @@ def check_secondary(index, day, fetch=page):
     routes=json.loads((ROOT/'data/county_routes.json').read_bytes())
     counties=json.loads((ROOT/'data/county_geo.json').read_bytes())['rows']
     previous=index.get('secondary',{})
+    if fetch is page:
+        index=check_office_guides(index,day)
     def check(f):
         prior=previous.get(f,{})
         if prior.get('date')==day and (prior.get('status')=='found' and prior.get('url') in routes[f] or prior.get('routes')==routes[f]):return prior
@@ -54,7 +56,7 @@ def check_secondary(index, day, fetch=page):
             local=canonical and host==canonical.removeprefix('www.') and urlsplit(url).path=='/'
             if f=='39129' and host=='pickaway.org' and urlsplit(url).path=='/':local=True
             if re.search('twp|township',host):continue
-            if (not re.fullmatch(r'https://[A-Za-z0-9./_%~!-]+',url)
+            if (not re.fullmatch(r'https://[A-Za-z0-9./_%~!-]+(?:\?id=\d+&catid=\d+)?',url)
                     or not local and not host.endswith(('.gov','.'+county['state'].lower()+'.us'))):continue
             try:
                 body=fetch(url)
@@ -130,6 +132,51 @@ def refresh(geo,day,fetch=page):
     return check_secondary(checked,day,fetch)
 
 
+@lru_cache(maxsize=1)
+def state_offices():
+    return json.loads((ROOT/'data/county_office_guides.json').read_bytes())
+
+
+def check_office_guides(index,day,reader=None):
+    # Keep this separate from local availability. An accessible statewide
+    # directory is not evidence that individual county websites reopened.
+    from .municipal_mayor import _read
+    from .http_client import issue
+    from io import BytesIO
+    reader=reader or _read
+    counties=json.loads((ROOT/'data/county_geo.json').read_bytes())['rows']
+    documents={}
+    for f,entry in state_offices().items():
+        url,_,anchor=entry['url'].partition('#')
+        documents.setdefault(url,{})[f]=anchor
+    last=index.get('stateChecks',{})
+    def check(url):
+        if last.get(url,{}).get('date')==day:return last[url]
+        confirmed=[]
+        try:
+            raw=reader(url,limit=24_000_000)
+            if raw.startswith(b'%PDF'):
+                from pypdf import PdfReader
+                pages=PdfReader(BytesIO(raw)).pages
+                text={int(v[5:]):_key(pages[int(v[5:])-1].extract_text())
+                      for v in set(documents[url].values()) if v.startswith('page=')}
+            else:
+                html=_plain(re.sub(r'(?is)<(script|style|noscript)\b.*?</\1>', ' ',raw.decode('utf8','replace')))
+                if len(html)<300 or re.search(r'(?i)verify you are human|access denied|page not found',html[:500]):
+                    raise ValueError('content unavailable')
+                text={0:_key(html)}
+            for f,anchor in documents[url].items():
+                n=int(anchor[5:]) if anchor.startswith('page=') else 0
+                name=_key(counties[f]['name'].removesuffix(' County'))
+                if name in text.get(n,''):confirmed.append(f)
+            return dict(date=day,located=sorted(confirmed))
+        except Exception as exc:
+            return dict(date=day,located=[],error=issue(exc))
+    urls=sorted(documents)
+    with ThreadPoolExecutor(4) as pool:
+        return dict(index,stateChecks=dict(zip(urls,pool.map(check,urls))))
+
+
 def public(geo):
     doc=catalog()
     seed=json.loads((ROOT/'data/township_portals.json').read_bytes())
@@ -144,7 +191,9 @@ def public(geo):
     offices={f:entry['links'] for f,entry in checks['entries'].items()}
     for f,v in second.items():
         if v.get('links'):offices[f]=list(dict.fromkeys(v['links']+offices.get(f,[])))[:4]
-    return dict(secondarySites={f:v['url'] for f,v in second.items()},electionGuides=guides,guideRoles=roles,elections=doc['states'],countyOffices=doc['offices'],
+    located={f:v['date'] for v in checks.get('stateChecks',{}).values() for f in v['located']}
+    offices_by_fips={f:dict(entry,located=located.get(f)) for f,entry in state_offices().items()}
+    return dict(officeGuides=offices_by_fips,secondarySites={f:v['url'] for f,v in second.items()},electionGuides=guides,guideRoles=roles,elections=doc['states'],countyOffices=doc['offices'],
                 localOffices=doc['local'],countyEntries=doc['indexed'],
                 countySites={f:'https://'+host+'/' for f,host in doc['registrations'].items()},
                 officeDirectories=offices)
@@ -163,7 +212,13 @@ def coverage(items,geo,websites=None):
     examined={f for f,when in run.get('last',{}).items() if when==run.get('attempted')}
     blocked=sorted(examined.intersection(run.get('unreadable',[])))
     secondary=run.get('secondary',{})
-    return dict(direct_unreadable_fips=blocked,verified_alternate_hosts=len(links['secondarySites']),
+    return dict(direct_unreadable_fips=blocked,
+        indexed_office_guides=len(state_offices()),
+        indexed_county_text_found=sum(bool(v['located']) for v in links['officeGuides'].values()),
+        indexed_documents_checked=len(run.get('stateChecks',{})),
+        indexed_primary_restored=sorted(set(state_offices()).intersection(examined)-set(blocked)),
+        indexed_secondary_found=sorted(set(state_offices()).intersection(links['secondarySites'])),
+        indexed_still_no_local=sorted(set(state_offices()).intersection(blocked)-links['secondarySites'].keys()),verified_alternate_hosts=len(links['secondarySites']),
         secondary_status={f:v['status'] for f,v in secondary.items() if f in blocked},
         counties_without_readable_local_route=len(set(blocked)-links['secondarySites'].keys()),
         direct_county_hosts=len(doc['scan']),hosts_attempted=len(examined),

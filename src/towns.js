@@ -95,6 +95,8 @@ function muSources(g,c){
   const county=countyById.get(f)
   for(const [i,url] of (desk.officeDirectories?.[f]||[]).entries())add(url,'mu_officials',county.name+' '+(i+1))
   add(desk.secondarySites?.[f],'mu_backupSite',county.name)
+  const office=desk.officeGuides?.[f]
+  if(office)add(office.url,'mu_publicOffice',county.name+' · '+office.label+' · '+(office.located||office.checked))
   const guides=desk.electionGuides?.[f]||[]
   for(const url of guides){
    const full=url.includes('/eVAG.pdf#')

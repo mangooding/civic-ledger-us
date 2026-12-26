@@ -99,3 +99,31 @@ def reconcile(data,report,day,receipt=None):
                           same_day_sources=recovered,issues=notes[:60],remaining=remaining,
                           remaining_by_reason=dict(Counter(map(failure_reason,outstanding))))
     return audits
+
+
+def compare_failures(audits,baseline=None):
+    # Count repeated public labels within a feed with multiplicity. A 403
+    # becoming a timeout is still the same affected entry. Absence is not
+    # proof of recovery (an edition or the sample may also have changed).
+    if baseline is None:
+        baseline=json.loads((Path(__file__).resolve().parents[1]/'data/alert_baseline.json').read_bytes())
+    def keys(labels):
+        return Counter(x.partition(' (')[0] for x in labels)
+    original=baseline['labels']
+    kept=added=gone=unknown=deferred=total=0
+    for key in sorted(set(original)|set(audits)):
+        old=keys(original.get(key,[]))
+        audit=audits.get(key,{})
+        if audit.get('retained'):
+            unknown+=sum(old.values())
+            continue
+        issues=audit.get('remaining',[])
+        now=keys(v['label'] for v in issues)
+        total+=len(issues)
+        deferred+=sum(v['reason']=='deferred_host' for v in issues)
+        kept+=sum((old & now).values())
+        gone+=sum((old-now).values())
+        added+=sum((now-old).values())
+    return dict(baseline=baseline['commit'],from_baseline=kept,newly_seen=added,
+                not_repeated=gone,uncompared=unknown,unresolved=total,
+                deferred=deferred,direct_or_review=total-deferred)

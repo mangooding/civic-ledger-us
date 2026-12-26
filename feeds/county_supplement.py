@@ -9,6 +9,7 @@ from functools import lru_cache
 import hashlib
 import html
 from io import BytesIO
+from .http_client import issue as directory_issue
 import json
 from pathlib import Path
 import re
@@ -343,7 +344,7 @@ def refresh(previous, day):
                 _check(items, sources[url])
             return items, dict(day=day, digest=digest), ''
         except Exception as e:
-            return old, previous_check, 'County directory unavailable or changed (' + type(e).__name__ + '): ' + url
+            return old, previous_check, 'County directory unavailable or changed (' + directory_issue(e) + '): ' + url
 
     rows = defaultdict(list)
     warnings, checks = [], {}

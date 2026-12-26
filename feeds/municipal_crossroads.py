@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from hashlib import sha256
 from io import BytesIO
+from .http_client import issue as directory_issue
 import re
 import time
 
@@ -167,7 +168,7 @@ def refresh(previous,day,reader=_read):
                 digests[key]=digest
             except Exception as exc:
                 rows=saved
-                warnings.append(key+' ('+type(exc).__name__+')')
+                warnings.append(key+' ('+directory_issue(exc)+')')
             result.update(rows)
     part=dict(_package(result,day,warnings,digests),sources=list(SOURCES.values()))
     if not result and old.get('rows'):part['expired']=True

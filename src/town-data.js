@@ -57,6 +57,9 @@ mu_voteRoll 达切斯县交通委员会表决成员|Dutchess County Transportati
 mu_jumpPolicy 查其他地区代表|Find another delegate|Ver otro delegado|Voir un autre délégué
 mu_policyList 西皮德蒙特政府理事会政策委员会正式代表|Western Piedmont Council of Governments policy board delegates|Delegados de la junta de políticas del Consejo de Gobiernos de Western Piedmont|Délégués au comité directeur du Conseil des gouvernements du Western Piedmont
 mu_jumpVote 查看同一交通委员会成员|Follow a voting member|Ver otro miembro con voto|Voir un autre membre votant
+mu_publicOffice 已定位县级选务机关|County election office listing|Directorio electoral del condado|Répertoire électoral du comté
+mu_leagueRoll 西弗吉尼亚州市政联盟董事会|West Virginia Municipal League Board of Directors|Junta de la Liga Municipal de Virginia Occidental|Conseil de la Ligue municipale de Virginie-Occidentale
+mu_leagueJump 查看联盟其他成员|Follow another board member|Ver otro miembro de la junta|Voir un autre membre du conseil
 mu_backupSite 备用县政府网站|Alternate county website|Sitio alternativo del condado|Autre site officiel du comté
 mu_routeDesk 县选务岗位|County election office|Oficina electoral del condado|Bureau électoral du comté
 mu_otherTown 查同县其他乡镇|Find another township in this county|Ver otro municipio del condado|Voir une autre commune du comté
@@ -94,6 +97,8 @@ mu_directory 州名录待核|State listing · unconfirmed|Directorio estatal · 
 mu_consolidated 本村与同名镇合并治理，查看镇政府名录|Shared administration with the town. View town officials|Administración conjunta. Ver autoridades del municipio|Administration commune. Voir les responsables de la ville
 mu_consolidation 合并依据|Consolidation record|Acta de consolidación|Document de fusion
 mu_auditor 市政审计官|City auditor|Auditor municipal|Auditeur municipal
+mu_recorder 市镇记录官|Municipal recorder|Responsable del registro municipal|Responsable du registre municipal
+mu_clerk_recorder 书记官兼记录官|Clerk and recorder|Secretaría y registro municipal|Greffe et registre municipal
 mu_clerk 市镇书记官|Municipal clerk|Secretaría municipal|Greffe municipal
 mu_treasurer 司库|Treasurer|Tesorería|Trésorier
 mu_clerk_treasurer 书记官兼司库|Clerk and treasurer|Secretaría y tesorería|Greffe et trésorerie
@@ -136,7 +141,7 @@ const muTitle=g=>dual()&&g.zh?pair(g.zh,g.name):h(muText(g))
 const muLink=(g,txt,cls='')=>link('towns',{id:g.id},txt||muTitle(g),cls)
 const muLeader=r=>['mayor','executive','supervisor'].includes(r.role)
 const muNamedBoard=r=>r.role==='town_officer'&&r.currentOffice&&!r.evidence&&['Township Supervisor','Township Board Chair'].includes(r.title)
-const muService=p=>!muNamedBoard(p)&&['clerk','treasurer','clerk_treasurer','fiscal','attorney','judge','fire_chief','police_chief','finance','works','assistant_manager','deputy_clerk','court_clerk','court_admin','engineer','planning','hr','development','parks','library','planning_member','assessor','tax_collector','highways','auditor','town_officer'].includes(p.role)
+const muService=p=>!muNamedBoard(p)&&['recorder','clerk_recorder','clerk','treasurer','clerk_treasurer','fiscal','attorney','judge','fire_chief','police_chief','finance','works','assistant_manager','deputy_clerk','court_clerk','court_admin','engineer','planning','hr','development','parks','library','planning_member','assessor','tax_collector','highways','auditor','town_officer'].includes(p.role)
 const muBoardRole=r=>muNamedBoard(r)||['chair','vicechair','council','board'].includes(r.role)||r.role==='deputy'&&/pro tem|council/i.test(r.title)
 const muDistrict=(p,i=li())=>p.town&&p.district?['第'+p.district+'区',(['p1714000','p1150000'].includes(p.town)?'Ward ':'District ')+p.district,'Distrito '+p.district,'District '+p.district][i]:''
 const muPosition=p=>[t(office(p)),muDistrict(p)].filter(Boolean).join(' · ')
@@ -177,6 +182,7 @@ for(const [id,g] of Object.entries(muDB.rows||{})){
  }
 }
 const muMetroOfficials=[townById.get('p3651000'),...townUnits.filter(g=>g.parent==='p3651000'&&g.kind==='borough')].flatMap(g=>g?.leaders||[])
+const muLeagueMembers=townPeople.filter(p=>p.state==='WV'&&p.leagueBoard&&!p.evidence)
 const muDelegates=townPeople.filter(p=>p.policySource&&!p.evidence&&p.state==='NC')
 const muVoters=townPeople.filter(p=>p.votingBody==='DCTC'&&p.votingSource&&!p.evidence&&townByPerson.get(p.id)?.counties.includes('36027'))
 const muJointMembers=new Map()
@@ -190,6 +196,8 @@ function muColleagues(p){
  return p.jointBoard?(muJointMembers.get(p.jointBoard+'|'+p.jointSource)||[]).filter(q=>q.id!==p.id):[]
 }
 function muSharedOffices(p){
+ if(muLeagueMembers.includes(p))return '<details class="muSources muLeagueRoster"><summary>'+bi('mu_leagueRoll')+' · '+muLeagueMembers.length+'</summary><div>'+
+  external(p.leagueBoard,t('mu_leagueRoll'))+muLeagueMembers.filter(q=>q!==p&&p.leagueBoard===q.leagueBoard).map(q=>link('network',{person:q.id,layout:'chain'},h(q.name)+' · '+muTitle(townById.get(q.town)),'ext')).join('')+'</div></details>'
  if(muDelegates.includes(p))return '<details class="muSources muPolicyList"><summary>'+t('mu_policyList')+' · '+muDelegates.length+'</summary><div>'+
   external(p.policySource,t('mu_policyList'))+muDelegates.filter(q=>q!==p).map(q=>link('network',{person:q.id,layout:'chain'},h(q.name)+' · '+muTitle(townById.get(q.town)),'ext')).join('')+'</div></details>'
  if(muVoters.includes(p))return '<details class="muSources"><summary>'+t('mu_voteRoll')+' · '+muVoters.length+'</summary><div>'+
@@ -256,6 +264,8 @@ function townLinks(id){
     add(q,{kind:'muElection',town:g.id,date:p.asOf})
   }
   for(const q of muColleagues(p))add(q,{kind:'muJoint',county:p.jointBoard,source:p.jointSource})
+  if(muLeagueMembers.includes(p))for(const q of muLeagueMembers)if(q!==p&&q.leagueBoard===p.leagueBoard)
+   add(q,{kind:'muLeague',source:p.leagueBoard})
   if(muDelegates.includes(p))for(const q of muDelegates)if(q.town!==p.town&&q.policySource.split('#')[0]===p.policySource.split('#')[0])
    add(q,{kind:'muPolicy'})
   if(muVoters.includes(p))for(const q of muVoters)if(p.votingSource===q.votingSource)

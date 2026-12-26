@@ -1,7 +1,7 @@
 // A key is a sequence of canonical public IDs. The same person can occur on
 // different branches. A repeated ancestor is navigable, never recursively copied.
 const chainColor=['chainWeak','chainMedium','chainStrong']
-const chainMediumKinds=new Set(['com','bench','cabinet','seat','coDelegation','coBoard','muLead','muBoard','muJoint','muPosting','muClerk','muPolicy','muTransport','muMetro','muPlanning','muDepartment','muTerm'])
+const chainMediumKinds=new Set(['com','bench','cabinet','seat','coDelegation','coBoard','muLead','muBoard','muJoint','muPosting','muClerk','muPolicy','muLeague','muTransport','muMetro','muPlanning','muDepartment','muTerm'])
 function chainWeight(a,b,facts){
  if(who[a].evidence||who[b].evidence||who[a].groupedOffice||who[b].groupedOffice)return 0
  const kinds=new Set(facts.map(f=>f.kind))
@@ -154,7 +154,7 @@ function chainInspector(node){
  const partner=p.town&&nextLocal(['muJoint'])
  const seenTowns=new Set([...visited].map(k=>who[k]?.town).filter(Boolean))
  const across=p.county&&edges.find(e=>!visited.has(e.id)&&!who[e.id].evidence&&e.facts.some(f=>f.kind==='muDesk'&&!seenTowns.has(f.town)))?.id
- const targets=[[across,'mu_otherTown'],[partner,'mu_joinLink'],[p.town&&nextLocal(['muPolicy']),'mu_jumpPolicy'],[p.town&&nextLocal(['muPosting','muClerk']),'mu_jumpPost'],[p.town&&nextLocal(['muTransport']),'mu_jumpVote'],[council,'chainToCouncil'],[p.town&&nextLocal(['muDesk']),'mu_jumpDesk'],[county,'chainToCounty'],[stateID,'chainToState'],['us-potus','chainToNational']].filter(([next])=>next&&who[next]&&!visited.has(next))
+ const targets=[[across,'mu_otherTown'],[partner,'mu_joinLink'],[p.town&&nextLocal(['muLeague']),'mu_leagueJump'],[p.town&&nextLocal(['muPolicy']),'mu_jumpPolicy'],[p.town&&nextLocal(['muPosting','muClerk']),'mu_jumpPost'],[p.town&&nextLocal(['muTransport']),'mu_jumpVote'],[council,'chainToCouncil'],[p.town&&nextLocal(['muDesk']),'mu_jumpDesk'],[county,'chainToCounty'],[stateID,'chainToState'],['us-potus','chainToNational']].filter(([next])=>next&&who[next]&&!visited.has(next))
  const jumps=targets.length?`<div class="chainJumps">${targets.map(([next,label])=>`<button type="button" data-ct="chainQuick" data-cgoal="${next}">${t(label)} ${icon('next')}</button>`).join('')}</div>`:''
  const summary=edge?`<div class="chainOrigin">${chainStrength(edge.level)}<button data-cjump="${parent.key}">${h(nfName(who[parent.id]))}</button>${icon('arrow')}</div>`:`<div class="chainOrigin">${bi('chainStart')}</div>`
  const tools=edges.length&&node.count!==0?`<button class="btn dark" data-ca="${key}">${mode==='f'?t('chainTidy'):t('chainFull')} · ${edges.length}</button>`:''

@@ -67,6 +67,8 @@ jobs:
             civic-ledger-feeds-v1-
       - name: Collect, validate and render one multilingual page
         id: publish
+        env:
+          PREVIOUS_COVERAGE: ${{ steps.baseline.outputs.previous }}
         run: python -u tools/pages.py --refresh
       - name: Test the exact published relationship graph
         run: node tools/check_town_paths.cjs --pages

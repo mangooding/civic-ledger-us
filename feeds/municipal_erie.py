@@ -101,6 +101,23 @@ def parse(raw, url, day, targets):
 
 def _compare(raw, records, geo):
     """Check the reviewed edition, without assigning fresh dates to indexed rows."""
+    # Crawford publishes a scan without a text layer. Pages 15–20 of the
+    # reviewed edition list 44 trustees and 16 fiscal officers, plus four
+    # vacant seats. Match both the PDF and its reviewed names and terms.
+    if records and records[0][0].startswith('s39033'):
+        from hashlib import sha256
+        if sha256(raw).hexdigest() != '3cd49dba4c7108bd02d0dba489881f6c3ac5fe45f8234de53adb99553985aba2':
+            raise ValueError('Crawford scan changed')
+        reviewed = json.loads((ROOT / 'data/municipal_erie.json').read_bytes())['rows']
+        def row(code, person):
+            return code, person['name'], person['role'], person['end']
+        listed = sorted(row(code, p) for code, group in reviewed.items()
+                        if code.startswith('s39033') for p in group)
+        if sha256(json.dumps(listed, separators=(',', ':')).encode()).hexdigest() != '47f3a8a9ca11195b79b7d3dc73dc6d56d03c7e3274bb36a1003dd2fd8389636a':
+            raise ValueError('Crawford roster changed')
+        if any(row(code, p) not in listed for code, p in records):
+            raise ValueError('Crawford office mismatch')
+        return
     from .municipal_direct import visible
     body = _key(_layout(raw)) if raw.startswith(b'%PDF-') else visible(raw)
     if not ('trustee' in body or 'fiscalofficer' in body) or len(body) < 180:
@@ -132,7 +149,7 @@ def refresh(previous, day, reader=_read):
     date.fromisoformat(day)
     seed = json.loads((ROOT/'data/municipal_erie.json').read_bytes())
     previous = previous or seed
-    if previous.get('checked') == day:
+    if previous.get('checked') == day and not any('39033' in w for w in previous.get('warnings',[])):
         return previous
     geo = json.loads((ROOT/'data/municipal_geo.json').read_bytes())['rows']
     by_url = defaultdict(list)

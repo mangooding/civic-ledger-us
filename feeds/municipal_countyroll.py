@@ -148,8 +148,59 @@ def _current(county,blob,source,geo,day):
            for group in rows.values()):raise ValueError('extra supervisors')
     return dict(rows)
 
+def _wells(blob, rows, geo):
+    """Verify one whole roster line. Entries at page boundaries previously
+    inherited a neighboring page number. Keep the original year and status."""
+    from pypdf import PdfReader
+    roles={'board':'Supervisor','clerk':'Clerk','treasurer':'Treasurer',
+           'clerk_treasurer':'Clerk/Treas','chair':'Chairman','assessor':'Assessor'}
+    lines=[]
+    for n,page in enumerate(PdfReader(BytesIO(blob)).pages,1):
+        for line in page.extract_text(extraction_mode='layout').splitlines():
+            m=re.match(r'^\s*([A-Za-z .-]+?)\s+\d{3}-\d{2}\s+(.*)$',line)
+            if m:
+                # Header fields are Position, First Name and Last Name.
+                fields=re.split(r'\s{2,}',m[2].strip())
+                lines.append((_key(m[1]),_key(''.join(fields[:3])),n))
+    output=defaultdict(list)
+    for code,items in rows.items():
+        town=_key(geo[code]['stem'])
+        for p in items:
+            expected=_key(roles[p['role']]+p['name'])
+            hits=[n for location,office,n in lines if location==town and office==expected]
+            if len(hits)!=1:
+                raise ValueError('Wells township, office or name changed')
+            url=p['url'].partition('#')[0]+'#page='+str(hits[0])
+            output[code].append(dict(p,url=url))
+    return dict(output)
+
+
+def _shawnee(blob, rows, geo):
+    # Use the exact h4, not the last mention in fire district navigation.
+    text=blob.decode('utf8','replace')
+    sections=defaultdict(list)
+    for label,part in re.findall(r'(?is)<h4\b[^>]*>(.*?)</h4>(.*?)(?=<h[1-4]\b|$)',text):
+        title=_key(_plain(label))
+        if not title.endswith('township'):
+            continue
+        for heading,content in re.findall(r'(?is)<h5\b[^>]*>(.*?)</h5>(.*?)(?=<h5\b|$)',part):
+            if _key(_plain(heading))=='townshipofficials':
+                sections[title].append(_key(_plain(content)))
+    for code,group in rows.items():
+        key=_key(geo[code]['stem'])+'township'
+        candidates=sections.get(key,[])
+        if len(candidates)!=1:
+            raise ValueError('missing or repeated township heading')
+        for person in group:
+            wanted=_key(person['title']).removeprefix('township')+_key(person['name'])
+            if candidates[0].count(wanted)!=1:
+                raise ValueError('Shawnee office changed')
+
+
 def _confirm(county,blob,rows,geo):
-    if county not in ('20151','20177'):
+    if county=='20177':
+        return _shawnee(blob,rows,geo)
+    if county!='20151':
         from pypdf import PdfReader
         pages=[_key(p.extract_text())for p in PdfReader(BytesIO(blob)).pages]
         # Even full page matches only check for changes. They never certify
@@ -166,16 +217,14 @@ def _confirm(county,blob,rows,geo):
     body=_key(_plain(blob.decode('utf-8','replace')))
     for code,group in rows.items():
         town=_key(geo[code]['stem'])
-        anchor=town+('boardoftrustees' if county=='20151'else 'township')
+        anchor=town+'boardoftrustees'
         if anchor not in body:raise ValueError('missing township')
         block=body.rsplit(anchor,1)[1][:980]
-        if county=='20177':
-            block=block.partition('townshipofficials')[2].split('backtodirectory')[0]
-        else:block=block.split('boardoftrustees')[0]
+        block=block.split('boardoftrustees')[0]
         for person in group:
             title=_key(person['title']).removeprefix('township')
             name=_key(person['name'])
-            if (title+name if county=='20177' else name+title)not in block:
+            if name+title not in block:
                 raise ValueError('office needs review')
 
 
@@ -200,7 +249,7 @@ def refresh(previous,day,reader=_read):
     date.fromisoformat(day)
     seed=json.loads((ROOT/'data/municipal_countyroll.json').read_bytes())
     old=previous or seed
-    if old.get('checked')==day and not any(w.startswith('38061 ') for w in old.get('warnings',[])):return old
+    if old.get('checked')==day and not any(w.startswith(('38061 ','38103 ','20177 ')) for w in old.get('warnings',[])):return old
     geo=json.loads((ROOT/'data/municipal_geo.json').read_bytes())['rows']
     groups=defaultdict(dict)
     for code,group in old['rows'].items():
@@ -223,6 +272,8 @@ def refresh(previous,day,reader=_read):
                     raise ValueError('partial register')
                 return fresh,None
             if not saved:raise ValueError('review deadline')
+            if county=='38103':
+                return _wells(blob,saved,geo),None
             if county in seed['digests']:
                 if sha256(blob).hexdigest()!=seed['digests'][county]:raise ValueError('edition changed')
             else:_confirm(county,blob,saved,geo)

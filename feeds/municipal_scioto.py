@@ -6,6 +6,7 @@ Never infer an appointment from a vacancy, a postal city, or an RPC seat.
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from io import BytesIO
+from .http_client import issue as directory_issue
 import json
 import re
 
@@ -64,7 +65,7 @@ def refresh(previous,day,reader=_read):
             # Retain the date on the reviewed edition, even after a successful
             # online check. A fresh term or different member needs new evidence.
             return ''
-        except Exception as err:return k+' ('+type(err).__name__+')'
+        except Exception as err:return k+' ('+directory_issue(err)+')'
     with ThreadPoolExecutor(3) as pool:warnings=[s for s in pool.map(check,pending)if s]
     rows={c:g for area in pending.values()for c,g in area.items()}
     doc=dict(_package(rows,day,warnings),sources=existing['sources'])

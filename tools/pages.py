@@ -72,7 +72,7 @@ def review_cohort(bundle, shared,filename='review_cohort.json'):
 def review_flow(items):
     """Keep denominator changes separate from loss or gain of evidence."""
     start={}
-    for state,number in [('empty',7946),('unconfirmed',3101),('mixed',1181)]:
+    for state,number in [('empty',7754),('unconfirmed',3046),('mixed',1216)]:
         codes=json.loads((ROOT/'data'/f'review_{number}.json').read_bytes())
         P.require(len(codes)==number and start.keys().isdisjoint(codes),'Overlapping review cohorts')
         start.update(dict.fromkeys(codes,state))
@@ -86,7 +86,7 @@ def review_flow(items):
         reasons['filing']+=item['filing']
         reasons['local_directory']+=item['localContact']
         reasons['state_directory']+=p-item['election']-item['filing']-item['localContact']
-    return dict(baseline='8c8a120',town_transitions=flows,pending_records=reasons)
+    return dict(baseline='807a31e',town_transitions=flows,pending_records=reasons)
 
 
 def coverage(data):
@@ -116,6 +116,8 @@ def coverage(data):
                 'towns_without_people_by_type':dict(Counter(i['kind'] for i in items if not i['count'])),
                 'township_cohort_6102':township_portals.coverage(items,b['geo'],data['counties']['people'].get('websites')),
                 'review_flow':review_flow(items),
+                'review_cohort_1216':review_cohort(b,shared,'review_1216.json'),
+                'review_cohort_3046':review_cohort(b,shared,'review_3046.json'),
                 'review_cohort_1181':review_cohort(b,shared,'review_1181.json'),
                 'review_cohort_3101':review_cohort(b,shared,'review_3101.json'),
                 'review_cohort_1073':review_cohort(b,shared,'review_1073.json'),
@@ -253,10 +255,19 @@ def main():
         data=refresh(data,directory_status)
     metrics=coverage(data)
     metrics['verification']['source_status']=directory_status
+    if args.refresh:
+        from feeds.directory_checks import compare_failures
+        metrics['verification']['alert_flow']=compare_failures(directory_status)
     compare(metrics,baseline)
     previous=STATE/'published.json'
     if args.refresh and previous.exists():
-        compare(metrics,json.loads(previous.read_bytes()))
+        prior=json.loads(previous.read_bytes())
+        compare(metrics,prior)
+        labels=prior.get('verification',{}).get('source_status',{})
+        if labels and all('remaining' in v or v.get('retained') for v in labels.values()):
+            reference=dict(commit=os.environ.get('PREVIOUS_COVERAGE',prior['as_of']),
+                           labels={k:[x['label'] for x in v.get('remaining',[])] for k,v in labels.items()})
+            metrics['verification']['alert_change']=compare_failures(directory_status,reference)
     html=page(data)
     OUT.mkdir(exist_ok=True)
     P.require(not OUT.is_symlink() and all(p.name=='index.html' and not p.is_symlink() for p in OUT.iterdir()),

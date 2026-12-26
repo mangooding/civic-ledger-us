@@ -8,6 +8,7 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 from hashlib import sha256
+from .http_client import issue as directory_issue
 import json
 import re
 from time import monotonic, sleep
@@ -92,7 +93,7 @@ def refresh(previous, day, reader=_read):
                 checked = True
             except Exception as err:
                 checked = False
-                warnings.append(f'{urlsplit(url).hostname} ({type(err).__name__})')
+                warnings.append(f'{urlsplit(url).hostname} ({directory_issue(err)})')
             for code, p in groups[url]:
                 old = saved.get((code,p['name'],p['role']), p)
                 rows[code].append(dict(p, checked=day if checked else old['checked']))

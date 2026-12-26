@@ -1,0 +1,79 @@
+"""Township board and clerk rosters from published Minnesota town websites.
+
+A page recovered by name search may be a different edition. Do not change
+review dates on indexed records, merge names across seats or extend terms.
+"""
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, timedelta
+from hashlib import sha256
+import json
+import re
+from urllib.parse import urlsplit
+
+from .http_client import issue
+from .municipal_mayor import ROOT, _key, _package, _plain, _read
+
+
+def _check(body, digest, records):
+    text = _key(_plain(re.sub(r'(?is)<(style|script).*?</\1>', ' ',
+                               body.decode('utf8', 'replace'))))
+    if not any(k in text for k in ('clerk', 'supervisor', 'chair', 'treasurer')):
+        raise ValueError('review office headings')
+    if any(_key(p['name']) not in text for _, p in records):
+        raise ValueError('review office change')
+    # Matching a name without an independently reviewed page can detect an
+    # omission, but gives no proof that the role is unchanged.
+    if digest and sha256(body).hexdigest() != digest:
+        raise ValueError('review edition')
+    return bool(digest)
+
+
+def refresh(previous, day, reader=_read):
+    today = date.fromisoformat(day)
+    seed = json.loads((ROOT/'data/municipal_oak.json').read_bytes())
+    old = previous or seed
+    if old.get('checked') == day and seed['sources'] == old.get('sources'):
+        return old
+    sites = defaultdict(dict)
+    for code, group in old['rows'].items():
+        for p in group:
+            if (p['reviewBy'] < day or p.get('endYear', 9999) < today.year
+                    or p.get('end', day) < day):
+                continue
+            host = urlsplit(p['url']).hostname.removeprefix('www.')
+            sites[host].setdefault(p['url'], []).append((code, p))
+
+    def update(pages):
+        result = []
+        halted = False
+        for url, pairs in pages.items():
+            renewed, error = False, None
+            if halted:
+                error = 'retained after host failure'
+            else:
+                try:
+                    renewed = _check(reader(url), seed['digests'].get(url), pairs)
+                except Exception as exc:
+                    error = issue(exc)
+                    halted = error in ('HTTP 429', 'HTTP 403', 'HTTP 401')
+            result.append((pairs, renewed, error))
+        return result
+
+    rows, warnings = defaultdict(list), []
+    with ThreadPoolExecutor(4) as pool:
+        for group in pool.map(update, sites.values()):
+            for pairs, renewed, error in group:
+                if error:
+                    warnings.append(pairs[0][0]+' ('+error+')')
+                for code, p in pairs:
+                    if renewed:
+                        cutoff = (today + timedelta(days=60)).isoformat()
+                        if p.get('endYear'):
+                            cutoff = min(cutoff, max(p['reviewBy'], str(p['endYear']-1)+'-12-31'))
+                        p = dict(p, checked=day, reviewBy=cutoff)
+                    rows[code].append(p)
+    result = dict(_package(rows, day, warnings, seed['digests']), sources=seed['sources'])
+    if not result['rows']:
+        result['expired'] = True
+    return result

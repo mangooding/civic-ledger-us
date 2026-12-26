@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date,timedelta
 from hashlib import sha256
 from io import BytesIO
+from .http_client import issue as directory_issue
 import json
 import re
 
@@ -249,7 +250,7 @@ def refresh(previous,day,reader=None):
                     if sum(map(len,group.values()))<sum(map(len,cached.values())):warnings.append(source+' changed')
                 digests[source]=digest
             except Exception as exc:
-                warnings.append(source+' ('+type(exc).__name__+')')
+                warnings.append(source+' ('+directory_issue(exc)+')')
                 group=cached
             for c,ps in group.items():rows[c].extend(ps)
     result=dict(_package(rows,day,warnings,digests),sources=list(URL.values()))
