@@ -27,6 +27,7 @@ def sources(rows):
 
 
 def failure_reason(issue):
+    if 'retained after host failure' in issue:return 'deferred_host'
     match=re.search(r'HTTP (\d{3})',issue)
     if match:return 'http_'+match[1]
     if 'Timeout' in issue:return 'timeout'
@@ -54,7 +55,20 @@ def reconcile(data,report,day,receipt=None):
         # use a complete same-day copy, never a layout, vacancy or term issue.
         pairs=sources(feed['rows']) if key in checked else {}
         outstanding=[];recovered=[];notes=[];remaining=[]
+        # An older snapshot repeated the initial host error on every
+        # remaining URL. Keep all affected labels, but don't claim that
+        # an HTTP request was made for each of those pages.
+        stopped=set()
+        if key=='bluffs':
+            hosts={code:p['url'].split('/')[2] for code,ps in feed['rows'].items() for p in ps}
         for issue in warnings:
+            if key=='bluffs':
+                code=issue.split(' ')[0]
+                host=hosts.get(code)
+                if host and host in stopped:
+                    issue=code+' (retained after host failure)'
+                elif host and re.search(r'HTTP (?:401|403|429)|SSLError|ConnectionError|Timeout',issue):
+                    stopped.add(host)
             matches=[r for r in checked.get(key,[]) if issue.startswith(r['label'])
                      and (not r['label'].startswith('County directory') or issue.endswith(r['source']))]
             connectivity=re.search(r'HTTPError|HTTP \d{3}|SSLError|Timeout|ConnectionError|ProxyError|ChunkedEncodingError',issue)
@@ -64,6 +78,7 @@ def reconcile(data,report,day,receipt=None):
                 label=issue.split('): ')[-1]
             note=re.sub(r'https?://([^ /]+)\S*',r'\1',label).split(' · ')[0][:85]
             reason=re.search(r'(?:HTTP \d{3}|[A-Za-z]{1,32}(?:Error|Timeout)|Timeout)\b',issue)
+            if 'retained after host failure' in issue:note+=' (deferred)'
             if reason:note+=' ('+reason[0]+')'
             notes.append(note if not re.search(r'@|\\|Traceback|token|password|secret',note,re.I) else 'directory')
             if connectivity and len(matches)==1:

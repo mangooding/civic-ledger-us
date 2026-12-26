@@ -101,7 +101,7 @@ def refresh(previous, day, reader=_read):
                     renewed = _check(url, body, groups[url], seed['digests'])
                 except Exception as exc:
                     warning = issue(exc)
-                    halted = not isinstance(exc, (ValueError, IndexError))
+                    halted = not isinstance(exc, (ValueError, IndexError)) and warning != 'HTTP 404'
             result.append((url, renewed, warning))
         return result
 

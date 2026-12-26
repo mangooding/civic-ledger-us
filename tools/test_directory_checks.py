@@ -143,6 +143,20 @@ class DirectoryTests(unittest.TestCase):
         self.assertEqual(_mi_name(card,dict(stem='Example'))[1],'clerk')
         self.assertIsNone(_mi_name(card.replace('MiPMC','Former'),dict(stem='Example')))
 
+    def test_deferred_pages_are_not_http_failures(self):
+        data={'municipal':{'bluffs':{'warnings':['one (HTTP 403)','two (HTTP 403)'],
+              'rows':{'one':[{'url':'https://example.gov/1'}],'two':[{'url':'https://example.gov/2'}]}}}}
+        a=reconcile(data,{'feeds':{'municipal_bluffs':{}}},'2026-12-26',{'day':'2026-12-25'})
+        self.assertEqual(a['municipal_bluffs']['remaining_by_reason'],{'http_403':1,'deferred_host':1})
+        self.assertEqual(a['municipal_bluffs']['unresolved'],2)
+
+    def test_richland_township_sections(self):
+        from feeds.municipal_flint import _richland
+        html=(b'<h3>Example Township</h3><table><tr><td></td><td>Officer Name</td><td></td></tr>'
+              b'<tr><td></td><td>Alex Example, Clk/Trs</td><td></td></tr></table>'
+              b'<h3>Example City</h3><table><tr><td></td><td>Other Example, Trs</td><td></td></tr></table>')
+        self.assertEqual(list(_richland(html)),[('Example','Alex Example','clerk_treasurer')])
+
     def test_secondary_county_route_content_and_cache(self):
         from feeds.township_portals import check_secondary
         date='2026-12-25'

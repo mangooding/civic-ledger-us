@@ -75,13 +75,13 @@ def refresh(previous, day, reader=_read):
         failure = None
         for url in urls:
             live = False
-            note = failure
+            note = 'retained after host failure' if failure else None
             if not note:
                 try:
                     live = _check(url, reader(url, limit=18_000_000), by_url[url], geo, day)
                 except Exception as exc:
                     note = issue(exc)
-                    if not isinstance(exc, ValueError):
+                    if not isinstance(exc, ValueError) and note != 'HTTP 404':
                         failure = note
             out.append((url, live, note))
         return out

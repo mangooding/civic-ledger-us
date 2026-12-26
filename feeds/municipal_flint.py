@@ -18,7 +18,8 @@ from .http_client import issue
 
 
 def _tables(raw):
-    text=raw.decode('utf8','replace')
+    # Richland has already decoded its individual township sections.
+    text=raw if isinstance(raw,str) else raw.decode('utf8','replace')
     for row in re.findall(r'(?is)<tr\b[^>]*>(.*?)</tr>',text):
         yield re.findall(r'(?is)<t[dh]\b[^>]*>(.*?)</t[dh]>',row)
 
@@ -127,7 +128,7 @@ def refresh(previous,day,reader=_read):
     date.fromisoformat(day)
     seed=json.loads((ROOT/'data/municipal_flint.json').read_bytes())
     old=previous or seed
-    if old.get('checked')==day:return old
+    if old.get('checked')==day and not any('AttributeError' in s for s in old.get('warnings',[])):return old
     geo=json.loads((ROOT/'data/municipal_geo.json').read_bytes())['rows']
     grouped=defaultdict(dict)
     for c,ps in old['rows'].items():
