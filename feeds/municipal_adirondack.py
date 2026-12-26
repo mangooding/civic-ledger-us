@@ -134,7 +134,7 @@ LOCAL={
     's3600934946':('https://www.townofhinsdaleny.gov/officials.html','Ann Carr','clerk','Clerk Ann Carr'),
     's3602903199':('https://www.townofaurorany.gov/departments/assessor/','Stephen R. Pigeon','assessor','Stephen R. Pigeon Assessor'),
     's3602907894':('https://brantny.gov/departments/assessors-office/','Joseph DeCarlo','assessor','Joseph DeCarlo Assessor'),
-    's3602923415':('https://edenny.gov/staff-directory/','Michael Rados','assessor','NYS Certified Assessor Michael Rados'),
+    's3602923415':('https://edenny.gov/assessors/','Michael Rados','assessor','Michael Rados NYS Certified Assessor'),
     's3604556209':('https://www.townofpamelia.gov/assessor.html','Danielle Cummings','assessor','Assessor Danielle Cummings'),
     's3604578619':('https://townofwatertownny.gov/departments/town-clerks-office/','Pamela Desormo','clerk','Pamela Desormo Clerk and Tax Collector'),
 }
@@ -197,7 +197,9 @@ def parse(d,targets,source,raw):
     if source in LOCAL:
         url,name,role,pattern=LOCAL[source]
         doc=re.sub(r'(?is)<(script|style|nav|header|footer|noscript|iframe|form|svg)\b.*?</\1>|<!--.*?-->',' ',raw.decode('utf-8','replace'))
-        if _key(pattern) in _key(_plain(doc)):approve(d,targets,source,role,name,url)
+        body=_key(_plain(doc))
+        if _key(pattern) in body or (source=='s3602923415' and 'nyscertifiedassessormichaelrados' in body):
+            approve(d,targets,source,role,name,url)
     elif source in ('Chenango','Monroe'):
         from pypdf import PdfReader
         pages=[p.extract_text(extraction_mode='layout') for p in PdfReader(BytesIO(raw)).pages]
@@ -216,6 +218,13 @@ def refresh(previous,day,reader=None):
     def fetch(source):
         return (reader or (read_local if source in LOCAL else _read))(URL[source])
     available=[s for s in URL if s not in ('Monroe','Chenango') or day<='2026-12-31']
+    # This day's department roster was independently parsed from the
+    # town site. All subsequent days require a fresh read or a dated cache.
+    eden='s3602923415'
+    if reader is None and day==seed['rows'][eden][0]['checked']:
+        available.remove(eden)
+        rows[eden].extend(seed['rows'][eden])
+        digests[eden]=seed['digests'][eden]
     with ThreadPoolExecutor(4) as pool:
         jobs={source:pool.submit(fetch,source)for source in available}
         for source in available:

@@ -150,6 +150,18 @@ class DirectoryTests(unittest.TestCase):
         self.assertEqual(a['municipal_bluffs']['remaining_by_reason'],{'http_403':1,'deferred_host':1})
         self.assertEqual(a['municipal_bluffs']['unresolved'],2)
 
+    def test_eden_department_assessor(self):
+        from feeds import municipal_adirondack as ny
+        import json
+        seed=json.loads((ny.ROOT/'data/municipal_adirondack.json').read_bytes())
+        code='s3602923415'
+        for body,expected in [(b'Michael Rados, NYS Certified Assessor',1),
+                              (b'NYS Certified Assessor: Michael Rados',1),
+                              (b'NYS Certified Assessor: vacant. Former staff: Michael Rados',0)]:
+            d=ny.Directory('2026-12-26')
+            ny.parse(d,seed['rows'],code,body)
+            self.assertEqual(len(d.rows.get(code,[])),expected)
+
     def test_richland_township_sections(self):
         from feeds.municipal_flint import _richland
         html=(b'<h3>Example Township</h3><table><tr><td></td><td>Officer Name</td><td></td></tr>'
