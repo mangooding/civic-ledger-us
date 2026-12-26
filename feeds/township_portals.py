@@ -40,9 +40,12 @@ def refresh(geo,day,fetch=page):
     previous=geo.get('townshipIndex') or seed
     if previous.get('attempted','')<=seed['attempted']:previous=seed
     guides=election_guides.refresh(previous.get('guides',{}),day)
-    if previous.get('attempted')==day:return dict(previous,guides=guides)
     hosts=doc['scan']
-    priority=Counter(f for c in doc['townships'] for f in geo['rows'][c]['counties'] if f in hosts)
+    # The previous deployment only scanned a subset. Also resume timed-out
+    # sweeps without hitting successful or failed hosts twice in one day.
+    remaining={f for f in hosts if previous.get('last',{}).get(f)!=day}
+    if not remaining:return dict(previous,guides=guides)
+    priority=Counter(f for c in doc['townships'] for f in geo['rows'][c]['counties'] if f in remaining)
     # Each direct county host is distinct. Attempt all of them daily. If a
     # widespread outage consumes the budget, resume with the unvisited ones.
     stop=time.monotonic()+15*60

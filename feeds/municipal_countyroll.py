@@ -179,11 +179,28 @@ def _confirm(county,blob,rows,geo):
                 raise ValueError('office needs review')
 
 
+def _mountrail(reader, geo, saved, day):
+    """Accept the successor only for an exact, reviewed county PDF edition."""
+    seed=json.loads((ROOT/'data/municipal_flint.json').read_bytes())
+    source=seed['countySources']['38061']
+    if day>'2026-12-31':raise ValueError('Mountrail edition expired')
+    if sha256(reader(source)).hexdigest()!=seed['digests']['38061']:
+        raise ValueError('Mountrail edition changed')
+    # Six prior names remain under review in the original feed. They have
+    # a different citation and are not evidence from the successor PDF.
+    group={c:[p for p in seed['rows'].get(c,[]) if not p.get('evidence')] for c in saved}
+    for c,people in group.items():
+        if (not people or geo[c]['counties']!=['38061'] or
+                any(p['url'].partition('#')[0]!=source or p.get('reviewBy',day)<day for p in people)):
+            raise ValueError('Incomplete Mountrail replacement')
+    return group
+
+
 def refresh(previous,day,reader=_read):
     date.fromisoformat(day)
     seed=json.loads((ROOT/'data/municipal_countyroll.json').read_bytes())
     old=previous or seed
-    if old.get('checked')==day:return old
+    if old.get('checked')==day and not any(w.startswith('38061 ') for w in old.get('warnings',[])):return old
     geo=json.loads((ROOT/'data/municipal_geo.json').read_bytes())['rows']
     groups=defaultdict(dict)
     for code,group in old['rows'].items():
@@ -196,6 +213,8 @@ def refresh(previous,day,reader=_read):
                for code,row in groups[county].items()}
         saved={code:g for code,g in saved.items()if g}
         try:
+            if county=='38061':
+                return _mountrail(reader,geo,saved,day),None
             blob=reader(source)
             if county in ('20117','20183','20001','20073','46039'):
                 parse=_live if county in ('20117','20183') else _current
@@ -215,6 +234,9 @@ def refresh(previous,day,reader=_read):
         for result,error in pool.map(check,sorted(sources)):
             rows.update(result)
             if error:warnings.append(error)
-    out=dict(_package(rows,day,warnings,seed['digests']),sources=seed['sources'])
+    # Advertise the actual citations of the active edition, including any
+    # still-retained records if the replacement could not be revalidated.
+    urls=sorted({p['url'].partition('#')[0] for group in rows.values() for p in group})
+    out=dict(_package(rows,day,warnings,seed['digests']),sources=urls or seed['sources'])
     if not rows:out['expired']=True
     return out

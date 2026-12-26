@@ -11,6 +11,7 @@ from hashlib import sha256
 from io import BytesIO
 import re
 
+from .http_client import issue
 from .municipal_mayor import Directory, _key, _plain, _read, _package
 from .municipal_plains import POSITIONS
 from .municipal_dakota import person
@@ -69,6 +70,26 @@ def _minnehaha(d, blob, day):
     return result
 
 
+def _riley(d, pages, cached):
+    """Rows may continue onto another page. Match office, township and expiry."""
+    if not cached:raise ValueError('expired')
+    text=_key(' '.join(pages))
+    for c,group in cached.items():
+        stem=_key(d.geo[c]['stem'])
+        for p in group:
+            office=_key(p['title'].removeprefix('Township '))
+            anchor=stem+office+_key(p['name'])
+            if text.count(anchor)!=1:raise ValueError('Riley row changed')
+            following=text.split(anchor,1)[1][:220]
+            # The first January term after this exact row must be its own.
+            end=re.search(r'january(20[0-9]{2})',following)
+            if not end or int(end[1])!=int(p['endYear']):
+                raise ValueError('Riley term changed')
+            if re.search(r'(trustee|clerk|treasurer)',following[:end.start()]):
+                raise ValueError('Riley incomplete row')
+    return cached
+
+
 def _check_edition(d, blob, cached):
     # An archived yearbook remains valid only until its recorded review
     # cutoff. A match is a publication check, never a new term.
@@ -105,12 +126,12 @@ def refresh(previous, day, reader=_read):
             if county=='Minnehaha':
                 group=_minnehaha(d,blob,day)
             else:
-                group=_check_edition(d,blob,cached)
+                group=_riley(d,_text(blob),cached) if county=='Riley' else _check_edition(d,blob,cached)
                 if previous.get('digests',{}).get(county) not in (None,digest):
                     raise ValueError('edition changed')
             return group,digest,None
         except Exception as exc:
-            return cached,None,f'{county} ({type(exc).__name__})'
+            return cached,None,f'{county} ({issue(exc)})'
     warnings=[];digests={}
     with ThreadPoolExecutor(3) as pool:
         for county,(rows,digest,warning) in zip(SOURCES,pool.map(load,SOURCES.items())):

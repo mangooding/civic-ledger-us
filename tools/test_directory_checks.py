@@ -63,6 +63,11 @@ class DirectoryTests(unittest.TestCase):
         self.assertEqual(len(seen),len(expected))
         portals.refresh(dict(geo,townshipIndex=index),day,directory)
         self.assertEqual(len(seen),len(expected))
+        missed=sorted(expected)[0]
+        index['last'].pop(missed)
+        seen.clear()
+        portals.refresh(dict(geo,townshipIndex=index),day,directory)
+        self.assertEqual(seen,[portals.catalog()['scan'][missed]])
 
     def test_chenango_board_scope(self):
         from feeds.municipal_adirondack import indexed_boards
@@ -72,6 +77,17 @@ class DirectoryTests(unittest.TestCase):
         self.assertFalse(indexed_boards('2027-01-01'))
         self.assertEqual(failure_reason('Township (HTTP 403)'),'http_403')
         self.assertEqual(failure_reason('Township (ValueError)'),'content_review')
+
+    def test_riley_continuation_and_wrong_term(self):
+        from types import SimpleNamespace
+        from feeds.municipal_sunflower import _riley
+        geo=SimpleNamespace(geo={'k':{'stem':'Oak'}})
+        rows={'k':[dict(name='Ada Example',title='Township Clerk',endYear=2027)]}
+        page='Oak Clerk Ada Example December 2026 January 2027'
+        self.assertEqual(_riley(geo,['Heading',page],rows),rows)
+        for bad in (page.replace('2027','2029'),page.replace('Clerk','Trustee'),page+page,
+                    page.replace('January','Elm Treasurer January')):
+            with self.assertRaises(ValueError):_riley(geo,[bad],rows)
 
     def test_township_portals(self):
         from feeds.township_portals import catalog
