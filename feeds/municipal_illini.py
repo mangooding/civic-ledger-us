@@ -133,15 +133,21 @@ def _town_cards(raw, url, town):
     return offices
 
 
-def _migrate(previous):
+def _migrate(previous, day):
     # Old daily snapshots still carry the retired host. Only replace the
     # exact locations reviewed here, leaving all other checks untouched.
     changed = [c for c in LOCAL if any(p['url'].startswith('https://www.lasallecountyil.gov/')
                                      for p in previous.get('rows',{}).get(c,[]))]
+    jackson='s1719738076'
+    if ('2026-12-26'<=day<='2027-01-25' and
+            [p['name'] for p in previous.get('rows',{}).get(jackson,[])]==['Matt Robbins']):
+        changed.append(jackson)
     if not changed:
         return previous
     seed = json.loads((ROOT/'data/municipal_illini.json').read_bytes())
-    return dict(previous,rows={**previous['rows'],**{c:seed['rows'][c] for c in changed}})
+    rows={**previous['rows'],**{c:seed['rows'][c] for c in changed}}
+    if jackson in changed:rows[jackson][0]=previous['rows'][jackson][0]
+    return dict(previous,rows=rows)
 
 
 def _monitor(url, raw, cached, towns, day):
@@ -190,7 +196,7 @@ from feeds.http_client import issue
 
 def refresh(previous, day, reader=_read):
     date.fromisoformat(day)
-    previous = _migrate(previous or {})
+    previous = _migrate(previous or {},day)
     if previous.get('checked') == day and not previous.get('warnings'):
         return previous
     index = _index()

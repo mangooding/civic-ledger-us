@@ -71,6 +71,14 @@ class DirectoryTests(unittest.TestCase):
         self.assertGreater(len(people),40)
         self.assertTrue(all(p["endYear"]>=2027 and p["checked"]<"2027-01-01" for p in people))
 
+    def test_assessor_columns(self):
+        from feeds.municipal_localroll import confirm
+        raw=b"<tr><td>Example</td><td>Hall</td><td>Pat North</td><td>Jane South</td></tr>"
+        p=dict(directoryType="monroe",unitName="Example",printed="Pat North",role="assessor")
+        self.assertTrue(confirm(raw,[("town",p)]))
+        self.assertFalse(confirm(raw,[("town",dict(p,role="tax_collector"))]))
+        self.assertFalse(confirm(raw,[("town",dict(p,unitName="Other"))]))
+
     def test_scope(self):
         page=b'''<a href="https://elsewhere.example/">Township Directory</a>
         <a href="/tourism/">Cities and Townships</a>
