@@ -14,6 +14,7 @@ from io import BytesIO
 import re
 
 from .municipal_mayor import _key,_plain,_name,_read,_package
+from .http_client import issue
 from .municipal_gopher import TITLES
 from .municipal_prairie import _town
 
@@ -207,7 +208,7 @@ def refresh(previous,day,reader=_read):
                     # Index matches alone must not change a person's checked date.
                 digests[county]=digest
             except Exception as err:
-                warnings.append(county+' ('+type(err).__name__+')')
+                warnings.append(county+' ('+issue(err)+')')
                 if county in old.get('digests',{}):digests[county]=old['digests'][county]
             out.update(group)
     result=dict(_package(out,day,warnings,digests),sources=list(URL.values()))

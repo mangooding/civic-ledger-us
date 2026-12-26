@@ -10,8 +10,9 @@ from datetime import date
 from hashlib import sha256
 from io import BytesIO
 import re
+import json
 
-from .municipal_mayor import _key, _name, _plain, _read, _package
+from .municipal_mayor import ROOT, _key, _name, _plain, _read, _package
 from .municipal_prairie import _town, _index
 from .municipal_sangamon import TITLES
 
@@ -95,8 +96,70 @@ def _confirmed(text, town, p):
     return bool(re.search(rf'{label}(?:township)?{name}|{name}(?:{_key(town)})?(?:township)?{label}', plain))
 
 
+
+# The county pages were retired. These three municipalities publish their
+# own rosters. Read the name and title together, not other text in the footer.
+LOCAL = {
+    's1709909057':'https://brucetownshipil.org/officials/',
+    's1709959247':'https://perutownshipil.com/elected-officials/',
+    's1709966456':'https://rutlandtownshipil.org/officials/',
+}
+
+
+def _town_cards(raw, url, town):
+    text = raw.decode('utf8', 'replace')
+    title = re.search(r'(?is)<title[^>]*>(.*?)</title>',text)
+    if not title or _key(town)+'township' not in _key(_plain(title[1])):
+        raise ValueError('municipality not identified')
+    offices = set()
+    if url == LOCAL['s1709959247']:
+        cells = [_plain(x) for x in re.findall(
+            r'(?is)<(?:p|h[2-5]) class="elementor-heading-title [^"]+">(.*?)</(?:p|h[2-5])>',text)]
+        divider = cells.index('Trustees')
+        if divider != 8:
+            raise ValueError('unexpected office list')
+        for pos in range(0,divider,2):
+            offices.add((cells[pos+1],cells[pos]))
+        offices.update((name,'Trustee') for name in cells[divider+1:divider+5])
+    else:
+        for name,position in re.findall(
+                r'(?is)<(?:p|a) [^>]*?class="ofi-name(?:-link)?"[^>]*>(.*?)</(?:p|a)>\s*'
+                r'(?:</?[^>]+>\s*)*?<p class="ofi-title">(.*?)</p>',text):
+            name = _plain(name)
+            if url == LOCAL['s1709909057'] and name == 'Robert (Scott) Lucas':
+                name = 'Robert Lucas'
+            if _name(name):
+                offices.add((name,_plain(position)))
+    return offices
+
+
+def _migrate(previous):
+    # Old daily snapshots still carry the retired host. Only replace the
+    # exact locations reviewed here, leaving all other checks untouched.
+    changed = [c for c in LOCAL if any(p['url'].startswith('https://www.lasallecountyil.gov/')
+                                     for p in previous.get('rows',{}).get(c,[]))]
+    if not changed:
+        return previous
+    seed = json.loads((ROOT/'data/municipal_illini.json').read_bytes())
+    return dict(previous,rows={**previous['rows'],**{c:seed['rows'][c] for c in changed}})
+
+
 def _monitor(url, raw, cached, towns, day):
     pages = None
+    if url in LOCAL.values():
+        code, = cached
+        if LOCAL.get(code) != url:
+            raise ValueError('unexpected township source')
+        offices = _town_cards(raw,url,towns[code])
+        rows = []
+        missed = 0
+        for p in cached[code]:
+            if (p['name'],p['title'].removeprefix('Township ')) in offices:
+                rows.append(dict(p,checked=day))
+            else:
+                rows.append(p)
+                missed += 1
+        return {code:rows},missed
     if url == YEARBOOK:
         from pypdf import PdfReader
         pages = PdfReader(BytesIO(raw)).pages
@@ -127,7 +190,7 @@ from feeds.http_client import issue
 
 def refresh(previous, day, reader=_read):
     date.fromisoformat(day)
-    previous = previous or {}
+    previous = _migrate(previous or {})
     if previous.get('checked') == day and not previous.get('warnings'):
         return previous
     index = _index()

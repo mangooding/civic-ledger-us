@@ -22,7 +22,7 @@ def confirm_document(blob, records):
         raise ValueError('PDF expected')
     pdf=PdfReader(BytesIO(blob))
     text=_key(' '.join(p.extract_text() for p in pdf.pages))
-    if '2026' not in text or not all(_key(p['name']) in text for _,p in records):
+    if not text or '2026' not in text or not all(_key(p.get('printedName',p['name'])) in text for _,p in records):
         raise ValueError('new edition requires review')
 
 
@@ -46,12 +46,12 @@ def refresh(previous,day,reader=_read):
     date.fromisoformat(day)
     seed=json.loads((ROOT/'data/municipal_yearbooks.json').read_bytes())
     old=previous or seed
-    if day==old['checked'] and not old.get('warnings'):return old
+    if day==old['checked'] and not old.get('warnings') and old.get('sources')==seed['sources']:return old
     books=defaultdict(list)
     rows=defaultdict(list)
     for code,ps in seed['rows'].items():
         for p in ps:
-            if p['reviewBy']>=day:
+            if p['reviewBy']>=day and p.get('end',day)>=day:
                 books[p['url'].partition('#')[0]].append((code,p))
     digests={**seed['digests'],**old.get('digests',{})}
     warnings=[]

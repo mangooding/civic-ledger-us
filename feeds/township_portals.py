@@ -42,13 +42,18 @@ def check_secondary(index, day, fetch=page):
     counties=json.loads((ROOT/'data/county_geo.json').read_bytes())['rows']
     previous=index.get('secondary',{})
     def check(f):
-        if previous.get(f,{}).get('date')==day:return previous[f]
-        result={'date':day,'status':'no_candidate'}
+        prior=previous.get(f,{})
+        if prior.get('date')==day and (prior.get('status')=='found' or prior.get('routes')==routes[f]):return prior
+        result={'date':day,'status':'no_candidate','routes':routes[f]}
         for url in routes[f]:
             host=urlsplit(url).hostname.removeprefix('www.')
             county=counties[f]
+            # A non-government suffix is acceptable only for a known
+            # local office's own domain, restricted to its root page.
+            canonical=urlsplit(catalog()['scan'].get(f,'')).hostname
+            local=canonical and host==canonical.removeprefix('www.') and urlsplit(url).path=='/'
             if (not re.fullmatch(r'https://[A-Za-z0-9./_%~!-]+',url)
-                    or not host.endswith(('.gov','.'+county['state'].lower()+'.us'))):continue
+                    or not local and not host.endswith(('.gov','.'+county['state'].lower()+'.us'))):continue
             try:
                 body=fetch(url)
                 text=_plain(re.sub(r'(?is)<(script|style|noscript)\b.*?</\1>', ' ',body.decode('utf8','replace')))

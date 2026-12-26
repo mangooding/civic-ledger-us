@@ -57,6 +57,9 @@ mu_voteRoll 达切斯县交通委员会表决成员|Dutchess County Transportati
 mu_jumpVote 查看同一交通委员会成员|Follow a voting member|Ver otro miembro con voto|Voir un autre membre votant
 mu_backupSite 备用县政府网站|Alternate county website|Sitio alternativo del condado|Autre site officiel du comté
 mu_routeDesk 县选务岗位|County election office|Oficina electoral del condado|Bureau électoral du comté
+mu_otherTown 查同县其他乡镇|Find another township in this county|Ver otro municipio del condado|Voir une autre commune du comté
+mu_deskTowns 本县乡镇名录|Townships in this county|Municipios del condado|Communes du comté
+mu_deskHint 只表示选务辖区相同。点击乡镇查看全部人员和出处。|Shared election jurisdiction only. Open a township for its roster and sources.|Solo indica la misma jurisdicción electoral. Abre un municipio para ver sus cargos y fuentes.|Seul le territoire électoral est commun. Ouvrez une commune pour consulter les élus et les sources.
 mu_jumpDesk 查县选务岗位|Find county election office|Ver oficina electoral|Voir le bureau électoral
 mu_deskNote 联邦指南列出办事岗位，人员来自县级名录。这条线只表示同一辖区。|The federal guide identifies the office. The county roster supplies the name. This link shows a shared jurisdiction only.|La guía federal identifica el cargo y el directorio del condado indica el nombre. Solo comparten jurisdicción.|Le guide fédéral indique le poste et le répertoire du comté fournit le nom. Seul le territoire est commun.
 mu_reviewWhy 待核记录从哪里来|Why records await confirmation|Por qué hay fichas sin confirmar|Pourquoi ces fiches restent à confirmer
@@ -210,6 +213,14 @@ for(const [f,role] of Object.entries(muDB.portals?.guideRoles||{})){
  const county=countyById.get(f),url=muDB.portals.electionGuides?.[f]?.[0]
  const matches=(county?.members||[]).filter(p=>!p.evidence&&p.roles.some(r=>r.role===role&&!r.evidence&&r.url))
  if(url&&matches.length===1)muDesks.set(f,{person:matches[0],url,role})
+}
+function muDeskTowns(p){
+ const f=p.county&&coPart(p)?.id
+ if(!f||muDesks.get(f)?.person.id!==p.id)return ''
+ const group=(townsByCounty.get(f)||[]).filter(g=>g.kind==='township')
+ if(!group.length)return ''
+ return '<details class="muSources muCountyRoll"><summary>'+bi('mu_deskTowns')+' · '+group.length+'</summary><p>'+bi('mu_deskHint')+'</p><div>'+
+  group.map(g=>muLink(g,muTitle(g)+' · '+g.members.length,'ext')).join('')+'</div></details>'
 }
 function muAreaFact(g,q,f){
  const desk=muDesks.get(f)

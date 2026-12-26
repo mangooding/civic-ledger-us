@@ -143,6 +143,18 @@ class DirectoryTests(unittest.TestCase):
         self.assertEqual(_mi_name(card,dict(stem='Example'))[1],'clerk')
         self.assertIsNone(_mi_name(card.replace('MiPMC','Former'),dict(stem='Example')))
 
+    def test_secondary_county_route_content_and_cache(self):
+        from feeds.township_portals import check_secondary
+        date='2026-12-25'
+        index={'unreadable':['17009']}
+        bad=check_secondary(index,date,lambda url:b'Other County elections '+b'office '*30)
+        self.assertEqual(bad['secondary']['17009']['status'],'content')
+        good=check_secondary(index,date,lambda url:b'Brown County Election Office '+b'clerk '*30)
+        self.assertEqual(good['secondary']['17009']['status'],'found')
+        self.assertEqual(check_secondary(good,date,lambda url:self.fail('duplicate request')),good)
+        failed=check_secondary(good,'2026-12-26',lambda url:b'Brown County access denied '+b'clerk '*30)
+        self.assertNotIn('url',failed['secondary']['17009'])
+
     def test_directory_subpages(self):
         root='https://example.gov/county/office/'
         self.assertEqual(shortlist('example.gov',b'<a href="officers">Township trustees</a>',root),

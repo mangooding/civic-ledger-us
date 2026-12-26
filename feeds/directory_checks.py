@@ -53,7 +53,7 @@ def reconcile(data,report,day,receipt=None):
         # Always disclose failed downloads. Only connectivity failures can
         # use a complete same-day copy, never a layout, vacancy or term issue.
         pairs=sources(feed['rows']) if key in checked else {}
-        outstanding=[];recovered=[];notes=[]
+        outstanding=[];recovered=[];notes=[];remaining=[]
         for issue in warnings:
             matches=[r for r in checked.get(key,[]) if issue.startswith(r['label'])
                      and (not r['label'].startswith('County directory') or issue.endswith(r['source']))]
@@ -76,10 +76,11 @@ def reconcile(data,report,day,receipt=None):
                             p['checked']=day
                     continue
             outstanding.append(issue)
+            remaining.append(dict(label=notes[-1],reason=failure_reason(issue)))
         if recovered:
             feed['warnings']=outstanding
             status['warnings']=outstanding
         audits[name]=dict(source_warnings=len(warnings),unresolved=len(outstanding),
-                          same_day_sources=recovered,issues=notes[:60],
+                          same_day_sources=recovered,issues=notes[:60],remaining=remaining,
                           remaining_by_reason=dict(Counter(map(failure_reason,outstanding))))
     return audits

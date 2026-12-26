@@ -13,6 +13,7 @@ import json
 import re
 
 from .municipal_mayor import Directory, _key, _package, _read
+from .http_client import issue
 from .municipal_gopher import TITLES
 
 INDEX='https://goodhuecountymn.gov/about/townships/'
@@ -97,7 +98,7 @@ def refresh(previous,day,reader=_read):
                     group=prior
                 digests[k]=digest
             except Exception as exc:
-                warnings.append('MN '+k+' ('+type(exc).__name__+')')
+                warnings.append('MN '+k+' ('+issue(exc)+')')
                 group=prior
             rows.update(group)
     result=dict(_package(rows,day,warnings,digests),sources=list(sites.values()))

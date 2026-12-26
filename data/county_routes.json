@@ -1,4 +1,14 @@
 {
+  "17009": [
+    "https://www.browncoil.org/",
+    "https://browncoil.org/"
+  ],
+  "17015": [
+    "https://www.carrollcountyil.gov/"
+  ],
+  "17021": [
+    "https://www.christiancountyil.gov/"
+  ],
   "17029": [
     "https://colesco.illinois.gov/"
   ],
@@ -14,6 +24,15 @@
   "17085": [
     "https://jodaviesscountyil.gov/"
   ],
+  "17095": [
+    "https://www.knoxcountyil.gov/"
+  ],
+  "17097": [
+    "https://www.lakecountyil.gov/"
+  ],
+  "17103": [
+    "https://www.leecountyil.gov/"
+  ],
   "17107": [
     "https://www.co.logan.il.us"
   ],
@@ -23,9 +42,18 @@
   "17139": [
     "https://moultriecountyil.gov/"
   ],
+  "17149": [
+    "https://www.pikecountyil.gov/"
+  ],
   "17177": [
     "https://stephensoncountyil.gov/departments/highway_department/township_highway_commissioners.php",
     "https://www.co.stephenson.il.us"
+  ],
+  "17183": [
+    "https://vercounty.org/"
+  ],
+  "17195": [
+    "https://whiteside.org/"
   ],
   "18001": [
     "https://adamscounty.in.gov/"
@@ -43,22 +71,50 @@
     "https://boonecounty.in.gov/offices/clerk/township-trustee/",
     "https://co.boone.in.us/"
   ],
+  "18017": [
+    "https://co.cass.in.us/"
+  ],
   "18019": [
     "https://clarkcounty.in.gov/government/township-trustees",
     "https://www.co.clark.in.us/"
   ],
+  "18021": [
+    "https://claycountyin.gov/"
+  ],
+  "18023": [
+    "https://clintonco.com/"
+  ],
   "18025": [
     "https://crawfordcounty.in.gov/"
   ],
+  "18027": [
+    "https://www.daviess.org/",
+    "https://daviess.org/"
+  ],
   "18029": [
     "https://dearborncounty.in.gov/"
+  ],
+  "18031": [
+    "https://decaturcounty.in.gov/"
   ],
   "18033": [
     "https://www.dekalbcounty.in.gov/310/Township-Trustees",
     "https://co.dekalb.in.us/"
   ],
+  "18035": [
+    "https://co.delaware.in.us/"
+  ],
+  "18041": [
+    "https://www.co.fayette.in.us/"
+  ],
+  "18043": [
+    "https://floydcounty.in.gov/"
+  ],
   "18045": [
     "https://fountaincounty.in.gov/"
+  ],
+  "18049": [
+    "https://www.co.fulton.in.us/"
   ],
   "18053": [
     "https://grantcounty.in.gov/"
@@ -67,19 +123,28 @@
     "https://hancockin.gov/"
   ],
   "18065": [
-    "https://henrycounty.in.gov/"
+    "https://henrycounty.in.gov/",
+    "https://co.henry.in.us/"
   ],
   "18067": [
-    "https://www.co.howard.in.us/"
+    "https://www.co.howard.in.us/",
+    "https://www.howardcountyin.gov/"
+  ],
+  "18069": [
+    "https://huntington.in.us/"
   ],
   "18071": [
     "https://jacksoncounty.in.gov/"
   ],
   "18073": [
-    "https://co.jasper.in.us/"
+    "https://co.jasper.in.us/",
+    "https://jaspercountyin.gov/"
   ],
   "18075": [
     "https://jaycounty.in.gov/"
+  ],
+  "18077": [
+    "https://jeffersoncounty.in.gov/"
   ],
   "18081": [
     "https://johnsoncounty.in.gov/"
@@ -90,6 +155,9 @@
   "18091": [
     "https://laporteco.in.gov/"
   ],
+  "18093": [
+    "https://lawrencecounty.in.gov/"
+  ],
   "18099": [
     "https://www.co.marshall.in.us",
     "https://marshallcountyin.gov/auditors-office/trustees"
@@ -98,7 +166,11 @@
     "https://martincounty.in.gov/"
   ],
   "18103": [
-    "https://www.miamicountyin.gov/456/Township-Trustee-Contact-Information"
+    "https://www.miamicountyin.gov/456/Township-Trustee-Contact-Information",
+    "https://miami.countyin.gov/"
+  ],
+  "18105": [
+    "https://co.monroe.in.us/"
   ],
   "18107": [
     "https://montgomerycounty.in.gov/"
@@ -116,19 +188,45 @@
     "https://www.owencounty.in.gov/government/county-directory/"
   ],
   "18121": [
-    "https://parkeycounty.in.gov/"
+    "https://parkeycounty.in.gov/",
+    "https://parkecountyin.gov/"
+  ],
+  "18125": [
+    "https://pikecounty.in.gov/"
   ],
   "18127": [
     "https://portercountyin.gov/"
   ],
+  "18129": [
+    "https://www.poseycountyin.gov/"
+  ],
   "18131": [
     "https://pulaskicounty.in.gov/"
+  ],
+  "18133": [
+    "https://co.putnam.in.us/"
   ],
   "18135": [
     "https://randolph.in.gov/"
   ],
+  "18137": [
+    "https://www.ripleycounty.com/",
+    "https://ripleycounty.com/"
+  ],
+  "18139": [
+    "https://rushcounty.in.gov/"
+  ],
+  "18141": [
+    "https://stjosephcountyindiana.com/"
+  ],
+  "18143": [
+    "https://scottcounty.in.gov/"
+  ],
   "18145": [
     "https://co.shelby.in.us/"
+  ],
+  "18147": [
+    "https://spencercounty.in.gov/"
   ],
   "18151": [
     "https://www.co.steuben.in.us/government/elected_officials.php"
@@ -142,8 +240,23 @@
   "18157": [
     "https://www.tippecanoe.in.gov/751/Township-Trustees"
   ],
+  "18159": [
+    "https://tiptoncounty.in.gov/"
+  ],
+  "18161": [
+    "https://unioncountyin.gov/"
+  ],
   "18163": [
     "https://vanderburghcounty.in.gov/"
+  ],
+  "18165": [
+    "https://vermillioncounty.in.gov/"
+  ],
+  "18169": [
+    "https://wabashcounty.in.gov/"
+  ],
+  "18173": [
+    "https://warrickcounty.gov/"
   ],
   "18175": [
     "https://www.washingtoncounty.in.gov/government/washington_county_leadership/washington_county_trustees.php"
@@ -153,6 +266,19 @@
   ],
   "18181": [
     "https://whitecounty.in.gov/"
+  ],
+  "18183": [
+    "https://whitleygov.com/"
+  ],
+  "19019": [
+    "https://co.buchanan.ia.us/"
+  ],
+  "19027": [
+    "https://co.carroll.ia.us/"
+  ],
+  "19029": [
+    "https://www.atlanticiowa.com/",
+    "https://atlanticiowa.com/"
   ],
   "19035": [
     "https://co.cherokee.ia.us/"
@@ -170,7 +296,8 @@
     "https://www.crawfordcounty.iowa.gov/about/elected_officials/township/"
   ],
   "19053": [
-    "https://www.decaturcountyiowa.gov/7481/eden-township"
+    "https://www.decaturcountyiowa.gov/7481/eden-township",
+    "https://decaturcountyiowa.gov/"
   ],
   "19055": [
     "https://delawarecountyelections.iowa.gov/elected_officials/township/",
@@ -184,6 +311,9 @@
     "https://www.co.dickinson.ia.us/",
     "https://dickinsoncountyiowa.gov/"
   ],
+  "19061": [
+    "https://dubuquecountyiowa.gov/"
+  ],
   "19063": [
     "https://emmetcounty.iowa.gov"
   ],
@@ -195,28 +325,61 @@
     "https://co.fremont.ia.us/"
   ],
   "19073": [
-    "https://greenecounty.iowa.gov/"
+    "https://greenecounty.iowa.gov/",
+    "https://co.greene.ia.us/"
   ],
   "19077": [
-    "https://www.guthriecounty.gov/about/elected_officials/township/"
+    "https://www.guthriecounty.gov/about/elected_officials/township/",
+    "https://www.guthriecounty.gov/"
+  ],
+  "19079": [
+    "https://www.hamiltoncounty.org/",
+    "https://hamiltoncounty.org/"
   ],
   "19083": [
     "https://www.co.hardin.ia.us/"
   ],
+  "19085": [
+    "https://www.harrisoncounty.iowa.gov/"
+  ],
+  "19087": [
+    "https://henrycountyiowa.us/"
+  ],
   "19089": [
-    "https://www.co.howard.ia.us"
+    "https://www.co.howard.ia.us",
+    "https://howardcounty.iowa.gov/"
   ],
   "19103": [
     "https://johnsoncountyiowa.gov/auditor/townships"
   ],
+  "19111": [
+    "https://leecounty.org/"
+  ],
   "19113": [
     "https://www.linncountyiowa.gov/1269/Linn-Township"
+  ],
+  "19121": [
+    "https://madisoncounty.iowa.gov/"
+  ],
+  "19129": [
+    "https://millscountyiowa.gov/"
+  ],
+  "19135": [
+    "https://monroecounty.iowa.gov/",
+    "https://www.monroecounty.iowa.gov/"
+  ],
+  "19137": [
+    "https://www.montgomerycountyia.gov/"
   ],
   "19141": [
     "https://obriencounty.iowa.gov/"
   ],
   "19145": [
     "https://www.co.page.ia.us"
+  ],
+  "19147": [
+    "https://paloaltocounty.iowa.gov/",
+    "https://www.paloaltocounty.iowa.gov/"
   ],
   "19159": [
     "https://ringgoldcountyelections.iowa.gov/elected_officials/township/",
@@ -226,10 +389,15 @@
     "https://www.saccountyiowa.gov/about/elected_officials/township/"
   ],
   "19163": [
-    "https://elections.scottcountyiowa.gov/elected_officials/township/"
+    "https://elections.scottcountyiowa.gov/elected_officials/township/",
+    "https://scottcountyiowa.gov/"
   ],
   "19167": [
-    "https://siouxcountyia.gov/departments/auditor/"
+    "https://siouxcountyia.gov/departments/auditor/",
+    "https://www.siouxcountyia.gov/"
+  ],
+  "19169": [
+    "https://storycountyiowa.gov/"
   ],
   "19177": [
     "https://www.vanburencounty.iowa.gov/offices/administrative/government/township_trustees.php"
@@ -237,6 +405,12 @@
   "19181": [
     "https://www.co.warren.ia.us/",
     "https://www.warrencountyia.gov/government/about-the-county/department-directory/"
+  ],
+  "19183": [
+    "https://www.co.washington.ia.us/"
+  ],
+  "19187": [
+    "https://www.webstercountyia.gov/"
   ],
   "19189": [
     "https://www.winnebagocountyiowa.gov/about/elected_officials/township/",
@@ -248,8 +422,79 @@
   "19197": [
     "https://wrightco.iowa.gov/"
   ],
+  "20005": [
+    "https://www.atchisoncountyks.gov/"
+  ],
+  "20013": [
+    "https://ksbrown.manatron.com/"
+  ],
+  "20019": [
+    "https://chautauquacountyks.org/"
+  ],
   "20021": [
-    "https://cherokeecounty-ks.gov/"
+    "https://cherokeecounty-ks.gov/",
+    "https://www.cherokeecountyks.gov/"
+  ],
+  "20023": [
+    "https://cheyennecounty.org/"
+  ],
+  "20031": [
+    "https://coffeycountyks.org/"
+  ],
+  "20033": [
+    "https://www.comanchecountyks.gov/"
+  ],
+  "20043": [
+    "https://dpcountyks.com/"
+  ],
+  "20047": [
+    "https://edwardscounty.org/"
+  ],
+  "20051": [
+    "https://ellisco.net/"
+  ],
+  "20053": [
+    "https://www.ellsworthcountyks.gov/"
+  ],
+  "20055": [
+    "https://www.finneycountyks.gov/"
+  ],
+  "20057": [
+    "https://fordcounty.net/"
+  ],
+  "20059": [
+    "https://franklincoks.org/"
+  ],
+  "20061": [
+    "https://www.gearycounty.gov/"
+  ],
+  "20065": [
+    "https://www.grahamcountyks.com/",
+    "https://grahamcountyks.com/"
+  ],
+  "20069": [
+    "https://grayco.org/"
+  ],
+  "20073": [
+    "https://greenwoodcounty.org/"
+  ],
+  "20081": [
+    "https://haskellcounty.org/"
+  ],
+  "20087": [
+    "https://jfcountyks.com/"
+  ],
+  "20089": [
+    "https://www.jewellcountyks.gov/"
+  ],
+  "20093": [
+    "https://kearnycountykansas.com/"
+  ],
+  "20095": [
+    "https://kingmancoks.com/"
+  ],
+  "20101": [
+    "https://lanecountyks.org/"
   ],
   "20103": [
     "https://leavenworthcounty.gov/"
@@ -257,8 +502,54 @@
   "20105": [
     "https://lincolncoks.gov/"
   ],
+  "20107": [
+    "https://linncountyks.com/"
+  ],
   "20109": [
     "https://logancountyks.gov/"
+  ],
+  "20111": [
+    "https://lyoncounty.org/"
+  ],
+  "20117": [
+    "https://marshall.kansasgov.com/"
+  ],
+  "20119": [
+    "https://meadeco.org/"
+  ],
+  "20123": [
+    "https://www.mitchellcountyks.gov/"
+  ],
+  "20127": [
+    "https://morriscountyks.org/"
+  ],
+  "20129": [
+    "https://mtcoks.com/"
+  ],
+  "20133": [
+    "https://neoshocountyks.org/"
+  ],
+  "20135": [
+    "https://www.nesscountyks.gov/"
+  ],
+  "20139": [
+    "https://osageco.org/"
+  ],
+  "20143": [
+    "https://ks1497.cichosting.com/",
+    "https://www.ks1497.cichosting.com/"
+  ],
+  "20145": [
+    "https://pawneecountykansas.com/"
+  ],
+  "20147": [
+    "https://phillipscounty.org/"
+  ],
+  "20149": [
+    "https://pottcounty.org/"
+  ],
+  "20151": [
+    "https://www.prattcounty.org/"
   ],
   "20155": [
     "https://renocountyks.gov/"
@@ -272,35 +563,81 @@
   "20165": [
     "https://rushcountykansas.gov/"
   ],
+  "20167": [
+    "https://www.russellcountykansas.com/",
+    "https://russellcountykansas.com/"
+  ],
+  "20169": [
+    "https://www.salinecountyks.gov/"
+  ],
+  "20171": [
+    "https://scott.kansasgov.com/"
+  ],
   "20173": [
     "https://sedgwick.gov/"
+  ],
+  "20175": [
+    "https://sewardcountyks.org/"
+  ],
+  "20177": [
+    "https://snco.us/"
+  ],
+  "20183": [
+    "https://smithcoks.com/"
+  ],
+  "20195": [
+    "https://tregocountyks.com/"
+  ],
+  "20197": [
+    "https://www.wbcounty.org/",
+    "https://wbcounty.org/"
+  ],
+  "20199": [
+    "https://www.wallacecountyks.gov/"
+  ],
+  "20205": [
+    "https://wilson.kansasgov.com/"
+  ],
+  "20207": [
+    "https://woodsoncounty.net/"
+  ],
+  "26063": [
+    "https://co.huron.mi.us/"
   ],
   "26127": [
     "https://oceana.mi.us/community/cities-villages-townships/"
   ],
   "27001": [
-    "https://www.co.aitkin.mn.us/"
+    "https://www.co.aitkin.mn.us/",
+    "https://aitkincountymn.gov/"
   ],
   "27009": [
-    "https://www.co.benton.mn.us/"
+    "https://www.co.benton.mn.us/",
+    "https://bentoncountymn.gov/"
   ],
   "27013": [
-    "https://www.co.blueearth.mn.us"
+    "https://www.co.blueearth.mn.us",
+    "https://blueearthcountymn.gov/"
   ],
   "27015": [
-    "https://www.co.brown.mn.us/"
+    "https://www.co.brown.mn.us/",
+    "https://browncountymn.gov/"
   ],
   "27017": [
-    "https://www.co.carlton.mn.us"
+    "https://www.co.carlton.mn.us",
+    "https://carltoncountymn.gov/"
   ],
   "27021": [
-    "https://www.co.cass.mn.us/"
+    "https://www.co.cass.mn.us/",
+    "https://casscountymn.gov/"
   ],
   "27023": [
-    "https://www.co.chippewa.mn.us/"
+    "https://www.co.chippewa.mn.us/",
+    "https://chippewacountymn.gov/"
   ],
   "27025": [
-    "https://www.co.chisago.mn.us/"
+    "https://www.co.chisago.mn.us/",
+    "https://chisagocountymn.gov/"
   ],
   "27029": [
     "https://www.co.clearwater.mn.us/"
@@ -313,7 +650,8 @@
     "https://www.co.cottonwood.mn.us"
   ],
   "27035": [
-    "https://www.co.crow-wing.mn.us/"
+    "https://www.co.crow-wing.mn.us/",
+    "https://crowwing.gov/"
   ],
   "27037": [
     "https://co.dakota.mn.us/"
@@ -331,38 +669,51 @@
     "https://www.co.fillmore.mn.us"
   ],
   "27047": [
-    "https://www.co.freeborn.mn.us/"
+    "https://www.co.freeborn.mn.us/",
+    "https://freeborncountymn.gov/"
   ],
   "27051": [
-    "https://www.co.grant.mn.us"
+    "https://www.co.grant.mn.us",
+    "https://grantcountymn.gov/"
+  ],
+  "27055": [
+    "https://houstoncounty.govoffice2.com/"
   ],
   "27057": [
     "https://www.co.hubbard.mn.us/"
   ],
   "27059": [
-    "https://www.co.isanti.mn.us"
+    "https://www.co.isanti.mn.us",
+    "https://isanticountymn.gov/"
   ],
   "27061": [
-    "https://www.co.itasca.mn.us/"
+    "https://www.co.itasca.mn.us/",
+    "https://itascacountymn.gov/"
   ],
   "27063": [
     "https://www.co.jackson.mn.us"
   ],
   "27067": [
-    "https://www.co.kandiyohi.mn.us/"
+    "https://www.co.kandiyohi.mn.us/",
+    "https://kandiyohicountymn.gov/"
+  ],
+  "27073": [
+    "https://lqpco.com/"
   ],
   "27075": [
     "https://co.lake.mn.us/"
   ],
   "27079": [
-    "https://www.co.le-sueur.mn.us/"
+    "https://www.co.le-sueur.mn.us/",
+    "https://lesueurcounty.gov/"
   ],
   "27081": [
     "https://lincolncountymn.gov/lincoln_county_information/cities_townships/index.php",
     "https://co.lincoln.mn.us/"
   ],
   "27083": [
-    "https://www.co.lyon.mn.us"
+    "https://www.co.lyon.mn.us",
+    "https://lyoncountymn.gov/"
   ],
   "27085": [
     "https://www.mcleodcountymn.gov/departments/administration/county_directory/departments/administration/county_directory/township_offices.php",
@@ -376,13 +727,16 @@
   ],
   "27095": [
     "https://www.millelacs.mn.gov/2335/Cities-Townships",
-    "https://www.co.millelacs.mn.us"
+    "https://www.co.millelacs.mn.us",
+    "https://millelacs.mn.gov/"
   ],
   "27097": [
-    "https://www.co.morrison.mn.us"
+    "https://www.co.morrison.mn.us",
+    "https://morrisoncountymn.gov/"
   ],
   "27099": [
-    "https://www.co.mower.mn.us/"
+    "https://www.co.mower.mn.us/",
+    "https://www.mowercountymn.gov/"
   ],
   "27105": [
     "https://noblescountymn.gov/",
@@ -393,7 +747,8 @@
   ],
   "27111": [
     "https://ottertailcounty.gov/township/buse/",
-    "https://www.co.ottertail.mn.us"
+    "https://www.co.ottertail.mn.us",
+    "https://www.ottertailcounty.gov/"
   ],
   "27113": [
     "https://www.co.pennington.mn.us"
@@ -401,14 +756,22 @@
   "27115": [
     "https://www.pinecountymn.gov/government/township_officers.php"
   ],
+  "27119": [
+    "https://polkcountymn.gov/"
+  ],
   "27121": [
     "https://www.co.pope.mn.us/"
   ],
   "27125": [
-    "https://co.red-lake.mn.us/"
+    "https://co.red-lake.mn.us/",
+    "https://www.redlakecounty.gov/"
+  ],
+  "27127": [
+    "https://www.redwoodcounty-mn.gov/"
   ],
   "27131": [
-    "https://www.co.rice.mn.us/"
+    "https://www.co.rice.mn.us/",
+    "https://ricecountymn.gov/"
   ],
   "27133": [
     "https://www.co.rock.mn.us/"
@@ -427,35 +790,73 @@
     "https://www.co.stearns.mn.us/"
   ],
   "27147": [
-    "https://www.co.steele.mn.us/"
+    "https://www.co.steele.mn.us/",
+    "https://steelecountymn.gov/"
   ],
   "27149": [
-    "https://www.co.stevens.mn.us/"
+    "https://www.co.stevens.mn.us/",
+    "https://stevenscountymn.gov/"
   ],
   "27151": [
     "https://swiftcounty.gov/city-township"
+  ],
+  "27153": [
+    "https://toddcountymn.gov/"
   ],
   "27157": [
     "https://www.co.wabasha.mn.us"
   ],
   "27159": [
-    "https://www.co.wadena.mn.us/"
+    "https://www.co.wadena.mn.us/",
+    "https://wadenacounty.gov/"
+  ],
+  "27161": [
+    "https://wasecacounty.gov/"
   ],
   "27163": [
-    "https://www.co.washington.mn.us/"
+    "https://www.co.washington.mn.us/",
+    "https://washingtoncountymn.gov/"
   ],
   "27165": [
-    "https://www.co.watonwan.mn.us"
+    "https://www.co.watonwan.mn.us",
+    "https://watonwancountymn.gov/"
   ],
   "27167": [
     "https://wilkincounty.gov/officials",
     "https://www.co.wilkin.mn.us/"
   ],
   "27169": [
-    "https://www.winona.mn.us"
+    "https://www.winona.mn.us",
+    "https://www.winonacounty.gov/"
   ],
   "27171": [
-    "https://www.co.wright.mn.us/"
+    "https://www.co.wright.mn.us/",
+    "https://wrightcountymn.gov/"
+  ],
+  "29025": [
+    "https://www.caldwellcountymo.gov/"
+  ],
+  "29063": [
+    "https://www.dekalbcountymo.gov/"
+  ],
+  "29075": [
+    "https://www.gentrycountymo.gov/"
+  ],
+  "29079": [
+    "https://grundycountymo.com/"
+  ],
+  "29081": [
+    "https://www.harrisoncountymo.gov/"
+  ],
+  "29115": [
+    "https://linncomo.com/",
+    "https://www.linncomo.com/"
+  ],
+  "29207": [
+    "https://www.stoddardcountymo.gov/"
+  ],
+  "29215": [
+    "https://texascountymissouri.org/"
   ],
   "31021": [
     "https://www.burtcounty.ne.gov/"
@@ -501,8 +902,33 @@
   "38011": [
     "https://bowmancountynd.gov/"
   ],
+  "38015": [
+    "https://www.burleigh.gov/"
+  ],
   "38017": [
-    "https://www.casscountynd.gov/government/local-government-agencies/townships/ayr-township"
+    "https://www.casscountynd.gov/government/local-government-agencies/townships/ayr-township",
+    "https://www.casscountynd.gov/"
+  ],
+  "38019": [
+    "https://cavaliercounty.us/",
+    "https://www.cavaliercounty.us/"
+  ],
+  "38021": [
+    "https://dickeynd.gov/"
+  ],
+  "38023": [
+    "https://www.dividecountynd.org/",
+    "https://dividecountynd.org/"
+  ],
+  "38029": [
+    "https://www.emmonsnd.gov/"
+  ],
+  "38035": [
+    "https://gfcounty.nd.gov/"
+  ],
+  "38047": [
+    "https://logancountynd.com/",
+    "https://www.logancountynd.com/"
   ],
   "38053": [
     "https://co.mckenzie.nd.us/"
@@ -510,34 +936,70 @@
   "38059": [
     "https://www.co.morton.nd.us"
   ],
+  "38071": [
+    "https://co.ramsey.nd.us/"
+  ],
+  "38075": [
+    "https://renvillecounty.org/"
+  ],
   "38077": [
     "https://www.co.richland.nd.us/townships/"
   ],
+  "38079": [
+    "https://www.rolettecountynd.gov/"
+  ],
+  "38081": [
+    "https://co.sargent.nd.us/"
+  ],
+  "38083": [
+    "https://www.mylocalgov.com/",
+    "https://mylocalgov.com/"
+  ],
   "38097": [
-    "https://www.co.traill.nd.us"
+    "https://www.co.traill.nd.us",
+    "https://www.traillcountynd.gov/"
+  ],
+  "38101": [
+    "https://www.wardnd.gov/"
   ],
   "38105": [
     "https://co.williams.nd.us/"
   ],
+  "39001": [
+    "https://boe.ohio.gov/"
+  ],
+  "39005": [
+    "https://boe.ohio.gov/"
+  ],
   "39007": [
     "https://ashtabulacounty.gov/",
-    "https://www.co.ashtabula.oh.us/"
+    "https://www.co.ashtabula.oh.us/",
+    "https://boe.ohio.gov/"
+  ],
+  "39019": [
+    "https://boe.ohio.gov/"
   ],
   "39023": [
     "https://www.clarkcountyohio.gov",
-    "https://clark.boe.ohio.gov/"
+    "https://clark.boe.ohio.gov/",
+    "https://boe.ohio.gov/"
   ],
   "39025": [
     "https://boe.clermontcountyohio.gov/"
   ],
+  "39029": [
+    "https://columbiana.boe.ohio.gov/"
+  ],
   "39031": [
-    "https://coshoctoncounty.gov/"
+    "https://coshoctoncounty.gov/",
+    "https://coshocton.boe.ohio.gov/"
   ],
   "39035": [
     "https://cuyahogacounty.gov/"
   ],
   "39037": [
-    "https://www.co.darke.oh.us"
+    "https://www.co.darke.oh.us",
+    "https://boe.ohio.gov/"
   ],
   "39041": [
     "https://www.co.delaware.oh.us/",
@@ -546,9 +1008,15 @@
   "39045": [
     "https://www.co.fairfield.oh.us/"
   ],
+  "39047": [
+    "https://boe.ohio.gov/"
+  ],
   "39049": [
     "https://www.vote.franklincountyohio.gov/candidates/elected-officials",
     "https://www.franklincountyohio.gov/County-Government/About-Our-Community/Cities-Townships-and-Villages-in-Franklin-County"
+  ],
+  "39051": [
+    "https://boe.ohio.gov/"
   ],
   "39055": [
     "https://troytwpgeaugaoh.gov/departments/elected-trustees/",
@@ -556,16 +1024,33 @@
   ],
   "39057": [
     "https://www.co.greene.oh.us/",
-    "https://greene.boe.ohio.gov/"
+    "https://greene.boe.ohio.gov/",
+    "https://boe.ohio.gov/"
   ],
   "39059": [
     "https://boe.guernseycounty.gov/elected-officials/"
   ],
+  "39063": [
+    "https://www.hancockcountyohioelections.gov/"
+  ],
+  "39067": [
+    "https://boe.ohio.gov/"
+  ],
   "39069": [
-    "https://henrycountyohio.gov/269/Elected-Officials"
+    "https://henrycountyohio.gov/269/Elected-Officials",
+    "https://www.henrycountyohio.gov/"
+  ],
+  "39073": [
+    "https://boe.ohio.gov/"
   ],
   "39075": [
     "https://www.co.holmes.oh.us/elected-officials"
+  ],
+  "39077": [
+    "https://huron.boe.ohio.gov/"
+  ],
+  "39081": [
+    "https://boe.ohio.gov/"
   ],
   "39083": [
     "https://www.co.knox.oh.us"
@@ -573,12 +1058,17 @@
   "39085": [
     "https://www.lakecountyohio.gov/elected-officials/"
   ],
+  "39087": [
+    "https://boe.ohio.gov/"
+  ],
   "39091": [
-    "https://www.co.logan.oh.us/"
+    "https://www.co.logan.oh.us/",
+    "https://boe.ohio.gov/"
   ],
   "39095": [
     "https://lucascountyoh.gov/",
-    "https://co.lucas.oh.us/"
+    "https://co.lucas.oh.us/",
+    "https://lucascountyohiovotes.gov/"
   ],
   "39097": [
     "https://www.co.madison.oh.us"
@@ -587,33 +1077,64 @@
     "https://www.co.marion.oh.us"
   ],
   "39103": [
-    "https://www.co.medina.oh.us/"
+    "https://www.co.medina.oh.us/",
+    "https://boe.ohio.gov/"
+  ],
+  "39105": [
+    "https://boe.ohio.gov/"
   ],
   "39109": [
-    "https://www.co.miami.oh.us/"
+    "https://www.co.miami.oh.us/",
+    "https://boe.ohio.gov/"
+  ],
+  "39111": [
+    "https://boe.ohio.gov/"
   ],
   "39113": [
-    "https://montgomerycountyoh.gov/"
+    "https://montgomerycountyoh.gov/",
+    "https://montgomery.boe.ohio.gov/"
   ],
   "39115": [
-    "https://www.morgancounty-oh.gov/"
+    "https://www.morgancounty-oh.gov/",
+    "https://boe.ohio.gov/"
   ],
   "39123": [
     "https://boe.ottawa.oh.gov/elected-officials/",
     "https://www.co.ottawa.oh.us/"
   ],
+  "39127": [
+    "https://www.elections.perrycountyohio.gov/"
+  ],
   "39129": [
     "https://perrytwp-pickawayoh.gov/officials-page/"
   ],
+  "39131": [
+    "https://boe.ohio.gov/"
+  ],
   "39133": [
     "https://www.portagecounty-oh.gov/engineer/files/township-trustee-and-fiscal-officer-contacts-2026-updates",
-    "https://www.co.portage.oh.us/"
+    "https://www.co.portage.oh.us/",
+    "https://portagecounty-oh.gov/"
+  ],
+  "39137": [
+    "https://boe.ohio.gov/"
+  ],
+  "39141": [
+    "https://co.ross.oh.us/"
+  ],
+  "39147": [
+    "https://boe.ohio.gov/"
   ],
   "39149": [
-    "https://www.co.shelby.oh.us/"
+    "https://www.co.shelby.oh.us/",
+    "https://boe.ohio.gov/"
   ],
   "39151": [
-    "https://www.co.stark.oh.us/"
+    "https://www.co.stark.oh.us/",
+    "https://starkcountyohio.gov/"
+  ],
+  "39153": [
+    "https://summitcountyboe.gov/"
   ],
   "39155": [
     "https://www.co.trumbull.oh.us/",
@@ -622,30 +1143,78 @@
   "39157": [
     "https://www.co.tuscarawas.oh.us/"
   ],
+  "39161": [
+    "https://boe.ohio.gov/"
+  ],
+  "39163": [
+    "https://boe.ohio.gov/"
+  ],
   "39165": [
     "https://www.co.warren.oh.us/",
     "https://warrencountyohio.gov/"
   ],
+  "39167": [
+    "https://boe.ohio.gov/"
+  ],
+  "39169": [
+    "https://waynecountyoh.gov/"
+  ],
   "39171": [
-    "https://www.co.williams.oh.us/"
+    "https://www.co.williams.oh.us/",
+    "https://williamscountyoh.gov/"
   ],
   "39175": [
-    "https://www.co.wyandot.oh.us/"
+    "https://www.co.wyandot.oh.us/",
+    "https://boe.ohio.gov/"
   ],
   "42033": [
     "https://clearfieldcountypa.gov/"
   ],
+  "42035": [
+    "https://www.clintoncountypa.gov/"
+  ],
   "42107": [
     "https://schuylkillcountypa.gov/"
+  ],
+  "46003": [
+    "https://www.auroracountysd.gov/"
+  ],
+  "46005": [
+    "https://beadlecounty.org/"
+  ],
+  "46011": [
+    "https://www.brookingscountysd.gov/"
   ],
   "46013": [
     "https://browncounty.sd.gov/"
   ],
+  "46029": [
+    "https://codington.org/"
+  ],
+  "46031": [
+    "https://www.corsoncountysd.gov/"
+  ],
   "46035": [
     "https://davisoncounty.gov/"
   ],
+  "46045": [
+    "https://www.edmunds.sdcounties.org/"
+  ],
+  "46047": [
+    "https://www.fallrivercountysd.gov/"
+  ],
   "46053": [
     "https://www.gregory.sdcounty.gov/electedofficials"
+  ],
+  "46057": [
+    "https://hamlinco.us/",
+    "https://www.hamlinco.us/"
+  ],
+  "46059": [
+    "https://www.handcountysd.gov/"
+  ],
+  "46061": [
+    "https://www.hansoncountysd.gov/"
   ],
   "46065": [
     "https://co.hughes.sd.us/"
@@ -653,16 +1222,54 @@
   "46077": [
     "https://kingsbury.sdcounty.gov/community/townships/"
   ],
+  "46079": [
+    "https://lake.sd.gov/"
+  ],
   "46081": [
-    "https://www.lawrence.sd.us/"
+    "https://www.lawrence.sd.us/",
+    "https://www.lawrencecountysd.gov/"
   ],
   "46083": [
     "https://lincolncountysd.gov/"
   ],
+  "46085": [
+    "https://s92375618.onlinehome.us/",
+    "https://www.s92375618.onlinehome.us/"
+  ],
   "46087": [
     "https://mccookcountysd.gov/townships/"
   ],
+  "46089": [
+    "https://mcpherson.sdcounty.gov/",
+    "https://www.mcpherson.sdcounty.gov/"
+  ],
+  "46095": [
+    "https://mellette.sdcounty.gov/",
+    "https://www.mellette.sdcounty.gov/"
+  ],
   "46099": [
     "https://www.minnehahacounty.gov/residents/townships/townships.php"
+  ],
+  "46103": [
+    "https://co.pennington.sd.us/"
+  ],
+  "46109": [
+    "https://www.robertscosd.gov/"
+  ],
+  "46111": [
+    "https://www.sanborncounty.gov/"
+  ],
+  "46123": [
+    "https://trippcounty.us/",
+    "https://www.trippcounty.us/"
+  ],
+  "46125": [
+    "https://turner.sdcounties.org/"
+  ],
+  "46127": [
+    "https://www.unioncountysd.gov/"
+  ],
+  "46135": [
+    "https://co.yankton.sd.us/"
   ]
 }
