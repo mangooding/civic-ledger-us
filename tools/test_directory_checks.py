@@ -105,6 +105,19 @@ class DirectoryTests(unittest.TestCase):
         self.assertNotIn('Not exported',str(records))
         with self.assertRaises(ValueError):davison(body.replace('Clerk','Supervisor').encode(),{'bay':'s1'},'2026-12-25')
 
+    def test_official_alternate_needs_county_and_visible_page(self):
+        from feeds.township_portals import check_secondary
+        initial={'unreadable':['17029']}
+        html=b'Coles County Clerk '+b'Government resources '*10
+        for text in (b'404 Not Found '+html,html.replace(b'Coles',b'Douglas')):
+            result=check_secondary(initial,'2026-12-25',lambda url:text)
+            self.assertEqual(result['secondary']['17029']['status'],'content')
+        result=check_secondary(initial,'2026-12-25',lambda url:html)
+        self.assertEqual(result['secondary']['17029']['status'],'found')
+        self.assertEqual(result['unreadable'],['17029'])
+        self.assertEqual(check_secondary(result,'2026-12-25',lambda url:b'bad'),result)
+        self.assertFalse(check_secondary(dict(result,unreadable=[]),'2026-12-26')['secondary'])
+
     def test_township_portals(self):
         from feeds.township_portals import catalog
         data=catalog()

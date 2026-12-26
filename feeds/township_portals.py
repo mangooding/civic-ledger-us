@@ -10,7 +10,7 @@ from urllib.parse import urljoin,urlsplit
 
 from .municipal_direct import page
 from . import election_guides
-from .municipal_mayor import ROOT, _plain
+from .municipal_mayor import ROOT, _plain, _key
 
 
 @lru_cache(maxsize=1)
@@ -34,6 +34,42 @@ def shortlist(host,raw,origin=None):
     return sorted(candidates,key=lambda u:(not candidates[u],len(u)))[:2]
 
 
+def check_secondary(index, day, fetch=page):
+    """Test other publicly listed government routes. Do not infer a person."""
+    targets=set(index.get('unreadable',[]))
+    if not targets:return dict(index,secondary={})
+    routes=json.loads((ROOT/'data/county_routes.json').read_bytes())
+    counties=json.loads((ROOT/'data/county_geo.json').read_bytes())['rows']
+    previous=index.get('secondary',{})
+    def check(f):
+        if previous.get(f,{}).get('date')==day:return previous[f]
+        result={'date':day,'status':'no_candidate'}
+        for url in routes[f]:
+            host=urlsplit(url).hostname.removeprefix('www.')
+            county=counties[f]
+            if (not re.fullmatch(r'https://[A-Za-z0-9./_%~!-]+',url)
+                    or not host.endswith(('.gov','.'+county['state'].lower()+'.us'))):continue
+            try:
+                body=fetch(url)
+                text=_plain(re.sub(r'(?is)<(script|style|noscript)\b.*?</\1>', ' ',body.decode('utf8','replace')))
+                # Exclude empty, parked, error and challenge pages even on HTTP 200.
+                if (len(text)<140 or re.search(r'(?i)access denied|verify you are human|enable cookies|just a moment|page not found|404 not found|domain for sale',text[:800])
+                        or _key(county['name'].removesuffix(' County')) not in _key(text)
+                        or not re.search(r'(?i)\b(county|townships?|auditor|elections|trustees|clerk)\b',text)):
+                    result['status']='content'
+                    continue
+                links=shortlist(host,body,url)
+                return dict(result,status='found',url=url,links=links)
+            except Exception as exc:
+                status=getattr(getattr(exc,'response',None),'status_code',None)
+                result['status']=str(status) if status else type(exc).__name__
+                if status==429:break
+        return result
+    chosen=sorted(targets.intersection(routes))
+    with ThreadPoolExecutor(6) as pool:
+        return dict(index,secondary=dict(zip(chosen,pool.map(check,chosen))))
+
+
 def refresh(geo,day,fetch=page):
     doc=catalog()
     seed=json.loads((ROOT/'data/township_portals.json').read_bytes())
@@ -44,7 +80,7 @@ def refresh(geo,day,fetch=page):
     # The previous deployment only scanned a subset. Also resume timed-out
     # sweeps without hitting successful or failed hosts twice in one day.
     remaining={f for f in hosts if previous.get('last',{}).get(f)!=day}
-    if not remaining:return dict(previous,guides=guides)
+    if not remaining:return check_secondary(dict(previous,guides=guides),day,fetch)
     priority=Counter(f for c in doc['townships'] for f in geo['rows'][c]['counties'] if f in remaining)
     # Each direct county host is distinct. Attempt all of them daily. If a
     # widespread outage consumes the budget, resume with the unvisited ones.
@@ -82,7 +118,9 @@ def refresh(geo,day,fetch=page):
             unreadable.discard(f)
             if urls:entries[f]=dict(checked=day,links=urls)
             else:entries.pop(f,None)
-    return dict(attempted=day,guides=guides,entries=entries,last=last,unreadable=sorted(unreadable))
+    checked=dict(attempted=day,guides=guides,entries=entries,last=last,
+                 unreadable=sorted(unreadable),secondary=previous.get('secondary',{}))
+    return check_secondary(checked,day,fetch)
 
 
 def public(geo):
@@ -94,10 +132,15 @@ def public(geo):
     # The guide identifies an office, never the person. Discard the link if
     # both reviewed editions have changed or are no longer available.
     roles={f:role for f,role in election_guides.edition()['roles'].items() if f in guides}
-    return dict(electionGuides=guides,guideRoles=roles,elections=doc['states'],countyOffices=doc['offices'],
+    second={f:v for f,v in checks.get('secondary',{}).items()
+            if v.get('status')=='found' and v.get('date')==checks.get('attempted')}
+    offices={f:entry['links'] for f,entry in checks['entries'].items()}
+    for f,v in second.items():
+        if v.get('links'):offices[f]=list(dict.fromkeys(v['links']+offices.get(f,[])))[:4]
+    return dict(secondarySites={f:v['url'] for f,v in second.items()},electionGuides=guides,guideRoles=roles,elections=doc['states'],countyOffices=doc['offices'],
                 localOffices=doc['local'],countyEntries=doc['indexed'],
                 countySites={f:'https://'+host+'/' for f,host in doc['registrations'].items()},
-                officeDirectories={f:entry['links'] for f,entry in checks['entries'].items()})
+                officeDirectories=offices)
 
 
 def coverage(items,geo,websites=None):
@@ -111,7 +154,12 @@ def coverage(items,geo,websites=None):
     located=direct|set(links['countyEntries'])
     run=geo.get('townshipIndex') or {}
     examined={f for f,when in run.get('last',{}).items() if when==run.get('attempted')}
-    return dict(direct_county_hosts=len(doc['scan']),hosts_attempted=len(examined),
+    blocked=sorted(examined.intersection(run.get('unreadable',[])))
+    secondary=run.get('secondary',{})
+    return dict(direct_unreadable_fips=blocked,verified_alternate_hosts=len(links['secondarySites']),
+        secondary_status={f:v['status'] for f,v in secondary.items() if f in blocked},
+        counties_without_readable_local_route=len(set(blocked)-links['secondarySites'].keys()),
+        direct_county_hosts=len(doc['scan']),hosts_attempted=len(examined),
         hosts_unreadable=len(examined.intersection(run.get('unreadable',[]))),
         scan_date=run.get('attempted'),counties=len(counties),counties_with_federal_guide=len(counties & set(links['electionGuides'])),
         counties_with_guide_role=len(counties & set(links['guideRoles'])),

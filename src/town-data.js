@@ -55,6 +55,7 @@ mu_officialSite 市镇政府域名|Municipal .gov domain|Dominio .gov municipal|
 mu_countySource 县级网站|County website|Sitio del condado|Site du comté
 mu_voteRoll 达切斯县交通委员会表决成员|Dutchess County Transportation Council voting members|Miembros con voto del Consejo de Transporte de Dutchess|Membres votants du Conseil des transports de Dutchess
 mu_jumpVote 查看同一交通委员会成员|Follow a voting member|Ver otro miembro con voto|Voir un autre membre votant
+mu_backupSite 备用县政府网站|Alternate county website|Sitio alternativo del condado|Autre site officiel du comté
 mu_routeDesk 县选务岗位|County election office|Oficina electoral del condado|Bureau électoral du comté
 mu_jumpDesk 查县选务岗位|Find county election office|Ver oficina electoral|Voir le bureau électoral
 mu_deskNote 联邦指南列出办事岗位，人员来自县级名录。这条线只表示同一辖区。|The federal guide identifies the office. The county roster supplies the name. This link shows a shared jurisdiction only.|La guía federal identifica el cargo y el directorio del condado indica el nombre. Solo comparten jurisdicción.|Le guide fédéral indique le poste et le répertoire du comté fournit le nom. Seul le territoire est commun.
