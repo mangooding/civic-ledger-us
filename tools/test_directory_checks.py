@@ -11,6 +11,18 @@ from feeds.municipal_midwest import _michigan
 
 
 class DirectoryTests(unittest.TestCase):
+    def test_spencer_requires_all_six_supplemental_subdivisions(self):
+        from feeds.municipal_midwest import _spencer, SPENCER_TOWNS, Directory
+        source='Trustees '+ ' / '.join(name+' - '+unit for unit,name in SPENCER_TOWNS.items())
+        directory=Directory('2026-12-27')
+        with self.assertRaises(ValueError):
+            _spencer(directory,source.replace(' - Huff',' - Grass'))
+        self.assertFalse(directory.rows)
+        _spencer(directory,source)
+        self.assertEqual(len(directory.rows),6)
+        self.assertTrue(all(c.startswith('s18147') for c in directory.rows))
+        self.assertEqual(directory.rows['s1814710576'][0]['name'],'Angie Schmidt')
+
     def test_iowa_tally_does_not_fill_vacancies_or_break_ties(self):
         from feeds.municipal_riverbend import safe_winners
         def row(title,write):

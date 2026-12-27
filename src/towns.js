@@ -34,7 +34,8 @@ function townProfile(p){
  ${p.termEnd||p.endYear||(p.end&&p.evidence!=='election')?`<span>${t('coEnd')} · ${h(p.termEnd||p.endYear||p.end)}</span>`:''}
  <small>${p.asOf&&p.evidence!=='election'?t('coEdition')+' · '+h(p.asOf)+'　':''}${t('note')} · ${h(p.checked)} ET</small>
  ${external(p.url,h(new URL(p.url).hostname))}
- ${p.support?'<div class="muProof"><b>'+bi('mu_support')+'</b>'+muSupportLink(p)+'<p class="hint">'+bi('mu_supportNote')+'</p></div>':''}</div><p class="hint">${bi('muNote')}</p></div>`
+ ${p.contest?muSupportLink(p):''}
+ ${p.support&&!p.contest?'<div class="muProof"><b>'+bi('mu_support')+'</b>'+muSupportLink(p)+'<p class="hint">'+bi('mu_supportNote')+'</p></div>':''}</div><p class="hint">${bi('muNote')}</p></div>`
 }
 function muCurrent(){
  const chosen=townById.get(params.id)
@@ -147,7 +148,7 @@ function muRows(g,q='',scope=''){
   if(scope)list=list.filter(p=>!!p.evidence===(scope==='pending'))
   const show=district?list.filter(p=>String(p.district).toUpperCase()===district[1].toUpperCase()):q?coFind(list,q):list
   if(!show.length)return ''
-  return `<div class="muSection"><h3>${bi(label)}</h3><strong>${show.length}</strong></div>${show.map(p=>row(p,`<span>${h(muPosition(p))}${p.evidence==='election'?' · '+t('mu_election'):p.swis?' · '+t('mu_directory'):p.evidence==='filing'?' · '+t('mu_filing'):p.evidence==='directory'?' · '+t(p.feed==='prairiesky'?'mu_priorRoster':'mu_other'):''}${p.support?' · <b class="muAgrees">'+t('mu_support')+'</b>':''}</span>${p.title&&t(office(p))!==p.title?`<small>${h(p.title)} ${h(muDistrict(p,1))}</small>`:''}`)).join('')}`
+  return `<div class="muSection"><h3>${bi(label)}</h3><strong>${show.length}</strong></div>${show.map(p=>row(p,`<span>${h(muPosition(p))}${p.evidence==='election'?' · '+t(p.thirdPartyTally?'mu_tallyPending':'mu_election'):p.swis?' · '+t('mu_directory'):p.evidence==='filing'?' · '+t('mu_filing'):p.evidence==='directory'?' · '+t(p.feed==='prairiesky'?'mu_priorRoster':'mu_other'):''}${p.support?' · <b class="muAgrees">'+t('mu_support')+'</b>':''}</span>${p.title&&t(office(p))!==p.title?`<small>${h(p.title)} ${h(muDistrict(p,1))}</small>`:''}`)).join('')}`
  }
  return make(a,'muOffices')+make([...b].sort(sort),'muAssembly')+make(services.sort(sort),'muServices')||`<p class="empty">${bi(q||scope?'empty':'muAbsent')}</p>`
 }

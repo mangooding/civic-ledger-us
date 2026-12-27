@@ -169,13 +169,31 @@ def _belmont(directory):
     _check_boards(directory.rows,16)
 
 
+# Supplement the three seats already held in the association directory.
+# Clay changed between county editions and is deliberately left with that feed.
+SPENCER_TOWNS={'Carter':'Angie Schmidt','Grass':'Jeanne Thomas',
+               'Hammond':'Jane Lynam','Harrison':'Tracey Gelarden','Huff':'Richard Woznicki',
+               'Jackson':'Julie Walls'}
+
+
+def _spencer(directory,text):
+    if not re.search(r'\bTrustees\b',text):
+        raise ValueError('Spencer County trustee heading missing')
+    rows=[]
+    for town,name in SPENCER_TOWNS.items():
+        code=directory.match('IN',town,'township','Spencer')
+        pat=r'\b'+re.escape(name)+r'\s*[-–—]\s*'+re.escape(town)+r'\b'
+        if not code or len(re.findall(pat,text,re.I))!=1:
+            raise ValueError('Spencer County trustee section changed')
+        rows.append((code,name))
+    for code,name in rows:
+        directory.add(code,name,'executive','Township Trustee',SPENCER)
+
+
 def _local(directory,source):
     text=_plain(re.sub(r'(?is)<(script|style).*?</\1>','',_read(source).decode('utf8')))
     if source==SPENCER:
-        # Require both the county's trustee heading and the named subdivision.
-        if not re.search(r'\bTrustees\b',text) or not re.search(r'\bJane Lynam\s*[-–—]\s*Hammond\b',text):
-            raise ValueError('Spencer County trustee list changed')
-        directory.add(*LOCAL[SPENCER],source)
+        _spencer(directory,text)
     elif source==ORANGE:
         body=text.split('Orange County Townships ',1)[1]
         labels=['French Lick','Greenfield','Jackson','Northeast','Orleans','Southeast','Stampers Creek']
@@ -285,7 +303,7 @@ def refresh(previous,day):
     directory=Directory(day)
     result={}
     for source in SOURCES:
-        if checks.get(source)==day and prior[source]:
+        if checks.get(source)==day and prior[source] and (source!=SPENCER or len(prior[source])==len(SPENCER_TOWNS)):
             result.update(prior[source])
             continue
         directory.rows=defaultdict(list)
