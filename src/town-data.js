@@ -244,7 +244,7 @@ function muDeskTowns(p){
   const verified=g.members.filter(q=>!q.evidence&&!q.groupedOffice)
   const chosen=verified.find(q=>g.leaders.includes(q))||verified.find(q=>g.council.includes(q))||verified[0]
   const roster=muLink(g,muTitle(g)+' · '+g.members.length,'ext')
-  const path=chosen?link('network',{person:p.id,layout:'chain',to:chosen.id},h(chosen.name),'ext muTownChain'):''
+  const path=chosen?link('network',chainRoute([p.id,chosen.id],true),h(chosen.name),'ext muTownChain'):''
   return '<span>'+roster+(path?' · '+path:'')+'</span>'
  })
  return '<details class="muSources muCountyRoll"><summary>'+bi(designated?'mu_deskTowns':'mu_townshipBridge')+' · '+group.length+'</summary><p>'+bi(designated?'mu_deskHint':'mu_localBridgeNote')+'</p><div>'+entries.join('')+'</div></details>'
