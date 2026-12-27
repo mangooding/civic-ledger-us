@@ -93,6 +93,8 @@ function muSources(g,c){
  add(g.govSite,'mu_officialSite')
  for(const f of g.counties){
   const county=countyById.get(f)
+  const roster=desk.rosterDocuments?.[f]
+  if(roster&&g.kind==='township'&&roster.towns.includes(g.id))add(roster.url,'mu_verifiedFile',county.name+' · '+roster.day)
   for(const [i,url] of (desk.officeDirectories?.[f]||[]).entries())add(url,'mu_officials',county.name+' '+(i+1))
   add(desk.secondarySites?.[f],'mu_backupSite',county.name)
   const office=desk.officeGuides?.[f]

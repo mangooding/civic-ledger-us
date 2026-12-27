@@ -41,6 +41,7 @@ def reconcile(data,report,day,receipt=None):
     if receipt is None:
         receipt=json.loads((Path(__file__).resolve().parents[1]/'data/directory_checks.json').read_bytes())
     checked=receipt['checks'] if receipt['day']==day else {}
+    secondary=json.loads((Path(__file__).resolve().parents[1]/'data/indexed_directories.json').read_bytes())
     audits={}
     for name,status in report['feeds'].items():
         if not name.startswith('municipal_') and name!='county_people':continue
@@ -53,7 +54,15 @@ def reconcile(data,report,day,receipt=None):
         if not warnings:continue
         # Always disclose failed downloads. Only connectivity failures can
         # use a complete same-day copy, never a layout, vacancy or term issue.
-        pairs=sources(feed['rows']) if key in checked else {}
+        pairs=sources(feed['rows']) if key in checked or key in ('bluffs','grain') else {}
+        snapshots={}
+        if key in ('bluffs','grain') and day>=secondary['reviewed']:
+            for url,rows in pairs.items():
+                saved=secondary['sources'].get(url)
+                if saved and saved['roster']==fingerprint(rows):
+                    snapshots[rows[0][0]]=dict(reviewed=secondary['reviewed'],records=saved['records'])
+        # Public page indexes can be months old. Report them only as
+        # historical supporting checks, never as a fresh fetch or recovery.
         outstanding=[];recovered=[];notes=[];remaining=[]
         # An older snapshot repeated the initial host error on every
         # remaining URL. Keep all affected labels, but don't claim that
@@ -91,7 +100,9 @@ def reconcile(data,report,day,receipt=None):
                             p['checked']=day
                     continue
             outstanding.append(issue)
-            remaining.append(dict(label=notes[-1],reason=failure_reason(issue)))
+            detail=dict(label=notes[-1],reason=failure_reason(issue))
+            if label in snapshots:detail['index_match']=snapshots[label]
+            remaining.append(detail)
         if recovered:
             feed['warnings']=outstanding
             status['warnings']=outstanding

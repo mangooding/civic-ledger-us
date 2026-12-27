@@ -132,9 +132,9 @@ function evidence(f,left,right){
   context=[a,b].map(x=>muText(graphTown(x))+' · '+muPosition(x)).join(' / ')
   refs=external(f.source,t(['muPosting','muClerk'].includes(f.kind)?'mu_contract':f.kind==='muTransport'?'mu_voteRoll':'mu_joint'))+namedSource(a)+namedSource(b)
  }else if(f.kind==='muLeague'){
-  headline=bi('mu_leagueRoll')
+  headline=bi(muLeagueLabel(a))
   context=[a,b].map(x=>muText(graphTown(x))+' · '+muPosition(x)).join(' / ')
-  refs=external(f.source,t('mu_leagueRoll'))+namedSource(a)+namedSource(b)
+  refs=external(f.source,t(muLeagueLabel(a)))+namedSource(a)+namedSource(b)
  }else if(f.kind==='muPolicy'){
   headline=bi('mu_policyList')
   context=[a,b].map(x=>muText(graphTown(x))+' · '+muPosition(x)).join(' / ')

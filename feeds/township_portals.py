@@ -9,7 +9,7 @@ import time
 from urllib.parse import urljoin,urlsplit
 
 from .municipal_direct import page
-from . import election_guides
+from . import election_guides, county_documents
 from .municipal_mayor import ROOT, _plain, _key
 
 
@@ -43,6 +43,7 @@ def check_secondary(index, day, fetch=page):
     previous=index.get('secondary',{})
     if fetch is page:
         index=check_office_guides(index,day)
+        index=county_documents.refresh(index,day)
     def check(f):
         prior=previous.get(f,{})
         if prior.get('date')==day and (prior.get('status')=='found' and prior.get('url') in routes[f] or prior.get('routes')==routes[f]):return prior
@@ -193,7 +194,7 @@ def public(geo):
         if v.get('links'):offices[f]=list(dict.fromkeys(v['links']+offices.get(f,[])))[:4]
     located={f:v['date'] for v in checks.get('stateChecks',{}).values() for f in v['located']}
     offices_by_fips={f:dict(entry,located=located.get(f)) for f,entry in state_offices().items()}
-    return dict(officeGuides=offices_by_fips,secondarySites={f:v['url'] for f,v in second.items()},electionGuides=guides,guideRoles=roles,elections=doc['states'],countyOffices=doc['offices'],
+    return dict(rosterDocuments=county_documents.public(checks),officeGuides=offices_by_fips,secondarySites={f:v['url'] for f,v in second.items()},electionGuides=guides,guideRoles=roles,elections=doc['states'],countyOffices=doc['offices'],
                 localOffices=doc['local'],countyEntries=doc['indexed'],
                 countySites={f:'https://'+host+'/' for f,host in doc['registrations'].items()},
                 officeDirectories=offices)
@@ -213,6 +214,10 @@ def coverage(items,geo,websites=None):
     blocked=sorted(examined.intersection(run.get('unreadable',[])))
     secondary=run.get('secondary',{})
     return dict(direct_unreadable_fips=blocked,
+        roster_document_checks={f:q['status'] for f,q in run.get('documentChecks',{}).items()},
+        roster_document_towns=sum(len(q['towns']) for q in links['rosterDocuments'].values()),
+        indexed_no_local_or_document=sorted((set(state_offices()) & set(blocked))
+                                           -links['secondarySites'].keys()-links['rosterDocuments'].keys()),
         indexed_office_guides=len(state_offices()),
         indexed_county_text_found=sum(bool(v['located']) for v in links['officeGuides'].values()),
         indexed_documents_checked=len(run.get('stateChecks',{})),

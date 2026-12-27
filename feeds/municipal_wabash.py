@@ -32,7 +32,7 @@ def _verify(raw, entries, geo):
 def refresh(previous, day, reader=_read):
     date.fromisoformat(day)
     seed = json.loads((ROOT/'data/municipal_wabash.json').read_bytes())
-    if previous and previous.get('checked') == day:
+    if previous and previous.get('checked') == day and not any('18155' in w for w in previous.get('warnings',[])):
         return previous
     if not previous and seed['checked'] == day:
         return seed
@@ -46,7 +46,12 @@ def refresh(previous, day, reader=_read):
                 rows[code].append(p)
     def check(url):
         try:
-            _verify(reader(url), groups[url], geo)
+            raw=reader(url)
+            try:
+                _verify(raw, groups[url], geo)
+            except ValueError:
+                from .edition_checks import check_pdf
+                if not check_pdf(raw,groups[url],geo):raise
         except Exception as exc:
             return 'IN '+groups[url][0][0][1:6]+' ('+issue(exc)+')'
         return ''

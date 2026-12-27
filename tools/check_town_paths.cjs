@@ -67,7 +67,7 @@ const neighbors=ids.map((id,i)=>{
    assert(a.contractSource===f.source&&b.contractSource===f.source&&!a.evidence&&!b.evidence)
    if(i<j)postings++
   }else if(f.kind==='muLeague'){
-   assert(a.state==='WV'&&b.state==='WV'&&!a.evidence&&!b.evidence)
+   assert(a.state===b.state&&['WV','WY'].includes(a.state)&&!a.evidence&&!b.evidence)
    assert(a.leagueBoard===f.source&&b.leagueBoard===f.source)
    assert.equal(chainWeight(a.id,b.id,e.facts),1)
    if(i<j)league++

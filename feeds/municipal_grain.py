@@ -75,7 +75,9 @@ def refresh(previous, day, reader=_read):
     today = date.fromisoformat(day)
     seed = json.loads((ROOT/'data/municipal_grain.json').read_bytes())
     old = previous or seed
-    if old.get('checked') == day and old.get('sources') == seed['sources']:
+    if (old.get('checked') == day and old.get('sources') == seed['sources']
+            and not any('retained after host failure' in w and w.startswith(('s27159','s27169'))
+                        for w in old.get('warnings',[]) if not old.get('hostPolicy'))):
         return old
     groups = defaultdict(list)
     for code, rows in old['rows'].items():
@@ -117,6 +119,7 @@ def refresh(previous, day, reader=_read):
                         p = dict(p, checked=day, reviewBy=min(cutoff, p.get('end', cutoff)))
                     out[code].append(p)
     result = dict(_package(out, day, warnings, seed['digests']), sources=seed['sources'])
+    result['hostPolicy']=2
     if not result['rows']:
         result['expired'] = True
     return result

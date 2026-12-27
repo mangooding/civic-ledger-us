@@ -79,6 +79,32 @@ class DirectoryTests(unittest.TestCase):
         self.assertFalse(confirm(raw,[("town",dict(p,role="tax_collector"))]))
         self.assertFalse(confirm(raw,[("town",dict(p,unitName="Other"))]))
 
+    def test_county_document_requires_township_context(self):
+        from feeds.county_documents import locate
+        body=b'<table><tr><td>Red Township</td><td>Casey Hill</td></tr>'*10
+        cases={'one':['Red',['Casey Hill']],'two':['Blue',['Taylor North']]}
+        self.assertEqual(locate(body,cases),['one'])
+        self.assertEqual(locate(body.replace(b'Township',b'Village'),cases),[])
+        self.assertEqual(locate(body.replace(b'Casey Hill',b'Unknown Person'),cases),[])
+
+    def test_reflowed_township_sections(self):
+        from feeds.edition_checks import roster_matches
+        geo={'a':dict(stem='Casey'),'b':dict(stem='Green')}
+        seats=[('a',dict(name='Mary Hill',role='executive')),('b',dict(name='John Dale',role='executive'))]
+        raw='Casey Township Trustee Mary Hill. Green Township Trustee John Dale.'
+        self.assertTrue(roster_matches(raw,seats,geo))
+        self.assertFalse(roster_matches(raw.replace('Mary Hill','').replace('John Dale','Mary Hill John Dale'),seats,geo))
+        self.assertFalse(roster_matches(raw.replace('Trustee','Secretary'),seats,geo))
+
+    def test_named_council_ward(self):
+        from feeds.municipal_seatcheck import in_office
+        p=dict(name="Jane Hill",role="council",district="3")
+        text="Example council and staff. Jane Hill, Council Member Ward 3"
+        self.assertTrue(in_office(text,p,"Example"))
+        self.assertFalse(in_office(text,p,"Green"))
+        self.assertFalse(in_office(text.replace('3','2'),p,"Example"))
+        self.assertFalse(in_office(text.replace('Jane','Former Jane'),p,"Example"))
+
     def test_scope(self):
         page=b'''<a href="https://elsewhere.example/">Township Directory</a>
         <a href="/tourism/">Cities and Townships</a>

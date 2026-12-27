@@ -90,6 +90,36 @@ def _riley(d, pages, cached):
     return cached
 
 
+def _thomas(d, blob, cached, day):
+    """Validate every township and role. CivicPlus page chrome varies per fetch."""
+    html=re.sub(r'(?is)<(style|script)\b.*?</\1>', ' ',blob.decode('utf-8'))
+    if not cached or not re.search(r'(?i)Township\s+Officers',html):
+        raise ValueError('Thomas roster absent')
+    headings=list(re.finditer(r'(?is)<(h[2-6])\b[^>]*>(.*?)</\1>',html))
+    sections=defaultdict(list)
+    for i,m in enumerate(headings):
+        end=headings[i+1].start() if i+1<len(headings) else len(html)
+        sections[_key(_plain(m[2]))].append(html[m.end():end])
+    rows={}
+    deadline=(date.fromisoformat(day)+timedelta(days=30)).isoformat()
+    canonical=[]
+    for code,people in sorted(cached.items()):
+        blocks=sections[_key(d.geo[code]['stem'])]
+        if len(blocks)!=1 or len(people)!=3:
+            raise ValueError('Thomas township changed')
+        actual=[]
+        for item in re.findall(r'(?is)<li\b[^>]*>(.*?)</li>',blocks[0]):
+            match=re.match(r"^([\w.'’ -]+?),\s*(Trustee|Treasurer|Clerk)\b",_plain(item),re.I)
+            if match:
+                actual.append((_key(match[1]),_key(match[2])))
+        expected=[(_key(p['name']),_key(p['title'].removeprefix('Township '))) for p in people]
+        if sorted(actual)!=sorted(expected) or {title for _,title in actual}!={'trustee','treasurer','clerk'}:
+            raise ValueError('Thomas officers changed')
+        canonical.append((code,sorted(actual)))
+        rows[code]=[dict(p,checked=day,indexedRoll=False,reviewBy=deadline) for p in people]
+    return rows,sha256(repr(canonical).encode('ascii')).hexdigest()
+
+
 def _check_edition(d, blob, cached):
     # An archived yearbook remains valid only until its recorded review
     # cutoff. A match is a publication check, never a new term.
@@ -125,6 +155,8 @@ def refresh(previous, day, reader=_read):
             digest=sha256(blob).hexdigest()
             if county=='Minnehaha':
                 group=_minnehaha(d,blob,day)
+            elif county=='Thomas':
+                group,digest=_thomas(d,blob,cached,day)
             else:
                 group=_riley(d,_text(blob),cached) if county=='Riley' else _check_edition(d,blob,cached)
                 if previous.get('digests',{}).get(county) not in (None,digest):

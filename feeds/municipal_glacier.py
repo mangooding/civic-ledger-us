@@ -58,7 +58,7 @@ def refresh(previous, day, reader=_read):
     date.fromisoformat(day)
     seed = json.loads((ROOT/'data/municipal_glacier.json').read_bytes())
     old = previous or seed
-    if old['checked'] == day:
+    if old['checked'] == day and not any(w.startswith(('27043 ', '27157 ')) for w in old.get('warnings',[])):
         return old
     geo = json.loads((ROOT/'data/municipal_geo.json').read_bytes())['rows']
     dated = seed['digests']
@@ -84,7 +84,9 @@ def refresh(previous, day, reader=_read):
             # Indexed transcriptions have no original file digest. A changed
             # edition, including a changed layout, requires seat-level review.
             if url not in dated or sha256(raw).hexdigest() != dated[url]:
-                return keep, 'verify county edition'
+                from .edition_checks import check_pdf
+                records=[(c,p) for c,g in keep.items() for p in g]
+                if not check_pdf(raw,records,geo):return keep, 'verify county edition'
             if not keep:
                 return {}, 'review expired'
             # A stable binary confirms the reviewed publication, not a

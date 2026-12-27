@@ -72,7 +72,7 @@ def review_cohort(bundle, shared,filename='review_cohort.json'):
 def review_flow(items):
     """Keep denominator changes separate from loss or gain of evidence."""
     start={}
-    for state,number in [('empty',7754),('unconfirmed',3046),('mixed',1216)]:
+    for state,number in [('empty',7501),('unconfirmed',3015),('mixed',1206)]:
         codes=json.loads((ROOT/'data'/f'review_{number}.json').read_bytes())
         P.require(len(codes)==number and start.keys().isdisjoint(codes),'Overlapping review cohorts')
         start.update(dict.fromkeys(codes,state))
@@ -86,7 +86,7 @@ def review_flow(items):
         reasons['filing']+=item['filing']
         reasons['local_directory']+=item['localContact']
         reasons['state_directory']+=p-item['election']-item['filing']-item['localContact']
-    return dict(baseline='807a31e',town_transitions=flows,pending_records=reasons)
+    return dict(baseline='420b982',town_transitions=flows,pending_records=reasons)
 
 
 def coverage(data):
@@ -116,6 +116,8 @@ def coverage(data):
                 'towns_without_people_by_type':dict(Counter(i['kind'] for i in items if not i['count'])),
                 'township_cohort_6102':township_portals.coverage(items,b['geo'],data['counties']['people'].get('websites')),
                 'review_flow':review_flow(items),
+                'review_cohort_1206':review_cohort(b,shared,'review_1206.json'),
+                'review_cohort_3015':review_cohort(b,shared,'review_3015.json'),
                 'review_cohort_1216':review_cohort(b,shared,'review_1216.json'),
                 'review_cohort_3046':review_cohort(b,shared,'review_3046.json'),
                 'review_cohort_1181':review_cohort(b,shared,'review_1181.json'),

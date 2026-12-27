@@ -57,7 +57,9 @@ mu_voteRoll 达切斯县交通委员会表决成员|Dutchess County Transportati
 mu_jumpPolicy 查其他地区代表|Find another delegate|Ver otro delegado|Voir un autre délégué
 mu_policyList 西皮德蒙特政府理事会政策委员会正式代表|Western Piedmont Council of Governments policy board delegates|Delegados de la junta de políticas del Consejo de Gobiernos de Western Piedmont|Délégués au comité directeur du Conseil des gouvernements du Western Piedmont
 mu_jumpVote 查看同一交通委员会成员|Follow a voting member|Ver otro miembro con voto|Voir un autre membre votant
+mu_verifiedFile 县级乡镇名录|County township roster|Directorio de municipios del condado|Répertoire des municipalités du comté
 mu_publicOffice 已定位县级选务机关|County election office listing|Directorio electoral del condado|Répertoire électoral du comté
+mu_wyBoard 怀俄明州市政协会董事会|Wyoming Association of Municipalities Board of Directors|Junta de la Asociación de Municipios de Wyoming|Conseil de l’Association des municipalités du Wyoming
 mu_leagueRoll 西弗吉尼亚州市政联盟董事会|West Virginia Municipal League Board of Directors|Junta de la Liga Municipal de Virginia Occidental|Conseil de la Ligue municipale de Virginie-Occidentale
 mu_leagueJump 查看联盟其他成员|Follow another board member|Ver otro miembro de la junta|Voir un autre membre du conseil
 mu_backupSite 备用县政府网站|Alternate county website|Sitio alternativo del condado|Autre site officiel du comté
@@ -182,7 +184,9 @@ for(const [id,g] of Object.entries(muDB.rows||{})){
  }
 }
 const muMetroOfficials=[townById.get('p3651000'),...townUnits.filter(g=>g.parent==='p3651000'&&g.kind==='borough')].flatMap(g=>g?.leaders||[])
-const muLeagueMembers=townPeople.filter(p=>p.state==='WV'&&p.leagueBoard&&!p.evidence)
+const muLeagueMembers=townPeople.filter(p=>['WV','WY'].includes(p.state)&&p.leagueBoard&&!p.evidence)
+const muLeagueLabel=p=>p.state==='WY'?'mu_wyBoard':'mu_leagueRoll'
+const muBoardPeers=p=>muLeagueMembers.filter(q=>p.state===q.state&&p.leagueBoard===q.leagueBoard)
 const muDelegates=townPeople.filter(p=>p.policySource&&!p.evidence&&p.state==='NC')
 const muVoters=townPeople.filter(p=>p.votingBody==='DCTC'&&p.votingSource&&!p.evidence&&townByPerson.get(p.id)?.counties.includes('36027'))
 const muJointMembers=new Map()
@@ -196,8 +200,8 @@ function muColleagues(p){
  return p.jointBoard?(muJointMembers.get(p.jointBoard+'|'+p.jointSource)||[]).filter(q=>q.id!==p.id):[]
 }
 function muSharedOffices(p){
- if(muLeagueMembers.includes(p))return '<details class="muSources muLeagueRoster"><summary>'+bi('mu_leagueRoll')+' · '+muLeagueMembers.length+'</summary><div>'+
-  external(p.leagueBoard,t('mu_leagueRoll'))+muLeagueMembers.filter(q=>q!==p&&p.leagueBoard===q.leagueBoard).map(q=>link('network',{person:q.id,layout:'chain'},h(q.name)+' · '+muTitle(townById.get(q.town)),'ext')).join('')+'</div></details>'
+ if(muLeagueMembers.includes(p))return '<details class="muSources muLeagueRoster"><summary>'+bi(muLeagueLabel(p))+' · '+muBoardPeers(p).length+'</summary><div>'+
+  external(p.leagueBoard,t(muLeagueLabel(p)))+muBoardPeers(p).filter(q=>q!==p).map(q=>link('network',{person:q.id,layout:'chain'},h(q.name)+' · '+muTitle(townById.get(q.town)),'ext')).join('')+'</div></details>'
  if(muDelegates.includes(p))return '<details class="muSources muPolicyList"><summary>'+t('mu_policyList')+' · '+muDelegates.length+'</summary><div>'+
   external(p.policySource,t('mu_policyList'))+muDelegates.filter(q=>q!==p).map(q=>link('network',{person:q.id,layout:'chain'},h(q.name)+' · '+muTitle(townById.get(q.town)),'ext')).join('')+'</div></details>'
  if(muVoters.includes(p))return '<details class="muSources"><summary>'+t('mu_voteRoll')+' · '+muVoters.length+'</summary><div>'+
@@ -264,7 +268,7 @@ function townLinks(id){
     add(q,{kind:'muElection',town:g.id,date:p.asOf})
   }
   for(const q of muColleagues(p))add(q,{kind:'muJoint',county:p.jointBoard,source:p.jointSource})
-  if(muLeagueMembers.includes(p))for(const q of muLeagueMembers)if(q!==p&&q.leagueBoard===p.leagueBoard)
+  if(muLeagueMembers.includes(p))for(const q of muBoardPeers(p))if(q!==p)
    add(q,{kind:'muLeague',source:p.leagueBoard})
   if(muDelegates.includes(p))for(const q of muDelegates)if(q.town!==p.town&&q.policySource.split('#')[0]===p.policySource.split('#')[0])
    add(q,{kind:'muPolicy'})

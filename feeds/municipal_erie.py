@@ -149,7 +149,7 @@ def refresh(previous, day, reader=_read):
     date.fromisoformat(day)
     seed = json.loads((ROOT/'data/municipal_erie.json').read_bytes())
     previous = previous or seed
-    if previous.get('checked') == day and not any('39033' in w for w in previous.get('warnings',[])):
+    if previous.get('checked') == day and not any(w.startswith(('OH 39033 ','OH 39123 ','OH 39147 ','OH 39155 ')) for w in previous.get('warnings',[])):
         return previous
     geo = json.loads((ROOT/'data/municipal_geo.json').read_bytes())['rows']
     by_url = defaultdict(list)
@@ -172,7 +172,13 @@ def refresh(previous, day, reader=_read):
             if url in (SANDUSKY, SHELBY):
                 current = parse(raw, url, day, targets[url])
                 return current, ''
-            _compare(raw, by_url[url], geo)
+            try:
+                _compare(raw, by_url[url], geo)
+            except ValueError:
+                from .edition_checks import check_pdf
+                code=by_url[url][0][0]
+                if code[1:6] not in ('39123','39147','39155') or not check_pdf(raw,by_url[url],geo):
+                    raise
             return saved, ''
         except Exception as exc:
             code = next(iter(targets[url].values()))
