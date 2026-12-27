@@ -11,6 +11,30 @@ from feeds.municipal_midwest import _michigan
 
 
 class DirectoryTests(unittest.TestCase):
+    def test_retry_transient_host_only(self):
+        from feeds.directory_checks import retry_hosts
+        day='2026-12-27'
+        part=dict(checked=day,sources=['x'],edition='a',warnings=[
+            'slow.test c1 (ReadTimeout)','blocked.test (HTTP 403)',
+            'busy.test (HTTP 429)','changed.test (office review)',
+            'error.test (HTTP 500)','mixed.test c2 (ConnectTimeout)','mixed.test c3 (HTTP 401)'])
+        self.assertEqual(retry_hosts(part,part,day,'a'),{'slow.test','error.test'})
+        self.assertEqual(retry_hosts(dict(part,transientRetry=day),part,day,'a'),set())
+        self.assertIsNone(retry_hosts(part,part,'2026-12-28','a'))
+
+    def test_filing_scope(self):
+        from feeds.municipal_showme import extract
+        d=dict(p291=dict(state='MO',kind='city',stem='Sample',counties=['29001']))
+        county={'29001':{'name':'Adair County'}}
+        def check(name='Alex Example, Mayor',region='adair',filed='2026-04-01'):
+            return extract([(region,'09-001-0001','City of Sample',name,filed,'2025-12-31')],
+                            d,county,set(d),'2026-12-27')
+        self.assertEqual(check()['p291'][0]['evidence'],'directory')
+        self.assertFalse(check('Board of Trustees, Mayor'))
+        self.assertFalse(check('Alex Example, Contact'))
+        self.assertFalse(check(region='other'))
+        self.assertFalse(check(filed='2027-01-01'))
+
     def test_indiana_election_boundary(self):
         from feeds.municipal_hoosier import outcome
         def result(*people):

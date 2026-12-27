@@ -48,6 +48,23 @@ def failure_reason(issue):
     return 'other'
 
 
+def retry_hosts(old, seed, day, version):
+    """None for a full scan, an empty set for a cache hit, otherwise retry
+    only transiently failed hosts once during a subsequent same-day run.
+    Never retry an access denial or rate limit through another sibling URL.
+    """
+    if (old.get('checked')!=day or old.get('sources')!=seed['sources']
+            or old.get('edition')!=version):
+        return None
+    if old.get('transientRetry')==day:return set()
+    failed=defaultdict(set)
+    for note in old.get('warnings',[]):
+        failed[note.partition(' ')[0]].add(failure_reason(note))
+    transient={'timeout','transport','http_500','http_502','http_503','http_504'}
+    return {host for host,reasons in failed.items() if reasons & transient
+            and reasons <= transient | {'deferred_host'}}
+
+
 def reconcile(data,report,day,receipt=None):
     if receipt is None:
         receipt=json.loads((Path(__file__).resolve().parents[1]/'data/directory_checks.json').read_bytes())

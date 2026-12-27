@@ -12,7 +12,7 @@ import re
 from urllib.parse import urlsplit
 
 from .http_client import issue
-from .edition_checks import edition_matches, reviewed_pages, page_text
+from .edition_checks import edition_matches, reviewed_pages, office_text
 from .municipal_mayor import ROOT, _key, _package, _plain, _read
 
 
@@ -64,7 +64,7 @@ def refresh(previous, day, reader=_read):
             else:
                 try:
                     raw=reader(url)
-                    if edition_matches(editions.get(url),page_text(raw),pairs,day):
+                    if edition_matches(editions.get(url),office_text(raw,url),pairs,day):
                         # A reviewed rendering can confirm the listed offices but
                         # must not extend the original term or review window.
                         pairs=[(c,dict(p,checked=day)) for c,p in pairs]

@@ -9,8 +9,9 @@ import re
 from urllib.parse import urlsplit
 
 from .municipal_mayor import ROOT, _key, _package, _read
-from .edition_checks import edition_matches, reviewed_pages, page_text
+from .edition_checks import edition_matches, reviewed_pages, page_text, office_text
 from .http_client import issue
+from .directory_checks import retry_hosts
 
 
 def in_office(text,p,unit):
@@ -43,7 +44,8 @@ def refresh(previous,day,reader=_read):
     old=previous or seed
     if day==seed['checked']:return seed
     editions,version=reviewed_pages()
-    if old.get('checked')==day and old['sources']==seed['sources'] and old.get('edition')==version:return old
+    retry=retry_hosts(old,seed,day,version)
+    if retry==set():return old
     geo=json.loads((ROOT/'data/municipal_geo.json').read_bytes())['rows']
     sites=defaultdict(lambda:defaultdict(list))
     held={(c,p['existing']):p for c,g in old['rows'].items() for p in g if p['reviewBy']>=day}
@@ -72,7 +74,10 @@ def refresh(previous,day,reader=_read):
                     text=''
                     reason=issue(exc)
                     stop=reason in ('HTTP 401','HTTP 403','HTTP 429')
-            reviewed=edition_matches(editions.get(url),text,group,day)
+            # Keep the larger reviewed section separate from automatic
+            # renewal. No name or role is inferred from a menu by itself.
+            specific=office_text(raw,url) if reason=='office review' and not raw.startswith(b'%PDF') and url in editions else text
+            reviewed=edition_matches(editions.get(url),specific,group,day)
             unmatched=False
             for c,p in group:
                 historical='.pdf' in url.lower()
@@ -93,10 +98,16 @@ def refresh(previous,day,reader=_read):
 
     rows=defaultdict(list)
     warnings=[]
+    if retry:
+        for c,people in old['rows'].items():
+            for p in people:
+                if urlsplit(p['url']).hostname not in retry and p['reviewBy']>=day:rows[c].append(p)
+        warnings=[w for w in old.get('warnings',[]) if w.partition(' ')[0] not in retry]
     with ThreadPoolExecutor(6) as pool:
-        for current,errors in pool.map(batch,sites.items()):
+        for current,errors in pool.map(batch,((host,urls) for host,urls in sites.items() if not retry or host in retry)):
             warnings.extend(errors)
             for c,p in current:rows[c].append(p)
     result=dict(_package(rows,day,warnings),sources=seed['sources'],edition=version)
+    if retry:result['transientRetry']=day
     if not rows:result['expired']=True
     return result

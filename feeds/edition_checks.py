@@ -21,6 +21,29 @@ def page_text(raw):
     return _plain(re.sub(r'(?is)<(script|style|nav|header|footer|noscript)\b.*?</\1>',' ',raw.decode('utf8','replace')))
 
 
+def office_text(raw, url):
+    """Include reviewed public roster sections omitted by the generic cleaner.
+
+    Match against frozen page and roster fingerprints. A navigation or
+    embedded table match never changes an office, term or expiry.
+    """
+    html=raw.decode('utf8','replace')
+    if url=='https://www.vestalny.gov/page/town-contacts':
+        # The public contact table is HTML embedded in page data. No JS runs.
+        rows=re.findall(r'(?is)<tr\b[^>]*>(.*?)</tr>',html)
+        values=[' '.join(_plain(row).split()) for row in rows if '<strong>Assessor</strong>' in row]
+        if values and len(set(values))==1:return values[0]
+        return ''
+    if url in ('https://marionmn.gov/contact-us/','https://www.ci.aitkin.mn.us/council'):
+        body=_plain(re.sub(r'(?is)<(script|style|noscript)\b.*?</\1>',' ',html))
+        # Aitkin also has volatile weather widgets outside this elected roster.
+        if url.endswith('/council'):
+            entries=re.findall(r'/(?:mayor|council-[a-z-]+)"><span>\s*((?:Mayor|Council Member) [A-Za-z .-]{3,80})\s*</span>',html)
+            return ' '.join(label for label in dict.fromkeys(entries) if label!='Council Member Application')
+        return ' '.join(body.split())
+    return page_text(raw)
+
+
 def edition_matches(edition,text,group,day):
     # Some official pages use a single column heading for all councillors
     # or omit middle initials. Never apply a fuzzy name rule to new text.

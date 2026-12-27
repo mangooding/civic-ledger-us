@@ -34,6 +34,13 @@ def shortlist(host,raw,origin=None):
     return sorted(candidates,key=lambda u:(not candidates[u],len(u)))[:2]
 
 
+CLERK_HOSTS={
+    '17149':'pikecountyil.org','20013':'brcoks.org','20019':'chautauquacountyks.com',
+    '20033':'comanchecoks.org','20047':'edwardscountyks.org','20123':'mitchellcountykansas.com',
+    '20143':'ottawa-county.cichosting.com','20145':'pawneecountykansas.org'
+}
+
+
 def check_secondary(index, day, fetch=page):
     """Test other publicly listed government routes. Do not infer a person."""
     targets=set(index.get('unreadable',[]))
@@ -51,10 +58,11 @@ def check_secondary(index, day, fetch=page):
         for url in routes[f]:
             host=urlsplit(url).hostname.removeprefix('www.')
             county=counties[f]
-            # A non-government suffix is acceptable only for a known
-            # local office's own domain, restricted to its root page.
+            # Non-government suffixes must be the county's own catalogued
+            # domain or one of its reviewed replacement clerk offices.
             canonical=urlsplit(catalog()['scan'].get(f,'')).hostname
-            local=canonical and host==canonical.removeprefix('www.') and urlsplit(url).path=='/'
+            local=canonical and host==canonical.removeprefix('www.')
+            if host==CLERK_HOSTS.get(f):local=True
             if f=='39129' and host=='pickaway.org' and urlsplit(url).path=='/':local=True
             if re.search('twp|township',host):continue
             if (not re.fullmatch(r'https://[A-Za-z0-9./_%~!-]+(?:\?id=\d+&catid=\d+)?',url)

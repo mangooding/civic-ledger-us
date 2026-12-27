@@ -68,6 +68,9 @@ mu_countyPathsHint 选一名县级官员，可沿当前路径继续查看同县�
 mu_tallyPending 第三方计票摘要，州原始文件待复核|Third-party tally, state file pending review|Recuento externo, archivo estatal por verificar|Décompte tiers, fichier de l’État à vérifier
 mu_archiveLead 县名册旧链接（本次未核实）|County directory link (not verified this run)|Directorio del condado (sin verificar esta vez)|Annuaire du comté (non vérifié cette fois)
 mu_countyTally 县级计票文件（ZIP，待核原件）|County tally (ZIP, original pending review)|Recuento del condado (ZIP, original por verificar)|Résultats du comté (ZIP, original à vérifier)
+mu_samePlace 延伸至同一市镇的其他职务|Explore other offices in this municipality|Otros cargos de este municipio|Autres fonctions dans cette commune
+mu_samePlaceHint 按同一辖区连接。标注待核的人员尚未确认在任，不能据此认定共事或私人关系。|These links show a shared jurisdiction. A pending entry does not confirm service. The links do not establish collaboration or a personal tie.|El vínculo indica la misma jurisdicción. Las entradas pendientes no acreditan el ejercicio del cargo ni prueban colaboración o relación personal.|Ces liens indiquent un territoire commun. Les fiches à vérifier ne prouvent ni mandat en cours, ni collaboration, ni relation personnelle.
+mu_reportContact 密苏里州审计署名录。请用以下编号查询。日期为财政报告提交日，名录职务是否仍在任待核。|Missouri State Auditor directory. Search by the number below. The date is the report filing date. Current service is unconfirmed.|Directorio de la Auditoría de Misuri. Busque por el número indicado. La fecha es la de presentación del informe. El cargo actual está por confirmar.|Répertoire du vérificateur du Missouri. Recherchez le numéro ci-dessous. La date est celle du dépôt. Le mandat actuel reste à vérifier.
 mu_inRace 同场选举的其他胜选者，履职待核|Other winners in this race, service unconfirmed|Otros ganadores de esta elección, ejercicio sin confirmar|Autres élus de ce scrutin, prise de fonction à vérifier
 mu_indianaJSON 州选举署计票原件（JSON）· 选举编号|State tally (JSON) · Race ID|Recuento estatal (JSON) · Identificador|Décompte officiel (JSON) · Identifiant du scrutin
 mu_prior2022 2022 年选举档案|2022 election archive|Archivo electoral de 2022|Archives électorales de 2022
@@ -218,6 +221,16 @@ for(const p of townPeople){
 function muColleagues(p){
  return p.jointBoard?(muJointMembers.get(p.jointBoard+'|'+p.jointSource)||[]).filter(q=>q.id!==p.id):[]
 }
+function muOtherPosts(p,path=[p.id]){
+ const g=townByPerson.get(p.id)
+ if(!g||g.members.length<2||path.length>=180)return ''
+ const others=g.members.filter(q=>q.id!==p.id).sort((a,b)=>Number(!!a.evidence)-Number(!!b.evidence)||a.name.localeCompare(b.name))
+ if(!others.length)return ''
+ return '<details class="muSources muCountyRoll muOtherPosts"><summary>'+bi('mu_samePlace')+' · '+others.length+
+  '</summary><p>'+bi('mu_samePlaceHint')+'</p><div>'+others.map(q=>'<div class="muPlaceRow">'+
+    link('network',muBranch(path,q),h(q.name),'ext muOtherLink')+' <small>'+h(muPosition(q))+
+    (q.evidence?' · '+bi('mu_pending'):'')+'</small> '+external(q.contest||q.url,h(q.checked))+'</div>').join('')+'</div></details>'
+}
 function muSharedOffices(p,path=[p.id]){
  if(p.stateResult&&p.race&&p.contest){
   const peers=(townByPerson.get(p.id)?.members||[]).filter(q=>q.id!==p.id&&q.stateResult&&q.race===p.race&&q.contest===p.contest)
@@ -244,6 +257,7 @@ const muCovered=townUnits.filter(g=>g.members.length).length
 for(const list of townsByCounty.values())list.sort((a,b)=>a.name.localeCompare(b.name,'en'))
 const muCountyPeople=c=>c.members.length?c.members:c.reps.filter(p=>['gov','mayor','sen'].includes(p.office))
 function muSupportLink(p){
+ if(p?.filingContact)return '<p class="hint">'+bi('mu_reportContact')+'</p>'+external(p.url,h(p.unitCode+' · '+p.asOf))
  if(p?.indexedRoll)return external(p.url,t('mu_indexedRoll'))
  if(p?.stateResult&&p.contest)return external(p.contest,t('mu_indianaJSON')+' '+h(String(p.race)))
  if(p?.contest)return external(p.contest,t(p.thirdPartyTally?'mu_countyTally':p.resultOnly?'mu_stateTally':'mu_contest'))

@@ -8,7 +8,7 @@ import portal as P
 import localities
 
 ROOT=Path(__file__).resolve().parent
-LOCAL_REPORTS=('sunland','heartwood','dakotaview','hoosier','civicroll','prairieview','blackhills','riverbend','sunrise','cornfield','meadow','carolina','deskroll','flintwest','tallgrass','prairiedog','seatcheck','wheat','harvest','badlands','wyoming','localroll','drift','oak','register','league','hills','piedmont','direct','registers','utica','maple','valley','range','grain','summit','bluffs','bison','wabash','flint','erie','glacier','canal','ohboards','cedar','countyroll','yearbooks','gopher','northstar','lakeside','sunflower','nycheck','adirondack','counsel','countycheck','scioto','catskill','crossroads','bluebook','trustees','illini','sangamon','lincoln','hudson','uplands','frontier','hawkeye','buckeye','heartland','dakota','plains','river','cornbelt','prairiesky')
+LOCAL_REPORTS=('showme','suncreek','heartfield','dakotafield','sunland','heartwood','dakotaview','hoosier','civicroll','prairieview','blackhills','riverbend','sunrise','cornfield','meadow','carolina','deskroll','flintwest','tallgrass','prairiedog','seatcheck','wheat','harvest','badlands','wyoming','localroll','drift','oak','register','league','hills','piedmont','direct','registers','utica','maple','valley','range','grain','summit','bluffs','bison','wabash','flint','erie','glacier','canal','ohboards','cedar','countyroll','yearbooks','gopher','northstar','lakeside','sunflower','nycheck','adirondack','counsel','countycheck','scioto','catskill','crossroads','bluebook','trustees','illini','sangamon','lincoln','hudson','uplands','frontier','hawkeye','buckeye','heartland','dakota','plains','river','cornbelt','prairiesky')
 REGIONAL=('midwest','north','prairie','empire','lakes')+LOCAL_REPORTS
 PARTS=('geo','names','directory','council','mayor','al','minutes','states','offices')+REGIONAL
 SOURCES=('al','mayor','states','midwest','prairie',*LOCAL_REPORTS,'empire','council','directory','offices','north','lakes')
@@ -239,6 +239,13 @@ def candidates(b,c,shared):
             for p in pools.get('lincoln',[]):
                 if p.get('evidence') and not any(same_office(p,q) for q in selected.values()):
                     selected.setdefault(p['id'],p)
+        # The Iowa minutes record staggered appointments. Preserve the other
+        # unexpired board seats, including result-only records with their flags.
+        if family=='board' and choice=='heartfield' and geo['state']=='IA':
+            for tag in ('riverbend','heartwood','harvest'):
+                for p in pools.get(tag,[]):
+                    if not any(same_office(p,q) for q in selected.values()):
+                        selected.setdefault(p['id'],p)
         if family=='board' and choice=='gopher':
             for p in pools.get('northstar',[]):
                 if p.get('supplement') and not any(same_office(p,q) for q in selected.values()):
@@ -286,14 +293,14 @@ def candidates(b,c,shared):
                         ('treasurer','jessicalarson'):('2025-05','https://www.beltramicountymn.gov/media/wkgpj2od/town-officers-2025.pdf#page=9')}
             old=historical.get((p['role'],key(p['name'])))
             if old:p['historical']=dict(edition=old[0],url=old[1])
-        if p['feed'] in ('sunland','heartwood','dakotaview','hoosier','civicroll','prairieview','blackhills','riverbend','sunrise','cornfield','meadow','carolina','deskroll','flintwest','tallgrass','prairiedog','seatcheck','badlands','wheat','harvest','wyoming','localroll','utica','hills','maple','valley','range','grain','summit','bluffs','canal','glacier','cedar','countyroll','dakota','prairiesky','river','uplands','trustees','frontier','illini','hawkeye','northstar','sunflower','nycheck','adirondack','counsel','countycheck','lakeside','catskill','crossroads','bluebook'):
+        if p['feed'] in ('showme','suncreek','heartfield','dakotafield','sunland','heartwood','dakotaview','hoosier','civicroll','prairieview','blackhills','riverbend','sunrise','cornfield','meadow','carolina','deskroll','flintwest','tallgrass','prairiedog','seatcheck','badlands','wheat','harvest','wyoming','localroll','utica','hills','maple','valley','range','grain','summit','bluffs','canal','glacier','cedar','countyroll','dakota','prairiesky','river','uplands','trustees','frontier','illini','hawkeye','northstar','sunflower','nycheck','adirondack','counsel','countycheck','lakeside','catskill','crossroads','bluebook'):
             # Same public profile, same unit and spelling. Preserve each
             # additional office while retaining one graph node.
             extra=[{k:q[k] for k in ('role','title','url','checked')}
                    for q in primary if q['feed']==p['feed'] and q['id']==p['id'] and q['role']!=p['role']
                    and q['name'].casefold()==p['name'].casefold()]
             if extra:p['otherOffices']=extra
-        if p['feed'] in ('sunland','heartwood','dakotaview','hoosier','civicroll','prairieview','blackhills','riverbend','sunrise','cornfield','meadow','carolina','deskroll','flintwest','tallgrass','prairiedog','seatcheck','badlands','wheat','harvest','wyoming','localroll','utica','hills','maple','valley','range','grain','summit','bluffs','canal','glacier','cedar','yearbooks','hudson','empire','gopher','sangamon','lincoln','dakota','river','trustees','illini','lakes','uplands','northstar','nycheck','adirondack','counsel','countycheck','lakeside','catskill','crossroads','bluebook'):supporting_record(b,c,p)
+        if p['feed'] in ('showme','suncreek','heartfield','dakotafield','sunland','heartwood','dakotaview','hoosier','civicroll','prairieview','blackhills','riverbend','sunrise','cornfield','meadow','carolina','deskroll','flintwest','tallgrass','prairiedog','seatcheck','badlands','wheat','harvest','wyoming','localroll','utica','hills','maple','valley','range','grain','summit','bluffs','canal','glacier','cedar','yearbooks','hudson','empire','gopher','sangamon','lincoln','dakota','river','trustees','illini','lakes','uplands','northstar','nycheck','adirondack','counsel','countycheck','lakeside','catskill','crossroads','bluebook'):supporting_record(b,c,p)
         if p['feed']=='localroll':
             for field in ('unitName','directoryType','printed'):p.pop(field,None)
     return chosen,other

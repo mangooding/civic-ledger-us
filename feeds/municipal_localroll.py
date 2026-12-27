@@ -8,6 +8,7 @@ from urllib.parse import urlsplit
 
 from .municipal_mayor import ROOT, _key, _plain, _read, _package
 from .http_client import issue
+from .directory_checks import retry_hosts
 from .edition_checks import edition_matches, reviewed_pages, page_text
 
 
@@ -56,7 +57,8 @@ def refresh(previous,day,reader=_read):
     seed=json.loads((ROOT/'data/municipal_localroll.json').read_bytes())
     old=previous or seed
     editions,version=reviewed_pages()
-    if old.get('checked')==day and old.get('sources')==seed['sources'] and old.get('edition')==version:return old
+    retry=retry_hosts(old,seed,day,version)
+    if retry==set():return old
     groups=defaultdict(list)
     for c,people in seed['rows'].items():
         for p in people:groups[p['url']].append((c,p))
@@ -78,10 +80,16 @@ def refresh(previous,day,reader=_read):
 
     rows=defaultdict(list)
     warnings=[]
+    if retry:
+        for c,people in old['rows'].items():
+            for p in people:
+                if urlsplit(p['url']).hostname not in retry and p['reviewBy']>=day:rows[c].append(p)
+        warnings=[w for w in old.get('warnings',[]) if w.partition(' ')[0] not in retry]
     with ThreadPoolExecutor(4) as pool:
-        for records,warning in pool.map(one,sorted(groups)):
+        for records,warning in pool.map(one,(u for u in sorted(groups) if not retry or urlsplit(u).hostname in retry)):
             for c,p in records:rows[c].append(p)
             if warning:warnings.append(warning)
     result=dict(_package(rows,day,warnings),sources=seed['sources'],edition=version)
+    if retry:result['transientRetry']=day
     if not rows:result['expired']=True
     return result
