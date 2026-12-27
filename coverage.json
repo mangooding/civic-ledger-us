@@ -144,12 +144,12 @@
   ],
   "verification": {
     "alert_breakdown": {
-      "affected": 317,
+      "affected": 318,
       "by_reason": {
         "content_review": 31,
         "deferred_host": 33,
         "http_403": 117,
-        "http_404": 113,
+        "http_404": 114,
         "http_406": 1,
         "http_465": 2,
         "http_500": 2,
@@ -164,24 +164,24 @@
       "retained": []
     },
     "alert_change": {
-      "baseline": "d72956c6fae55b6a3044d3bfc82389e2d62883c5",
+      "baseline": "5b8eb3dada6124f60a77f9dabe65bd8c92d32557",
       "deferred": 33,
-      "direct_or_review": 284,
+      "direct_or_review": 285,
       "from_baseline": 317,
-      "newly_seen": 0,
-      "not_repeated": 5,
+      "newly_seen": 1,
+      "not_repeated": 0,
       "uncompared": 0,
-      "unresolved": 317
+      "unresolved": 318
     },
     "alert_flow": {
       "baseline": "c915533",
       "deferred": 33,
-      "direct_or_review": 284,
-      "from_baseline": 317,
+      "direct_or_review": 285,
+      "from_baseline": 318,
       "newly_seen": 0,
-      "not_repeated": 5,
+      "not_repeated": 4,
       "uncompared": 0,
-      "unresolved": 317
+      "unresolved": 318
     },
     "co04_vacancy": true,
     "county_directory_leads": 2491,
@@ -255,7 +255,7 @@
       "sunflower": 6,
       "trustees": 5,
       "valley": 1,
-      "wabash": 3,
+      "wabash": 4,
       "wheat": 4,
       "yearbooks": 5
     },
@@ -2674,7 +2674,8 @@
         "issues": [
           "IN 18103 (HTTP 404)",
           "IN 18063 (HTTP 404)",
-          "IN 18155 (ValueError)"
+          "IN 18155 (ValueError)",
+          "IN 18157 (HTTP 404)"
         ],
         "remaining": [
           {
@@ -2688,15 +2689,19 @@
           {
             "label": "IN 18155 (ValueError)",
             "reason": "content_review"
+          },
+          {
+            "label": "IN 18157 (HTTP 404)",
+            "reason": "http_404"
           }
         ],
         "remaining_by_reason": {
           "content_review": 1,
-          "http_404": 2
+          "http_404": 3
         },
         "same_day_sources": [],
-        "source_warnings": 3,
-        "unresolved": 3
+        "source_warnings": 4,
+        "unresolved": 4
       },
       "municipal_wheat": {
         "issues": [
