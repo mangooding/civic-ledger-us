@@ -93,11 +93,11 @@
   "counts": {
     "county_offices": 32041,
     "municipal_geo": 37363,
-    "municipal_people": 154130,
+    "municipal_people": 154135,
     "national": 626,
-    "towns_with_both": 13041,
+    "towns_with_both": 13042,
     "towns_with_council": 22178,
-    "towns_with_leaders": 18339,
+    "towns_with_leaders": 18340,
     "towns_with_people": 30691
   },
   "held_county_states": [],
@@ -132,7 +132,6 @@
     "municipal_northstar",
     "municipal_oak",
     "municipal_ohboards",
-    "municipal_plains",
     "municipal_prairiesky",
     "municipal_range",
     "municipal_register",
@@ -149,44 +148,44 @@
   ],
   "verification": {
     "alert_breakdown": {
-      "affected": 316,
+      "affected": 311,
       "by_reason": {
-        "content_review": 20,
+        "content_review": 23,
         "deferred_host": 33,
-        "http_403": 124,
+        "http_403": 116,
         "http_404": 114,
         "http_406": 1,
         "http_465": 2,
         "http_500": 2,
-        "other": 4,
-        "timeout": 4,
+        "other": 5,
+        "timeout": 3,
         "tls": 5,
         "transport": 7
       },
       "deferred": 33,
-      "groups": 42,
+      "groups": 41,
       "indexed_offices": 190,
       "retained": []
     },
     "alert_change": {
-      "baseline": "ed296895404a27eaf9324a827b9b14431ce5b16b",
+      "baseline": "36e340a8bba1914da56941ec4f58bed90b9252b1",
       "deferred": 33,
-      "direct_or_review": 283,
-      "from_baseline": 312,
-      "newly_seen": 4,
-      "not_repeated": 6,
+      "direct_or_review": 278,
+      "from_baseline": 311,
+      "newly_seen": 0,
+      "not_repeated": 5,
       "uncompared": 0,
-      "unresolved": 316
+      "unresolved": 311
     },
     "alert_flow": {
       "baseline": "855068e",
       "deferred": 33,
-      "direct_or_review": 283,
-      "from_baseline": 312,
-      "newly_seen": 4,
-      "not_repeated": 6,
+      "direct_or_review": 278,
+      "from_baseline": 311,
+      "newly_seen": 0,
+      "not_repeated": 7,
       "uncompared": 0,
-      "unresolved": 316
+      "unresolved": 311
     },
     "co04_vacancy": true,
     "county_directory_leads": 2614,
@@ -199,14 +198,12 @@
     "local_source_errors": {
       "https://cityofcalera.org/182/City-Council": "HTTP 404",
       "https://www.clantonal.gov/228/Mayor-Jeffrey-Price-MD": "HTTP 404",
-      "https://www.clantonal.gov/231/City-Council": "HTTP 404",
       "https://www.mcog.guam.gov/directory": "SSLError",
       "https://www.townofmaplesville.com/townGovernment.html": "SSLError"
     },
     "local_sources_reviewed": [],
     "local_sources_to_retry": [
       "https://cityofcalera.org/182/City-Council",
-      "https://www.clantonal.gov/231/City-Council",
       "https://www.clantonal.gov/228/Mayor-Jeffrey-Price-MD",
       "https://www.townofmaplesville.com/townGovernment.html",
       "https://www.mcog.guam.gov/directory"
@@ -240,7 +237,7 @@
       "gopher": 8,
       "grain": 18,
       "harvest": 8,
-      "hawkeye": 3,
+      "hawkeye": 2,
       "hills": 1,
       "illini": 16,
       "lakeside": 8,
@@ -250,11 +247,10 @@
       "northstar": 3,
       "oak": 11,
       "ohboards": 3,
-      "plains": 1,
       "prairiesky": 2,
       "range": 1,
       "register": 1,
-      "sangamon": 7,
+      "sangamon": 5,
       "scioto": 5,
       "seatcheck": 78,
       "summit": 1,
@@ -263,7 +259,7 @@
       "valley": 1,
       "wabash": 4,
       "wheat": 4,
-      "yearbooks": 6
+      "yearbooks": 5
     },
     "municipal_units_with_second_source": 1651,
     "nh_conventions": {
@@ -280,9 +276,9 @@
     "review_cohort_1046": {
       "mixed": 970,
       "previously_listed_listed": 3856,
-      "previously_pending_listed": 283,
+      "previously_pending_listed": 286,
       "previously_pending_pending": 1744,
-      "previously_pending_unmatched": 4,
+      "previously_pending_unmatched": 1,
       "roster_only": 76,
       "towns": 1046,
       "with_secondary_source": 1373
@@ -290,9 +286,9 @@
     "review_cohort_1073": {
       "mixed": 998,
       "previously_listed_listed": 3922,
-      "previously_pending_listed": 280,
+      "previously_pending_listed": 283,
       "previously_pending_pending": 1797,
-      "previously_pending_unmatched": 4,
+      "previously_pending_unmatched": 1,
       "roster_only": 75,
       "towns": 1073,
       "with_secondary_source": 1402
@@ -300,9 +296,9 @@
     "review_cohort_1181": {
       "mixed": 1107,
       "previously_listed_listed": 4410,
-      "previously_pending_listed": 286,
+      "previously_pending_listed": 289,
       "previously_pending_pending": 1987,
-      "previously_pending_unmatched": 4,
+      "previously_pending_unmatched": 1,
       "roster_only": 74,
       "towns": 1181,
       "with_secondary_source": 1610
@@ -310,9 +306,9 @@
     "review_cohort_1206": {
       "mixed": 1179,
       "previously_listed_listed": 4993,
-      "previously_pending_listed": 211,
+      "previously_pending_listed": 214,
       "previously_pending_pending": 2114,
-      "previously_pending_unmatched": 4,
+      "previously_pending_unmatched": 1,
       "roster_only": 27,
       "towns": 1206,
       "with_secondary_source": 1673
@@ -320,9 +316,9 @@
     "review_cohort_1216": {
       "mixed": 1151,
       "previously_listed_listed": 4847,
-      "previously_pending_listed": 249,
+      "previously_pending_listed": 252,
       "previously_pending_pending": 2080,
-      "previously_pending_unmatched": 4,
+      "previously_pending_unmatched": 1,
       "roster_only": 65,
       "towns": 1216,
       "with_secondary_source": 1656
@@ -349,9 +345,9 @@
     "review_cohort_3015": {
       "mixed": 150,
       "pending_or_empty": 2793,
-      "previously_pending_listed": 540,
+      "previously_pending_listed": 542,
       "previously_pending_pending": 9215,
-      "previously_pending_unmatched": 4,
+      "previously_pending_unmatched": 2,
       "roster_only": 72,
       "towns": 3015,
       "with_secondary_source": 610
@@ -359,9 +355,8 @@
     "review_cohort_3030": {
       "mixed": 16,
       "pending_or_empty": 3013,
-      "previously_pending_listed": 26,
+      "previously_pending_listed": 28,
       "previously_pending_pending": 9339,
-      "previously_pending_unmatched": 2,
       "roster_only": 1,
       "towns": 3030,
       "with_secondary_source": 96
@@ -369,9 +364,9 @@
     "review_cohort_3046": {
       "mixed": 178,
       "pending_or_empty": 2793,
-      "previously_pending_listed": 611,
+      "previously_pending_listed": 613,
       "previously_pending_pending": 9249,
-      "previously_pending_unmatched": 27,
+      "previously_pending_unmatched": 25,
       "roster_only": 75,
       "towns": 3046,
       "with_secondary_source": 680
@@ -379,9 +374,9 @@
     "review_cohort_3054": {
       "mixed": 112,
       "pending_or_empty": 2936,
-      "previously_pending_listed": 206,
+      "previously_pending_listed": 208,
       "previously_pending_pending": 9400,
-      "previously_pending_unmatched": 4,
+      "previously_pending_unmatched": 2,
       "roster_only": 6,
       "towns": 3054,
       "with_secondary_source": 276
@@ -390,9 +385,9 @@
       "mixed": 484,
       "pending_or_empty": 2424,
       "previously_pending_different_role": 2,
-      "previously_pending_listed": 1630,
+      "previously_pending_listed": 1632,
       "previously_pending_pending": 8433,
-      "previously_pending_unmatched": 83,
+      "previously_pending_unmatched": 81,
       "roster_only": 160,
       "towns": 3068,
       "with_secondary_source": 1544
@@ -400,9 +395,9 @@
     "review_cohort_3101": {
       "mixed": 222,
       "pending_or_empty": 2793,
-      "previously_pending_listed": 721,
+      "previously_pending_listed": 723,
       "previously_pending_pending": 9342,
-      "previously_pending_unmatched": 28,
+      "previously_pending_unmatched": 26,
       "roster_only": 86,
       "towns": 3101,
       "with_secondary_source": 790
@@ -411,9 +406,9 @@
       "mixed": 337,
       "pending_or_empty": 2606,
       "previously_pending_different_role": 29,
-      "previously_pending_listed": 1347,
+      "previously_pending_listed": 1349,
       "previously_pending_pending": 8967,
-      "previously_pending_unmatched": 98,
+      "previously_pending_unmatched": 96,
       "roster_only": 213,
       "towns": 3156,
       "with_secondary_source": 1209
@@ -433,9 +428,9 @@
       "mixed": 331,
       "pending_or_empty": 2793,
       "previously_pending_different_role": 28,
-      "previously_pending_listed": 1201,
+      "previously_pending_listed": 1203,
       "previously_pending_pending": 9532,
-      "previously_pending_unmatched": 92,
+      "previously_pending_unmatched": 90,
       "roster_only": 177,
       "towns": 3301,
       "with_secondary_source": 1202
@@ -443,9 +438,9 @@
     "review_cohort_710": {
       "mixed": 602,
       "previously_listed_listed": 2442,
-      "previously_pending_listed": 444,
+      "previously_pending_listed": 447,
       "previously_pending_pending": 1048,
-      "previously_pending_unmatched": 4,
+      "previously_pending_unmatched": 1,
       "roster_only": 108,
       "towns": 710,
       "with_secondary_source": 788
@@ -453,9 +448,9 @@
     "review_cohort_767": {
       "mixed": 695,
       "previously_listed_listed": 3054,
-      "previously_pending_listed": 282,
+      "previously_pending_listed": 285,
       "previously_pending_pending": 1188,
-      "previously_pending_unmatched": 4,
+      "previously_pending_unmatched": 1,
       "roster_only": 72,
       "towns": 767,
       "with_secondary_source": 821
@@ -463,9 +458,9 @@
     "review_cohort_885": {
       "mixed": 809,
       "previously_listed_listed": 3489,
-      "previously_pending_listed": 241,
+      "previously_pending_listed": 244,
       "previously_pending_pending": 1417,
-      "previously_pending_unmatched": 4,
+      "previously_pending_unmatched": 1,
       "roster_only": 76,
       "towns": 885,
       "with_secondary_source": 1072
@@ -973,7 +968,7 @@
         "issues": [
           "Gallia County 名录未能更新，仅保留未过期记录 (HTTP 403)",
           "Warren County 名录未能更新，仅保留未过期记录 (HTTP 403)",
-          "Franklin County 名录未能更新，仅保留未过期记录 (HTTP 403)"
+          "Franklin County 名录未能更新，仅保留未过期记录"
         ],
         "remaining": [
           {
@@ -985,12 +980,13 @@
             "reason": "http_403"
           },
           {
-            "label": "Franklin County 名录未能更新，仅保留未过期记录 (HTTP 403)",
-            "reason": "http_403"
+            "label": "Franklin County 名录未能更新，仅保留未过期记录",
+            "reason": "other"
           }
         ],
         "remaining_by_reason": {
-          "http_403": 3
+          "http_403": 2,
+          "other": 1
         },
         "same_day_sources": [],
         "source_warnings": 3,
@@ -1177,8 +1173,8 @@
         "issues": [
           "OH 39069 (HTTP 404)",
           "OH 39075 (HTTP 403)",
-          "OH 39123 (HTTP 403)",
-          "OH 39147 (HTTP 403)",
+          "OH 39123 (ValueError)",
+          "OH 39147 (ValueError)",
           "OH 39151 (HTTP 403)",
           "OH 39155 (ValueError)",
           "OH 39167 (HTTP 404)",
@@ -1195,12 +1191,12 @@
             "reason": "http_403"
           },
           {
-            "label": "OH 39123 (HTTP 403)",
-            "reason": "http_403"
+            "label": "OH 39123 (ValueError)",
+            "reason": "content_review"
           },
           {
-            "label": "OH 39147 (HTTP 403)",
-            "reason": "http_403"
+            "label": "OH 39147 (ValueError)",
+            "reason": "content_review"
           },
           {
             "label": "OH 39151 (HTTP 403)",
@@ -1224,8 +1220,8 @@
           }
         ],
         "remaining_by_reason": {
-          "content_review": 1,
-          "http_403": 5,
+          "content_review": 3,
+          "http_403": 3,
           "http_404": 3
         },
         "same_day_sources": [],
@@ -1597,15 +1593,10 @@
       },
       "municipal_hawkeye": {
         "issues": [
-          "IA 19011 (HTTP 403)",
           "IA 19049 (HTTP 404)",
           "IA 19067 (HTTP 404)"
         ],
         "remaining": [
-          {
-            "label": "IA 19011 (HTTP 403)",
-            "reason": "http_403"
-          },
           {
             "label": "IA 19049 (HTTP 404)",
             "reason": "http_404"
@@ -1616,12 +1607,11 @@
           }
         ],
         "remaining_by_reason": {
-          "http_403": 1,
           "http_404": 2
         },
         "same_day_sources": [],
-        "source_warnings": 3,
-        "unresolved": 3
+        "source_warnings": 2,
+        "unresolved": 2
       },
       "municipal_hills": {
         "issues": [
@@ -1945,7 +1935,6 @@
           "s2710948616 (HTTP 403)",
           "s2713725928 (ValueError)",
           "s2714503088 (HTTP 403)",
-          "s2714520294 (HTTP 403)",
           "s2717113222 (HTTP 406)",
           "s2717140940 (SSLError)",
           "s2717143792 (ValueError)",
@@ -2005,10 +1994,8 @@
           "tls": 1,
           "transport": 1
         },
-        "same_day_sources": [
-          "https://fairhaventwpmn.com/staff-directory/"
-        ],
-        "source_warnings": 12,
+        "same_day_sources": [],
+        "source_warnings": 11,
         "unresolved": 11
       },
       "municipal_ohboards": {
@@ -2038,23 +2025,6 @@
         "same_day_sources": [],
         "source_warnings": 3,
         "unresolved": 3
-      },
-      "municipal_plains": {
-        "issues": [
-          "Dickinson (HTTP 403)"
-        ],
-        "remaining": [
-          {
-            "label": "Dickinson (HTTP 403)",
-            "reason": "http_403"
-          }
-        ],
-        "remaining_by_reason": {
-          "http_403": 1
-        },
-        "same_day_sources": [],
-        "source_warnings": 1,
-        "unresolved": 1
       },
       "municipal_prairiesky": {
         "issues": [
@@ -2117,9 +2087,7 @@
         "issues": [
           "IL 17099 highways (HTTP 403)",
           "IL 17053 reviewed edition (HTTP 403)",
-          "IL 17149 reviewed edition (HTTP 403)",
           "IL 17203 reviewed edition (HTTP 404)",
-          "IL 17197 reviewed edition (HTTP 403)",
           "IL 17037 reviewed edition (HTTP 403)",
           "IL 17143 reviewed edition (ValueError)",
           "IL 17077 reviewed edition (HTTP 404)"
@@ -2130,16 +2098,8 @@
             "reason": "http_403"
           },
           {
-            "label": "IL 17149 reviewed edition (HTTP 403)",
-            "reason": "http_403"
-          },
-          {
             "label": "IL 17203 reviewed edition (HTTP 404)",
             "reason": "http_404"
-          },
-          {
-            "label": "IL 17197 reviewed edition (HTTP 403)",
-            "reason": "http_403"
           },
           {
             "label": "IL 17037 reviewed edition (HTTP 403)",
@@ -2156,14 +2116,14 @@
         ],
         "remaining_by_reason": {
           "content_review": 1,
-          "http_403": 4,
+          "http_403": 2,
           "http_404": 2
         },
         "same_day_sources": [
           "https://lasallecountyhighway.org/township-map-and-commissioners/"
         ],
-        "source_warnings": 8,
-        "unresolved": 7
+        "source_warnings": 6,
+        "unresolved": 5
       },
       "municipal_scioto": {
         "issues": [
@@ -2240,14 +2200,12 @@
           "www.ci.mora.mn.us p2744044 (HTTP 403)",
           "www.cityofmorganmn.com p2744116 (SSLError)",
           "springfieldmn.org p2761816 (HTTP 403)",
-          "lakewilsonmn.com p2735198 (HTTP 403)",
           "www.ci.aitkin.mn.us p2700460",
           "www.cityofcarver.com p2710144 (HTTP 404)",
           "www.lesterprairiemn.us p2736728",
           "www.cityofminnetrista.gov p2743306 (HTTP 403)",
           "www.cityofnya.com p2747520 (HTTP 403)",
           "www.parkersprairie.net p2749732 (HTTP 403)",
-          "pelicanrapids.com p2750164 (HTTP 403)",
           "www.exploregaylord.org p2723300 (HTTP 403)",
           "ci.redwood-falls.mn.us p2753656 (HTTP 403)",
           "www.trfmn.gov p2764570 (HTTP 404)",
@@ -2264,7 +2222,9 @@
           "vanburenny.gov s3606776760 (HTTP 403)",
           "www.vestalny.gov s3600777255",
           "herkimercountyny.gov s3604334132 (ConnectTimeout)",
-          "www.herkimercountyny.gov s3604342752 (ConnectTimeout)"
+          "www.herkimercountyny.gov s3604342752 (ConnectTimeout)",
+          "bridgewaterny.gov s3606508180 (HTTP 403)",
+          "www.rocklandcountyny.gov p3632754 (HTTP 403)"
         ],
         "remaining": [
           {
@@ -2588,11 +2548,8 @@
           "timeout": 2,
           "tls": 4
         },
-        "same_day_sources": [
-          "https://lakewilsonmn.com/city-officials-staff/",
-          "https://pelicanrapids.com/city-officials/"
-        ],
-        "source_warnings": 80,
+        "same_day_sources": [],
+        "source_warnings": 78,
         "unresolved": 78
       },
       "municipal_summit": {
@@ -2782,8 +2739,7 @@
         "issues": [
           "www.stlawco.gov (ValueError)",
           "www.steubencountyny.gov (HTTP 404)",
-          "www.delcony.gov (HTTP 403)",
-          "www.herkimercountyny.gov (ConnectTimeout)",
+          "www.herkimercountyny.gov (ValueError)",
           "www.cayugacounty.gov (HTTP 403)",
           "www.wyomingcountyny.gov (HTTP 404)"
         ],
@@ -2797,12 +2753,8 @@
             "reason": "http_404"
           },
           {
-            "label": "www.delcony.gov (HTTP 403)",
-            "reason": "http_403"
-          },
-          {
-            "label": "www.herkimercountyny.gov (ConnectTimeout)",
-            "reason": "timeout"
+            "label": "www.herkimercountyny.gov (ValueError)",
+            "reason": "content_review"
           },
           {
             "label": "www.cayugacounty.gov (HTTP 403)",
@@ -2814,14 +2766,13 @@
           }
         ],
         "remaining_by_reason": {
-          "content_review": 1,
-          "http_403": 2,
-          "http_404": 2,
-          "timeout": 1
+          "content_review": 2,
+          "http_403": 1,
+          "http_404": 2
         },
         "same_day_sources": [],
-        "source_warnings": 6,
-        "unresolved": 6
+        "source_warnings": 5,
+        "unresolved": 5
       }
     },
     "towns_mixed_evidence": 1336,
@@ -3395,7 +3346,6 @@
         "46003",
         "46005",
         "46011",
-        "46029",
         "46031",
         "46045",
         "46047",
@@ -3761,7 +3711,7 @@
         "46079": "located",
         "46089": "HTTP 403"
       },
-      "roster_document_towns": 273,
+      "roster_document_towns": 290,
       "scan_date": "2026-12-27",
       "secondary_status": {
         "17009": "403",
