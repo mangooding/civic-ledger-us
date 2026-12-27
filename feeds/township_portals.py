@@ -197,7 +197,12 @@ def public(geo):
     # Township-specific state filings remain leads until an office and
     # signatory are both established. Do not count them as recovered sites.
     budgets=json.loads((ROOT/'data/kansas_budgets.json').read_bytes())
-    return dict(budgetFiles=budgets,rosterDocuments=county_documents.public(checks),officeGuides=offices_by_fips,secondarySites={f:v['url'] for f,v in second.items()},electionGuides=guides,guideRoles=roles,elections=doc['states'],countyOffices=doc['offices'],
+    verified=county_documents.public(checks)
+    # Expose only reviewed government links and jurisdiction codes. A file
+    # failing today's read cannot be counted as a working county directory.
+    leads={f:dict(url=entry['url'],towns=sorted(entry['places']))
+           for f,entry in county_documents.catalogue().items() if f not in verified}
+    return dict(budgetFiles=budgets,archiveLeads=leads,rosterDocuments=verified,officeGuides=offices_by_fips,secondarySites={f:v['url'] for f,v in second.items()},electionGuides=guides,guideRoles=roles,elections=doc['states'],countyOffices=doc['offices'],
                 localOffices=doc['local'],countyEntries=doc['indexed'],
                 countySites={f:'https://'+host+'/' for f,host in doc['registrations'].items()},
                 officeDirectories=offices)

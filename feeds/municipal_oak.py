@@ -35,6 +35,14 @@ def refresh(previous, day, reader=_read):
     seed = json.loads((ROOT/'data/municipal_oak.json').read_bytes())
     old = previous or seed
     editions,version=reviewed_pages()
+    # A reviewed replacement supersedes an earlier cached roster of this
+    # office only. Never copy unrelated archived seats over live updates.
+    code='s2713725928'
+    if old.get('edition')!=version and code in seed['rows']:
+        replacement=seed['rows'][code]
+        cached=old['rows'].get(code,[])
+        if max((p['checked'] for p in cached),default='')<=max(p['checked'] for p in replacement):
+            old=dict(old,rows={**old['rows'],code:replacement})
     if old.get('checked') == day and seed['sources'] == old.get('sources') and old.get('edition')==version:
         return old
     sites = defaultdict(dict)

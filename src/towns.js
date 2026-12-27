@@ -21,9 +21,9 @@ function townProfile(p){
  return `<div class="dHead"><b>${bi('record')}</b>${button('close',icon('close'),'iconBtn',t('close'))}</div>
  <div class="body"><div class="profileTop"><h1>${personName(p)}</h1>${button('save',icon('book')+t(saved.has(p.id)?'saved':'save'),'btn'+(saved.has(p.id)?' on':''))}</div>
  <div class="coJump">${muLink(g,icon('local')+' '+muTitle(g),'ext')}${g.counties.map(f=>coLink(countyById.get(f),null,'coTag')).join('')}${link('regions',{state:g.state},st(g.state),'ext')}</div>
- ${muSharedOffices(p)}${summaryNetwork(p)}${link('plaza',{town:g.id,id:p.id},icon('cube')+bi('here'),'ext')}
+ ${muSharedOffices(p)}${muCountyPaths(p)}${summaryNetwork(p)}${link('plaza',{town:g.id,id:p.id},icon('cube')+bi('here'),'ext')}
  <div class="coPost"><b>${h(muPosition(p))}</b><span>${h(p.title)} ${h(muDistrict(p,1))}</span>
- ${p.evidence==='election'?`<span>${bi('mu_election')} · ${h(p.asOf)}</span>${p.resultOnly?'':'<span>'+bi('mu_termWindow')+' · '+h(p.since)+' – '+h(p.end)+'</span>'}<p class="hint">${bi('mu_evidence')}</p>`:''}
+ ${p.evidence==='election'?`<span>${bi(p.thirdPartyTally?'mu_tallyPending':'mu_election')} · ${h(p.asOf)}</span>${p.resultOnly?'':'<span>'+bi('mu_termWindow')+' · '+h(p.since)+' – '+h(p.end)+'</span>'}<p class="hint">${bi('mu_evidence')}</p>`:''}
  ${(p.otherOffices||[]).map(r=>'<span>'+bi(muOfficeKey(g,r))+' · '+external(r.url,h(r.title))+'</span>').join('')}
  ${p.historical?`<span>${external(p.historical.url,h(t('mu_historical')+' · '+p.historical.edition))}</span>`:''}
  ${p.manual?'<p class="hint">'+bi('mu_manual')+'</p>':''}
@@ -94,6 +94,11 @@ function muSources(g,c){
  add(desk.budgetFiles?.[g.id],'mu_ksBudget',g.name)
  for(const f of g.counties){
   const county=countyById.get(f)
+  if(g.kind==='township'){
+   const lead=desk.archiveLeads?.[f]
+   if(lead?.towns.includes(g.id))add(lead.url,'mu_archiveLead',county.name)
+   for(const [url,day] of muCountyTally.get(f)||[])add(url,'mu_countyTally',county.name+' · '+day)
+  }
   const roster=desk.rosterDocuments?.[f]
   if(roster&&g.kind==='township'&&roster.towns.includes(g.id))add(roster.url,'mu_verifiedFile',county.name+' · '+roster.day)
   for(const [i,url] of (desk.officeDirectories?.[f]||[]).entries())add(url,'mu_officials',county.name+' '+(i+1))

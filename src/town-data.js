@@ -63,6 +63,11 @@ mu_localBridgeNote 按县内辖区列出。点击姓名查看公职联系，点�
 mu_areaRoll 本县其他市镇|Other municipalities in this county|Otros municipios del condado|Autres communes du comté
 mu_expandOffices 展开其余人员|More officials|Más cargos|Autres responsables
 mu_areaHelp 按行政辖区关联。点击姓名展开公职关系，待核记录单独标注。|Shared jurisdiction only. Select a name to explore public roles. Unconfirmed entries are marked.|Solo indica jurisdicción común. Elija un nombre para explorar sus cargos. Se señalan los registros sin confirmar.|Seul le territoire est commun. Ouvrez un nom pour voir les fonctions publiques. Les fiches à vérifier sont signalées.
+mu_countyPaths 延伸至县级官员|Continue through county officials|Seguir por funcionarios del condado|Continuer par les responsables du comté
+mu_countyPathsHint 选一名县级官员，可沿当前路径继续查看同县其他市镇。仅表示共同辖区。|Choose an official to continue this path to other towns in the county. This link only indicates shared jurisdiction.|Elija a un funcionario para seguir la ruta a otros municipios del condado. Solo indica jurisdicción común.|Sélectionnez un responsable pour poursuivre vers les autres communes du comté. Ce lien indique seulement un territoire commun.
+mu_tallyPending 第三方计票摘要，州原始文件待复核|Third-party tally, state file pending review|Recuento externo, archivo estatal por verificar|Décompte tiers, fichier de l’État à vérifier
+mu_archiveLead 县名册旧链接（本次未核实）|County directory link (not verified this run)|Directorio del condado (sin verificar esta vez)|Annuaire du comté (non vérifié cette fois)
+mu_countyTally 县级计票文件（ZIP，待核原件）|County tally (ZIP, original pending review)|Recuento del condado (ZIP, original por verificar)|Résultats du comté (ZIP, original à vérifier)
 mu_stateTally 州选委会分选区计票表（ZIP）|State precinct totals (ZIP)|Resultados estatales por precinto (ZIP)|Résultats par bureau de vote (ZIP)
 mu_ksBudget 堪萨斯州预算档案（查签署人）|Kansas budget filing (signatories)|Presupuesto de Kansas (firmantes)|Budget du Kansas (signataires)
 mu_verifiedFile 县级乡镇名录|County township roster|Directorio de municipios del condado|Répertoire des municipalités du comté
@@ -228,10 +233,21 @@ const muCovered=townUnits.filter(g=>g.members.length).length
 for(const list of townsByCounty.values())list.sort((a,b)=>a.name.localeCompare(b.name,'en'))
 const muCountyPeople=c=>c.members.length?c.members:c.reps.filter(p=>['gov','mayor','sen'].includes(p.office))
 function muSupportLink(p){
- if(p?.contest)return external(p.contest,t(p.resultOnly?'mu_stateTally':'mu_contest'))
+ if(p?.contest)return external(p.contest,t(p.thirdPartyTally?'mu_tallyPending':p.resultOnly?'mu_stateTally':'mu_contest'))
  const s=p?.support
  if(!s)return ''
  return external(s.url,h([t('mu_supportLink'),s.name,s.title,s.swis||s.unitCode,s.checked].filter(Boolean).join(' · ')))
+}
+// A third-party transcription supplies a lead to its own county file.
+// It never verifies the original or another township's result.
+const muCountyTally=new Map()
+for(const g of townUnits){
+ if(g.kind!=='township'||g.counties.length!==1)continue
+ for(const p of g.members)if(p.thirdPartyTally&&p.contest&&p.asOf){
+  const f=g.counties[0]
+  if(!muCountyTally.has(f))muCountyTally.set(f,new Map())
+  muCountyTally.get(f).set(p.contest,p.asOf)
+ }
 }
 const muDesks=new Map()
 for(const [f,role] of Object.entries(muDB.portals?.guideRoles||{})){
@@ -239,9 +255,29 @@ for(const [f,role] of Object.entries(muDB.portals?.guideRoles||{})){
  const matches=(county?.members||[]).filter(p=>!p.evidence&&p.roles.some(r=>r.role===role&&!r.evidence&&r.url))
  if(url&&matches.length===1)muDesks.set(f,{person:matches[0],url,role})
 }
-function muDeskTowns(p){
+// Keep the selected branch intact. A link back to an ancestor selects it
+// without adding a second copy or forming a cycle.
+function muBranch(path,q){
+ const at=path.indexOf(q.id)
+ return chainRoute(at<0?[...path,q.id]:path.slice(0,at+1),true)
+}
+function muCountyPaths(p,path=[p.id]){
+ const g=townByPerson.get(p.id)
+ if(!g||path.length>=180)return ''
+ return g.counties.map(f=>{
+  const county=countyById.get(f)
+  if(!county?.members.length)return ''
+  const desk=muDesks.get(f)?.person
+  const rank=q=>q===desk?0:q.evidence?2:1
+  const officials=county.members.slice().sort((a,b)=>rank(a)-rank(b))
+  const lines=officials.map(q=>'<div class="muPlaceRow">'+link('network',muBranch(path,q),h(q.name),'ext muCountyChain')+
+     ' <small>'+h(netOffice(q))+(q.evidence?' · '+bi('mu_pending'):'')+'</small></div>')
+  return '<details class="muSources muCountyRoll muCountyPaths"><summary>'+bi('mu_countyPaths')+' · '+coTitle(county)+' · '+officials.length+'</summary><p>'+bi('mu_countyPathsHint')+'</p><div>'+lines.join('')+'</div></details>'
+ }).join('')
+}
+function muDeskTowns(p,path=[p.id]){
  const f=p.county&&coPart(p)?.id
- if(!f)return ''
+ if(!f||path.length>=180)return ''
  const designated=muDesks.get(f)?.person.id===p.id
  const places=townsByCounty.get(f)||[]
  function section(group,label,help){
@@ -250,7 +286,7 @@ function muDeskTowns(p){
    const roster=muLink(g,muTitle(g)+' · '+g.members.length,'ext')
    const score=q=>(q.evidence?8:0)+(g.leaders.includes(q)?0:g.council.includes(q)?1:2)
    const list=g.members.filter(q=>!q.groupedOffice).sort((a,b)=>score(a)-score(b))
-   const item=q=>link('network',chainRoute([p.id,q.id],true),h(q.name),'ext muTownChain')
+   const item=q=>link('network',muBranch(path,q),h(q.name),'ext muTownChain')
       +' <small>'+h(muPosition(q))+(q.evidence?' · '+bi('mu_pending'):'')+'</small>'
    const extra=list.length>1?'<details class="muAllPosts"><summary>'+bi('mu_expandOffices')+' · '+(list.length-1)+'</summary>'+list.slice(1).map(q=>'<div>'+item(q)+'</div>').join('')+'</details>':''
    return '<div class="muPlaceRow">'+roster+(list.length?'<div>'+item(list[0])+'</div>':'')+extra+'</div>'

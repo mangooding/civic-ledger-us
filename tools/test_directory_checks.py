@@ -11,6 +11,35 @@ from feeds.municipal_midwest import _michigan
 
 
 class DirectoryTests(unittest.TestCase):
+    def test_iowa_tally_does_not_fill_vacancies_or_break_ties(self):
+        from feeds.municipal_riverbend import safe_winners
+        def row(title,write):
+            return ''.join('<td>'+cell+'</td>' for cell in
+                [title, 'Chris Smith 16 · 50%', 'Robin Avery 12 · 37.5%', write, '4'])
+        self.assertIsNone(safe_winners(row('Oak Township Trustee vacancy','4')))
+        self.assertFalse(safe_winners(row('Oak Township Trustee','16'))[1])
+        self.assertEqual(safe_winners(row('Oak Township Trustee','4'))[1][0][0],'Chris Smith')
+
+    def test_changed_directory_does_not_renew_a_seat(self):
+        from feeds import municipal_civicroll
+        from unittest.mock import patch
+        import json
+        url='https://example.gov/council'
+        raw=b'<html><body>'+b'Town Board '*12+b'Official: Chris Smith</body></html>'
+        p=dict(role='board',title='Board Member',name='Chris Smith',url=url,
+               checked='2026-12-20',reviewBy='2026-12-24')
+        edition=dict(until='2026-12-31',digest=municipal_civicroll.signature(raw),
+                     roster=fingerprint([('unit',p)]))
+        seed=dict(checked=p['checked'],rows={'unit':[p]},sources=[url],editions={url:edition})
+        with patch.object(Path,'read_bytes',return_value=json.dumps(seed).encode()):
+            def run(day,source):
+                return municipal_civicroll.refresh(None,day,lambda _:source)
+            changed=raw.replace(b'Chris',b'Andrea')
+            self.assertEqual(run('2026-12-22',changed)['rows']['unit'][0]['checked'],p['checked'])
+            self.assertTrue(run('2026-12-25',changed)['expired'])
+            self.assertEqual(run('2026-12-25',raw)['rows']['unit'][0]['reviewBy'],edition['until'])
+            self.assertTrue(run('2027-01-01',raw)['expired'])
+
     def setUp(self):
         self.p=dict(name='Example Clerk',role='clerk',url='https://example.gov/roster',checked='2026-12-23')
         self.data={'municipal':{'test':dict(rows={'unit':[self.p]},warnings=['Office (HTTP 403)'])}}
