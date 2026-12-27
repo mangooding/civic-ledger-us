@@ -35,7 +35,7 @@ def clean(body):
     text=body.decode('utf8','replace')
     return _plain(re.sub(r'(?is)<(script|style|nav|noscript|footer)\b.*?</\1>', ' ',text)).replace('’',"'")
 
-def locate(text,unit,p):
+def locate(text,unit,p,day=None):
     if p.get('district') or p['role'] not in TITLES or len(text)>230000:return ''
     if not re.search(r'(?<!\w)'+re.escape(unit)+r'(?!\w)',text,re.I):return ''
     name=p['name'].replace('’',"'")
@@ -51,6 +51,11 @@ def locate(text,unit,p):
         right=text[hit.end():hit.end()+72]
         bad=BAD.replace('deputy|','') if p['role']=='deputy_clerk' else BAD
         if re.search(bad,left[-31:]+' '+right[:22],re.I):continue
+        if p['role']=='board' and re.search(r'(?i)(?:road|highway|parks|water|sewer|public works) supervisor\W*$',left):continue
+        # Some councils keep previous terms on the same page as a newer roster.
+        tail=text[hit.end():hit.end()+235]
+        term=re.search(r'(?i)term expires[: ]+[^\n]{0,24}?\b(20\d{2})\b',tail)
+        if term and int(term[1])<int(day[:4] if day else date.today().year):continue
         if p['role']=='clerk' and re.search(r'(?i)(?:court|justice|deputy|assistant) (?:town |village )?clerk\W*$',left):continue
         if p['role']=='supervisor' and re.search(r'(?i)(?:highway|water|sewer|park|maintenance) supervisor\W*$',left):continue
         if re.match(r'^[ ,]*(?:jr|sr|II|III|IV)\b',right,re.I):continue
@@ -98,7 +103,7 @@ def discover(day,previous,geo,until,reader):
                 text=clean(body)
                 for p in names:
                     if p['existing'] in hits:continue
-                    passage=locate(text,geo[c]['stem'],p)
+                    passage=locate(text,geo[c]['stem'],p,day)
                     if (p['name'].casefold() in passage.casefold()
                             and not re.search(r'\b(?:deputy|interim|former|assistant|acting|vacancy|20[01]\d|202[0-5])\b',passage,re.I)):
                         hits[p['existing']]=dict(p,checked=day,reviewBy=until,url=link,currentOffice=True,corroborationOnly=True)
@@ -146,7 +151,7 @@ def refresh(previous,day,reader=_read):
                     blocked=reason in ('HTTP 401','HTTP 403','HTTP 429')
             missing=False
             for c,p in group:
-                if text and locate(text,geo[c]['stem'],p):
+                if text and locate(text,geo[c]['stem'],p,day):
                     output.append((c,dict(p,checked=day,reviewBy=until)))
                 else:
                     missing=True

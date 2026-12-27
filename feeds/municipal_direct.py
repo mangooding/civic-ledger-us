@@ -15,9 +15,10 @@ import json
 import requests
 
 
-# These independently reviewed township sites are outside the automatic
+# These independently reviewed municipal sites are outside the automatic
 # .gov matcher. In particular, Michigan has several Sherman townships.
-TOWNSHIP_HOSTS = {
+VERIFIED_HOSTS = {
+    'p2705050': 'belviewmn.org',
     's2606373160': 'shermantwphuronmi.gov',
     's2612785040': 'wearetownship.org',
     's2613113520': 'carplaketwp.org',
@@ -64,7 +65,7 @@ def refresh(previous,day,reader=page):
         if not additions:return previous
         return dict(previous,rows={**previous['rows'],**additions},
                     sources=sorted(known | {p['url'] for ps in additions.values() for p in ps}))
-    hosts={**seed()['hosts'],**TOWNSHIP_HOSTS}
+    hosts={**seed()['hosts'],**VERIFIED_HOSTS}
     previous=previous or manifest
     def check(code):
         specs=manifest['rows'][code]

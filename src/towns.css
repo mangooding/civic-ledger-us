@@ -49,3 +49,9 @@
 @media(min-width:851px){.muGrid{grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr)}.muPanel{position:sticky;top:calc(var(--mast) + 10px)}}
 @media(max-width:850px){.muMap svg{height:175px}#muList{max-height:145px}.muBar{margin-top:10px}.muPanel .coPlace{margin-bottom:8px}.muRoster{scroll-margin-top:calc(var(--mast) + 10px)}}
 @media(max-width:650px){.muCoverage{display:none}.muRoster .coLinks{gap:8px 15px}.muRoster .coHeading .btn span{display:none}.muGrid .coCode{font-size:11px}.muSection small{font-size:11px}.muSection h3{font-size:14px}#muRows .pRow{gap:6px}#muRows .pRow strong{font-size:14px}#muList a{padding-block:7px}#muRows .netQuick span{display:none}}
+.muCountyRoll>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(232px,100%),1fr));gap:8px}
+.muPlaceRow{border-top:1px solid #cbddd9;padding:8px 0;min-width:0;line-height:1.6}
+.muPlaceRow small{display:inline;color:#47645f;font-size:12px}
+.muAllPosts{margin:5px 0 0;border-left:2px solid #94bfb6;padding-left:9px}
+.muAllPosts summary{font-size:13px;color:#246358}
+.muAllPosts>div{padding:5px 0}

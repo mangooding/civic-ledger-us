@@ -23,7 +23,7 @@ function townProfile(p){
  <div class="coJump">${muLink(g,icon('local')+' '+muTitle(g),'ext')}${g.counties.map(f=>coLink(countyById.get(f),null,'coTag')).join('')}${link('regions',{state:g.state},st(g.state),'ext')}</div>
  ${muSharedOffices(p)}${summaryNetwork(p)}${link('plaza',{town:g.id,id:p.id},icon('cube')+bi('here'),'ext')}
  <div class="coPost"><b>${h(muPosition(p))}</b><span>${h(p.title)} ${h(muDistrict(p,1))}</span>
- ${p.evidence==='election'?`<span>${bi('mu_election')} · ${h(p.asOf)}</span><span>${bi('mu_termWindow')} · ${h(p.since)} – ${h(p.end)}</span><p class="hint">${bi('mu_evidence')}</p>`:''}
+ ${p.evidence==='election'?`<span>${bi('mu_election')} · ${h(p.asOf)}</span>${p.resultOnly?'':'<span>'+bi('mu_termWindow')+' · '+h(p.since)+' – '+h(p.end)+'</span>'}<p class="hint">${bi('mu_evidence')}</p>`:''}
  ${(p.otherOffices||[]).map(r=>'<span>'+bi(muOfficeKey(g,r))+' · '+external(r.url,h(r.title))+'</span>').join('')}
  ${p.historical?`<span>${external(p.historical.url,h(t('mu_historical')+' · '+p.historical.edition))}</span>`:''}
  ${p.manual?'<p class="hint">'+bi('mu_manual')+'</p>':''}
@@ -91,6 +91,7 @@ function muSources(g,c){
   links.push(external(url,h(t(label)+' · '+(detail||new URL(url).hostname))))
  }
  add(g.govSite,'mu_officialSite')
+ add(desk.budgetFiles?.[g.id],'mu_ksBudget',g.name)
  for(const f of g.counties){
   const county=countyById.get(f)
   const roster=desk.rosterDocuments?.[f]

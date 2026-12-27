@@ -247,6 +247,45 @@ class DirectoryTests(unittest.TestCase):
         self.assertEqual(a['municipal_bluffs']['remaining_by_reason'],{'http_403':1,'deferred_host':1})
         self.assertEqual(a['municipal_bluffs']['unresolved'],2)
 
+    def test_office_end_and_department_scope(self):
+        from feeds.municipal_deskroll import locate
+        p=dict(role='board',name='Mary Taylor')
+        self.assertFalse(locate('Oak Township Road Supervisor Mary Taylor', 'Oak', p))
+        self.assertTrue(locate('Oak Township Supervisor Mary Taylor', 'Oak', p))
+        p['role']='council'
+        phrase='City of Oak Council Member Mary Taylor term expires: December 31, 2024'
+        self.assertFalse(locate(phrase,'Oak',p,'2026-12-27'))
+
+    def test_budget_links_are_scoped_to_kansas(self):
+        import json
+        from feeds.municipal_mayor import ROOT
+        geo=json.loads((ROOT/'data/municipal_geo.json').read_bytes())['rows']
+        files=json.loads((ROOT/'data/kansas_budgets.json').read_bytes())
+        self.assertEqual(len(files),len(set(files.values())))
+        for code,url in files.items():
+            self.assertEqual((geo[code]['state'],geo[code]['kind']),('KS','township'))
+            self.assertRegex(url,r'^https://admin[.]ks[.]gov/browse/files/[0-9a-f-]+/download$')
+
+    def test_canvass_only_no_term(self):
+        from feeds.municipal_carolina import refresh, ROOT
+        from municipal import check_person
+        import json
+        seed=json.loads((ROOT/'data/municipal_carolina.json').read_bytes())
+        self.assertGreater(len(seed['rows']),100)
+        for group in seed['rows'].values():
+            for p in group:
+                self.assertEqual(p['evidence'],'election')
+                self.assertFalse(p.get('since') or p.get('end'))
+                check_person(p)
+        changed=refresh(seed,'2026-12-28',lambda u:b'changed')
+        self.assertTrue(changed.get('expired'))
+        self.assertTrue(changed['warnings'])
+        def unavailable(u):raise OSError('unavailable')
+        stale=refresh(seed,'2026-12-28',unavailable)
+        self.assertEqual(seed['rows'],stale['rows'])
+        self.assertTrue(stale['warnings'])
+        self.assertTrue(refresh(seed,'2027-10-01',unavailable)['expired'])
+
     def test_retry_only_outstanding_sources(self):
         from feeds.directory_checks import already_read
         a,b="https://a.example.gov","https://b.example.gov"

@@ -60,6 +60,11 @@ mu_jumpVote 查看同一交通委员会成员|Follow a voting member|Ver otro mi
 mu_countyRegister 县级公职名册|County office register|Directorio de cargos del condado|Annuaire des fonctions du comté
 mu_townshipBridge 沿县内乡镇延伸|Explore townships in this county|Explorar municipios del condado|Explorer les municipalités du comté
 mu_localBridgeNote 按县内辖区列出。点击姓名查看公职联系，点击乡镇查看名册与出处。|Select a name to see public connections, or a township for its roster and sources.|Elija una persona para ver sus vínculos públicos o un municipio para ver su directorio y fuentes.|Choisissez un nom pour afficher les liens publics ou une municipalité pour consulter son annuaire et ses sources.
+mu_areaRoll 本县其他市镇|Other municipalities in this county|Otros municipios del condado|Autres communes du comté
+mu_expandOffices 展开其余人员|More officials|Más cargos|Autres responsables
+mu_areaHelp 按行政辖区关联。点击姓名展开公职关系，待核记录单独标注。|Shared jurisdiction only. Select a name to explore public roles. Unconfirmed entries are marked.|Solo indica jurisdicción común. Elija un nombre para explorar sus cargos. Se señalan los registros sin confirmar.|Seul le territoire est commun. Ouvrez un nom pour voir les fonctions publiques. Les fiches à vérifier sont signalées.
+mu_stateTally 州选委会分选区计票表（ZIP）|State precinct totals (ZIP)|Resultados estatales por precinto (ZIP)|Résultats par bureau de vote (ZIP)
+mu_ksBudget 堪萨斯州预算档案（查签署人）|Kansas budget filing (signatories)|Presupuesto de Kansas (firmantes)|Budget du Kansas (signataires)
 mu_verifiedFile 县级乡镇名录|County township roster|Directorio de municipios del condado|Répertoire des municipalités du comté
 mu_publicOffice 已定位县级选务机关|County election office listing|Directorio electoral del condado|Répertoire électoral du comté
 mu_wyBoard 怀俄明州市政协会董事会|Wyoming Association of Municipalities Board of Directors|Junta de la Asociación de Municipios de Wyoming|Conseil de l’Association des municipalités du Wyoming
@@ -223,7 +228,7 @@ const muCovered=townUnits.filter(g=>g.members.length).length
 for(const list of townsByCounty.values())list.sort((a,b)=>a.name.localeCompare(b.name,'en'))
 const muCountyPeople=c=>c.members.length?c.members:c.reps.filter(p=>['gov','mayor','sen'].includes(p.office))
 function muSupportLink(p){
- if(p?.contest)return external(p.contest,t('mu_contest'))
+ if(p?.contest)return external(p.contest,t(p.resultOnly?'mu_stateTally':'mu_contest'))
  const s=p?.support
  if(!s)return ''
  return external(s.url,h([t('mu_supportLink'),s.name,s.title,s.swis||s.unitCode,s.checked].filter(Boolean).join(' · ')))
@@ -238,16 +243,22 @@ function muDeskTowns(p){
  const f=p.county&&coPart(p)?.id
  if(!f)return ''
  const designated=muDesks.get(f)?.person.id===p.id
- const group=(townsByCounty.get(f)||[]).filter(g=>g.kind==='township')
- if(!group.length)return ''
- const entries=group.map(g=>{
-  const verified=g.members.filter(q=>!q.evidence&&!q.groupedOffice)
-  const chosen=verified.find(q=>g.leaders.includes(q))||verified.find(q=>g.council.includes(q))||verified[0]
-  const roster=muLink(g,muTitle(g)+' · '+g.members.length,'ext')
-  const path=chosen?link('network',chainRoute([p.id,chosen.id],true),h(chosen.name),'ext muTownChain'):''
-  return '<span>'+roster+(path?' · '+path:'')+'</span>'
- })
- return '<details class="muSources muCountyRoll"><summary>'+bi(designated?'mu_deskTowns':'mu_townshipBridge')+' · '+group.length+'</summary><p>'+bi(designated?'mu_deskHint':'mu_localBridgeNote')+'</p><div>'+entries.join('')+'</div></details>'
+ const places=townsByCounty.get(f)||[]
+ function section(group,label,help){
+  if(!group.length)return ''
+  const entries=group.map(g=>{
+   const roster=muLink(g,muTitle(g)+' · '+g.members.length,'ext')
+   const score=q=>(q.evidence?8:0)+(g.leaders.includes(q)?0:g.council.includes(q)?1:2)
+   const list=g.members.filter(q=>!q.groupedOffice).sort((a,b)=>score(a)-score(b))
+   const item=q=>link('network',chainRoute([p.id,q.id],true),h(q.name),'ext muTownChain')
+      +' <small>'+h(muPosition(q))+(q.evidence?' · '+bi('mu_pending'):'')+'</small>'
+   const extra=list.length>1?'<details class="muAllPosts"><summary>'+bi('mu_expandOffices')+' · '+(list.length-1)+'</summary>'+list.slice(1).map(q=>'<div>'+item(q)+'</div>').join('')+'</details>':''
+   return '<div class="muPlaceRow">'+roster+(list.length?'<div>'+item(list[0])+'</div>':'')+extra+'</div>'
+  })
+  return '<details class="muSources muCountyRoll"><summary>'+bi(label)+' · '+group.length+'</summary><p>'+bi(help)+'</p><div>'+entries.join('')+'</div></details>'
+ }
+ return section(places.filter(g=>g.kind==='township'),designated?'mu_deskTowns':'mu_townshipBridge',designated?'mu_deskHint':'mu_areaHelp')
+       +section(places.filter(g=>g.kind!=='township'),'mu_areaRoll','mu_areaHelp')
 }
 function muAreaFact(g,q,f){
  const desk=muDesks.get(f)

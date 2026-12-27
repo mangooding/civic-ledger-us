@@ -194,7 +194,10 @@ def public(geo):
         if v.get('links'):offices[f]=list(dict.fromkeys(v['links']+offices.get(f,[])))[:4]
     located={f:v['date'] for v in checks.get('stateChecks',{}).values() for f in v['located']}
     offices_by_fips={f:dict(entry,located=located.get(f)) for f,entry in state_offices().items()}
-    return dict(rosterDocuments=county_documents.public(checks),officeGuides=offices_by_fips,secondarySites={f:v['url'] for f,v in second.items()},electionGuides=guides,guideRoles=roles,elections=doc['states'],countyOffices=doc['offices'],
+    # Township-specific state filings remain leads until an office and
+    # signatory are both established. Do not count them as recovered sites.
+    budgets=json.loads((ROOT/'data/kansas_budgets.json').read_bytes())
+    return dict(budgetFiles=budgets,rosterDocuments=county_documents.public(checks),officeGuides=offices_by_fips,secondarySites={f:v['url'] for f,v in second.items()},electionGuides=guides,guideRoles=roles,elections=doc['states'],countyOffices=doc['offices'],
                 localOffices=doc['local'],countyEntries=doc['indexed'],
                 countySites={f:'https://'+host+'/' for f,host in doc['registrations'].items()},
                 officeDirectories=offices)
