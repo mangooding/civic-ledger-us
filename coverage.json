@@ -89,17 +89,18 @@
   "counts": {
     "county_offices": 32041,
     "municipal_geo": 37363,
-    "municipal_people": 153085,
+    "municipal_people": 153277,
     "national": 626,
-    "towns_with_both": 12913,
-    "towns_with_council": 21893,
-    "towns_with_leaders": 18204,
-    "towns_with_people": 30351
+    "towns_with_both": 12937,
+    "towns_with_council": 21924,
+    "towns_with_leaders": 18234,
+    "towns_with_people": 30393
   },
   "held_county_states": [],
   "parishes_checked": 64,
   "review": [],
   "stale": [
+    "congress",
     "county_people",
     "municipal_adirondack",
     "municipal_al",
@@ -144,19 +145,20 @@
   ],
   "verification": {
     "alert_breakdown": {
-      "affected": 318,
+      "affected": 335,
       "by_reason": {
-        "content_review": 31,
+        "content_review": 49,
         "deferred_host": 33,
-        "http_403": 117,
+        "http_403": 114,
         "http_404": 114,
         "http_406": 1,
+        "http_429": 1,
         "http_465": 2,
         "http_500": 2,
         "other": 5,
-        "timeout": 2,
+        "timeout": 4,
         "tls": 4,
-        "transport": 7
+        "transport": 6
       },
       "deferred": 33,
       "groups": 41,
@@ -164,24 +166,24 @@
       "retained": []
     },
     "alert_change": {
-      "baseline": "5b8eb3dada6124f60a77f9dabe65bd8c92d32557",
+      "baseline": "3e8213ebe5744352372fcc04e13189e6eb7557af",
       "deferred": 33,
-      "direct_or_review": 285,
+      "direct_or_review": 302,
       "from_baseline": 317,
-      "newly_seen": 1,
-      "not_repeated": 0,
+      "newly_seen": 18,
+      "not_repeated": 1,
       "uncompared": 0,
-      "unresolved": 318
+      "unresolved": 335
     },
     "alert_flow": {
       "baseline": "c915533",
       "deferred": 33,
-      "direct_or_review": 285,
-      "from_baseline": 318,
-      "newly_seen": 0,
-      "not_repeated": 4,
+      "direct_or_review": 302,
+      "from_baseline": 317,
+      "newly_seen": 18,
+      "not_repeated": 5,
       "uncompared": 0,
-      "unresolved": 318
+      "unresolved": 335
     },
     "co04_vacancy": true,
     "county_directory_leads": 2491,
@@ -213,33 +215,33 @@
       "count": 6335,
       "retained": false,
       "source": "https://get.gov/about/data/",
-      "without_roster": 417
+      "without_roster": 375
     },
-    "municipal_offices_with_second_source": 3460,
-    "municipal_records_needing_confirmation": 11788,
+    "municipal_offices_with_second_source": 3459,
+    "municipal_records_needing_confirmation": 11789,
     "municipal_source_warnings": {
-      "adirondack": 1,
+      "adirondack": 2,
       "al": 1,
       "badlands": 2,
       "bison": 2,
       "bluffs": 37,
-      "buckeye": 3,
+      "buckeye": 4,
       "cedar": 6,
       "countyroll": 4,
-      "crossroads": 1,
+      "crossroads": 2,
       "drift": 4,
-      "empire": 8,
-      "erie": 9,
+      "empire": 10,
+      "erie": 10,
       "flint": 4,
-      "glacier": 10,
+      "glacier": 12,
       "gopher": 8,
       "grain": 18,
       "harvest": 8,
       "hawkeye": 2,
       "hills": 1,
-      "illini": 16,
+      "illini": 18,
       "lakeside": 8,
-      "lincoln": 1,
+      "lincoln": 2,
       "localroll": 12,
       "midwest": 1,
       "northstar": 3,
@@ -253,9 +255,9 @@
       "seatcheck": 84,
       "summit": 1,
       "sunflower": 6,
-      "trustees": 5,
+      "trustees": 10,
       "valley": 1,
-      "wabash": 4,
+      "wabash": 5,
       "wheat": 4,
       "yearbooks": 5
     },
@@ -270,60 +272,66 @@
       "seats": 400,
       "supplemented": 32
     },
-    "ny_state_contact_records": 3721,
+    "ny_state_contact_records": 3722,
     "review_cohort_1046": {
       "mixed": 970,
-      "previously_listed_listed": 3856,
+      "previously_listed_listed": 3855,
+      "previously_listed_pending": 1,
       "previously_pending_listed": 287,
       "previously_pending_pending": 1744,
       "roster_only": 76,
       "towns": 1046,
-      "with_secondary_source": 1377
+      "with_secondary_source": 1376
     },
     "review_cohort_1073": {
       "mixed": 998,
-      "previously_listed_listed": 3922,
+      "previously_listed_listed": 3921,
+      "previously_listed_pending": 1,
       "previously_pending_listed": 284,
       "previously_pending_pending": 1797,
       "roster_only": 75,
       "towns": 1073,
-      "with_secondary_source": 1406
+      "with_secondary_source": 1405
     },
     "review_cohort_1181": {
       "mixed": 1107,
-      "previously_listed_listed": 4410,
+      "previously_listed_listed": 4409,
+      "previously_listed_pending": 1,
       "previously_pending_listed": 290,
       "previously_pending_pending": 1987,
       "roster_only": 74,
       "towns": 1181,
-      "with_secondary_source": 1614
+      "with_secondary_source": 1613
     },
     "review_cohort_1206": {
       "mixed": 1179,
-      "previously_listed_listed": 4993,
+      "previously_listed_listed": 4992,
+      "previously_listed_pending": 1,
       "previously_pending_listed": 215,
       "previously_pending_pending": 2114,
       "roster_only": 27,
       "towns": 1206,
-      "with_secondary_source": 1677
+      "with_secondary_source": 1676
     },
     "review_cohort_1216": {
       "mixed": 1151,
-      "previously_listed_listed": 4847,
+      "previously_listed_listed": 4846,
+      "previously_listed_pending": 1,
       "previously_pending_listed": 253,
       "previously_pending_pending": 2080,
       "roster_only": 65,
       "towns": 1216,
-      "with_secondary_source": 1660
+      "with_secondary_source": 1659
     },
     "review_cohort_1231": {
       "mixed": 1224,
-      "previously_listed_listed": 5156,
+      "previously_listed_listed": 5155,
+      "previously_listed_pending": 1,
       "previously_pending_listed": 37,
       "previously_pending_pending": 2196,
       "roster_only": 7,
       "towns": 1231,
-      "with_secondary_source": 1718
+      "with_secondary_source": 1717
     },
     "review_cohort_3015": {
       "mixed": 135,
@@ -421,20 +429,21 @@
     "review_cohort_767": {
       "mixed": 695,
       "previously_listed_listed": 3054,
-      "previously_pending_listed": 286,
-      "previously_pending_pending": 1188,
+      "previously_pending_listed": 285,
+      "previously_pending_pending": 1189,
       "roster_only": 72,
       "towns": 767,
-      "with_secondary_source": 825
+      "with_secondary_source": 824
     },
     "review_cohort_885": {
       "mixed": 809,
-      "previously_listed_listed": 3489,
+      "previously_listed_listed": 3488,
+      "previously_listed_pending": 1,
       "previously_pending_listed": 245,
       "previously_pending_pending": 1417,
       "roster_only": 76,
       "towns": 885,
-      "with_secondary_source": 1076
+      "with_secondary_source": 1075
     },
     "review_flow": {
       "baseline": "c915533",
@@ -442,12 +451,12 @@
         "election": 4114,
         "filing": 1462,
         "local_directory": 2491,
-        "state_directory": 3721
+        "state_directory": 3722
       },
       "town_transitions": {
         "empty": {
-          "empty": 7012,
-          "listed": 49,
+          "empty": 6970,
+          "listed": 91,
           "unconfirmed": 77
         },
         "listed": {
@@ -528,20 +537,26 @@
       },
       "municipal_adirondack": {
         "issues": [
-          "Chenango (HTTP 403)"
+          "Chenango (HTTP 403)",
+          "s3602923415 changed"
         ],
         "remaining": [
           {
             "label": "Chenango (HTTP 403)",
             "reason": "http_403"
+          },
+          {
+            "label": "s3602923415 changed",
+            "reason": "content_review"
           }
         ],
         "remaining_by_reason": {
+          "content_review": 1,
           "http_403": 1
         },
         "same_day_sources": [],
-        "source_warnings": 1,
-        "unresolved": 1
+        "source_warnings": 2,
+        "unresolved": 2
       },
       "municipal_al": {
         "issues": [
@@ -937,11 +952,16 @@
       },
       "municipal_buckeye": {
         "issues": [
+          "Noble County 名录未能更新，仅保留未过期记录",
           "Gallia County 名录未能更新，仅保留未过期记录 (HTTP 403)",
           "Warren County 名录未能更新，仅保留未过期记录 (HTTP 403)",
           "Franklin County 名录未能更新，仅保留未过期记录"
         ],
         "remaining": [
+          {
+            "label": "Noble County 名录未能更新，仅保留未过期记录",
+            "reason": "content_review"
+          },
           {
             "label": "Gallia County 名录未能更新，仅保留未过期记录 (HTTP 403)",
             "reason": "http_403"
@@ -956,12 +976,13 @@
           }
         ],
         "remaining_by_reason": {
+          "content_review": 1,
           "http_403": 2,
           "other": 1
         },
         "same_day_sources": [],
-        "source_warnings": 3,
-        "unresolved": 3
+        "source_warnings": 4,
+        "unresolved": 4
       },
       "municipal_cedar": {
         "issues": [
@@ -1039,20 +1060,26 @@
       },
       "municipal_crossroads": {
         "issues": [
+          "Cass (PdfStreamError)",
           "Mercer (HTTP 403)"
         ],
         "remaining": [
+          {
+            "label": "Cass (PdfStreamError)",
+            "reason": "content_review"
+          },
           {
             "label": "Mercer (HTTP 403)",
             "reason": "http_403"
           }
         ],
         "remaining_by_reason": {
+          "content_review": 1,
           "http_403": 1
         },
         "same_day_sources": [],
-        "source_warnings": 1,
-        "unresolved": 1
+        "source_warnings": 2,
+        "unresolved": 2
       },
       "municipal_drift": {
         "issues": [
@@ -1094,7 +1121,9 @@
           "www.villageofnassau.gov 读取失败，保留原记录 (HTTP 403)",
           "www.tarrytownny.gov 读取失败，保留原记录 (ValueError)",
           "www.washingtonville-ny.gov 读取失败，保留原记录 (HTTP 403)",
+          "www.townofalexandriany.gov 读取失败，保留原记录 (HTTP 429)",
           "www.tuxedogov.org 读取失败，保留原记录 (HTTP 404)",
+          "berneny.gov 读取失败，保留原记录 (ValueError)",
           "villageofgreenwichny.gov 读取失败，保留原记录 (HTTP 403)"
         ],
         "remaining": [
@@ -1123,8 +1152,16 @@
             "reason": "http_403"
           },
           {
+            "label": "www.townofalexandriany.gov 读取失败，保留原记录 (HTTP 429)",
+            "reason": "http_429"
+          },
+          {
             "label": "www.tuxedogov.org 读取失败，保留原记录 (HTTP 404)",
             "reason": "http_404"
+          },
+          {
+            "label": "berneny.gov 读取失败，保留原记录 (ValueError)",
+            "reason": "content_review"
           },
           {
             "label": "villageofgreenwichny.gov 读取失败，保留原记录 (HTTP 403)",
@@ -1132,19 +1169,21 @@
           }
         ],
         "remaining_by_reason": {
-          "content_review": 1,
+          "content_review": 2,
           "http_403": 5,
-          "http_404": 2
+          "http_404": 2,
+          "http_429": 1
         },
         "same_day_sources": [],
-        "source_warnings": 8,
-        "unresolved": 8
+        "source_warnings": 10,
+        "unresolved": 10
       },
       "municipal_erie": {
         "issues": [
           "OH 39069 (HTTP 404)",
           "OH 39075 (HTTP 403)",
           "OH 39123 (ValueError)",
+          "OH 39143 (ValueError)",
           "OH 39147 (ValueError)",
           "OH 39151 (HTTP 403)",
           "OH 39155 (ValueError)",
@@ -1163,6 +1202,10 @@
           },
           {
             "label": "OH 39123 (ValueError)",
+            "reason": "content_review"
+          },
+          {
+            "label": "OH 39143 (ValueError)",
             "reason": "content_review"
           },
           {
@@ -1191,13 +1234,13 @@
           }
         ],
         "remaining_by_reason": {
-          "content_review": 3,
+          "content_review": 4,
           "http_403": 3,
           "http_404": 3
         },
         "same_day_sources": [],
-        "source_warnings": 9,
-        "unresolved": 9
+        "source_warnings": 10,
+        "unresolved": 10
       },
       "municipal_flint": {
         "issues": [
@@ -1234,12 +1277,14 @@
       "municipal_glacier": {
         "issues": [
           "19061 (HTTP 404)",
+          "19141 (ValueError)",
           "19163 (HTTP 403)",
           "19169 (HTTP 404)",
           "19183 (HTTP 404)",
           "27023 (HTTP 404)",
           "27039 (HTTP 404)",
           "27115 (HTTP 403)",
+          "27121 (ValueError)",
           "27143 (HTTP 404)",
           "27157",
           "27161 (ConnectionError)"
@@ -1248,6 +1293,10 @@
           {
             "label": "19061 (HTTP 404)",
             "reason": "http_404"
+          },
+          {
+            "label": "19141 (ValueError)",
+            "reason": "content_review"
           },
           {
             "label": "19163 (HTTP 403)",
@@ -1274,6 +1323,10 @@
             "reason": "http_403"
           },
           {
+            "label": "27121 (ValueError)",
+            "reason": "content_review"
+          },
+          {
             "label": "27143 (HTTP 404)",
             "reason": "http_404"
           },
@@ -1287,14 +1340,14 @@
           }
         ],
         "remaining_by_reason": {
-          "content_review": 1,
+          "content_review": 3,
           "http_403": 2,
           "http_404": 6,
           "transport": 1
         },
         "same_day_sources": [],
-        "source_warnings": 10,
-        "unresolved": 10
+        "source_warnings": 12,
+        "unresolved": 12
       },
       "municipal_gopher": {
         "issues": [
@@ -1605,10 +1658,12 @@
         "issues": [
           "IL brucetownshipil.org (HTTP 403)",
           "IL carbondaletownship.org (HTTP 403)",
+          "IL dekalbcountyclerkil.gov (PdfStreamError)",
           "IL elmwoodtownshp.com (HTTP 500)",
           "IL jacksontownshipil.com (HTTP 403)",
           "IL makandatownship.org (HTTP 403)",
           "IL peotonetownship.org (HTTP 403)",
+          "IL perutownshipil.com (ValueError)",
           "IL raymondtownship.org (HTTP 403)",
           "IL rutlandtownshipil.org (HTTP 403)",
           "IL wheatlandtownship.com (HTTP 403)",
@@ -1629,12 +1684,20 @@
         ],
         "remaining": [
           {
+            "label": "IL dekalbcountyclerkil.gov (PdfStreamError)",
+            "reason": "content_review"
+          },
+          {
             "label": "IL elmwoodtownshp.com (HTTP 500)",
             "reason": "http_500"
           },
           {
             "label": "IL jacksontownshipil.com (HTTP 403)",
             "reason": "http_403"
+          },
+          {
+            "label": "IL perutownshipil.com (ValueError)",
+            "reason": "content_review"
           },
           {
             "label": "IL wheatlandtownship.com (HTTP 403)",
@@ -1694,6 +1757,7 @@
           }
         ],
         "remaining_by_reason": {
+          "content_review": 2,
           "http_403": 2,
           "http_404": 13,
           "http_500": 1
@@ -1707,8 +1771,8 @@
           "https://rutlandtownshipil.org/officials/",
           "https://www.washingtontownshipil.com/contact-us"
         ],
-        "source_warnings": 23,
-        "unresolved": 16
+        "source_warnings": 25,
+        "unresolved": 18
       },
       "municipal_lakeside": {
         "issues": [
@@ -1766,20 +1830,25 @@
       },
       "municipal_lincoln": {
         "issues": [
-          "17101 未通过任期或来源检查，仅保留未到期记录 (HTTPError)"
+          "17101 未通过任期或来源检查，仅保留未到期记录 (ValueError)",
+          "17123 未通过任期或来源检查，仅保留未到期记录 (PdfStreamError)"
         ],
         "remaining": [
           {
-            "label": "17101 未通过任期或来源检查，仅保留未到期记录 (HTTPError)",
-            "reason": "transport"
+            "label": "17101 未通过任期或来源检查，仅保留未到期记录 (ValueError)",
+            "reason": "content_review"
+          },
+          {
+            "label": "17123 未通过任期或来源检查，仅保留未到期记录 (PdfStreamError)",
+            "reason": "content_review"
           }
         ],
         "remaining_by_reason": {
-          "transport": 1
+          "content_review": 2
         },
         "same_day_sources": [],
-        "source_warnings": 1,
-        "unresolved": 1
+        "source_warnings": 2,
+        "unresolved": 2
       },
       "municipal_localroll": {
         "issues": [
@@ -2058,21 +2127,21 @@
       },
       "municipal_sangamon": {
         "issues": [
+          "IL 17165 assessor (ValueError)",
           "IL 17099 highways (HTTP 403)",
           "IL 17053 reviewed edition (HTTP 403)",
-          "IL 17149 reviewed edition (HTTP 403)",
           "IL 17203 reviewed edition (HTTP 404)",
-          "IL 17037 reviewed edition (HTTP 403)",
+          "IL 17037 reviewed edition (ValueError)",
           "IL 17143 reviewed edition (ValueError)",
           "IL 17077 reviewed edition (HTTP 404)"
         ],
         "remaining": [
           {
-            "label": "IL 17053 reviewed edition (HTTP 403)",
-            "reason": "http_403"
+            "label": "IL 17165 assessor (ValueError)",
+            "reason": "content_review"
           },
           {
-            "label": "IL 17149 reviewed edition (HTTP 403)",
+            "label": "IL 17053 reviewed edition (HTTP 403)",
             "reason": "http_403"
           },
           {
@@ -2080,8 +2149,8 @@
             "reason": "http_404"
           },
           {
-            "label": "IL 17037 reviewed edition (HTTP 403)",
-            "reason": "http_403"
+            "label": "IL 17037 reviewed edition (ValueError)",
+            "reason": "content_review"
           },
           {
             "label": "IL 17143 reviewed edition (ValueError)",
@@ -2093,8 +2162,8 @@
           }
         ],
         "remaining_by_reason": {
-          "content_review": 1,
-          "http_403": 3,
+          "content_review": 3,
+          "http_403": 1,
           "http_404": 2
         },
         "same_day_sources": [
@@ -2576,7 +2645,7 @@
           "Butler (HTTP 404)",
           "Clark (HTTP 403)",
           "Franklin (HTTP 404)",
-          "Minnehaha (HTTP 403)",
+          "Minnehaha (ValueError)",
           "McPherson (HTTP 404)",
           "Miami (HTTP 404)"
         ],
@@ -2594,8 +2663,8 @@
             "reason": "http_404"
           },
           {
-            "label": "Minnehaha (HTTP 403)",
-            "reason": "http_403"
+            "label": "Minnehaha (ValueError)",
+            "reason": "content_review"
           },
           {
             "label": "McPherson (HTTP 404)",
@@ -2607,7 +2676,8 @@
           }
         ],
         "remaining_by_reason": {
-          "http_403": 2,
+          "content_review": 1,
+          "http_403": 1,
           "http_404": 4
         },
         "same_day_sources": [],
@@ -2618,7 +2688,12 @@
         "issues": [
           "IL woodfordcountyil.gov (HTTP 404)",
           "IL www.mchenrycountyil.gov (HTTP 403)",
+          "IL www.mchenrytownship.com (ValueError)",
+          "IL dunhamtownship.com (ConnectTimeout)",
+          "IL burtontwp.com (ValueError)",
+          "IL www.nundasupervisor.com (ConnectTimeout)",
           "IL graftontownship.us (ConnectionError)",
+          "IL www.mchenrytownship.com (ValueError)",
           "IL hartlandtownshipil.org (HTTP 403)",
           "IL graftontownship.us (ConnectionError)"
         ],
@@ -2632,8 +2707,28 @@
             "reason": "http_403"
           },
           {
+            "label": "IL www.mchenrytownship.com (ValueError)",
+            "reason": "content_review"
+          },
+          {
+            "label": "IL dunhamtownship.com (ConnectTimeout)",
+            "reason": "timeout"
+          },
+          {
+            "label": "IL burtontwp.com (ValueError)",
+            "reason": "content_review"
+          },
+          {
+            "label": "IL www.nundasupervisor.com (ConnectTimeout)",
+            "reason": "timeout"
+          },
+          {
             "label": "IL graftontownship.us (ConnectionError)",
             "reason": "transport"
+          },
+          {
+            "label": "IL www.mchenrytownship.com (ValueError)",
+            "reason": "content_review"
           },
           {
             "label": "IL hartlandtownshipil.org (HTTP 403)",
@@ -2645,13 +2740,15 @@
           }
         ],
         "remaining_by_reason": {
+          "content_review": 3,
           "http_403": 2,
           "http_404": 1,
+          "timeout": 2,
           "transport": 2
         },
         "same_day_sources": [],
-        "source_warnings": 5,
-        "unresolved": 5
+        "source_warnings": 10,
+        "unresolved": 10
       },
       "municipal_valley": {
         "issues": [
@@ -2675,7 +2772,8 @@
           "IN 18103 (HTTP 404)",
           "IN 18063 (HTTP 404)",
           "IN 18155 (ValueError)",
-          "IN 18157 (HTTP 404)"
+          "IN 18157 (HTTP 404)",
+          "IN 18019 (ValueError)"
         ],
         "remaining": [
           {
@@ -2693,15 +2791,19 @@
           {
             "label": "IN 18157 (HTTP 404)",
             "reason": "http_404"
+          },
+          {
+            "label": "IN 18019 (ValueError)",
+            "reason": "content_review"
           }
         ],
         "remaining_by_reason": {
-          "content_review": 1,
+          "content_review": 2,
           "http_404": 3
         },
         "same_day_sources": [],
-        "source_warnings": 4,
-        "unresolved": 4
+        "source_warnings": 5,
+        "unresolved": 5
       },
       "municipal_wheat": {
         "issues": [
@@ -2783,7 +2885,7 @@
     "towns_without_people_by_state": {
       "AK": 4,
       "AL": 22,
-      "AR": 5,
+      "AR": 4,
       "AS": 14,
       "AZ": 1,
       "CO": 5,
@@ -2794,47 +2896,47 @@
       "IA": 374,
       "ID": 88,
       "IL": 41,
-      "IN": 590,
-      "KS": 1098,
+      "IN": 586,
+      "KS": 1097,
       "KY": 5,
       "MA": 10,
       "MD": 28,
       "ME": 19,
-      "MI": 98,
-      "MN": 349,
-      "MO": 875,
+      "MI": 97,
+      "MN": 346,
+      "MO": 871,
       "MS": 7,
       "MT": 78,
-      "NC": 189,
+      "NC": 186,
       "ND": 367,
-      "NE": 660,
+      "NE": 658,
       "NH": 39,
-      "NM": 33,
+      "NM": 32,
       "NV": 2,
       "NY": 1,
       "OH": 305,
-      "OK": 452,
+      "OK": 444,
       "OR": 7,
       "PA": 5,
-      "RI": 16,
-      "SD": 881,
+      "RI": 14,
+      "SD": 879,
       "TX": 84,
-      "UT": 111,
-      "VA": 110,
+      "UT": 103,
+      "VA": 108,
       "VT": 12,
       "WI": 5,
       "WV": 14
     },
     "towns_without_people_by_type": {
       "borough": 3,
-      "city": 1448,
+      "city": 1428,
       "county": 14,
       "plantation": 3,
-      "town": 1520,
-      "township": 3345,
-      "village": 679
+      "town": 1504,
+      "township": 3342,
+      "village": 676
     },
-    "towns_without_roster": 7012,
+    "towns_without_roster": 6970,
     "township_cohort_6102": {
       "counties": 506,
       "counties_index_only": 17,
@@ -3624,13 +3726,13 @@
         "46127",
         "46135"
       ],
-      "newly_listed": 1943,
+      "newly_listed": 1946,
       "no_records_by_state": {
         "IA": 372,
         "IL": 35,
         "IN": 222,
         "KS": 654,
-        "MN": 330,
+        "MN": 327,
         "MO": 204,
         "ND": 365,
         "NE": 243,
@@ -3995,7 +4097,7 @@
         "46127": "403",
         "46135": "SSLError"
       },
-      "still_empty": 3345,
+      "still_empty": 3342,
       "tracked": 6102,
       "verified_alternate_hosts": 25
     },
