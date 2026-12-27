@@ -164,6 +164,10 @@ def refresh(previous,day,reader=_read):
     def load(fips):
         url=SITES[fips]
         old=cached[fips]
+        digest=previous.get('digests',{}).get(fips)
+        from .directory_checks import already_read
+        if digest and already_read(previous,day,url,'IA '+fips+' ',old):
+            return old,digest,None
         try:
             raw,actual=_source(fips,reader)
             digest=sha256(raw).hexdigest()

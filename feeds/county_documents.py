@@ -89,6 +89,19 @@ def refresh(index,day,reader=download):
 
 
 def public(checks):
-    return {f:dict(url=v['url'],day=v['day'],towns=v['towns']) for f,v in checks.get('documentChecks',{}).items()
-            if v['status']=='located' and v['day']==checks.get('attempted')
-            and catalogue().get(f,{}).get('url')==v['url']}
+    output={}
+    day=checks.get('attempted')
+    for f,v in checks.get('documentChecks',{}).items():
+        spec=catalogue().get(f,{})
+        if v['day']!=day or spec.get('url')!=v['url']:continue
+        if v['status']=='located':
+            output[f]=dict(url=v['url'],day=day,towns=v['towns'])
+            continue
+        # This is a separately downloaded county file from the same day.
+        # Preserve the cloud reader's status and never renew an office here.
+        proof=spec.get('independent',{})
+        if (proof.get('day')==day and proof.get('url')==v['url']
+            and len(set(proof.get('towns',[])))>=2 and set(proof['towns'])<=spec['places'].keys()
+            and re.fullmatch('[0-9a-f]{64}',proof.get('sha256',''))):
+            output[f]=dict(url=v['url'],day=day,towns=proof['towns'],independent=True)
+    return output

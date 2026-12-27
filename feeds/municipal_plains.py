@@ -240,6 +240,8 @@ def refresh(previous,day,reader=_read):
     day=date.fromisoformat(day).isoformat()
     d=Directory(day)
     prior=previous or {}
+    if (prior.get('checked')==day and not prior.get('warnings') and
+        prior.get('sources')==list(SOURCES.values()) and prior.get('rows')):return prior
     warnings=[]
     digests={}
     with ThreadPoolExecutor(max_workers=4) as pool:

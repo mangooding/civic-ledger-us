@@ -256,6 +256,30 @@ class DirectoryTests(unittest.TestCase):
         phrase='City of Oak Council Member Mary Taylor term expires: December 31, 2024'
         self.assertFalse(locate(phrase,'Oak',p,'2026-12-27'))
 
+    def test_partial_transcription_adds_only_original_page(self):
+        from feeds.municipal_direct import same_day_expansions
+        day="2026-12-27"
+        previous=dict(rows={'unit':[dict(self.p,checked=day,title='Clerk')]})
+        prior=previous['rows']['unit']
+        full=prior+[dict(prior[0],name='Ada Example',role='mayor',title='Mayor')]
+        manifest=dict(rows={'unit':full},verifiedExpansions={'unit':dict(source=self.p['url'],checked=day)})
+        self.assertEqual(same_day_expansions(previous,manifest,day),manifest['rows'])
+        self.assertFalse(same_day_expansions(previous,manifest,'2026-12-28'))
+        full[1]['url']='https://another.example.gov'
+        self.assertFalse(same_day_expansions(previous,manifest,day))
+
+    def test_independent_county_file_never_rolls_forward(self):
+        from feeds import county_documents as docs
+        f='46029'
+        proof=docs.catalogue()[f]['independent']
+        day=proof['day']
+        entry=dict(url=proof['url'],day=day,status='ValueError',towns=[])
+        checks=dict(attempted=day,documentChecks={f:entry})
+        self.assertEqual(len(docs.public(checks)[f]['towns']),17)
+        self.assertEqual(entry['status'],'ValueError')
+        entry['day']=checks['attempted']='2026-12-28'
+        self.assertFalse(docs.public(checks))
+
     def test_budget_links_are_scoped_to_kansas(self):
         import json
         from feeds.municipal_mayor import ROOT

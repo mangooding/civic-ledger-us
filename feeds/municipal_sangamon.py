@@ -168,6 +168,10 @@ def refresh(previous,day,reader=_read):
     def load(site):
         fips,role,url=site
         cached=old.get(url,{})
+        digest=previous.get('digests',{}).get(url)
+        from .directory_checks import already_read
+        if digest and already_read(previous,day,url,'IL '+fips+' ',cached):
+            return cached,digest,None
         try:
             raw=reader(url)
             digest=sha256(raw).hexdigest()
@@ -184,6 +188,10 @@ def refresh(previous,day,reader=_read):
     def monitor(item):
         fips,url=item
         cached=old.get(url,{})
+        digest=previous.get('digests',{}).get(url)
+        from .directory_checks import already_read
+        if digest and already_read(previous,day,url,'IL '+fips+' ',cached):
+            return cached,digest,None
         if not cached:return cached,None,f'IL {fips} edition needs renewal'
         try:
             raw=reader(url)

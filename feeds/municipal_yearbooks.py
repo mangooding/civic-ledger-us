@@ -59,6 +59,10 @@ def refresh(previous,day,reader=_read):
     def check(url):
         try:
             group=books[url]
+            from .directory_checks import already_read
+            if (url in old.get('digests',{}) and not group[0][1].get('townLabel') and
+                    already_read(old,day,url,urlsplit(url).hostname+' (',group)):
+                return old['digests'][url],None
             if all(p['checked']==day for c,p in group) and url in seed['digests']:
                 return seed['digests'][url],None
             blob=reader(url,limit=28_000_000)

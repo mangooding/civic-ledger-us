@@ -52,6 +52,20 @@ def visible(raw):
     return _key(_plain(s))
 
 
+def same_day_expansions(previous,manifest,day):
+    # A partial transcription of one reviewed page must not suppress its
+    # other named offices. Only a verified superset may replace it.
+    changes={}
+    for c,check in manifest.get('verifiedExpansions',{}).items():
+        prior=previous['rows'].get(c,[])
+        updated=manifest['rows'].get(c,[])
+        if not prior or not updated or check['checked']!=day:continue
+        if any(p['checked']!=day or p['url']!=check['source'] for p in prior+updated):continue
+        keys=lambda g:{(p['name'],p['role'],p['title']) for p in g}
+        if keys(prior)<keys(updated):changes[c]=updated
+    return changes
+
+
 def refresh(previous,day,reader=page):
     manifest=json.loads((ROOT/'data/municipal_direct.json').read_bytes())
     if previous and previous.get('checked')==day:
@@ -62,6 +76,7 @@ def refresh(previous,day,reader=page):
                    if c not in previous['rows'] and ps and all(
                        p['url'] not in known and p['checked']==day and
                        (not p.get('end') or day<=p['end']) for p in ps)}
+        additions.update(same_day_expansions(previous,manifest,day))
         if not additions:return previous
         return dict(previous,rows={**previous['rows'],**additions},
                     sources=sorted(known | {p['url'] for ps in additions.values() for p in ps}))
@@ -70,6 +85,8 @@ def refresh(previous,day,reader=page):
     def check(code):
         specs=manifest['rows'][code]
         active=[p for p in specs if not p.get('end') or day<=p['end']]
+        if not active:return [],''
+        active=[p for p in active if p.get('endYear',9999)>=int(day[:4])]
         if not active:return [],''
         url=active[0]['url']
         try:

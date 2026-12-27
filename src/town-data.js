@@ -39,7 +39,7 @@ mu_trustee 镇区行政首长|Township trustee|Responsable del municipio|Adminis
 mu_boardTrustee 地方理事|Trustee|Miembro de la junta|Membre du conseil
 mu_boardSupervisor 镇区监事|Town supervisor|Supervisor municipal|Superviseur municipal
 mu_election 选举结果|Election result|Resultado electoral|Résultat électoral
-mu_evidence 依据公开计票结果和法定任期推算，尚缺在任名录佐证。|Based on election results and statutory terms. Current service has not been independently confirmed.|Se basa en el escrutinio y el mandato legal. Falta confirmar el ejercicio actual.|D’après le scrutin et la durée légale du mandat. L’exercice actuel reste à confirmer.
+mu_evidence 公开计票结果不能单独证明已就任，当前职务仍待核实。|Vote totals alone do not confirm that a person took office. Current service is unverified.|Los resultados electorales por sí solos no confirman la toma de posesión. El cargo actual está por verificar.|Les résultats électoraux ne suffisent pas à établir une prise de fonction. Le mandat actuel reste à vérifier.
 mu_termWindow 推算任期|Estimated term|Mandato estimado|Mandat estimé
 mu_directoryNote 州名录可能晚于换届，仅凭这份名录无法确认在任。请按 SWIS 代码到州门户复查。|State lists can lag elections. These entries alone do not confirm current service. Use the SWIS code in the state portal.|El directorio estatal puede estar desfasado. No acredita por sí solo el ejercicio actual. Consulte el código SWIS en el portal estatal.|Le répertoire de l’État peut être en retard sur les élections. Il ne suffit pas à confirmer un mandat en cours. Vérifier le code SWIS sur le portail.
 mu_manual 人工核对的县名录，核对日期见下方。|Manually checked county roster. See review date below.|Directorio del condado revisado manualmente. Fecha de revisión abajo.|Répertoire du comté vérifié manuellement. Date de vérification ci-dessous.
