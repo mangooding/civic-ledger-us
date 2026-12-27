@@ -8,7 +8,7 @@ import portal as P
 import localities
 
 ROOT=Path(__file__).resolve().parent
-LOCAL_REPORTS=('seatcheck','wheat','harvest','badlands','wyoming','localroll','drift','oak','register','league','hills','piedmont','direct','registers','utica','maple','valley','range','grain','summit','bluffs','bison','wabash','flint','erie','glacier','canal','ohboards','cedar','countyroll','yearbooks','gopher','northstar','lakeside','sunflower','nycheck','adirondack','counsel','countycheck','scioto','catskill','crossroads','bluebook','trustees','illini','sangamon','lincoln','hudson','uplands','frontier','hawkeye','buckeye','heartland','dakota','plains','river','cornbelt','prairiesky')
+LOCAL_REPORTS=('deskroll','flintwest','tallgrass','prairiedog','seatcheck','wheat','harvest','badlands','wyoming','localroll','drift','oak','register','league','hills','piedmont','direct','registers','utica','maple','valley','range','grain','summit','bluffs','bison','wabash','flint','erie','glacier','canal','ohboards','cedar','countyroll','yearbooks','gopher','northstar','lakeside','sunflower','nycheck','adirondack','counsel','countycheck','scioto','catskill','crossroads','bluebook','trustees','illini','sangamon','lincoln','hudson','uplands','frontier','hawkeye','buckeye','heartland','dakota','plains','river','cornbelt','prairiesky')
 REGIONAL=('midwest','north','prairie','empire','lakes')+LOCAL_REPORTS
 PARTS=('geo','names','directory','council','mayor','al','minutes','states','offices')+REGIONAL
 SOURCES=('al','mayor','states','midwest','prairie',*LOCAL_REPORTS,'empire','council','directory','offices','north','lakes')
@@ -119,7 +119,7 @@ def same_office(a,b):
 
 def supporting_record(b,c,p):
     tag=p['feed']
-    peer={'seatcheck':'north' if c.startswith('p27') or c.startswith('s27') else 'empire','badlands':'countyroll','localroll':'north' if c.startswith('p27') else 'empire','hills':'empire','utica':'empire','bluffs':'north','grain':'north','maple':'erie','valley':'erie','summit':'erie','yearbooks':'empire','canal':'empire','glacier':'north','cedar':'north','counsel':'empire','countycheck':'lincoln','adirondack':'empire','lakeside':'north','bluebook':'lincoln','nycheck':'empire','crossroads':'lakes','catskill':'empire','northstar':'north','trustees':'lakes','illini':'lincoln' if p.get('currentOffice') else 'lakes',
+    peer={'deskroll':{'27':'north','36':'empire','17':'lakes'}.get(c[1:3]),'seatcheck':'north' if c.startswith('p27') or c.startswith('s27') else 'empire','badlands':'countyroll','localroll':'north' if c.startswith('p27') else 'empire','hills':'empire','utica':'empire','bluffs':'north','grain':'north','maple':'erie','valley':'erie','summit':'erie','yearbooks':'empire','canal':'empire','glacier':'north','cedar':'north','counsel':'empire','countycheck':'lincoln','adirondack':'empire','lakeside':'north','bluebook':'lincoln','nycheck':'empire','crossroads':'lakes','catskill':'empire','northstar':'north','trustees':'lakes','illini':'lincoln' if p.get('currentOffice') else 'lakes',
           'uplands':'empire','lakes':'illini','hudson':'empire','empire':'hudson','gopher':'north','river':'north','lincoln':'lakes','sangamon':'lakes',
           'dakota':'directory'}.get(tag)
     if not peer:return
@@ -239,7 +239,7 @@ def candidates(b,c,shared):
         primary.extend(selected.values())
     # A local official can be corroborated individually even when the source
     # is not a complete board roster. Never replace the rest of that board.
-    for source,prior in {'SD':(('badlands','countyroll'),),'IL':(('illini','lincoln'),('countycheck','lincoln'),('yearbooks','lincoln')),'MN':(('seatcheck','north'),('localroll','north'),('grain','north'),('bluffs','north'),('northstar','north'),('lakeside','north'),('glacier','north'),('cedar','north')),'NY':(('seatcheck','empire'),('localroll','empire'),('hills','empire'),('nycheck','empire'),('adirondack','empire'),('counsel','empire'),('yearbooks','empire'),('canal','empire'))}.get(geo['state'],()):
+    for source,prior in {'SD':(('badlands','countyroll'),),'IL':(('deskroll','lakes'),('illini','lincoln'),('countycheck','lincoln'),('yearbooks','lincoln')),'MN':(('deskroll','north'),('seatcheck','north'),('localroll','north'),('grain','north'),('bluffs','north'),('northstar','north'),('lakeside','north'),('glacier','north'),('cedar','north')),'NY':(('deskroll','empire'),('seatcheck','empire'),('localroll','empire'),('hills','empire'),('nycheck','empire'),('adirondack','empire'),('counsel','empire'),('yearbooks','empire'),('canal','empire'))}.get(geo['state'],()):
         roster=[q for q in b.get(source,{}).get('rows',{}).get(c,[]) if q.get('currentOffice')]
         if not roster:continue
         for i,p in enumerate(primary):
@@ -272,14 +272,14 @@ def candidates(b,c,shared):
                         ('treasurer','jessicalarson'):('2025-05','https://www.beltramicountymn.gov/media/wkgpj2od/town-officers-2025.pdf#page=9')}
             old=historical.get((p['role'],key(p['name'])))
             if old:p['historical']=dict(edition=old[0],url=old[1])
-        if p['feed'] in ('seatcheck','badlands','wheat','harvest','wyoming','localroll','utica','hills','maple','valley','range','grain','summit','bluffs','canal','glacier','cedar','countyroll','dakota','prairiesky','river','uplands','trustees','frontier','illini','hawkeye','northstar','sunflower','nycheck','adirondack','counsel','countycheck','lakeside','catskill','crossroads','bluebook'):
+        if p['feed'] in ('deskroll','flintwest','tallgrass','prairiedog','seatcheck','badlands','wheat','harvest','wyoming','localroll','utica','hills','maple','valley','range','grain','summit','bluffs','canal','glacier','cedar','countyroll','dakota','prairiesky','river','uplands','trustees','frontier','illini','hawkeye','northstar','sunflower','nycheck','adirondack','counsel','countycheck','lakeside','catskill','crossroads','bluebook'):
             # Same public profile, same unit and spelling. Preserve each
             # additional office while retaining one graph node.
             extra=[{k:q[k] for k in ('role','title','url','checked')}
                    for q in primary if q['feed']==p['feed'] and q['id']==p['id'] and q['role']!=p['role']
                    and q['name'].casefold()==p['name'].casefold()]
             if extra:p['otherOffices']=extra
-        if p['feed'] in ('seatcheck','badlands','wheat','harvest','wyoming','localroll','utica','hills','maple','valley','range','grain','summit','bluffs','canal','glacier','cedar','yearbooks','hudson','empire','gopher','sangamon','lincoln','dakota','river','trustees','illini','lakes','uplands','northstar','nycheck','adirondack','counsel','countycheck','lakeside','catskill','crossroads','bluebook'):supporting_record(b,c,p)
+        if p['feed'] in ('deskroll','flintwest','tallgrass','prairiedog','seatcheck','badlands','wheat','harvest','wyoming','localroll','utica','hills','maple','valley','range','grain','summit','bluffs','canal','glacier','cedar','yearbooks','hudson','empire','gopher','sangamon','lincoln','dakota','river','trustees','illini','lakes','uplands','northstar','nycheck','adirondack','counsel','countycheck','lakeside','catskill','crossroads','bluebook'):supporting_record(b,c,p)
         if p['feed']=='localroll':
             for field in ('unitName','directoryType','printed'):p.pop(field,None)
     return chosen,other

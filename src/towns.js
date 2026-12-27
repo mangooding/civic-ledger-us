@@ -98,6 +98,16 @@ function muSources(g,c){
   for(const [i,url] of (desk.officeDirectories?.[f]||[]).entries())add(url,'mu_officials',county.name+' '+(i+1))
   add(desk.secondarySites?.[f],'mu_backupSite',county.name)
   const office=desk.officeGuides?.[f]
+  if(office&&county){
+   const publishers=new Set()
+   for(const r of countyRoster.rows?.[f]||[]){
+    if(!r.url||r.evidence||!r.checked||!/^https:\/\//.test(r.url))continue
+    const host=new URL(r.url).hostname
+    if(publishers.has(host))continue
+    publishers.add(host)
+    add(r.url,'mu_countyRegister',county.name+' · '+host+' · '+r.checked)
+   }
+  }
   if(office)add(office.url,'mu_publicOffice',county.name+' · '+office.label+' · '+(office.located||office.checked))
   const guides=desk.electionGuides?.[f]||[]
   for(const url of guides){

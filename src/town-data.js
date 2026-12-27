@@ -57,6 +57,9 @@ mu_voteRoll 达切斯县交通委员会表决成员|Dutchess County Transportati
 mu_jumpPolicy 查其他地区代表|Find another delegate|Ver otro delegado|Voir un autre délégué
 mu_policyList 西皮德蒙特政府理事会政策委员会正式代表|Western Piedmont Council of Governments policy board delegates|Delegados de la junta de políticas del Consejo de Gobiernos de Western Piedmont|Délégués au comité directeur du Conseil des gouvernements du Western Piedmont
 mu_jumpVote 查看同一交通委员会成员|Follow a voting member|Ver otro miembro con voto|Voir un autre membre votant
+mu_countyRegister 县级公职名册|County office register|Directorio de cargos del condado|Annuaire des fonctions du comté
+mu_townshipBridge 沿县内乡镇延伸|Explore townships in this county|Explorar municipios del condado|Explorer les municipalités du comté
+mu_localBridgeNote 按县内辖区列出。点击姓名查看公职联系，点击乡镇查看名册与出处。|Select a name to see public connections, or a township for its roster and sources.|Elija una persona para ver sus vínculos públicos o un municipio para ver su directorio y fuentes.|Choisissez un nom pour afficher les liens publics ou une municipalité pour consulter son annuaire et ses sources.
 mu_verifiedFile 县级乡镇名录|County township roster|Directorio de municipios del condado|Répertoire des municipalités du comté
 mu_publicOffice 已定位县级选务机关|County election office listing|Directorio electoral del condado|Répertoire électoral du comté
 mu_wyBoard 怀俄明州市政协会董事会|Wyoming Association of Municipalities Board of Directors|Junta de la Asociación de Municipios de Wyoming|Conseil de l’Association des municipalités du Wyoming
@@ -233,11 +236,18 @@ for(const [f,role] of Object.entries(muDB.portals?.guideRoles||{})){
 }
 function muDeskTowns(p){
  const f=p.county&&coPart(p)?.id
- if(!f||muDesks.get(f)?.person.id!==p.id)return ''
+ if(!f)return ''
+ const designated=muDesks.get(f)?.person.id===p.id
  const group=(townsByCounty.get(f)||[]).filter(g=>g.kind==='township')
  if(!group.length)return ''
- return '<details class="muSources muCountyRoll"><summary>'+bi('mu_deskTowns')+' · '+group.length+'</summary><p>'+bi('mu_deskHint')+'</p><div>'+
-  group.map(g=>muLink(g,muTitle(g)+' · '+g.members.length,'ext')).join('')+'</div></details>'
+ const entries=group.map(g=>{
+  const verified=g.members.filter(q=>!q.evidence&&!q.groupedOffice)
+  const chosen=verified.find(q=>g.leaders.includes(q))||verified.find(q=>g.council.includes(q))||verified[0]
+  const roster=muLink(g,muTitle(g)+' · '+g.members.length,'ext')
+  const path=chosen?link('network',{person:p.id,layout:'chain',to:chosen.id},h(chosen.name),'ext muTownChain'):''
+  return '<span>'+roster+(path?' · '+path:'')+'</span>'
+ })
+ return '<details class="muSources muCountyRoll"><summary>'+bi(designated?'mu_deskTowns':'mu_townshipBridge')+' · '+group.length+'</summary><p>'+bi(designated?'mu_deskHint':'mu_localBridgeNote')+'</p><div>'+entries.join('')+'</div></details>'
 }
 function muAreaFact(g,q,f){
  const desk=muDesks.get(f)

@@ -119,6 +119,23 @@ class DirectoryTests(unittest.TestCase):
         self.assertFalse(edition_matches(edition,text,[('p1',dict(p,district='2'))],'2026-12-28'))
         self.assertFalse(edition_matches(edition,text,group,'2027-01-06'))
 
+    def test_local_directory_evidence(self):
+        from feeds.municipal_deskroll import locate
+        p=dict(role='clerk',name='Alex M. West')
+        self.assertTrue(locate("Salem Town Clerk: Alex West","Salem",p))
+        for label in ("Deputy Town Clerk","Town Court Clerk","Former Clerk","Town Clerk-Treasurer"):
+            self.assertFalse(locate("Salem "+label+": Alex West","Salem",p))
+        self.assertFalse(locate("Salem Clerk Alex West","Milton",p))
+        self.assertFalse(locate("Salem Clerk Alex West","Salem",dict(p,district='1')))
+
+    def test_alert_accounting(self):
+        from feeds.directory_checks import failure_breakdown
+        result=failure_breakdown({'municipal_a':dict(remaining=[
+            dict(reason='http_403'),dict(reason='deferred_host',index_match=dict(records=6))]),
+            'municipal_b':dict(retained=True)})
+        self.assertEqual((result['groups'],result['affected'],result['deferred'],result['indexed_offices']),(1,2,1,6))
+        self.assertEqual(result['retained'],['municipal_b'])
+
     def test_scope(self):
         page=b'''<a href="https://elsewhere.example/">Township Directory</a>
         <a href="/tourism/">Cities and Townships</a>

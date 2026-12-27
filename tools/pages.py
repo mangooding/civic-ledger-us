@@ -72,7 +72,7 @@ def review_cohort(bundle, shared,filename='review_cohort.json'):
 def review_flow(items):
     """Keep denominator changes separate from loss or gain of evidence."""
     start={}
-    for state,number in [('empty',7501),('unconfirmed',3015),('mixed',1206)]:
+    for state,number in [('empty',7138),('unconfirmed',3054),('mixed',1231)]:
         codes=json.loads((ROOT/'data'/f'review_{number}.json').read_bytes())
         P.require(len(codes)==number and start.keys().isdisjoint(codes),'Overlapping review cohorts')
         start.update(dict.fromkeys(codes,state))
@@ -86,7 +86,24 @@ def review_flow(items):
         reasons['filing']+=item['filing']
         reasons['local_directory']+=item['localContact']
         reasons['state_directory']+=p-item['election']-item['filing']-item['localContact']
-    return dict(baseline='420b982',town_transitions=flows,pending_records=reasons)
+    return dict(baseline='c915533',town_transitions=flows,pending_records=reasons)
+
+
+def county_publishers(data):
+    # A state or association roster for a county is a lookup route only.
+    # It cannot establish that a county site recovered or a town is complete.
+    from feeds.township_portals import state_offices
+    from urllib.parse import urlsplit
+    rows=data['counties']['people']['rows']
+    current=data['meta']['date']
+    hosts={}
+    for f in state_offices():
+        sources={urlsplit(p['url']).hostname for p in rows.get(f,[])
+                 if p.get('checked')==current and not p.get('evidence')
+                 and p.get('url','').startswith('https://')}
+        if sources:hosts[f]=len(sources)
+    return dict(covered=len(hosts),multiple=sum(n>1 for n in hosts.values()),
+                without_source=sorted(set(state_offices())-hosts.keys()))
 
 
 def coverage(data):
@@ -114,8 +131,11 @@ def coverage(data):
                     'without_roster':sum(i['id'] in sites['hosts'] and not i['count'] for i in items)},
                 'municipal_source_warnings':{k:len(v['warnings']) for k,v in b.items() if v.get('warnings')},
                 'towns_without_people_by_type':dict(Counter(i['kind'] for i in items if not i['count'])),
+                'county_publishers':county_publishers(data),
                 'township_cohort_6102':township_portals.coverage(items,b['geo'],data['counties']['people'].get('websites')),
                 'review_flow':review_flow(items),
+                'review_cohort_1231':review_cohort(b,shared,'review_1231.json'),
+                'review_cohort_3054':review_cohort(b,shared,'review_3054.json'),
                 'review_cohort_1206':review_cohort(b,shared,'review_1206.json'),
                 'review_cohort_3015':review_cohort(b,shared,'review_3015.json'),
                 'review_cohort_1216':review_cohort(b,shared,'review_1216.json'),
@@ -258,7 +278,8 @@ def main():
     metrics=coverage(data)
     metrics['verification']['source_status']=directory_status
     if args.refresh:
-        from feeds.directory_checks import compare_failures
+        from feeds.directory_checks import compare_failures, failure_breakdown
+        metrics['verification']['alert_breakdown']=failure_breakdown(directory_status)
         metrics['verification']['alert_flow']=compare_failures(directory_status)
     compare(metrics,baseline)
     previous=STATE/'published.json'

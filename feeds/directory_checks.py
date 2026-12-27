@@ -112,6 +112,25 @@ def reconcile(data,report,day,receipt=None):
     return audits
 
 
+def failure_breakdown(audits):
+    # A host deferral carries the same impact on freshness as a failed URL,
+    # but no HTTP request was issued for it. Count the two separately.
+    reasons=Counter()
+    affected=0
+    held=[]
+    for key,status in audits.items():
+        if status.get('retained'):
+            held.append(key)
+            continue
+        records=status.get('remaining',[])
+        if records:affected+=1
+        reasons.update(x['reason'] for x in records)
+    return dict(groups=affected,retained=sorted(held),by_reason=dict(reasons),
+                affected=sum(reasons.values()),deferred=reasons['deferred_host'],
+                indexed_offices=sum(x.get('index_match',{}).get('records',0)
+                                    for s in audits.values() for x in s.get('remaining',[])))
+
+
 def compare_failures(audits,baseline=None):
     # Count repeated public labels within a feed with multiplicity. A 403
     # becoming a timeout is still the same affected entry. Absence is not
