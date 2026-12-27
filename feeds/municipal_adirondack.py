@@ -194,6 +194,25 @@ def check_chenango(d,targets,pages):
             rows.append((label,role,val,pg))
     chenango(d,targets,rows)
 
+EDEN = 's3602923415'
+EDEN_STAFF = 'https://edenny.gov/staff-directory/'
+
+
+def eden_document(read):
+    # Never replace a real vacancy or conflicting name with an alternate.
+    # The department sometimes returns an interstitial as HTTP 200.
+    try:
+        raw=read(URL[EDEN])
+        if not re.search(rb'<title[^>]*>\s*(one moment|just a moment|please wait|access denied)', raw, re.I):
+            return raw,URL[EDEN]
+    except (OSError,ValueError):
+        pass
+    raw=read(EDEN_STAFF)
+    if not re.search(rb'<title[^>]*>\s*Staff Directory\s*\|\s*Town of Eden',raw,re.I):
+        raise ValueError('staff directory unavailable')
+    return raw,EDEN_STAFF
+
+
 def parse(d,targets,source,raw):
     if source in LOCAL:
         url,name,role,pattern=LOCAL[source]
@@ -217,20 +236,26 @@ def refresh(previous,day,reader=None):
     warnings=[];rows=defaultdict(list);digests={}
     keep=(date.fromisoformat(day)-timedelta(days=35)).isoformat()
     def fetch(source):
-        return (reader or (read_local if source in LOCAL else _read))(URL[source])
+        read=reader or (read_local if source in LOCAL else _read)
+        if source==EDEN:return eden_document(read)
+        return read(URL[source]),URL[source]
     available=[s for s in URL if s not in ('Monroe','Chenango') or day<='2026-12-31']
-    # This day's department roster was independently parsed from the
+    # This day's staff roster was independently parsed from the
     # town site. All subsequent days require a fresh read or a dated cache.
-    eden='s3602923415'
-    if reader is None and day==seed['rows'][eden][0]['checked']:
+    eden=EDEN
+    verified = next((feed for feed in (old,seed) if feed.get('rows',{}).get(eden)
+                     and feed['rows'][eden][0]['checked']==day
+                     and feed.get('digests',{}).get(eden)),None)
+    if reader is None and verified:
         available.remove(eden)
-        rows[eden].extend(seed['rows'][eden])
-        digests[eden]=seed['digests'][eden]
+        rows[eden].extend(verified['rows'][eden])
+        digests[eden]=verified['digests'][eden]
     with ThreadPoolExecutor(4) as pool:
         jobs={source:pool.submit(fetch,source)for source in available}
         for source in available:
             url=URL[source]
-            cached={c:[p for p in ps if p['url'].split('#')[0]==url and p.get('reviewBy',day)>=day
+            allowed=(url,EDEN_STAFF) if source==EDEN else (url,)
+            cached={c:[p for p in ps if p['url'].split('#')[0] in allowed and p.get('reviewBy',day)>=day
                        and (p.get('reviewBy') or p['checked']>=keep)]for c,ps in old['rows'].items()}
             cached={c:ps for c,ps in cached.items()if ps}
             if source=='Chenango' and old.get('checked','')<='2026-12-25':
@@ -238,14 +263,17 @@ def refresh(previous,day,reader=None):
                     present={p['name'] for p in cached.get(c,[])}
                     cached.setdefault(c,[]).extend(p for p in seats if p['name'] not in present)
             try:
-                raw=jobs[source].result()
+                raw,actual=jobs[source].result()
                 digest=sha256(raw).hexdigest()
-                if cached and digest==old.get('digests',{}).get(source) and not any(p.get('indexedRoll') for ps in cached.values() for p in ps):
+                if source!=EDEN and cached and digest==old.get('digests',{}).get(source) and not any(p.get('indexedRoll') for ps in cached.values() for p in ps):
                     group={c:[dict(p,checked=day)for p in ps]for c,ps in cached.items()}
                 else:
                     d=Directory(day)
                     parse(d,seed['rows'],source,raw)
                     group=d.rows
+                    if source==EDEN:
+                        for person in group.get(EDEN,[]):person['url']=actual
+                        if not group and not cached:warnings.append(EDEN+' changed')
                     if not group and source not in LOCAL:raise ValueError('source format')
                     if sum(map(len,group.values()))<sum(map(len,cached.values())):warnings.append(source+' changed')
                 digests[source]=digest
@@ -253,6 +281,6 @@ def refresh(previous,day,reader=None):
                 warnings.append(source+' ('+directory_issue(exc)+')')
                 group=cached
             for c,ps in group.items():rows[c].extend(ps)
-    result=dict(_package(rows,day,warnings,digests),sources=list(URL.values()))
+    result=dict(_package(rows,day,warnings,digests),sources=[*URL.values(),EDEN_STAFF])
     if not rows:result['expired']=True
     return result

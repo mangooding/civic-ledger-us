@@ -9,6 +9,7 @@ from datetime import date
 import json
 import re
 
+from feeds.directory_checks import already_read
 from .http_client import issue
 from .municipal_direct import visible
 from .municipal_mayor import ROOT, _read, _key, _package
@@ -45,6 +46,8 @@ def refresh(previous, day, reader=_read):
                 groups[p['url']].append((code, p))
                 rows[code].append(p)
     def check(url):
+        if already_read(previous or {}, day, url, 'IN '+groups[url][0][0][1:6]+' ', groups[url]):
+            return ''
         try:
             raw=reader(url)
             try:

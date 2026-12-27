@@ -13,6 +13,7 @@ from pathlib import Path
 import io
 import re
 
+from feeds.directory_checks import already_read
 from feeds.municipal_mayor import Directory, _clean, _fresh, _package, _plain, _read
 
 # Direct public county directories. Each import is isolated, so a broken
@@ -311,9 +312,22 @@ def refresh(previous, day):
     directory = Directory(day)
     rows = defaultdict(list)
     warnings, digests = [], {}
+    prior_by_url = defaultdict(list)
+    for code, group in previous.get('rows', {}).items():
+        for person in group:
+            if _fresh(person, day) and person.get('reviewBy', day) >= day:
+                prior_by_url[person['url'].split('#')[0]].append((code, person))
+    done = {url for county, url in SOURCES.items()
+            if previous.get('digests', {}).get(url) and previous.get('mahoningLayout') == 2
+            and already_read(previous, day, url, county+' County ', prior_by_url[url])}
     with ThreadPoolExecutor(max_workers=3) as pool:
-        pending = {url: pool.submit(_read, url) for url in SOURCES.values()}
+        pending = {url: pool.submit(_read, url) for url in SOURCES.values() if url not in done}
     for county, url in SOURCES.items():
+        if url in done:
+            digests[url] = previous['digests'][url]
+            for code, person in prior_by_url[url]:
+                rows[code].append(person)
+            continue
         directory.rows.clear()
         try:
             blob = pending[url].result()

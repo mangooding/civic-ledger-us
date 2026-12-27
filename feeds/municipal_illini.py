@@ -12,6 +12,7 @@ from io import BytesIO
 import re
 import json
 
+from feeds.directory_checks import already_read
 from .municipal_mayor import ROOT, _key, _name, _plain, _read, _package
 from .municipal_prairie import _town, _index
 from .municipal_sangamon import TITLES
@@ -209,6 +210,9 @@ def refresh(previous, day, reader=_read):
     sources = sorted(set(by_url) | set(RETURNS))
     def update(url):
         cached = by_url.get(url, {})
+        digest = previous.get('digests', {}).get(url)
+        if digest and already_read(previous, day, url, 'IL '+url+' (', cached):
+            return cached, digest, ''
         try:
             raw = reader(url)
             digest = sha256(raw).hexdigest()

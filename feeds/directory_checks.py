@@ -26,6 +26,17 @@ def sources(rows):
     return groups
 
 
+def already_read(feed, day, url, label, records):
+    """Reuse this source's successful read during a same-day retry of its siblings.
+
+    Only used by readers which account for every attempted source by label.
+    Keep the original dates and evidence. Failed and new sources still run.
+    """
+    return bool(records and feed.get('checked') == day and url in feed.get('sources', ())
+                and not feed.get('expired') and not feed.get('error')
+                and not any(w.startswith(label) for w in feed.get('warnings', ())))
+
+
 def failure_reason(issue):
     if 'retained after host failure' in issue:return 'deferred_host'
     match=re.search(r'HTTP (\d{3})',issue)

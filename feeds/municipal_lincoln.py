@@ -12,6 +12,7 @@ from io import BytesIO
 import re
 from urllib.parse import urlsplit
 
+from feeds.directory_checks import already_read
 from .municipal_mayor import _fresh, _key, _name, _package, _plain, _read
 from .municipal_prairie import _index, _town
 
@@ -299,6 +300,8 @@ def refresh(previous,day):
 
     def load(fips):
         prior=old[fips]
+        if already_read(previous, day, sites[fips], fips+' ', prior):
+            return prior,None
         try:
             url=sites[fips]
             raw=_read(url)

@@ -11,6 +11,7 @@ from io import BytesIO
 import json
 import re
 
+from feeds.directory_checks import already_read
 from .municipal_mayor import ROOT, _key, _name, _package, _read
 from .http_client import issue
 
@@ -167,6 +168,9 @@ def refresh(previous, day, reader=_read):
         saved = defaultdict(list)
         for code, person in by_url[url]:
             saved[code].append(person)
+        label = 'OH ' + next(iter(targets[url].values()))[1:6] + ' '
+        if already_read(previous, day, url, label, saved):
+            return saved, ''
         try:
             raw = reader(url, limit=22_000_000) if reader is _read else reader(url)
             if url in (SANDUSKY, SHELBY):

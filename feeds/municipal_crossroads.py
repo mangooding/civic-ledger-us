@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from hashlib import sha256
 from io import BytesIO
+from feeds.directory_checks import already_read
 from .http_client import issue as directory_issue
 import re
 import time
@@ -155,9 +156,16 @@ def refresh(previous,day,reader=_read):
     def get(key):
         if key in MCTA and reader is _read:time.sleep(.8)
         return reader(SOURCES[key])
+    done={k for k,url in SOURCES.items() if old.get('digests',{}).get(k)
+          and already_read(old,day,url,k+' (',prior[url])}
     with ThreadPoolExecutor(3) as counties,ThreadPoolExecutor(1) as townships:
-        jobs={k:(townships if k in MCTA else counties).submit(get,k) for k in SOURCES}
-        for key,job in jobs.items():
+        jobs={k:(townships if k in MCTA else counties).submit(get,k) for k in SOURCES if k not in done}
+        for key in SOURCES:
+            if key in done:
+                digests[key]=old['digests'][key]
+                result.update(prior[SOURCES[key]])
+                continue
+            job=jobs[key]
             saved=prior[SOURCES[key]]
             try:
                 raw=job.result()

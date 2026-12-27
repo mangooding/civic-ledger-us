@@ -14,6 +14,7 @@ from pathlib import Path
 import re
 from urllib.parse import urljoin
 
+from feeds.directory_checks import already_read
 from .municipal_mayor import Directory, _key, _name, _package, _plain, _read
 from .municipal_sangamon import TITLES, REVIEWED as COUNTY_EDITIONS
 
@@ -131,6 +132,9 @@ def refresh(previous,day,reader=_read):
     deadline=(date.fromisoformat(day)+timedelta(days=90)).isoformat()
     def load(url):
         cached=[(c,p) for c,p in prior[url] if p['reviewBy']>=day]
+        digest=previous.get('digests',{}).get(url)
+        if digest and already_read(previous, day, url, 'IL '+url+' (', cached):
+            return cached,digest,None
         county='Woodford' if url==OLIO else 'McHenry'
         try:
             if url==OLIO and not cached:raise ValueError('expired county edition')

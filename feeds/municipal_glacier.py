@@ -11,6 +11,7 @@ from hashlib import sha256
 import json
 import re
 
+from feeds.directory_checks import already_read
 from .municipal_mayor import ROOT, _key, _name, _package, _read
 from .municipal_prairie import _iowa, _town
 from .http_client import issue
@@ -72,6 +73,8 @@ def refresh(previous, day, reader=_read):
                     if p['reviewBy'] >= day and p.get('end', day) >= day
                     and p.get('endYear', 9999) >= int(day[:4])] for c in codes}
         keep = {c: ps for c, ps in keep.items() if ps}
+        if already_read(old, day, url, codes[0][1:6]+' ', keep):
+            return keep, None
         try:
             raw = reader(url)
             if codes[0][1:6] in HTML:

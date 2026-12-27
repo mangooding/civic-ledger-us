@@ -247,6 +247,38 @@ class DirectoryTests(unittest.TestCase):
         self.assertEqual(a['municipal_bluffs']['remaining_by_reason'],{'http_403':1,'deferred_host':1})
         self.assertEqual(a['municipal_bluffs']['unresolved'],2)
 
+    def test_retry_only_outstanding_sources(self):
+        from feeds.directory_checks import already_read
+        a,b="https://a.example.gov","https://b.example.gov"
+        feed=dict(checked="2026-12-27",warnings=["B (HTTP 404)"],sources=[a,b])
+        def skip(url,label,day="2026-12-27",records=True):
+            return already_read(feed,day,url,label,records)
+        self.assertTrue(skip(a,"A "))
+        self.assertFalse(skip(b,"B "))
+        self.assertFalse(skip(a,"A ","2026-12-28"))
+        self.assertFalse(skip(a,"A ",records=False))
+        self.assertFalse(skip(a+"/new","A "))
+
+    def test_eden_interstitial_and_vacancy(self):
+        from feeds import municipal_adirondack as ny
+        main=ny.URL[ny.EDEN]
+        pages={main:b"<title>One moment, please...</title>",
+               ny.EDEN_STAFF:b"<title>Staff Directory | Town of Eden, New York</title>NYS Certified Assessor, Michael Rados"}
+        self.assertEqual(ny.eden_document(pages.get)[1],ny.EDEN_STAFF)
+        import json
+        seed=json.loads((ny.ROOT/'data/municipal_adirondack.json').read_bytes())
+        def read(url):
+            if url not in pages:raise OSError()
+            return pages[url]
+        result=ny.refresh(seed,'2026-12-28',reader=read)
+        self.assertEqual(result['rows'][ny.EDEN][0]['url'],ny.EDEN_STAFF)
+        self.assertEqual(result['rows'][ny.EDEN][0]['checked'],'2026-12-28')
+        pages[main]=b"NYS Certified Assessor: Vacant"
+        self.assertNotIn(ny.EDEN,ny.refresh(result,'2026-12-29',reader=read)['rows'])
+        self.assertEqual(ny.eden_document(pages.get)[1],main)
+        pages[main]=pages[ny.EDEN_STAFF]=b"<title>One moment, please...</title>"
+        with self.assertRaises(ValueError):ny.eden_document(pages.get)
+
     def test_eden_department_assessor(self):
         from feeds import municipal_adirondack as ny
         import json

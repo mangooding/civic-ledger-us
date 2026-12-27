@@ -15,6 +15,7 @@ import time
 
 import requests
 
+from feeds.directory_checks import already_read
 from . import ny_boards,ny_local
 from .municipal_mayor import Directory, _clean, _key, _name, _read
 
@@ -180,6 +181,11 @@ def refresh(previous,day):
     documentation={}
     hashes={}
     for url in docs:
+        digest=previous.get('checksums',{}).get(url)
+        if digest and already_read(previous, day, url, url+' ', old_docs[url]):
+            hashes[url]=digest
+            documentation[url]=old_docs[url]
+            continue
         try:
             raw=_read(url,limit=24_000_000)
             digest=sha256(raw).hexdigest()
