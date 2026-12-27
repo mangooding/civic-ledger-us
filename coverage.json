@@ -164,12 +164,12 @@
       "retained": []
     },
     "alert_change": {
-      "baseline": "70576c55b85ab4bc2666d6144804b5e40119008d",
+      "baseline": "04f92d895f8704fcd17f14357d548edc920312d3",
       "deferred": 33,
       "direct_or_review": 285,
-      "from_baseline": 317,
-      "newly_seen": 1,
-      "not_repeated": 18,
+      "from_baseline": 318,
+      "newly_seen": 0,
+      "not_repeated": 0,
       "uncompared": 0,
       "unresolved": 318
     },
