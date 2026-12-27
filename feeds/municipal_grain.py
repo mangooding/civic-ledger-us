@@ -75,24 +75,29 @@ def refresh(previous, day, reader=_read):
     today = date.fromisoformat(day)
     seed = json.loads((ROOT/'data/municipal_grain.json').read_bytes())
     old = previous or seed
-    if (old.get('checked') == day and old.get('sources') == seed['sources']
-            and not any('retained after host failure' in w and w.startswith(('s27159','s27169'))
-                        for w in old.get('warnings',[]) if not old.get('hostPolicy'))):
-        return old
     groups = defaultdict(list)
     for code, rows in old['rows'].items():
         for p in rows:
             if _eligible(p, day):
                 groups[p['url'].split('#')[0]].append((code, p))
-    sites = defaultdict(list)
+    sites = defaultdict(dict)
     for url in groups:
-        sites[urlsplit(url).hostname.removeprefix('www.')].append(url)
+        sites[urlsplit(url).hostname.removeprefix('www.')][url]=groups[url]
+
+    from .directory_checks import retry_town_pages
+    retry,kept=retry_town_pages(old,seed,day,None,sites)
+    if not old.get('hostPolicy') and any('retained after host failure' in w and w.startswith(('s27159','s27169')) for w in old.get('warnings',[])):
+        retry,kept=None,[]
+    if retry==set():return old
 
     def update(urls):
         result = []
         halted = False
         for index, url in enumerate(urls):
             renewed, warning = False, None
+            if retry is not None and url not in retry:
+                result.append((url,False,None))
+                continue
             if halted:
                 warning = 'retained after host failure'
             else:
@@ -107,7 +112,7 @@ def refresh(previous, day, reader=_read):
             result.append((url, renewed, warning))
         return result
 
-    out, warnings = defaultdict(list), []
+    out, warnings = defaultdict(list), kept
     with ThreadPoolExecutor(4) as pool:
         for checks in pool.map(update, sites.values()):
             for url, renewed, warning in checks:
@@ -120,6 +125,7 @@ def refresh(previous, day, reader=_read):
                     out[code].append(p)
     result = dict(_package(out, day, warnings, seed['digests']), sources=seed['sources'])
     result['hostPolicy']=2
+    if retry is not None:result['transientRetry']=day
     if not result['rows']:
         result['expired'] = True
     return result

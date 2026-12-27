@@ -78,6 +78,7 @@ mu_priorNote 以下胜选记录仅供查档，不证明现任，也不用于建�
 mu_voteCount 票|votes|votos|voix
 mu_indexedRoll 依据已索引文献，原件待复查|Indexed document, original pending review|Documento indexado, original por revisar|Document indexé, original à vérifier
 mu_stateTally 州选委会分选区计票表（ZIP）|State precinct totals (ZIP)|Resultados estatales por precinto (ZIP)|Résultats par bureau de vote (ZIP)
+mu_neBudget 内布拉斯加州预算档案（签署人任职待核）|Nebraska budget filing (signatories’ tenure unverified)|Presupuesto de Nebraska (mandatos por verificar)|Budget du Nebraska (mandats à vérifier)
 mu_ksBudget 堪萨斯州预算档案（查签署人）|Kansas budget filing (signatories)|Presupuesto de Kansas (firmantes)|Budget du Kansas (signataires)
 mu_verifiedFile 县级乡镇名录|County township roster|Directorio de municipios del condado|Répertoire des municipalités du comté
 mu_publicOffice 已定位县级选务机关|County election office listing|Directorio electoral del condado|Répertoire électoral du comté
@@ -251,7 +252,7 @@ function muSharedOffices(p,path=[p.id]){
  const others=p.sharedOffices.map(id=>who[id]).filter(q=>q?.town&&q.contractSource===p.contractSource)
  if(!others.length)return ''
  return '<details class="muSources"><summary>'+t(p.postingGroup?'mu_moreClerk':'mu_sharedOffices')+' · '+others.length+'</summary><div>'+
-  external(p.contractSource,t('mu_contract'))+others.map(q=>link('network',{person:q.id,layout:'chain'},muTitle(townById.get(q.town)),'ext')).join('')+'</div></details>'
+  external(p.contractSource,t('mu_contract'))+others.map(q=>link('network',muBranch(path,q),muTitle(townById.get(q.town)),'ext muPostingLink')).join('')+'</div></details>'
 }
 const muCovered=townUnits.filter(g=>g.members.length).length
 for(const list of townsByCounty.values())list.sort((a,b)=>a.name.localeCompare(b.name,'en'))

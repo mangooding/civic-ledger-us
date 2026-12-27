@@ -9,7 +9,7 @@ import time
 from urllib.parse import urljoin,urlsplit
 
 from .municipal_direct import page
-from . import election_guides, county_documents
+from . import election_guides, county_documents, nebraska_budgets
 from .municipal_mayor import ROOT, _plain, _key
 
 
@@ -35,6 +35,29 @@ def shortlist(host,raw,origin=None):
 
 
 CLERK_HOSTS={
+    '18165':'vermilliongov.us',
+    '19053':'decaturcountyia.municipalone.com',
+    '19087':'henry.county.iowa.sites.gmdsolutions.net',
+    '19089':'howard.county.iowa.sites.gmdsolutions.net',
+    '19111':'leecounty.org',
+    '19121':'madison.county.iowa.sites.gmdsolutions.net',
+    '19129':'millscoia.us',
+    '20005':'atchisoncountyks.org',
+    '20095':'kingmancoks.org',
+    '20145':'pawneecountykansas.com',
+    '20147':'phillipscountyks.org',
+    '20151':'ks-prattcounty.civicplus.com',
+    '20171':'scottcountyks.com',
+    '20207':'woodson-county.cichosting.com',
+    '38023':'dividecountynd.hosted.civiclive.com',
+    '39019':'carrollcountyohio.us',
+    '39047':'fayette-co-oh.com',
+    '39051':'fultoncountyoh.com',
+    '39081':'jeffersoncountyengineer.com',
+    '39095':'lucascountyengineer.org',
+    '39153':'summitengineer.net',
+    '39167':'washingtongov.org',
+    '46127':'unioncountysd.org',
     '17149':'pikecountyil.org','20013':'brcoks.org','20019':'chautauquacountyks.com',
     '20033':'comanchecoks.org','20047':'edwardscountyks.org','20123':'mitchellcountykansas.com',
     '20143':'ottawa-county.cichosting.com','20145':'pawneecountykansas.org'
@@ -65,13 +88,13 @@ def check_secondary(index, day, fetch=page):
             if host==CLERK_HOSTS.get(f):local=True
             if f=='39129' and host=='pickaway.org' and urlsplit(url).path=='/':local=True
             if re.search('twp|township',host):continue
-            if (not re.fullmatch(r'https://[A-Za-z0-9./_%~!-]+(?:\?id=\d+&catid=\d+)?',url)
+            if (not re.fullmatch(r'https://[A-Za-z0-9./_%~!-]+(?:\?(?:id=\d+&catid=\d+|catid=\d+&id=\d+(?:&print=1)?))?',url)
                     or not local and not host.endswith(('.gov','.'+county['state'].lower()+'.us'))):continue
             try:
                 body=fetch(url)
                 text=_plain(re.sub(r'(?is)<(script|style|noscript)\b.*?</\1>', ' ',body.decode('utf8','replace')))
                 # Exclude empty, parked, error and challenge pages even on HTTP 200.
-                if (len(text)<140 or re.search(r'(?i)access denied|verify you are human|enable cookies|just a moment|page not found|404 not found|domain for sale',text[:800])
+                if (len(text)<140 or re.search(r'(?i)access denied|verify you are human|enable cookies|just a moment|one moment, please|checking your browser|page not found|404 not found|domain for sale',text[:800])
                         or _key(county['name'].removesuffix(' County')) not in _key(text)
                         or not re.search(r'(?i)\b(county|townships?|auditor|elections|trustees|clerk)\b',text)):
                     result['status']='content'
@@ -93,12 +116,13 @@ def refresh(geo,day,fetch=page):
     seed=json.loads((ROOT/'data/township_portals.json').read_bytes())
     previous=geo.get('townshipIndex') or seed
     if previous.get('attempted','')<=seed['attempted']:previous=seed
+    nebraska=nebraska_budgets.refresh(previous.get('nebraska'),geo['rows'],day) if fetch is page else nebraska_budgets.seed()
     guides=election_guides.refresh(previous.get('guides',{}),day)
     hosts=doc['scan']
     # The previous deployment only scanned a subset. Also resume timed-out
     # sweeps without hitting successful or failed hosts twice in one day.
     remaining={f for f in hosts if previous.get('last',{}).get(f)!=day}
-    if not remaining:return check_secondary(dict(previous,guides=guides),day,fetch)
+    if not remaining:return check_secondary(dict(previous,guides=guides,nebraska=nebraska),day,fetch)
     priority=Counter(f for c in doc['townships'] for f in geo['rows'][c]['counties'] if f in remaining)
     # Each direct county host is distinct. Attempt all of them daily. If a
     # widespread outage consumes the budget, resume with the unvisited ones.
@@ -136,7 +160,7 @@ def refresh(geo,day,fetch=page):
             unreadable.discard(f)
             if urls:entries[f]=dict(checked=day,links=urls)
             else:entries.pop(f,None)
-    checked=dict(attempted=day,guides=guides,entries=entries,last=last,
+    checked=dict(attempted=day,guides=guides,nebraska=nebraska,entries=entries,last=last,
                  unreadable=sorted(unreadable),secondary=previous.get('secondary',{}))
     return check_secondary(checked,day,fetch)
 
@@ -211,7 +235,9 @@ def public(geo):
     leads={f:dict(url=entry['url'],towns=sorted(entry['places']))
            for f,entry in county_documents.catalogue().items() if f not in verified}
     prior=json.loads((ROOT/'data/indiana_prior.json').read_bytes())
-    return dict(priorResults=prior,budgetFiles=budgets,archiveLeads=leads,rosterDocuments=verified,officeGuides=offices_by_fips,secondarySites={f:v['url'] for f,v in second.items()},electionGuides=guides,guideRoles=roles,elections=doc['states'],countyOffices=doc['offices'],
+    nebraska=checks.get('nebraska') or nebraska_budgets.seed()
+    return dict(nebraskaFiles=nebraska['files'],nebraskaChecked=nebraska['checked'],nebraskaStatus=nebraska.get('status','ok'),
+        priorResults=prior,budgetFiles=budgets,archiveLeads=leads,rosterDocuments=verified,officeGuides=offices_by_fips,secondarySites={f:v['url'] for f,v in second.items()},electionGuides=guides,guideRoles=roles,elections=doc['states'],countyOffices=doc['offices'],
                 localOffices=doc['local'],countyEntries=doc['indexed'],
                 countySites={f:'https://'+host+'/' for f,host in doc['registrations'].items()},
                 officeDirectories=offices)

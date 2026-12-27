@@ -43,8 +43,6 @@ def refresh(previous, day, reader=_read):
         cached=old['rows'].get(code,[])
         if max((p['checked'] for p in cached),default='')<=max(p['checked'] for p in replacement):
             old=dict(old,rows={**old['rows'],code:replacement})
-    if old.get('checked') == day and seed['sources'] == old.get('sources') and old.get('edition')==version:
-        return old
     sites = defaultdict(dict)
     for code, group in old['rows'].items():
         for p in group:
@@ -54,11 +52,18 @@ def refresh(previous, day, reader=_read):
             host = urlsplit(p['url']).hostname.removeprefix('www.')
             sites[host].setdefault(p['url'], []).append((code, p))
 
+    from .directory_checks import retry_town_pages
+    retry,kept=retry_town_pages(old,seed,day,version,sites)
+    if retry==set():return old
+
     def update(pages):
         result = []
         halted = False
         for url, pairs in pages.items():
             renewed, error = False, None
+            if retry is not None and url not in retry:
+                result.append((pairs,False,None))
+                continue
             if halted:
                 error = 'retained after host failure'
             else:
@@ -76,7 +81,7 @@ def refresh(previous, day, reader=_read):
             result.append((pairs, renewed, error))
         return result
 
-    rows, warnings = defaultdict(list), []
+    rows, warnings = defaultdict(list), kept
     with ThreadPoolExecutor(4) as pool:
         for group in pool.map(update, sites.values()):
             for pairs, renewed, error in group:
@@ -90,6 +95,7 @@ def refresh(previous, day, reader=_read):
                         p = dict(p, checked=day, reviewBy=cutoff)
                     rows[code].append(p)
     result = dict(_package(rows, day, warnings, seed['digests']), sources=seed['sources'],edition=version)
+    if retry is not None:result['transientRetry']=day
     if not result['rows']:
         result['expired'] = True
     return result

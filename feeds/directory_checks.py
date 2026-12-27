@@ -65,6 +65,27 @@ def retry_hosts(old, seed, day, version):
             and reasons <= transient | {'deferred_host'}}
 
 
+def retry_town_pages(old,seed,day,version,sites):
+    """Resolve code-based alerts to unique URLs before allowing one transient retry."""
+    retry=retry_hosts(old,seed,day,version)
+    if not retry:return retry,[]
+    hosts=defaultdict(set)
+    pages=defaultdict(set)
+    for host,group in sites.items():
+        for url,pairs in group.items():
+            code=pairs[0][0]
+            hosts[code].add(host)
+            pages[code].add(url)
+    blocked=set()
+    for note in old.get('warnings',[]):
+        code=note.partition(' ')[0]
+        if code not in retry or len(pages[code])!=1:
+            blocked.update(hosts[code])
+    eligible={c for c in retry if len(pages[c])==1 and not hosts[c]&blocked}
+    return ({url for c in eligible for url in pages[c]},
+            [note for note in old.get('warnings',[]) if note.partition(' ')[0] not in eligible])
+
+
 def reconcile(data,report,day,receipt=None):
     if receipt is None:
         receipt=json.loads((Path(__file__).resolve().parents[1]/'data/directory_checks.json').read_bytes())

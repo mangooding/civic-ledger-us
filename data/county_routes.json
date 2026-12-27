@@ -179,6 +179,8 @@
     "https://jacksoncounty.in.gov/"
   ],
   "18073": [
+    "https://jaspercountyin.gov/departments/county-clerk",
+    "https://www.jaspercountyin.gov/departments/county-clerk",
     "https://co.jasper.in.us/",
     "https://jaspercountyin.gov/"
   ],
@@ -224,6 +226,7 @@
     "https://martincounty.in.gov/"
   ],
   "18103": [
+    "https://www.miamicountyin.gov/344/Miami-County-Officials",
     "https://www.miamicountyin.gov/175/Board-of-Commissioners",
     "https://www.miamicountyin.gov/456/Township-Trustee-Contact-Information",
     "https://miami.countyin.gov/"
@@ -267,6 +270,7 @@
     "https://portercountyin.gov/"
   ],
   "18129": [
+    "https://www.poseycountyin.gov/our-county/election-information/",
     "https://www.poseycountyin.gov/our-county/township-trustees-boards/",
     "https://www.poseycountyin.gov/our-county/city-township-government/",
     "https://www.poseycountyin.gov/"
@@ -317,12 +321,15 @@
     "https://tiptoncounty.in.gov/"
   ],
   "18161": [
+    "https://secure.in.gov/counties/union/office-directory",
     "https://unioncountyin.gov/"
   ],
   "18163": [
     "https://vanderburghcounty.in.gov/"
   ],
   "18165": [
+    "https://www.vermilliongov.us/auditor/",
+    "https://www.vermilliongov.us/council/",
     "https://vermillioncounty.in.gov/"
   ],
   "18167": [
@@ -366,6 +373,7 @@
     "https://calhouncounty.iowa.gov/"
   ],
   "19027": [
+    "https://www.carrollcountyiowa.gov/pview.aspx?catid=563&id=20929&print=1",
     "https://co.carroll.ia.us/"
   ],
   "19029": [
@@ -389,6 +397,7 @@
     "https://www.crawfordcounty.iowa.gov/about/elected_officials/township/"
   ],
   "19053": [
+    "https://decaturcountyia.municipalone.com/7461/townships",
     "https://www.decaturcountyiowa.gov/7461/townships",
     "https://www.decaturcountyiowa.gov/7481/eden-township",
     "https://decaturcountyiowa.gov/"
@@ -447,11 +456,14 @@
     "https://www.harrisoncounty.iowa.gov/"
   ],
   "19087": [
+    "https://henry.county.iowa.sites.gmdsolutions.net/auditor/",
     "https://henrycounty.iowa.gov/auditor/",
     "https://www.henrycounty.iowa.gov/directory/",
     "https://henrycountyiowa.us/"
   ],
   "19089": [
+    "https://howard.county.iowa.sites.gmdsolutions.net/auditor/",
+    "https://howard.county.iowa.sites.gmdsolutions.net/board-of-supervisors/",
     "https://www.howardcounty.iowa.gov/auditor/",
     "https://www.howardcounty.iowa.gov/office-directory/",
     "https://www.co.howard.ia.us",
@@ -471,6 +483,7 @@
     "https://kossuthcounty.iowa.gov/"
   ],
   "19111": [
+    "https://www.leecounty.org/pview.aspx?catid=25&id=20948",
     "https://leecounty.iowa.gov/pview.aspx?id=20892&catid=25",
     "https://leecounty.org/"
   ],
@@ -480,11 +493,14 @@
     "https://www.linncountyiowa.gov/1269/Linn-Township"
   ],
   "19121": [
+    "https://madison.county.iowa.sites.gmdsolutions.net/offices/auditor/",
     "https://madisoncounty.iowa.gov/offices/auditor/",
     "https://madisoncounty.iowa.gov/offices/department-office-directory/",
     "https://madisoncounty.iowa.gov/"
   ],
   "19129": [
+    "https://www.millscoia.us/244/White-Cloud-Township",
+    "https://www.millscoia.us/238/Lyons-Township",
     "https://www.millscountyiowa.gov/178/Mills-County-Elected-Officials-Current-T",
     "https://millscountyiowa.gov/171/Auditor",
     "https://millscountyiowa.gov/"
@@ -582,6 +598,7 @@
     "https://andersoncountyks.org/"
   ],
   "20005": [
+    "https://www.atchisoncountyks.org/3/Clerk",
     "https://www.atchisoncountyks.gov/"
   ],
   "20007": [
@@ -710,6 +727,7 @@
     "https://kearnycountykansas.com/"
   ],
   "20095": [
+    "https://www.kingmancoks.org/2150/Townships",
     "https://kingmancoks.com/"
   ],
   "20099": [
@@ -785,10 +803,13 @@
     "https://www.ks1497.cichosting.com/"
   ],
   "20145": [
+    "https://www.pawneecountykansas.com/198/Township-Officers",
     "https://www.pawneecountykansas.org/179/County-Clerk",
     "https://pawneecountykansas.com/"
   ],
   "20147": [
+    "https://www.phillipscountyks.org/departments/countyclerk",
+    "https://www.phillipscountyks.org/departments/CountyClerk",
     "https://phillipscounty.org/"
   ],
   "20149": [
@@ -796,6 +817,8 @@
     "https://pottcounty.org/"
   ],
   "20151": [
+    "https://ks-prattcounty.civicplus.com/362/Information-For-Local-Candidates",
+    "https://ks-prattcounty.civicplus.com/365/Pratt-County-Elected-Officials",
     "https://www.prattcounty.org/"
   ],
   "20153": [
@@ -831,6 +854,7 @@
     "https://www.salinecountyks.gov/"
   ],
   "20171": [
+    "https://scottcountyks.com/departments/election-office.html",
     "https://scott.kansasgov.com/"
   ],
   "20173": [
@@ -871,6 +895,7 @@
     "https://wilson.kansasgov.com/"
   ],
   "20207": [
+    "https://woodson-county.cichosting.com/main/departments/clerk/election-page",
     "https://woodsoncounty.net/"
   ],
   "26063": [
@@ -898,6 +923,7 @@
     "https://blueearthcountymn.gov/"
   ],
   "27015": [
+    "https://browncountymn.gov/161/Townships",
     "https://www.co.brown.mn.us/",
     "https://browncountymn.gov/"
   ],
@@ -954,6 +980,8 @@
     "https://freeborncountymn.gov/"
   ],
   "27051": [
+    "https://www.grantcountymn.gov/580/County-Township-Boards",
+    "https://www.grantcountymn.gov/603/Logan-127-44",
     "https://www.co.grant.mn.us",
     "https://grantcountymn.gov/"
   ],
@@ -965,6 +993,8 @@
     "https://www.co.hubbard.mn.us/"
   ],
   "27059": [
+    "https://www.isanticountymn.gov/276/Isanti-Township",
+    "https://www.isanticountymn.gov/296/Stanford-Township",
     "https://www.co.isanti.mn.us",
     "https://isanticountymn.gov/"
   ],
@@ -991,6 +1021,8 @@
     "https://co.lake.mn.us/"
   ],
   "27079": [
+    "https://lesueurcounty.gov/488/Townships",
+    "https://www.lesueurcounty.gov/m/directory",
     "https://www.co.le-sueur.mn.us/",
     "https://lesueurcounty.gov/"
   ],
@@ -1061,6 +1093,8 @@
     "https://www.co.pope.mn.us/"
   ],
   "27125": [
+    "https://www.redlakecounty.gov/departments/auditor/election_administration/index.php",
+    "https://redlakecounty.gov/departments/auditor/election_administration/index.php",
     "https://co.red-lake.mn.us/",
     "https://www.redlakecounty.gov/"
   ],
@@ -1093,6 +1127,7 @@
     "https://www.co.stearns.mn.us/"
   ],
   "27147": [
+    "https://steelecountymn.gov/departments/elections/index.php",
     "https://www.co.steele.mn.us/",
     "https://steelecountymn.gov/"
   ],
@@ -1124,6 +1159,7 @@
     "https://washingtoncountymn.gov/"
   ],
   "27165": [
+    "https://www.watonwancountymn.gov/122/Township-Officials",
     "https://www.co.watonwan.mn.us",
     "https://watonwancountymn.gov/"
   ],
@@ -1132,6 +1168,7 @@
     "https://www.co.wilkin.mn.us/"
   ],
   "27169": [
+    "https://winonacounty.gov/434/Elections",
     "https://www.winona.mn.us",
     "https://www.winonacounty.gov/"
   ],
@@ -1285,6 +1322,8 @@
     "https://dickeynd.gov/"
   ],
   "38023": [
+    "https://dividecountynd.hosted.civiclive.com/county_government/county_offices/auditor/township_officers",
+    "https://dividecountynd.hosted.civiclive.com/county_government/advisory_committees",
     "https://www.dividecountynd.org/county_government/county_directory",
     "https://www.dividecountynd.org/",
     "https://dividecountynd.org/"
@@ -1348,6 +1387,8 @@
     "https://co.sargent.nd.us/"
   ],
   "38083": [
+    "https://www.co.sheridan.nd.us/contact-us",
+    "https://www.co.sheridan.nd.us/departments/commission/",
     "https://www.mylocalgov.com/",
     "https://mylocalgov.com/"
   ],
@@ -1355,6 +1396,7 @@
     "https://www.slopecountynd.gov/"
   ],
   "38097": [
+    "https://www.traillcountynd.gov/288/Traill-County-Officers-List",
     "https://www.co.traill.nd.us",
     "https://www.traillcountynd.gov/"
   ],
@@ -1362,6 +1404,8 @@
     "https://walshcountynd.com/"
   ],
   "38101": [
+    "https://www.co.ward.nd.us/288/Township-Forms-Reports",
+    "https://www.co.ward.nd.us/288/6045/Township-Forms-Reports",
     "https://www.wardnd.gov/"
   ],
   "38103": [
@@ -1389,6 +1433,8 @@
     "https://boe.ohio.gov/"
   ],
   "39019": [
+    "https://carrollcountyohio.us/About",
+    "https://carrollcountyohio.us/Directory",
     "https://www.boe.ohio.gov/carroll/",
     "https://boe.ohio.gov/"
   ],
@@ -1435,6 +1481,7 @@
     "https://www.co.fairfield.oh.us/"
   ],
   "39047": [
+    "https://fayette-co-oh.com/439/Township-Trustees",
     "https://www.boe.ohio.gov/fayette",
     "https://boe.ohio.gov/"
   ],
@@ -1443,6 +1490,8 @@
     "https://www.franklincountyohio.gov/County-Government/About-Our-Community/Cities-Townships-and-Villages-in-Franklin-County"
   ],
   "39051": [
+    "https://www.fultoncountyoh.com/1915/Townships",
+    "https://fultoncountyoh.com/212/Engineer",
     "https://www.boe.ohio.gov/fulton/about-us",
     "https://www.boe.ohio.gov/fulton/precinct-and-polling-location-info/precinct-split-maps",
     "https://boe.ohio.gov/"
@@ -1487,6 +1536,7 @@
     "https://huron.boe.ohio.gov/"
   ],
   "39081": [
+    "https://www.jeffersoncountyengineer.com/about-us-2/township-services/",
     "https://www.boe.ohio.gov/jefferson",
     "https://www.boe.ohio.gov/jefferson/about-us",
     "https://boe.ohio.gov/"
@@ -1511,6 +1561,7 @@
     "https://boe.ohio.gov/"
   ],
   "39095": [
+    "https://www.lucascountyengineer.org/townshipsvillages.html",
     "https://lucascountyoh.gov/",
     "https://co.lucas.oh.us/",
     "https://lucascountyohiovotes.gov/"
@@ -1581,6 +1632,7 @@
     "https://preblecountyauditor.org/"
   ],
   "39137": [
+    "https://putnamcountyohio.gov/engineer/contact-information/",
     "https://www.boe.ohio.gov/putnam/about-us/",
     "https://boe.ohio.gov/"
   ],
@@ -1603,6 +1655,7 @@
     "https://starkcountyohio.gov/"
   ],
   "39153": [
+    "https://www.summitengineer.net/pages/Services-for-Cities-Townships.html",
     "https://summitcountyboe.gov/"
   ],
   "39155": [
@@ -1625,6 +1678,8 @@
     "https://warrencountyohio.gov/"
   ],
   "39167": [
+    "https://www.washingtongov.org/286/Engineer",
+    "https://washingtongov.org/286/Engineer",
     "https://www.boe.ohio.gov/washington/about-us/",
     "https://www.boe.ohio.gov/washington/about-us",
     "https://boe.ohio.gov/"
@@ -1638,6 +1693,7 @@
     "https://williamscountyoh.gov/"
   ],
   "39175": [
+    "https://www.co.wyandot.oh.us/229/Wyandot-County-Townships",
     "https://www.boe.ohio.gov/wyandot",
     "https://www.boe.ohio.gov/wyandot/elected-officials",
     "https://www.co.wyandot.oh.us/",
@@ -1787,6 +1843,7 @@
     "https://turner.sdcounties.org/"
   ],
   "46127": [
+    "https://unioncountysd.org/highway-department/",
     "https://unioncountysd.gov/auditor/",
     "https://www.unioncountysd.gov/"
   ],

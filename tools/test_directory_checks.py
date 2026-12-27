@@ -11,6 +11,33 @@ from feeds.municipal_midwest import _michigan
 
 
 class DirectoryTests(unittest.TestCase):
+    def test_auditor_register(self):
+        from feeds import nebraska_budgets as ne
+        from unittest.mock import patch
+        sample=next(u for u in ne.seed()['files'].values() if 'Alexis_Township_Butler_County_' in u)
+        geo={'A':dict(state='NE',stem='Alexis',kind='township',counties=['31023'])}
+        def panel(f):
+            values=['Butler County','Townships','Alexis Township Butler County',ne.YEAR,'<a href="'+f+'">PDF</a>']
+            return ''.join('<tr><td>'+v+'</td></tr>' for v in values).encode()
+        self.assertEqual(ne.parse(panel(sample),'Townships',geo,1),{'A':sample})
+        self.assertFalse(ne.parse(panel(sample.replace('Butler','Gage')),'Townships',geo,0))
+        self.assertFalse(ne.parse(panel(sample),'Townships',dict(geo,B=geo['A']),0))
+        with patch.object(ne.requests,'post') as post:
+            post.return_value.content=b'<tr></tr>'
+            check=ne.refresh(None,geo,'2026-12-28')
+            self.assertEqual(check['checked'],ne.seed()['checked'])
+            self.assertEqual(check['files'],ne.seed()['files'])
+            self.assertNotEqual(check['status'],'ok')
+
+    def test_retry_town_pages(self):
+        from feeds.directory_checks import retry_town_pages
+        day='2026-12-27'
+        old=dict(sources=['a'],checked=day,warnings=['A (ConnectionError)','B (HTTP 404)','C (HTTP 403)','D (Timeout)'])
+        sites={'first':{'a':[('A',{})]},'other':{'b':[('B',{})]},'restricted':{'c':[('C',{})],'d':[('D',{})]}}
+        self.assertEqual(retry_town_pages(old,old,day,None,sites),({'a'},old['warnings'][1:]))
+        sites['first']['duplicate']=[('A',{})]
+        self.assertFalse(retry_town_pages(old,old,day,None,sites)[0])
+
     def test_retry_transient_host_only(self):
         from feeds.directory_checks import retry_hosts
         day='2026-12-27'

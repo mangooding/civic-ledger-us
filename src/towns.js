@@ -99,6 +99,7 @@ function muSources(g,c){
  }
  add(g.govSite,'mu_officialSite')
  add(desk.budgetFiles?.[g.id],'mu_ksBudget',g.name)
+ add(desk.nebraskaFiles?.[g.id],'mu_neBudget',g.name)
  for(const f of g.counties){
   const county=countyById.get(f)
   if(g.kind==='township'){
