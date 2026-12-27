@@ -6,7 +6,27 @@ a new incumbent, checked date or extension to an old term.
 from collections import defaultdict
 from io import BytesIO
 import re
-from .municipal_mayor import _key
+from hashlib import sha256
+import json
+from .directory_checks import fingerprint
+from .municipal_mayor import ROOT, _key, _plain
+
+
+def reviewed_pages():
+    raw=(ROOT/'data/seat_editions.json').read_bytes()
+    return json.loads(raw),sha256(raw).hexdigest()
+
+
+def page_text(raw):
+    return _plain(re.sub(r'(?is)<(script|style|nav|header|footer|noscript)\b.*?</\1>',' ',raw.decode('utf8','replace')))
+
+
+def edition_matches(edition,text,group,day):
+    # Some official pages use a single column heading for all councillors
+    # or omit middle initials. Never apply a fuzzy name rule to new text.
+    return bool(edition and text and edition['reviewed']<=day<=edition['until']
+                and sha256(text.encode()).hexdigest()==edition['text']
+                and fingerprint(group)==edition['roster'])
 
 
 def roster_matches(text, records, geo):

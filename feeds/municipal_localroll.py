@@ -8,6 +8,7 @@ from urllib.parse import urlsplit
 
 from .municipal_mayor import ROOT, _key, _plain, _read, _package
 from .http_client import issue
+from .edition_checks import edition_matches, reviewed_pages, page_text
 
 
 def table(raw, source):
@@ -54,7 +55,8 @@ def refresh(previous,day,reader=_read):
     today=date.fromisoformat(day)
     seed=json.loads((ROOT/'data/municipal_localroll.json').read_bytes())
     old=previous or seed
-    if old.get('checked')==day and old.get('sources')==seed['sources']:return old
+    editions,version=reviewed_pages()
+    if old.get('checked')==day and old.get('sources')==seed['sources'] and old.get('edition')==version:return old
     groups=defaultdict(list)
     for c,people in seed['rows'].items():
         for p in people:groups[p['url']].append((c,p))
@@ -62,7 +64,10 @@ def refresh(previous,day,reader=_read):
     def one(url):
         group=groups[url]
         try:
-            if confirm(reader(url),group):
+            raw=reader(url)
+            if edition_matches(editions.get(url),page_text(raw),group,day):
+                return [(c,dict(p,checked=day,indexedRoll=False)) for c,p in group],''
+            if confirm(raw,group):
                 return [(c,dict(p,checked=day,indexedRoll=False,
                                 reviewBy=(today+timedelta(days=30)).isoformat())) for c,p in group],''
             warning='office review'
@@ -77,6 +82,6 @@ def refresh(previous,day,reader=_read):
         for records,warning in pool.map(one,sorted(groups)):
             for c,p in records:rows[c].append(p)
             if warning:warnings.append(warning)
-    result=dict(_package(rows,day,warnings),sources=seed['sources'])
+    result=dict(_package(rows,day,warnings),sources=seed['sources'],edition=version)
     if not rows:result['expired']=True
     return result

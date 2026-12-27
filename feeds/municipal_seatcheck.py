@@ -8,7 +8,8 @@ import json
 import re
 from urllib.parse import urlsplit
 
-from .municipal_mayor import ROOT, _key, _plain, _package, _read
+from .municipal_mayor import ROOT, _key, _package, _read
+from .edition_checks import edition_matches, reviewed_pages, page_text
 from .http_client import issue
 
 
@@ -41,7 +42,8 @@ def refresh(previous,day,reader=_read):
     seed=json.loads((ROOT/'data/municipal_seatcheck.json').read_bytes())
     old=previous or seed
     if day==seed['checked']:return seed
-    if old.get('checked')==day and old['sources']==seed['sources']:return old
+    editions,version=reviewed_pages()
+    if old.get('checked')==day and old['sources']==seed['sources'] and old.get('edition')==version:return old
     geo=json.loads((ROOT/'data/municipal_geo.json').read_bytes())['rows']
     sites=defaultdict(lambda:defaultdict(list))
     held={(c,p['existing']):p for c,g in old['rows'].items() for p in g if p['reviewBy']>=day}
@@ -64,19 +66,22 @@ def refresh(previous,day,reader=_read):
                         from io import BytesIO
                         text=' '.join(page.extract_text() for page in PdfReader(BytesIO(raw)).pages)
                     else:
-                        text=_plain(re.sub(r'(?is)<(script|style|nav|header|footer|noscript)\b.*?</\1>',' ',raw.decode('utf8','replace')))
+                        text=page_text(raw)
                     reason='office review'
                 except Exception as exc:
                     text=''
                     reason=issue(exc)
                     stop=reason in ('HTTP 401','HTTP 403','HTTP 429')
+            reviewed=edition_matches(editions.get(url),text,group,day)
             unmatched=False
             for c,p in group:
                 historical='.pdf' in url.lower()
                 if historical and day>p['reviewBy']:
                     unmatched=True
                     continue
-                if text and in_office(text,p,geo[c]['stem']):
+                if reviewed:
+                    rows.append((c,dict(p,checked=day,indexedRoll=False)))
+                elif text and in_office(text,p,geo[c]['stem']):
                     until=p['reviewBy'] if historical else (today+timedelta(days=30)).isoformat()
                     rows.append((c,dict(p,checked=day,indexedRoll=False,reviewBy=until)))
                 else:
@@ -92,6 +97,6 @@ def refresh(previous,day,reader=_read):
         for current,errors in pool.map(batch,sites.items()):
             warnings.extend(errors)
             for c,p in current:rows[c].append(p)
-    result=dict(_package(rows,day,warnings),sources=seed['sources'])
+    result=dict(_package(rows,day,warnings),sources=seed['sources'],edition=version)
     if not rows:result['expired']=True
     return result

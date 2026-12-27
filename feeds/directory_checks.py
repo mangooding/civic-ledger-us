@@ -33,7 +33,7 @@ def failure_reason(issue):
     if 'Timeout' in issue:return 'timeout'
     if 'SSLError' in issue:return 'tls'
     if re.search('ConnectionError|HTTPError|ProxyError|ChunkedEncodingError',issue):return 'transport'
-    if re.search('ValueError|edition|changed|PdfStreamError|format',issue,re.I):return 'content_review'
+    if re.search(r'ValueError|edition|changed|PdfStreamError|format|office review|\(\d+/\d+\)',issue,re.I):return 'content_review'
     return 'other'
 
 

@@ -12,6 +12,7 @@ import re
 from urllib.parse import urlsplit
 
 from .http_client import issue
+from .edition_checks import edition_matches, reviewed_pages, page_text
 from .municipal_mayor import ROOT, _key, _package, _plain, _read
 
 
@@ -33,7 +34,8 @@ def refresh(previous, day, reader=_read):
     today = date.fromisoformat(day)
     seed = json.loads((ROOT/'data/municipal_oak.json').read_bytes())
     old = previous or seed
-    if old.get('checked') == day and seed['sources'] == old.get('sources'):
+    editions,version=reviewed_pages()
+    if old.get('checked') == day and seed['sources'] == old.get('sources') and old.get('edition')==version:
         return old
     sites = defaultdict(dict)
     for code, group in old['rows'].items():
@@ -53,7 +55,13 @@ def refresh(previous, day, reader=_read):
                 error = 'retained after host failure'
             else:
                 try:
-                    renewed = _check(reader(url), seed['digests'].get(url), pairs)
+                    raw=reader(url)
+                    if edition_matches(editions.get(url),page_text(raw),pairs,day):
+                        # A reviewed rendering can confirm the listed offices but
+                        # must not extend the original term or review window.
+                        pairs=[(c,dict(p,checked=day)) for c,p in pairs]
+                    else:
+                        renewed = _check(raw, seed['digests'].get(url), pairs)
                 except Exception as exc:
                     error = issue(exc)
                     halted = error in ('HTTP 429', 'HTTP 403', 'HTTP 401')
@@ -73,7 +81,7 @@ def refresh(previous, day, reader=_read):
                             cutoff = min(cutoff, max(p['reviewBy'], str(p['endYear']-1)+'-12-31'))
                         p = dict(p, checked=day, reviewBy=cutoff)
                     rows[code].append(p)
-    result = dict(_package(rows, day, warnings, seed['digests']), sources=seed['sources'])
+    result = dict(_package(rows, day, warnings, seed['digests']), sources=seed['sources'],edition=version)
     if not result['rows']:
         result['expired'] = True
     return result

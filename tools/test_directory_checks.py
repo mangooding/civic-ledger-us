@@ -105,6 +105,20 @@ class DirectoryTests(unittest.TestCase):
         self.assertFalse(in_office(text.replace('3','2'),p,"Example"))
         self.assertFalse(in_office(text.replace('Jane','Former Jane'),p,"Example"))
 
+    def test_reviewed_seat_edition(self):
+        from hashlib import sha256
+        from feeds.directory_checks import fingerprint
+        from feeds.edition_checks import edition_matches
+        p=dict(name="Beth J West",role="council",url="https://example.gov/council",district="1")
+        group=[('p1',p)]
+        text="Council members. Beth West, Ward 1"
+        edition=dict(reviewed='2026-12-27',until='2027-01-05',
+                     text=sha256(text.encode()).hexdigest(),roster=fingerprint(group))
+        self.assertTrue(edition_matches(edition,text,group,'2026-12-28'))
+        self.assertFalse(edition_matches(edition,text+' retired',group,'2026-12-28'))
+        self.assertFalse(edition_matches(edition,text,[('p1',dict(p,district='2'))],'2026-12-28'))
+        self.assertFalse(edition_matches(edition,text,group,'2027-01-06'))
+
     def test_scope(self):
         page=b'''<a href="https://elsewhere.example/">Township Directory</a>
         <a href="/tourism/">Cities and Townships</a>
