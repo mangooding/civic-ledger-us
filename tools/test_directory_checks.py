@@ -11,6 +11,17 @@ from feeds.municipal_midwest import _michigan
 
 
 class DirectoryTests(unittest.TestCase):
+    def test_indiana_election_boundary(self):
+        from feeds.municipal_hoosier import outcome
+        def result(*people):
+            return outcome(dict(NumofSeats=2,Candidates=dict(Candidate=[
+                dict(NAME_ON_BALLOT=name,TOTAL=n,isWinner=flag) for name,n,flag in people])))
+        win=('Alex Jones',102,'T')
+        self.assertEqual(result(win,('Casey Lake',80,'T'),('Harper Bell',80,'F')),[win[:2]])
+        self.assertEqual(result(win,('River Park',40,None)),[])
+        self.assertEqual(result(('Write In',10,'T'),('Alex Jones',0,'T')),[])
+        self.assertEqual(result(win,('Casey Lake',80,'T'),('Harper Bell',70,'T')),[])
+
     def test_spencer_requires_all_six_supplemental_subdivisions(self):
         from feeds.municipal_midwest import _spencer, SPENCER_TOWNS, Directory
         source='Trustees '+ ' / '.join(name+' - '+unit for unit,name in SPENCER_TOWNS.items())

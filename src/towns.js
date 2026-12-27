@@ -34,8 +34,8 @@ function townProfile(p){
  ${p.termEnd||p.endYear||(p.end&&p.evidence!=='election')?`<span>${t('coEnd')} · ${h(p.termEnd||p.endYear||p.end)}</span>`:''}
  <small>${p.asOf&&p.evidence!=='election'?t('coEdition')+' · '+h(p.asOf)+'　':''}${t('note')} · ${h(p.checked)} ET</small>
  ${external(p.url,h(new URL(p.url).hostname))}
- ${p.contest?muSupportLink(p):''}
- ${p.support&&!p.contest?'<div class="muProof"><b>'+bi('mu_support')+'</b>'+muSupportLink(p)+'<p class="hint">'+bi('mu_supportNote')+'</p></div>':''}</div><p class="hint">${bi('muNote')}</p></div>`
+ ${p.contest||p.indexedRoll?muSupportLink(p):''}
+ ${p.support&&!p.contest&&!p.indexedRoll?'<div class="muProof"><b>'+bi('mu_support')+'</b>'+muSupportLink(p)+'<p class="hint">'+bi('mu_supportNote')+'</p></div>':''}</div><p class="hint">${bi('muNote')}</p></div>`
 }
 function muCurrent(){
  const chosen=townById.get(params.id)
@@ -82,6 +82,12 @@ function muMap(c,list,g){
  ${points.map(({x,y,unit:u})=>`<a tabindex="-1" href="${h(url('towns',muURL(u,c)))}" data-mu="${u.id}" class="${u===g?'here':u.members.length?'':'gap'}">
  <title>${h(muText(u)+' · '+u.name)}</title><circle class="hit" cx="${x}" cy="${y}" r="${2.7*r}"/><circle cx="${x}" cy="${y}" r="${r*(u===g?1.6:list.length>50 ? .79 : 1.14)}"/></a>`).join('')}</svg>
  <span id="muTip">${h(muText(g))}</span><small>${muDB.vintage} · Census</small></div>`
+}
+function muPrior(g){
+ const results=muDB.portals?.priorResults?.[g.id]
+ if(!results?.length)return ''
+ return '<details class="muSources muPrior"><summary>'+bi('mu_prior2022')+' · '+results.length+'</summary><p>'+bi('mu_priorNote')+'</p><div>'+
+  results.map(([name,title,votes,url,race])=>external(url,h([name,title,votes+' '+t('mu_voteCount'),race].join(' · ')))).join('')+'</div></details>'
 }
 function muSources(g,c){
  const needs=!g.members.length||g.members.some(p=>p.evidence)
@@ -187,7 +193,7 @@ function towns(){
  <button class="btn" id="muCopy">${icon('copy')}<span>${t('netCopy')}</span></button></div>
  <div class="coJump">${link('regions',{state},st(state),'ext')}${g.counties.map(f=>coLink(countyById.get(f),null,'coTag')).join('')}${g.parent&&townById.has(g.parent)?muLink(townById.get(g.parent),null,'coTag'):''}</div>
  ${actions}
- ${muSources(g,c)}
+ ${muSources(g,c)}${muPrior(g)}
  ${g.members.some(p=>p.evidence)?muReviewNote():''}
  ${muRecordTabs(g)}
  ${g.members.length>9?`<label class="q coPersonQ">${icon('search')}<input id="muPerson" type="search" autocomplete="off" maxlength="80" placeholder="${t('coLookup')}" aria-label="${t('coLookup')}"></label>`:''}

@@ -14,10 +14,11 @@ from copy import copy
 from datetime import date
 from hashlib import sha256
 from io import BytesIO
+import json
 import re
 import requests
 
-from .municipal_mayor import Directory, _clean, _key, _name, _package, _plain, _read
+from .municipal_mayor import ROOT, Directory, _clean, _key, _name, _package, _plain, _read
 
 
 URL = {
@@ -48,6 +49,8 @@ TITLES = {
 
 
 def _current(person, day):
+    if person.get('reviewBy', day) < day:
+        return False
     if person.get('termMonth'):
         return person['termMonth'] > day[:7]
     year = person['endYear']
@@ -265,7 +268,17 @@ def refresh(previous, day, reader=_read):
     day = date.fromisoformat(str(day)).isoformat()
     d = Directory(day)
     warnings = []
-    prior = (previous or {}).get('rows', {})
+    prior = {code:list(rows) for code, rows in (previous or {}).get('rows', {}).items()}
+    # A persisted daily cache may predate the additional reviewed pages.
+    seed = json.loads((ROOT/'data/municipal_gopher.json').read_bytes())
+    for code, people in seed['rows'].items():
+        for p in people:
+            if not (p.get('indexedRoll') and p.get('manual') and p['checked'] <= day
+                    and p['url'].split('#')[0] == MANUAL['Morrison'] and _current(p, day)):
+                continue
+            rows = prior.setdefault(code, [])
+            if not any(q['role'] == p['role'] and _key(q['name']) == _key(p['name']) for q in rows):
+                rows.append(p)
     digests = dict((previous or {}).get('digests', {}))
     for code, rows in prior.items():
         for p in rows:

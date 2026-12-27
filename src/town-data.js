@@ -68,6 +68,12 @@ mu_countyPathsHint 选一名县级官员，可沿当前路径继续查看同县�
 mu_tallyPending 第三方计票摘要，州原始文件待复核|Third-party tally, state file pending review|Recuento externo, archivo estatal por verificar|Décompte tiers, fichier de l’État à vérifier
 mu_archiveLead 县名册旧链接（本次未核实）|County directory link (not verified this run)|Directorio del condado (sin verificar esta vez)|Annuaire du comté (non vérifié cette fois)
 mu_countyTally 县级计票文件（ZIP，待核原件）|County tally (ZIP, original pending review)|Recuento del condado (ZIP, original por verificar)|Résultats du comté (ZIP, original à vérifier)
+mu_inRace 同场选举的其他胜选者，履职待核|Other winners in this race, service unconfirmed|Otros ganadores de esta elección, ejercicio sin confirmar|Autres élus de ce scrutin, prise de fonction à vérifier
+mu_indianaJSON 州选举署计票原件（JSON）· 选举编号|State tally (JSON) · Race ID|Recuento estatal (JSON) · Identificador|Décompte officiel (JSON) · Identifiant du scrutin
+mu_prior2022 2022 年选举档案|2022 election archive|Archivo electoral de 2022|Archives électorales de 2022
+mu_priorNote 以下胜选记录仅供查档，不证明现任，也不用于建立现任关系。点击姓名查阅州计票原件，末尾为选举编号。|These results do not establish current service or create links in the current network. Open a name for the state file. The final number is the race ID.|Estos resultados no acreditan el ejercicio actual ni generan vínculos en la red actual. Abra un nombre para ver el archivo estatal. El último número identifica la elección.|Ces résultats ne prouvent pas un mandat en cours et ne créent aucun lien dans le réseau actuel. Ouvrez un nom pour consulter le fichier officiel. Le dernier numéro identifie le scrutin.
+mu_voteCount 票|votes|votos|voix
+mu_indexedRoll 依据已索引文献，原件待复查|Indexed document, original pending review|Documento indexado, original por revisar|Document indexé, original à vérifier
 mu_stateTally 州选委会分选区计票表（ZIP）|State precinct totals (ZIP)|Resultados estatales por precinto (ZIP)|Résultats par bureau de vote (ZIP)
 mu_ksBudget 堪萨斯州预算档案（查签署人）|Kansas budget filing (signatories)|Presupuesto de Kansas (firmantes)|Budget du Kansas (signataires)
 mu_verifiedFile 县级乡镇名录|County township roster|Directorio de municipios del condado|Répertoire des municipalités du comté
@@ -212,7 +218,12 @@ for(const p of townPeople){
 function muColleagues(p){
  return p.jointBoard?(muJointMembers.get(p.jointBoard+'|'+p.jointSource)||[]).filter(q=>q.id!==p.id):[]
 }
-function muSharedOffices(p){
+function muSharedOffices(p,path=[p.id]){
+ if(p.stateResult&&p.race&&p.contest){
+  const peers=(townByPerson.get(p.id)?.members||[]).filter(q=>q.id!==p.id&&q.stateResult&&q.race===p.race&&q.contest===p.contest)
+  if(peers.length)return '<details class="muSources muRace"><summary>'+bi('mu_inRace')+' · '+peers.length+'</summary><div>'+
+   muSupportLink(p)+peers.map(q=>link('network',muBranch(path,q),h(q.name),'ext muRacePeer')).join('')+'</div></details>'
+ }
  if(muLeagueMembers.includes(p))return '<details class="muSources muLeagueRoster"><summary>'+bi(muLeagueLabel(p))+' · '+muBoardPeers(p).length+'</summary><div>'+
   external(p.leagueBoard,t(muLeagueLabel(p)))+muBoardPeers(p).filter(q=>q!==p).map(q=>link('network',{person:q.id,layout:'chain'},h(q.name)+' · '+muTitle(townById.get(q.town)),'ext')).join('')+'</div></details>'
  if(muDelegates.includes(p))return '<details class="muSources muPolicyList"><summary>'+t('mu_policyList')+' · '+muDelegates.length+'</summary><div>'+
@@ -233,6 +244,8 @@ const muCovered=townUnits.filter(g=>g.members.length).length
 for(const list of townsByCounty.values())list.sort((a,b)=>a.name.localeCompare(b.name,'en'))
 const muCountyPeople=c=>c.members.length?c.members:c.reps.filter(p=>['gov','mayor','sen'].includes(p.office))
 function muSupportLink(p){
+ if(p?.indexedRoll)return external(p.url,t('mu_indexedRoll'))
+ if(p?.stateResult&&p.contest)return external(p.contest,t('mu_indianaJSON')+' '+h(String(p.race)))
  if(p?.contest)return external(p.contest,t(p.thirdPartyTally?'mu_countyTally':p.resultOnly?'mu_stateTally':'mu_contest'))
  const s=p?.support
  if(!s)return ''

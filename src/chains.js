@@ -163,7 +163,7 @@ function chainInspector(node){
  <label class="q">${icon('search')}<input type="search" id="chainFind" maxlength="80" aria-label="${h(t('netFilter'))}" placeholder="${h(t('netFilter'))}"></label>
  <div class="chainMatches"></div></div>`:`<p>${t('netEmpty')}</p>`
  const facts=edge?`<div class="chainProof">${edge.facts.map(f=>evidence(f,parent.id,id)).join('')}</div>`:`<div class="factLinks">${namedSource(p)}${muSupportLink(p)}</div>`
- return `${summary}<h3>${personName(p)}</h3><p>${h(netOffice(p))}</p>${muSharedOffices(p)}${muCountyPaths(p,key.split('.'))}${muDeskTowns(p,key.split('.'))}
+ return `${summary}<h3>${personName(p)}</h3><p>${h(netOffice(p))}</p>${muSharedOffices(p,key.split('.'))}${muCountyPaths(p,key.split('.'))}${muDeskTowns(p,key.split('.'))}
  ${p.evidence?`<span class="chainPending">${bi('mu_pending')} · ${t(p.evidence==='filing'?'mu_filing':p.thirdPartyTally?'mu_tallyPending':p.evidence==='election'?'mu_election':p.swis?'mu_directory':'mu_other')}</span>`:''}
  <div class="chainActs">${tools}<button class="btn" data-person="${id}">${t('netProfile')}</button></div>
  <button type="button" class="chainExtend" data-ct="chainExtend">${icon('search')}${t('chainExtend')}</button>
