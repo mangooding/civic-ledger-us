@@ -97,12 +97,12 @@
   "counts": {
     "county_offices": 32041,
     "municipal_geo": 37363,
-    "municipal_people": 154661,
+    "municipal_people": 154666,
     "national": 626,
     "towns_with_both": 13050,
     "towns_with_council": 22399,
-    "towns_with_leaders": 18347,
-    "towns_with_people": 31021
+    "towns_with_leaders": 18352,
+    "towns_with_people": 31026
   },
   "held_county_states": [],
   "parishes_checked": 64,
@@ -152,17 +152,17 @@
   ],
   "verification": {
     "alert_breakdown": {
-      "affected": 310,
+      "affected": 309,
       "by_reason": {
-        "content_review": 30,
+        "content_review": 28,
         "deferred_host": 33,
-        "http_403": 110,
-        "http_404": 60,
+        "http_403": 112,
+        "http_404": 88,
         "http_406": 1,
         "http_465": 2,
         "http_500": 2,
-        "other": 5,
-        "timeout": 56,
+        "other": 4,
+        "timeout": 28,
         "tls": 4,
         "transport": 7
       },
@@ -172,24 +172,24 @@
       "retained": []
     },
     "alert_change": {
-      "baseline": "81de21d0ae8bb45381851eb660c35b0fd1dfb693",
+      "baseline": "4340da6fafd906b3263d82c2c73df94d48bce3ee",
       "deferred": 33,
-      "direct_or_review": 277,
-      "from_baseline": 310,
+      "direct_or_review": 276,
+      "from_baseline": 309,
       "newly_seen": 0,
       "not_repeated": 1,
       "uncompared": 0,
-      "unresolved": 310
+      "unresolved": 309
     },
     "alert_flow": {
       "baseline": "ac69ec1",
       "deferred": 33,
-      "direct_or_review": 277,
-      "from_baseline": 310,
+      "direct_or_review": 276,
+      "from_baseline": 309,
       "newly_seen": 0,
-      "not_repeated": 1,
+      "not_repeated": 2,
       "uncompared": 0,
-      "unresolved": 310
+      "unresolved": 309
     },
     "co04_vacancy": true,
     "county_directory_leads": 2817,
@@ -200,9 +200,9 @@
     },
     "il_filing_records": 1458,
     "local_source_errors": {
-      "https://cityofcalera.org/182/City-Council": "ConnectTimeout",
-      "https://www.clantonal.gov/228/Mayor-Jeffrey-Price-MD": "ConnectTimeout",
-      "https://www.clantonal.gov/231/City-Council": "ConnectTimeout",
+      "https://cityofcalera.org/182/City-Council": "HTTP 404",
+      "https://www.clantonal.gov/228/Mayor-Jeffrey-Price-MD": "HTTP 404",
+      "https://www.clantonal.gov/231/City-Council": "HTTP 404",
       "https://www.mcog.guam.gov/directory": "SSLError",
       "https://www.townofmaplesville.com/townGovernment.html": "SSLError"
     },
@@ -511,8 +511,8 @@
       },
       "town_transitions": {
         "empty": {
-          "empty": 6342,
-          "listed": 4,
+          "empty": 6337,
+          "listed": 9,
           "unconfirmed": 326
         },
         "listed": {
@@ -532,28 +532,23 @@
     "source_status": {
       "county_people": {
         "issues": [
-          "islands 读取失败，保留原记录",
           "upc.utah.gov (HTTP 500)",
-          "countyofficials.org (ConnectTimeout)",
+          "countyofficials.org (HTTP 404)",
           "sosmt.gov (HTTP 403)",
           "boe.cuyahogacounty.gov (PdfStreamError)",
           "explore.pinal.gov (HTTP 403)",
-          "www.lapaz.gov (ConnectTimeout)",
+          "www.lapaz.gov (HTTP 404)",
           "www.navajocountyaz.gov (HTTP 403)",
           "www.santacruzcountyaz.gov (HTTP 403)"
         ],
         "remaining": [
           {
-            "label": "islands 读取失败，保留原记录",
-            "reason": "other"
-          },
-          {
             "label": "upc.utah.gov (HTTP 500)",
             "reason": "http_500"
           },
           {
-            "label": "countyofficials.org (ConnectTimeout)",
-            "reason": "timeout"
+            "label": "countyofficials.org (HTTP 404)",
+            "reason": "http_404"
           },
           {
             "label": "sosmt.gov (HTTP 403)",
@@ -568,8 +563,8 @@
             "reason": "http_403"
           },
           {
-            "label": "www.lapaz.gov (ConnectTimeout)",
-            "reason": "timeout"
+            "label": "www.lapaz.gov (HTTP 404)",
+            "reason": "http_404"
           },
           {
             "label": "www.navajocountyaz.gov (HTTP 403)",
@@ -583,13 +578,12 @@
         "remaining_by_reason": {
           "content_review": 1,
           "http_403": 4,
-          "http_500": 1,
-          "other": 1,
-          "timeout": 2
+          "http_404": 2,
+          "http_500": 1
         },
         "same_day_sources": [],
-        "source_warnings": 9,
-        "unresolved": 9
+        "source_warnings": 8,
+        "unresolved": 8
       },
       "municipal_adirondack": {
         "issues": [
@@ -1155,11 +1149,11 @@
         "issues": [
           "www.rocklandcountyny.gov 读取失败，保留原记录 (HTTP 403)",
           "www.dobbsferry.gov 读取失败，保留原记录 (HTTP 403)",
-          "www.hastingsgov.org 读取失败，保留原记录 (ConnectTimeout)",
+          "www.hastingsgov.org 读取失败，保留原记录 (HTTP 404)",
           "www.villageofnassau.gov 读取失败，保留原记录 (HTTP 403)",
           "www.tarrytownny.gov 读取失败，保留原记录 (ValueError)",
           "www.washingtonville-ny.gov 读取失败，保留原记录 (HTTP 403)",
-          "www.tuxedogov.org 读取失败，保留原记录 (ConnectTimeout)",
+          "www.tuxedogov.org 读取失败，保留原记录 (HTTP 404)",
           "villageofgreenwichny.gov 读取失败，保留原记录 (HTTP 403)"
         ],
         "remaining": [
@@ -1172,8 +1166,8 @@
             "reason": "http_403"
           },
           {
-            "label": "www.hastingsgov.org 读取失败，保留原记录 (ConnectTimeout)",
-            "reason": "timeout"
+            "label": "www.hastingsgov.org 读取失败，保留原记录 (HTTP 404)",
+            "reason": "http_404"
           },
           {
             "label": "www.villageofnassau.gov 读取失败，保留原记录 (HTTP 403)",
@@ -1188,8 +1182,8 @@
             "reason": "http_403"
           },
           {
-            "label": "www.tuxedogov.org 读取失败，保留原记录 (ConnectTimeout)",
-            "reason": "timeout"
+            "label": "www.tuxedogov.org 读取失败，保留原记录 (HTTP 404)",
+            "reason": "http_404"
           },
           {
             "label": "villageofgreenwichny.gov 读取失败，保留原记录 (HTTP 403)",
@@ -1199,7 +1193,7 @@
         "remaining_by_reason": {
           "content_review": 1,
           "http_403": 5,
-          "timeout": 2
+          "http_404": 2
         },
         "same_day_sources": [],
         "source_warnings": 8,
@@ -1207,20 +1201,20 @@
       },
       "municipal_erie": {
         "issues": [
-          "OH 39069 (ConnectTimeout)",
+          "OH 39069 (HTTP 404)",
           "OH 39075 (HTTP 403)",
           "OH 39123 (ValueError)",
           "OH 39147 (ValueError)",
           "OH 39151 (HTTP 403)",
           "OH 39155 (ValueError)",
-          "OH 39167 (ConnectTimeout)",
-          "OH 39171 (ConnectTimeout)",
+          "OH 39167 (HTTP 404)",
+          "OH 39171 (HTTP 404)",
           "OH 39127 (HTTP 403)"
         ],
         "remaining": [
           {
-            "label": "OH 39069 (ConnectTimeout)",
-            "reason": "timeout"
+            "label": "OH 39069 (HTTP 404)",
+            "reason": "http_404"
           },
           {
             "label": "OH 39075 (HTTP 403)",
@@ -1243,12 +1237,12 @@
             "reason": "content_review"
           },
           {
-            "label": "OH 39167 (ConnectTimeout)",
-            "reason": "timeout"
+            "label": "OH 39167 (HTTP 404)",
+            "reason": "http_404"
           },
           {
-            "label": "OH 39171 (ConnectTimeout)",
-            "reason": "timeout"
+            "label": "OH 39171 (HTTP 404)",
+            "reason": "http_404"
           },
           {
             "label": "OH 39127 (HTTP 403)",
@@ -1258,7 +1252,7 @@
         "remaining_by_reason": {
           "content_review": 3,
           "http_403": 3,
-          "timeout": 3
+          "http_404": 3
         },
         "same_day_sources": [],
         "source_warnings": 9,
@@ -1298,21 +1292,21 @@
       },
       "municipal_glacier": {
         "issues": [
-          "19061 (ConnectTimeout)",
+          "19061 (HTTP 404)",
           "19163 (HTTP 403)",
           "19169 (HTTP 404)",
-          "19183 (ConnectTimeout)",
-          "27023 (ConnectTimeout)",
+          "19183 (HTTP 404)",
+          "27023 (HTTP 404)",
           "27039 (HTTP 404)",
           "27115 (HTTP 403)",
-          "27143 (ConnectTimeout)",
+          "27143 (HTTP 404)",
           "27157",
           "27161 (ConnectionError)"
         ],
         "remaining": [
           {
-            "label": "19061 (ConnectTimeout)",
-            "reason": "timeout"
+            "label": "19061 (HTTP 404)",
+            "reason": "http_404"
           },
           {
             "label": "19163 (HTTP 403)",
@@ -1323,12 +1317,12 @@
             "reason": "http_404"
           },
           {
-            "label": "19183 (ConnectTimeout)",
-            "reason": "timeout"
+            "label": "19183 (HTTP 404)",
+            "reason": "http_404"
           },
           {
-            "label": "27023 (ConnectTimeout)",
-            "reason": "timeout"
+            "label": "27023 (HTTP 404)",
+            "reason": "http_404"
           },
           {
             "label": "27039 (HTTP 404)",
@@ -1339,8 +1333,8 @@
             "reason": "http_403"
           },
           {
-            "label": "27143 (ConnectTimeout)",
-            "reason": "timeout"
+            "label": "27143 (HTTP 404)",
+            "reason": "http_404"
           },
           {
             "label": "27157",
@@ -1354,8 +1348,7 @@
         "remaining_by_reason": {
           "content_review": 1,
           "http_403": 2,
-          "http_404": 2,
-          "timeout": 4,
+          "http_404": 6,
           "transport": 1
         },
         "same_day_sources": [],
@@ -1367,11 +1360,11 @@
           "MN Renville (HTTP 403)",
           "MN Murray (HTTP 403)",
           "MN Cass (HTTP 403)",
-          "MN Benton (ConnectTimeout)",
-          "MN Morrison (ConnectTimeout)",
-          "MN Meeker (ConnectTimeout)",
-          "MN Stevens (ConnectTimeout)",
-          "MN Clay (ConnectTimeout)"
+          "MN Benton (HTTP 404)",
+          "MN Morrison (HTTP 404)",
+          "MN Meeker (HTTP 404)",
+          "MN Stevens (HTTP 404)",
+          "MN Clay (HTTP 404)"
         ],
         "remaining": [
           {
@@ -1387,29 +1380,29 @@
             "reason": "http_403"
           },
           {
-            "label": "MN Benton (ConnectTimeout)",
-            "reason": "timeout"
+            "label": "MN Benton (HTTP 404)",
+            "reason": "http_404"
           },
           {
-            "label": "MN Morrison (ConnectTimeout)",
-            "reason": "timeout"
+            "label": "MN Morrison (HTTP 404)",
+            "reason": "http_404"
           },
           {
-            "label": "MN Meeker (ConnectTimeout)",
-            "reason": "timeout"
+            "label": "MN Meeker (HTTP 404)",
+            "reason": "http_404"
           },
           {
-            "label": "MN Stevens (ConnectTimeout)",
-            "reason": "timeout"
+            "label": "MN Stevens (HTTP 404)",
+            "reason": "http_404"
           },
           {
-            "label": "MN Clay (ConnectTimeout)",
-            "reason": "timeout"
+            "label": "MN Clay (HTTP 404)",
+            "reason": "http_404"
           }
         ],
         "remaining_by_reason": {
           "http_403": 3,
-          "timeout": 5
+          "http_404": 5
         },
         "same_day_sources": [],
         "source_warnings": 8,
@@ -1630,21 +1623,21 @@
       },
       "municipal_hawkeye": {
         "issues": [
-          "IA 19049 (ConnectTimeout)",
-          "IA 19067 (ConnectTimeout)"
+          "IA 19049 (HTTP 404)",
+          "IA 19067 (HTTP 404)"
         ],
         "remaining": [
           {
-            "label": "IA 19049 (ConnectTimeout)",
-            "reason": "timeout"
+            "label": "IA 19049 (HTTP 404)",
+            "reason": "http_404"
           },
           {
-            "label": "IA 19067 (ConnectTimeout)",
-            "reason": "timeout"
+            "label": "IA 19067 (HTTP 404)",
+            "reason": "http_404"
           }
         ],
         "remaining_by_reason": {
-          "timeout": 2
+          "http_404": 2
         },
         "same_day_sources": [],
         "source_warnings": 2,
@@ -1972,7 +1965,6 @@
           "s2710940616 (ValueError)",
           "s2710948616 (ValueError)",
           "s2714503088 (HTTP 403)",
-          "s2714520294 (HTTP 403)",
           "s2717113222 (HTTP 406)",
           "s2717140940 (SSLError)",
           "s2717143792 (ValueError)",
@@ -2028,10 +2020,8 @@
           "tls": 1,
           "transport": 1
         },
-        "same_day_sources": [
-          "https://fairhaventwpmn.com/staff-directory/"
-        ],
-        "source_warnings": 11,
+        "same_day_sources": [],
+        "source_warnings": 10,
         "unresolved": 10
       },
       "municipal_ohboards": {
@@ -2123,8 +2113,8 @@
         "issues": [
           "IL 17099 highways (HTTP 403)",
           "IL 17053 reviewed edition (HTTP 403)",
-          "IL 17203 reviewed edition (ConnectTimeout)",
-          "IL 17037 reviewed edition (ValueError)",
+          "IL 17203 reviewed edition (HTTP 404)",
+          "IL 17037 reviewed edition (HTTP 403)",
           "IL 17143 reviewed edition (ValueError)",
           "IL 17077 reviewed edition (HTTP 404)"
         ],
@@ -2134,12 +2124,12 @@
             "reason": "http_403"
           },
           {
-            "label": "IL 17203 reviewed edition (ConnectTimeout)",
-            "reason": "timeout"
+            "label": "IL 17203 reviewed edition (HTTP 404)",
+            "reason": "http_404"
           },
           {
-            "label": "IL 17037 reviewed edition (ValueError)",
-            "reason": "content_review"
+            "label": "IL 17037 reviewed edition (HTTP 403)",
+            "reason": "http_403"
           },
           {
             "label": "IL 17143 reviewed edition (ValueError)",
@@ -2151,10 +2141,9 @@
           }
         ],
         "remaining_by_reason": {
-          "content_review": 2,
-          "http_403": 1,
-          "http_404": 1,
-          "timeout": 1
+          "content_review": 1,
+          "http_403": 2,
+          "http_404": 2
         },
         "same_day_sources": [
           "https://lasallecountyhighway.org/township-map-and-commissioners/"
@@ -2237,14 +2226,12 @@
           "www.ci.mora.mn.us p2744044 (HTTP 403)",
           "www.cityofmorganmn.com p2744116 (SSLError)",
           "springfieldmn.org p2761816 (HTTP 403)",
-          "lakewilsonmn.com p2735198 (HTTP 403)",
           "www.ci.aitkin.mn.us p2700460",
           "www.cityofcarver.com p2710144 (ConnectTimeout)",
           "www.lesterprairiemn.us p2736728",
           "www.cityofminnetrista.gov p2743306 (HTTP 403)",
           "www.cityofnya.com p2747520 (HTTP 403)",
           "www.parkersprairie.net p2749732 (HTTP 403)",
-          "pelicanrapids.com p2750164 (HTTP 403)",
           "www.exploregaylord.org p2723300 (HTTP 403)",
           "ci.redwood-falls.mn.us p2753656 (HTTP 403)",
           "www.trfmn.gov p2764570 (ConnectTimeout)",
@@ -2261,7 +2248,9 @@
           "vanburenny.gov s3606776760",
           "www.vestalny.gov s3600777255",
           "herkimercountyny.gov s3604334132",
-          "www.herkimercountyny.gov s3604342752"
+          "www.herkimercountyny.gov s3604342752",
+          "bridgewaterny.gov s3606508180 (ValueError)",
+          "www.rocklandcountyny.gov p3632754 (HTTP 403)"
         ],
         "remaining": [
           {
@@ -2585,11 +2574,8 @@
           "timeout": 21,
           "tls": 3
         },
-        "same_day_sources": [
-          "https://lakewilsonmn.com/city-officials-staff/",
-          "https://pelicanrapids.com/city-officials/"
-        ],
-        "source_warnings": 80,
+        "same_day_sources": [],
+        "source_warnings": 78,
         "unresolved": 78
       },
       "municipal_summit": {
@@ -2611,43 +2597,42 @@
       },
       "municipal_sunflower": {
         "issues": [
-          "Butler (ConnectTimeout)",
+          "Butler (HTTP 404)",
           "Clark (HTTP 403)",
-          "Franklin (ConnectTimeout)",
-          "Minnehaha (ValueError)",
-          "McPherson (ConnectTimeout)",
-          "Miami (ConnectTimeout)"
+          "Franklin (HTTP 404)",
+          "Minnehaha (HTTP 403)",
+          "McPherson (HTTP 404)",
+          "Miami (HTTP 404)"
         ],
         "remaining": [
           {
-            "label": "Butler (ConnectTimeout)",
-            "reason": "timeout"
+            "label": "Butler (HTTP 404)",
+            "reason": "http_404"
           },
           {
             "label": "Clark (HTTP 403)",
             "reason": "http_403"
           },
           {
-            "label": "Franklin (ConnectTimeout)",
-            "reason": "timeout"
+            "label": "Franklin (HTTP 404)",
+            "reason": "http_404"
           },
           {
-            "label": "Minnehaha (ValueError)",
-            "reason": "content_review"
+            "label": "Minnehaha (HTTP 403)",
+            "reason": "http_403"
           },
           {
-            "label": "McPherson (ConnectTimeout)",
-            "reason": "timeout"
+            "label": "McPherson (HTTP 404)",
+            "reason": "http_404"
           },
           {
-            "label": "Miami (ConnectTimeout)",
-            "reason": "timeout"
+            "label": "Miami (HTTP 404)",
+            "reason": "http_404"
           }
         ],
         "remaining_by_reason": {
-          "content_review": 1,
-          "http_403": 1,
-          "timeout": 4
+          "http_403": 2,
+          "http_404": 4
         },
         "same_day_sources": [],
         "source_warnings": 6,
@@ -2655,7 +2640,7 @@
       },
       "municipal_trustees": {
         "issues": [
-          "IL woodfordcountyil.gov (ConnectTimeout)",
+          "IL woodfordcountyil.gov (HTTP 404)",
           "IL www.mchenrycountyil.gov (HTTP 403)",
           "IL graftontownship.us (ConnectionError)",
           "IL hartlandtownshipil.org (HTTP 403)",
@@ -2663,8 +2648,8 @@
         ],
         "remaining": [
           {
-            "label": "IL woodfordcountyil.gov (ConnectTimeout)",
-            "reason": "timeout"
+            "label": "IL woodfordcountyil.gov (HTTP 404)",
+            "reason": "http_404"
           },
           {
             "label": "IL www.mchenrycountyil.gov (HTTP 403)",
@@ -2685,7 +2670,7 @@
         ],
         "remaining_by_reason": {
           "http_403": 2,
-          "timeout": 1,
+          "http_404": 1,
           "transport": 2
         },
         "same_day_sources": [],
@@ -2711,15 +2696,15 @@
       },
       "municipal_wabash": {
         "issues": [
-          "IN 18103 (ConnectTimeout)",
+          "IN 18103 (HTTP 404)",
           "IN 18063 (HTTP 404)",
           "IN 18155 (ValueError)",
-          "IN 18157 (ConnectTimeout)"
+          "IN 18157 (HTTP 404)"
         ],
         "remaining": [
           {
-            "label": "IN 18103 (ConnectTimeout)",
-            "reason": "timeout"
+            "label": "IN 18103 (HTTP 404)",
+            "reason": "http_404"
           },
           {
             "label": "IN 18063 (HTTP 404)",
@@ -2730,14 +2715,13 @@
             "reason": "content_review"
           },
           {
-            "label": "IN 18157 (ConnectTimeout)",
-            "reason": "timeout"
+            "label": "IN 18157 (HTTP 404)",
+            "reason": "http_404"
           }
         ],
         "remaining_by_reason": {
           "content_review": 1,
-          "http_404": 1,
-          "timeout": 2
+          "http_404": 3
         },
         "same_day_sources": [],
         "source_warnings": 4,
@@ -2780,10 +2764,10 @@
       "municipal_yearbooks": {
         "issues": [
           "www.stlawco.gov (ValueError)",
-          "www.steubencountyny.gov (ConnectTimeout)",
+          "www.steubencountyny.gov (HTTP 404)",
           "www.herkimercountyny.gov (ValueError)",
           "www.cayugacounty.gov (HTTP 403)",
-          "www.wyomingcountyny.gov (ConnectTimeout)"
+          "www.wyomingcountyny.gov (HTTP 404)"
         ],
         "remaining": [
           {
@@ -2791,8 +2775,8 @@
             "reason": "content_review"
           },
           {
-            "label": "www.steubencountyny.gov (ConnectTimeout)",
-            "reason": "timeout"
+            "label": "www.steubencountyny.gov (HTTP 404)",
+            "reason": "http_404"
           },
           {
             "label": "www.herkimercountyny.gov (ValueError)",
@@ -2803,14 +2787,14 @@
             "reason": "http_403"
           },
           {
-            "label": "www.wyomingcountyny.gov (ConnectTimeout)",
-            "reason": "timeout"
+            "label": "www.wyomingcountyny.gov (HTTP 404)",
+            "reason": "http_404"
           }
         ],
         "remaining_by_reason": {
           "content_review": 2,
           "http_403": 1,
-          "timeout": 2
+          "http_404": 2
         },
         "same_day_sources": [],
         "source_warnings": 5,
@@ -2834,7 +2818,7 @@
       "IA": 136,
       "ID": 87,
       "IL": 41,
-      "IN": 584,
+      "IN": 579,
       "KS": 931,
       "KY": 5,
       "MA": 10,
@@ -2871,10 +2855,10 @@
       "county": 14,
       "plantation": 3,
       "town": 1369,
-      "township": 2868,
+      "township": 2863,
       "village": 671
     },
-    "towns_without_roster": 6342,
+    "towns_without_roster": 6337,
     "township_cohort_6102": {
       "counties": 506,
       "counties_index_only": 17,
@@ -3661,11 +3645,11 @@
         "46127",
         "46135"
       ],
-      "newly_listed": 1951,
+      "newly_listed": 1956,
       "no_records_by_state": {
         "IA": 134,
         "IL": 35,
-        "IN": 222,
+        "IN": 217,
         "KS": 489,
         "MN": 327,
         "MO": 204,
@@ -4040,7 +4024,7 @@
         "46127": "403",
         "46135": "SSLError"
       },
-      "still_empty": 2868,
+      "still_empty": 2863,
       "tracked": 6102,
       "verified_alternate_hosts": 26
     },
