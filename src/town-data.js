@@ -5,6 +5,7 @@ municipal_geo 市镇地理|Municipal geography|Geografía municipal|Géographie 
 municipal_people 市镇公职|Municipal offices|Cargos municipales|Mandats municipaux
 municipal_names 市镇地名|Place names|Topónimos|Toponymes
 municipal_minutes 会议记录|Meeting records|Actas|Procès-verbaux
+mu_interimMayor 临时市长|Interim mayor|Alcalde interino|Maire par intérim
 mu_mayor 市长|Mayor|Alcalde o alcaldesa|Maire
 mu_townMayor 镇长|Town mayor|Alcalde o alcaldesa|Maire
 mu_villageMayor 村长|Village mayor|Alcalde o alcaldesa|Maire
@@ -186,6 +187,7 @@ function muOfficeKey(g,r){
  if(r.role==='executive'&&r.title==='Township Trustee')return 'mu_trustee'
  if(r.role==='board'&&/Trustee/i.test(r.title))return 'mu_boardTrustee'
  if(r.role==='board'&&/Town Supervisor/i.test(r.title))return 'mu_boardSupervisor'
+ if(r.role==='mayor'&&r.title==='Interim Mayor')return 'mu_interimMayor'
  if(r.role==='mayor')return town?'mu_townMayor':g.kind==='village'?'mu_villageMayor':'mu_mayor'
  if(r.role==='executive'&&r.title==='President')return 'mu_officePresident'
  if(r.role==='council'&&r.title==='At-Large Councilmember')return 'mu_atlarge'

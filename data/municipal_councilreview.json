@@ -1,0 +1,428 @@
+{
+  "checked": "2026-12-27",
+  "rows": {
+    "p2700190": [
+      {
+        "name": "Brian Anderson",
+        "role": "mayor",
+        "title": "Mayor",
+        "url": "https://www.adamsmn.com/government.html",
+        "checked": "2026-12-27",
+        "reviewBy": "2027-01-03",
+        "currentOffice": true
+      },
+      {
+        "name": "Nick Anderson",
+        "role": "council",
+        "title": "Council Member",
+        "url": "https://www.adamsmn.com/government.html",
+        "checked": "2026-12-27",
+        "reviewBy": "2027-01-03",
+        "currentOffice": true
+      },
+      {
+        "name": "Mike Cherney",
+        "role": "council",
+        "title": "Council Member",
+        "url": "https://www.adamsmn.com/government.html",
+        "checked": "2026-12-27",
+        "reviewBy": "2027-01-03",
+        "currentOffice": true
+      },
+      {
+        "name": "Christopher Quale",
+        "role": "council",
+        "title": "Council Member",
+        "url": "https://www.adamsmn.com/government.html",
+        "checked": "2026-12-27",
+        "reviewBy": "2027-01-03",
+        "currentOffice": true
+      },
+      {
+        "name": "Karen Ruechel",
+        "role": "council",
+        "title": "Council Member",
+        "url": "https://www.adamsmn.com/government.html",
+        "checked": "2026-12-27",
+        "reviewBy": "2027-01-03",
+        "currentOffice": true
+      }
+    ],
+    "p2704762": [
+      {
+        "name": "Kent Carda",
+        "role": "mayor",
+        "title": "Interim Mayor",
+        "url": "https://belgradecitymn.gov/index.asp?SEC=0C28F86F-9BCC-46AC-80F1-F6E41B87E496",
+        "checked": "2026-12-27",
+        "reviewBy": "2027-01-03",
+        "currentOffice": true
+      },
+      {
+        "name": "Betty Braegelman",
+        "role": "council",
+        "title": "Council Member",
+        "url": "https://belgradecitymn.gov/index.asp?SEC=0C28F86F-9BCC-46AC-80F1-F6E41B87E496",
+        "checked": "2026-12-27",
+        "reviewBy": "2027-01-03",
+        "currentOffice": true
+      },
+      {
+        "name": "Sarah Pflueger",
+        "role": "council",
+        "title": "Council Member",
+        "url": "https://belgradecitymn.gov/index.asp?SEC=0C28F86F-9BCC-46AC-80F1-F6E41B87E496",
+        "checked": "2026-12-27",
+        "reviewBy": "2027-01-03",
+        "currentOffice": true
+      },
+      {
+        "name": "Ray Wold",
+        "role": "council",
+        "title": "Council Member",
+        "url": "https://belgradecitymn.gov/index.asp?SEC=0C28F86F-9BCC-46AC-80F1-F6E41B87E496",
+        "checked": "2026-12-27",
+        "reviewBy": "2027-01-03",
+        "currentOffice": true
+      }
+    ],
+    "p2706148": [
+      {
+        "name": "Bryan Lehman",
+        "role": "council",
+        "title": "Councilor",
+        "url": "https://www.cityofbiwabik.com/council",
+        "checked": "2026-12-27",
+        "reviewBy": "2027-01-03",
+        "currentOffice": true
+      },
+      {
+        "name": "Dan Berg",
+        "role": "council",
+        "title": "Councilor",
+        "url": "https://www.cityofbiwabik.com/council",
+        "checked": "2026-12-27",
+        "reviewBy": "2027-01-03",
+        "currentOffice": true
+      },
+      {
+        "name": "Catharine Niemi",
+        "role": "council",
+        "title": "Councilor",
+        "url": "https://www.cityofbiwabik.com/council",
+        "checked": "2026-12-27",
+        "reviewBy": "2027-01-03",
+        "currentOffice": true
+      },
+      {
+        "name": "Patti Wallert",
+        "role": "council",
+        "title": "City Councilor",
+        "url": "https://www.cityofbiwabik.com/council",
+        "checked": "2026-12-27",
+        "reviewBy": "2027-01-03",
+        "currentOffice": true
+      }
+    ],
+    "p2712124": [
+      {
+        "name": "Belinda Brandt",
+        "role": "clerk",
+        "title": "City Clerk",
+        "url": "https://swiftcounty.gov/cityofficals",
+        "checked": "2026-12-27",
+        "reviewBy": "2027-01-03",
+        "currentOffice": true,
+        "endYear": 2026
+      },
+      {
+        "name": "Lisa Kent",
+        "role": "treasurer",
+        "title": "City Treasurer",
+        "url": "https://swiftcounty.gov/cityofficals",
+        "checked": "2026-12-27",
+        "reviewBy": "2027-01-03",
+        "currentOffice": true,
+        "endYear": 2028
+      }
+    ],
+    "p2715616": [
+      {
+        "name": "Greg Boosalis",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.dellwood.us/departments/city-council/",
+        "checked": "2026-12-27",
+        "reviewBy": "2027-01-03",
+        "currentOffice": true,
+        "corroborationOnly": true
+      },
+      {
+        "name": "Melissa Peltier",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.dellwood.us/departments/city-council/",
+        "checked": "2026-12-27",
+        "reviewBy": "2027-01-03",
+        "currentOffice": true,
+        "corroborationOnly": true
+      }
+    ],
+    "p2722814": [
+      {
+        "name": "Patrick Vescio",
+        "role": "council",
+        "title": "Councilmember at Large",
+        "url": "https://www.fridleymn.gov/Your-Government/City-Council-Commissions/Meet-Your-City-Council",
+        "checked": "2026-12-27",
+        "reviewBy": "2027-01-03",
+        "currentOffice": true
+      },
+      {
+        "name": "Luke Cardona",
+        "role": "council",
+        "title": "Councilmember",
+        "url": "https://www.fridleymn.gov/Your-Government/City-Council-Commissions/Meet-Your-City-Council",
+        "checked": "2026-12-27",
+        "reviewBy": "2027-01-03",
+        "currentOffice": true,
+        "district": "1"
+      },
+      {
+        "name": "Ryan Evanson",
+        "role": "council",
+        "title": "Councilmember",
+        "url": "https://www.fridleymn.gov/Your-Government/City-Council-Commissions/Meet-Your-City-Council",
+        "checked": "2026-12-27",
+        "reviewBy": "2027-01-03",
+        "currentOffice": true,
+        "district": "2"
+      },
+      {
+        "name": "Ann Bolkcom",
+        "role": "council",
+        "title": "Councilmember",
+        "url": "https://www.fridleymn.gov/Your-Government/City-Council-Commissions/Meet-Your-City-Council",
+        "checked": "2026-12-27",
+        "reviewBy": "2027-01-03",
+        "currentOffice": true,
+        "district": "3"
+      }
+    ],
+    "p2729672": [
+      {
+        "name": "Joann Schliep",
+        "role": "clerk_treasurer",
+        "title": "Clerk/Treasurer",
+        "url": "https://swiftcounty.gov/cityofficals",
+        "checked": "2026-12-27",
+        "reviewBy": "2027-01-03",
+        "currentOffice": true,
+        "endYear": 2026
+      }
+    ],
+    "p2750596": [
+      {
+        "name": "Tracy Seelbinder",
+        "role": "council",
+        "title": "Council Member",
+        "url": "https://www.petersonmn.com/administration",
+        "checked": "2026-12-27",
+        "reviewBy": "2027-01-03",
+        "currentOffice": true
+      },
+      {
+        "name": "Justin Simon",
+        "role": "council",
+        "title": "Council Member",
+        "url": "https://www.petersonmn.com/administration",
+        "checked": "2026-12-27",
+        "reviewBy": "2027-01-03",
+        "currentOffice": true
+      },
+      {
+        "name": "Kristina Grindland",
+        "role": "council",
+        "title": "Council Member",
+        "url": "https://www.petersonmn.com/administration",
+        "checked": "2026-12-27",
+        "reviewBy": "2027-01-03",
+        "currentOffice": true
+      },
+      {
+        "name": "Gail Boyum",
+        "role": "council",
+        "title": "Council Member",
+        "url": "https://www.petersonmn.com/administration",
+        "checked": "2026-12-27",
+        "reviewBy": "2027-01-03",
+        "currentOffice": true
+      }
+    ],
+    "p2754934": [
+      {
+        "name": "Sam Christenson",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://cityofrockcreek.org/?SEC=758ECC48-EF69-4F92-ACD0-635F90A80A12",
+        "checked": "2026-12-27",
+        "reviewBy": "2027-01-03",
+        "currentOffice": true
+      },
+      {
+        "name": "Nancy Rys",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://cityofrockcreek.org/?SEC=758ECC48-EF69-4F92-ACD0-635F90A80A12",
+        "checked": "2026-12-27",
+        "reviewBy": "2027-01-03",
+        "currentOffice": true
+      },
+      {
+        "name": "Dan Saumer",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://cityofrockcreek.org/?SEC=758ECC48-EF69-4F92-ACD0-635F90A80A12",
+        "checked": "2026-12-27",
+        "reviewBy": "2027-01-03",
+        "currentOffice": true
+      },
+      {
+        "name": "Don Ramberg",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://cityofrockcreek.org/?SEC=758ECC48-EF69-4F92-ACD0-635F90A80A12",
+        "checked": "2026-12-27",
+        "reviewBy": "2027-01-03",
+        "currentOffice": true
+      }
+    ],
+    "p2770366": [
+      {
+        "name": "Tammy Soderlund",
+        "role": "council",
+        "title": "Council Member",
+        "url": "https://willernie.org/contact.html",
+        "checked": "2026-12-27",
+        "reviewBy": "2027-01-03",
+        "currentOffice": true
+      },
+      {
+        "name": "Kate Siver",
+        "role": "council",
+        "title": "Council Member",
+        "url": "https://willernie.org/contact.html",
+        "checked": "2026-12-27",
+        "reviewBy": "2027-01-03",
+        "currentOffice": true
+      },
+      {
+        "name": "Kristine Cook",
+        "role": "council",
+        "title": "Council Member",
+        "url": "https://willernie.org/contact.html",
+        "checked": "2026-12-27",
+        "reviewBy": "2027-01-03",
+        "currentOffice": true
+      },
+      {
+        "name": "Andrew DeJong",
+        "role": "council",
+        "title": "Council Member",
+        "url": "https://willernie.org/contact.html",
+        "checked": "2026-12-27",
+        "reviewBy": "2027-01-03",
+        "currentOffice": true
+      }
+    ]
+  },
+  "checks": {
+    "p2700190": {
+      "city": "Adams",
+      "panel": [
+        "Mayor: Brian Anderson Council Members: Nick Anderson, Mike Cherney, Christopher Quale, Karen Ruechel City Clerk:"
+      ]
+    },
+    "p2704762": {
+      "city": "Belgrade",
+      "panel": [
+        "Kent Carda Title: Mayor Interim",
+        "Betty Braegelman Title: Council Member",
+        "Sarah Pflueger Title: Council Member",
+        "Ray Wold Title: Council Member"
+      ]
+    },
+    "p2706148": {
+      "city": "Biwabik",
+      "panel": [
+        "Bryan Lehman Title: Councilor",
+        "Dan Berg Title: Councilor",
+        "Catharine Niemi Title: Councilor",
+        "Patti Wallert Title: City Councilor"
+      ]
+    },
+    "p2712124": {
+      "city": "Clontarf",
+      "panel": [
+        "Clerk Belinda Brandt 2026 Treasurer Lisa Kent 2028"
+      ]
+    },
+    "p2715616": {
+      "city": "Dellwood",
+      "panel": [
+        "Greg Boosalis City Council Member",
+        "Melissa Peltier City Council Member"
+      ]
+    },
+    "p2722814": {
+      "city": "Fridley",
+      "panel": [
+        "Patrick Vescio - Councilmember-at-Large",
+        "Luke Cardona - Councilmember Ward 1",
+        "Ryan Evanson - Councilmember Ward 2",
+        "Ann Bolkcom - Councilmember Ward 3"
+      ]
+    },
+    "p2729672": {
+      "city": "Holloway",
+      "panel": [
+        "Clerk/Treasurer Joann Schliep 2026"
+      ]
+    },
+    "p2750596": {
+      "city": "Peterson",
+      "panel": [
+        "City Council Tracy Seelbinder 2028 Justin Simon 2028 Kristina Grindland 2026 Gail Boyum 2026 Maintenance"
+      ]
+    },
+    "p2754934": {
+      "city": "Rock Creek",
+      "panel": [
+        "Sam Christenson City Council Member",
+        "Nancy Rys City Council Member",
+        "Dan Saumer City Council Member",
+        "Don Ramberg City Council Member"
+      ]
+    },
+    "p2770366": {
+      "city": "Willernie",
+      "panel": [
+        "Council Member Tammy Soderlund",
+        "Council Member Kate Siver",
+        "Council Member Kristine Cook",
+        "Council Member Andrew DeJong"
+      ]
+    }
+  },
+  "sources": [
+    "https://belgradecitymn.gov/index.asp?SEC=0C28F86F-9BCC-46AC-80F1-F6E41B87E496",
+    "https://cityofrockcreek.org/?SEC=758ECC48-EF69-4F92-ACD0-635F90A80A12",
+    "https://swiftcounty.gov/cityofficals",
+    "https://willernie.org/contact.html",
+    "https://www.adamsmn.com/government.html",
+    "https://www.cityofbiwabik.com/council",
+    "https://www.dellwood.us/departments/city-council/",
+    "https://www.fridleymn.gov/Your-Government/City-Council-Commissions/Meet-Your-City-Council",
+    "https://www.petersonmn.com/administration"
+  ]
+}

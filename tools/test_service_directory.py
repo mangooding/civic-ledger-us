@@ -11,10 +11,26 @@ from feeds import municipal_harvey as ks
 
 from feeds import municipal_flintcities as league
 from feeds import municipal_jewell as jewell
+from feeds import municipal_councilreview as local
 
 DAY='2026-12-27'
 
 class RegistryTest(unittest.TestCase):
+    def test_minnesota_boundaries(self):
+        check=dict(city='Clontarf',panel=['Treasurer Example Name 2028'])
+        city=b'City of Clontarf: Title Name Term Ends '
+        text=b'Treasurer Example Name 2028'
+        self.assertTrue(local.matches(city+text,check))
+        self.assertFalse(local.matches(city+b'City of Danvers '+text,check))
+        self.assertFalse(local.matches(city+text+b' '+text,check))
+        self.assertFalse(local.matches(b'Fridley Councilmember Ward 2',dict(city='Fridley',panel=['Councilmember Ward 1'])))
+
+    def test_no_renewal_when_unavailable(self):
+        def failed(url):raise ConnectionError()
+        res=local.refresh(None,'2026-12-28',failed)
+        self.assertEqual(res['rows']['p2700190'][0]['checked'],DAY)
+        self.assertTrue(local.refresh(res,'2027-01-04',failed)['expired'])
+
     def test_card_scope(self):
         p=dict(name='Abc Def',title='Mayor')
         for s,expected in [('City of Elm Abc Def, Mayor,',True),
