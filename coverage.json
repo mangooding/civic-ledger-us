@@ -23,6 +23,7 @@
     "municipal_cornbelt": "2026-12-27",
     "municipal_cornfield": "2026-12-27",
     "municipal_council": "2026-12-27",
+    "municipal_councilreview": "2026-12-27",
     "municipal_counsel": "2026-12-27",
     "municipal_countycheck": "2026-12-27",
     "municipal_countyroll": "2026-12-27",
@@ -116,7 +117,7 @@
   "counts": {
     "county_offices": 32041,
     "municipal_geo": 37363,
-    "municipal_people": 159903,
+    "municipal_people": 159905,
     "national": 626,
     "towns_with_both": 13403,
     "towns_with_council": 23081,
@@ -191,12 +192,12 @@
       "retained": []
     },
     "alert_change": {
-      "baseline": "9df693f4c68e30776ef529493ef567b64f98c5f8",
+      "baseline": "d7924d262b39bcec47c205b8f9774c5df85e30c4",
       "deferred": 33,
       "direct_or_review": 270,
       "from_baseline": 303,
       "newly_seen": 0,
-      "not_repeated": 3,
+      "not_repeated": 0,
       "uncompared": 0,
       "unresolved": 303
     },
@@ -234,7 +235,7 @@
       "https://www.mcog.guam.gov/directory"
     ],
     "manually_reviewed_records": 3474,
-    "municipal_election_records": 5725,
+    "municipal_election_records": 5696,
     "municipal_gov_sites": {
       "checked": "2026-12-27",
       "count": 6335,
@@ -242,8 +243,8 @@
       "source": "https://get.gov/about/data/",
       "without_roster": 202
     },
-    "municipal_offices_with_second_source": 3728,
-    "municipal_records_needing_confirmation": 17571,
+    "municipal_offices_with_second_source": 3748,
+    "municipal_records_needing_confirmation": 17542,
     "municipal_source_warnings": {
       "adirondack": 1,
       "al": 1,
@@ -286,7 +287,7 @@
       "wheat": 4,
       "yearbooks": 5
     },
-    "municipal_units_with_second_source": 1731,
+    "municipal_units_with_second_source": 1733,
     "nh_conventions": {
       "checked": "2026-12-27",
       "counties": 10,
@@ -299,197 +300,211 @@
     },
     "ny_state_contact_records": 3580,
     "review_cohort_1046": {
-      "mixed": 964,
+      "mixed": 957,
       "previously_listed_listed": 3856,
-      "previously_pending_listed": 302,
-      "previously_pending_pending": 1727,
-      "previously_pending_unmatched": 2,
-      "roster_only": 82,
+      "previously_pending_listed": 320,
+      "previously_pending_pending": 1704,
+      "previously_pending_unmatched": 7,
+      "roster_only": 89,
       "towns": 1046,
-      "with_secondary_source": 1389
+      "with_secondary_source": 1406
     },
     "review_cohort_1073": {
-      "mixed": 992,
+      "mixed": 985,
       "previously_listed_listed": 3922,
-      "previously_pending_listed": 299,
-      "previously_pending_pending": 1780,
-      "previously_pending_unmatched": 2,
-      "roster_only": 81,
+      "previously_pending_listed": 317,
+      "previously_pending_pending": 1757,
+      "previously_pending_unmatched": 7,
+      "roster_only": 88,
       "towns": 1073,
-      "with_secondary_source": 1418
+      "with_secondary_source": 1435
     },
     "review_cohort_1181": {
-      "mixed": 1101,
+      "mixed": 1094,
       "previously_listed_listed": 4410,
       "previously_pending_different_role": 1,
-      "previously_pending_listed": 305,
-      "previously_pending_pending": 1968,
-      "previously_pending_unmatched": 3,
-      "roster_only": 80,
+      "previously_pending_listed": 323,
+      "previously_pending_pending": 1945,
+      "previously_pending_unmatched": 8,
+      "roster_only": 87,
       "towns": 1181,
-      "with_secondary_source": 1626
+      "with_secondary_source": 1643
     },
     "review_cohort_1206": {
-      "mixed": 1173,
+      "mixed": 1166,
       "previously_listed_listed": 4993,
       "previously_pending_different_role": 2,
-      "previously_pending_listed": 230,
-      "previously_pending_pending": 2094,
-      "previously_pending_unmatched": 3,
-      "roster_only": 33,
+      "previously_pending_listed": 248,
+      "previously_pending_pending": 2071,
+      "previously_pending_unmatched": 8,
+      "roster_only": 40,
       "towns": 1206,
-      "with_secondary_source": 1689
+      "with_secondary_source": 1706
     },
     "review_cohort_1216": {
-      "mixed": 1145,
+      "mixed": 1138,
       "previously_listed_listed": 4847,
       "previously_pending_different_role": 2,
-      "previously_pending_listed": 268,
-      "previously_pending_pending": 2060,
-      "previously_pending_unmatched": 3,
-      "roster_only": 71,
+      "previously_pending_listed": 286,
+      "previously_pending_pending": 2037,
+      "previously_pending_unmatched": 8,
+      "roster_only": 78,
       "towns": 1216,
-      "with_secondary_source": 1672
+      "with_secondary_source": 1689
     },
     "review_cohort_1231": {
-      "mixed": 1218,
+      "mixed": 1211,
       "previously_listed_listed": 5156,
       "previously_pending_different_role": 2,
-      "previously_pending_listed": 54,
-      "previously_pending_pending": 2175,
-      "previously_pending_unmatched": 2,
-      "roster_only": 13,
+      "previously_pending_listed": 72,
+      "previously_pending_pending": 2152,
+      "previously_pending_unmatched": 7,
+      "roster_only": 20,
       "towns": 1231,
-      "with_secondary_source": 1735
+      "with_secondary_source": 1752
     },
     "review_cohort_1321": {
-      "mixed": 1310,
+      "mixed": 1302,
       "previously_listed_listed": 5288,
-      "previously_pending_different_role": 2,
-      "previously_pending_listed": 56,
-      "previously_pending_pending": 2357,
-      "previously_pending_unmatched": 6,
-      "roster_only": 11,
+      "previously_pending_different_role": 3,
+      "previously_pending_listed": 74,
+      "previously_pending_pending": 2332,
+      "previously_pending_unmatched": 12,
+      "roster_only": 19,
       "towns": 1321,
-      "with_secondary_source": 1911
+      "with_secondary_source": 1928
     },
     "review_cohort_1336": {
-      "mixed": 1326,
+      "mixed": 1318,
       "previously_listed_listed": 5326,
-      "previously_pending_different_role": 2,
-      "previously_pending_listed": 46,
-      "previously_pending_pending": 2391,
-      "previously_pending_unmatched": 5,
-      "roster_only": 10,
+      "previously_pending_different_role": 3,
+      "previously_pending_listed": 64,
+      "previously_pending_pending": 2366,
+      "previously_pending_unmatched": 11,
+      "roster_only": 18,
       "towns": 1336,
-      "with_secondary_source": 1939
+      "with_secondary_source": 1956
     },
     "review_cohort_1343": {
-      "mixed": 1342,
+      "mixed": 1334,
       "previously_listed_listed": 5353,
-      "previously_pending_listed": 4,
-      "previously_pending_pending": 2435,
-      "roster_only": 1,
+      "previously_pending_different_role": 1,
+      "previously_pending_listed": 22,
+      "previously_pending_pending": 2410,
+      "previously_pending_unmatched": 6,
+      "roster_only": 9,
       "towns": 1343,
-      "with_secondary_source": 1931
+      "with_secondary_source": 1948
     },
     "review_cohort_1361": {
-      "mixed": 1361,
+      "mixed": 1353,
       "previously_listed_listed": 5390,
-      "previously_pending_pending": 2487,
+      "previously_pending_different_role": 1,
+      "previously_pending_listed": 18,
+      "previously_pending_pending": 2462,
+      "previously_pending_unmatched": 6,
+      "roster_only": 8,
       "towns": 1361,
-      "with_secondary_source": 1955
+      "with_secondary_source": 1972
     },
     "review_cohort_1386": {
-      "mixed": 1386,
+      "mixed": 1378,
       "previously_listed_listed": 5444,
-      "previously_pending_pending": 2534,
+      "previously_pending_different_role": 1,
+      "previously_pending_listed": 18,
+      "previously_pending_pending": 2509,
+      "previously_pending_unmatched": 6,
+      "roster_only": 8,
       "towns": 1386,
-      "with_secondary_source": 1981
+      "with_secondary_source": 1998
     },
     "review_cohort_1390": {
-      "mixed": 1390,
+      "mixed": 1382,
       "previously_listed_listed": 5467,
-      "previously_pending_pending": 2541,
+      "previously_pending_different_role": 1,
+      "previously_pending_listed": 18,
+      "previously_pending_pending": 2516,
+      "previously_pending_unmatched": 6,
+      "roster_only": 8,
       "towns": 1390,
-      "with_secondary_source": 2004
+      "with_secondary_source": 2021
     },
     "review_cohort_3015": {
-      "mixed": 192,
-      "pending_or_empty": 2739,
-      "previously_pending_different_role": 1,
-      "previously_pending_listed": 683,
-      "previously_pending_pending": 9068,
-      "previously_pending_unmatched": 7,
-      "roster_only": 84,
+      "mixed": 191,
+      "pending_or_empty": 2738,
+      "previously_pending_different_role": 2,
+      "previously_pending_listed": 686,
+      "previously_pending_pending": 9062,
+      "previously_pending_unmatched": 9,
+      "roster_only": 86,
       "towns": 3015,
-      "with_secondary_source": 751
+      "with_secondary_source": 754
     },
     "review_cohort_3030": {
       "mixed": 62,
-      "pending_or_empty": 2959,
+      "pending_or_empty": 2958,
       "previously_pending_different_role": 1,
-      "previously_pending_listed": 144,
-      "previously_pending_pending": 9220,
-      "previously_pending_unmatched": 2,
-      "roster_only": 9,
+      "previously_pending_listed": 147,
+      "previously_pending_pending": 9216,
+      "previously_pending_unmatched": 3,
+      "roster_only": 10,
       "towns": 3030,
-      "with_secondary_source": 212
+      "with_secondary_source": 215
     },
     "review_cohort_3046": {
-      "mixed": 220,
-      "pending_or_empty": 2739,
-      "previously_pending_different_role": 1,
-      "previously_pending_listed": 754,
-      "previously_pending_pending": 9102,
-      "previously_pending_unmatched": 30,
-      "roster_only": 87,
+      "mixed": 219,
+      "pending_or_empty": 2738,
+      "previously_pending_different_role": 2,
+      "previously_pending_listed": 757,
+      "previously_pending_pending": 9096,
+      "previously_pending_unmatched": 32,
+      "roster_only": 89,
       "towns": 3046,
-      "with_secondary_source": 821
+      "with_secondary_source": 824
     },
     "review_cohort_3054": {
-      "mixed": 154,
-      "pending_or_empty": 2882,
-      "previously_pending_different_role": 1,
-      "previously_pending_listed": 348,
-      "previously_pending_pending": 9254,
-      "previously_pending_unmatched": 7,
-      "roster_only": 18,
+      "mixed": 153,
+      "pending_or_empty": 2881,
+      "previously_pending_different_role": 2,
+      "previously_pending_listed": 351,
+      "previously_pending_pending": 9248,
+      "previously_pending_unmatched": 9,
+      "roster_only": 20,
       "towns": 3054,
-      "with_secondary_source": 416
+      "with_secondary_source": 419
     },
     "review_cohort_3068": {
-      "mixed": 524,
-      "pending_or_empty": 2371,
-      "previously_pending_different_role": 5,
-      "previously_pending_listed": 1773,
-      "previously_pending_pending": 8282,
-      "previously_pending_unmatched": 88,
-      "roster_only": 173,
+      "mixed": 523,
+      "pending_or_empty": 2370,
+      "previously_pending_different_role": 6,
+      "previously_pending_listed": 1776,
+      "previously_pending_pending": 8276,
+      "previously_pending_unmatched": 90,
+      "roster_only": 175,
       "towns": 3068,
-      "with_secondary_source": 1685
+      "with_secondary_source": 1688
     },
     "review_cohort_3101": {
-      "mixed": 264,
-      "pending_or_empty": 2739,
-      "previously_pending_different_role": 2,
-      "previously_pending_listed": 864,
-      "previously_pending_pending": 9194,
-      "previously_pending_unmatched": 31,
-      "roster_only": 98,
+      "mixed": 263,
+      "pending_or_empty": 2738,
+      "previously_pending_different_role": 3,
+      "previously_pending_listed": 867,
+      "previously_pending_pending": 9188,
+      "previously_pending_unmatched": 33,
+      "roster_only": 100,
       "towns": 3101,
-      "with_secondary_source": 931
+      "with_secondary_source": 934
     },
     "review_cohort_3156": {
-      "mixed": 379,
-      "pending_or_empty": 2552,
-      "previously_pending_different_role": 32,
-      "previously_pending_listed": 1490,
-      "previously_pending_pending": 8817,
-      "previously_pending_unmatched": 102,
-      "roster_only": 225,
+      "mixed": 378,
+      "pending_or_empty": 2551,
+      "previously_pending_different_role": 33,
+      "previously_pending_listed": 1493,
+      "previously_pending_pending": 8811,
+      "previously_pending_unmatched": 104,
+      "roster_only": 227,
       "towns": 3156,
-      "with_secondary_source": 1350
+      "with_secondary_source": 1353
     },
     "review_cohort_319": {
       "mixed": 229,
@@ -503,95 +518,101 @@
       "towns": 319
     },
     "review_cohort_3301": {
-      "mixed": 373,
-      "pending_or_empty": 2739,
-      "previously_pending_different_role": 31,
-      "previously_pending_listed": 1344,
-      "previously_pending_pending": 9382,
-      "previously_pending_unmatched": 96,
-      "roster_only": 189,
+      "mixed": 372,
+      "pending_or_empty": 2738,
+      "previously_pending_different_role": 32,
+      "previously_pending_listed": 1347,
+      "previously_pending_pending": 9376,
+      "previously_pending_unmatched": 98,
+      "roster_only": 191,
       "towns": 3301,
-      "with_secondary_source": 1343
+      "with_secondary_source": 1346
     },
     "review_cohort_3304": {
       "mixed": 46,
-      "pending_or_empty": 3235,
+      "pending_or_empty": 3234,
       "previously_pending_different_role": 2,
-      "previously_pending_listed": 157,
-      "previously_pending_pending": 9961,
-      "previously_pending_unmatched": 6,
-      "roster_only": 23,
+      "previously_pending_listed": 160,
+      "previously_pending_pending": 9957,
+      "previously_pending_unmatched": 7,
+      "roster_only": 24,
       "towns": 3304,
-      "with_secondary_source": 218
+      "with_secondary_source": 221
     },
     "review_cohort_3598": {
       "mixed": 44,
-      "pending_or_empty": 3547,
+      "pending_or_empty": 3546,
       "previously_pending_different_role": 1,
-      "previously_pending_listed": 91,
-      "previously_pending_pending": 10396,
-      "roster_only": 7,
+      "previously_pending_listed": 94,
+      "previously_pending_pending": 10392,
+      "previously_pending_unmatched": 1,
+      "roster_only": 8,
       "towns": 3598,
-      "with_secondary_source": 161
+      "with_secondary_source": 164
     },
     "review_cohort_3759": {
       "mixed": 29,
-      "pending_or_empty": 3723,
-      "previously_pending_listed": 81,
-      "previously_pending_pending": 11133,
-      "roster_only": 7,
+      "pending_or_empty": 3722,
+      "previously_pending_listed": 84,
+      "previously_pending_pending": 11129,
+      "previously_pending_unmatched": 1,
+      "roster_only": 8,
       "towns": 3759,
-      "with_secondary_source": 151
+      "with_secondary_source": 154
     },
     "review_cohort_4056": {
       "mixed": 4,
-      "pending_or_empty": 4050,
-      "previously_pending_listed": 33,
-      "previously_pending_pending": 11418,
-      "roster_only": 2,
+      "pending_or_empty": 4049,
+      "previously_pending_listed": 36,
+      "previously_pending_pending": 11414,
+      "previously_pending_unmatched": 1,
+      "roster_only": 3,
       "towns": 4056,
-      "with_secondary_source": 103
+      "with_secondary_source": 106
     },
     "review_cohort_4120": {
-      "pending_or_empty": 4120,
-      "previously_pending_pending": 11562,
+      "pending_or_empty": 4119,
+      "previously_pending_listed": 3,
+      "previously_pending_pending": 11558,
+      "previously_pending_unmatched": 1,
+      "roster_only": 1,
       "towns": 4120,
-      "with_secondary_source": 70
+      "with_secondary_source": 73
     },
     "review_cohort_710": {
-      "mixed": 597,
+      "mixed": 590,
       "previously_listed_listed": 2442,
-      "previously_pending_listed": 461,
-      "previously_pending_pending": 1034,
-      "previously_pending_unmatched": 1,
-      "roster_only": 113,
+      "previously_pending_listed": 479,
+      "previously_pending_pending": 1011,
+      "previously_pending_unmatched": 6,
+      "roster_only": 120,
       "towns": 710,
-      "with_secondary_source": 802
+      "with_secondary_source": 819
     },
     "review_cohort_767": {
-      "mixed": 690,
+      "mixed": 683,
       "previously_listed_listed": 3054,
-      "previously_pending_listed": 300,
-      "previously_pending_pending": 1173,
-      "previously_pending_unmatched": 1,
-      "roster_only": 77,
+      "previously_pending_listed": 318,
+      "previously_pending_pending": 1150,
+      "previously_pending_unmatched": 6,
+      "roster_only": 84,
       "towns": 767,
-      "with_secondary_source": 836
+      "with_secondary_source": 853
     },
     "review_cohort_885": {
-      "mixed": 804,
+      "mixed": 797,
       "previously_listed_listed": 3489,
-      "previously_pending_listed": 259,
-      "previously_pending_pending": 1402,
-      "previously_pending_unmatched": 1,
-      "roster_only": 81,
+      "previously_pending_listed": 277,
+      "previously_pending_pending": 1379,
+      "previously_pending_unmatched": 6,
+      "roster_only": 88,
       "towns": 885,
-      "with_secondary_source": 1087
+      "with_secondary_source": 1104
     },
     "review_flow": {
       "baseline": "19b5572",
       "pending_records": {
-        "election": 5725,
+        "election": 5696,
         "filing": 1458,
         "local_directory": 6808,
         "state_directory": 3580
@@ -608,10 +629,12 @@
           "mixed": 332
         },
         "mixed": {
-          "mixed": 1390
+          "listed": 8,
+          "mixed": 1382
         },
         "unconfirmed": {
-          "unconfirmed": 4120
+          "listed": 1,
+          "unconfirmed": 4119
         }
       }
     },
@@ -2859,9 +2882,9 @@
         "unresolved": 5
       }
     },
-    "towns_mixed_evidence": 1734,
-    "towns_with_election_evidence": 1901,
-    "towns_with_only_election_or_state_contacts": 4944,
+    "towns_mixed_evidence": 1726,
+    "towns_with_election_evidence": 1892,
+    "towns_with_only_election_or_state_contacts": 4943,
     "towns_without_people_by_state": {
       "AK": 4,
       "AL": 22,
