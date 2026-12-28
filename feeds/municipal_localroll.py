@@ -33,7 +33,31 @@ def table(raw, source):
     return rows
 
 
+FELTON='https://cityoffelton.com/mayor'
+
+
+def felton_mayor(raw,people):
+    """Match the named mayor below the official duties, excluding widgets."""
+    if len(people)!=1:return False
+    code,p=people[0]
+    if (code!='p2720834' or p.get('role')!='mayor' or p.get('unitName')!='Felton'
+            or p.get('url')!=FELTON):return False
+    html=re.sub(r'(?is)<(script|style|nav|header|footer|noscript)\b.*?</\1>',' ',
+                raw.decode('utf8','replace'))
+    entries=re.findall(r'(?is)<h1\b[^>]*>\s*Mayor\s*</h1>\s*'
+                       r'<div\s+class="entry-content">\s*(.*?)</div>',html)
+    if len(entries)!=1:return False
+    parts=re.fullmatch(r'(?is)\s*<p\b[^>]*>([^<>]+)</p>\s*<p\b[^>]*>([^<>]+)</p>\s*',entries[0])
+    if not parts:return False
+    duties,name=map(_plain,parts.groups())
+    return (duties.startswith("The responsibility of the City of Felton's Mayor is to serve ")
+            and duties.endswith('guiding our community through continued growth and success.')
+            and not re.search(r'(?i)\b(?:vacant|vacancy|former|interim|resigned|acting|election)\b',duties)
+            and name==p['name'])
+
+
 def confirm(raw,people):
+    if people and people[0][1].get('url')==FELTON:return felton_mayor(raw,people)
     source=people[0][1]['directoryType']
     if source in ('genesee','clerks','monroe'):
         offices=table(raw,source)
@@ -58,6 +82,11 @@ def refresh(previous,day,reader=_read):
     old=previous or seed
     editions,version=reviewed_pages()
     retry=retry_hosts(old,seed,day,version)
+    # One isolated recheck after the Felton layout change. Do not retry a
+    # network denial or replay the entire state when this parser is upgraded.
+    if (retry is not None and not old.get('feltonEntry')
+            and 'cityoffelton.com (office review)' in old.get('warnings',[])):
+        retry.add('cityoffelton.com')
     if retry==set():return old
     groups=defaultdict(list)
     for c,people in seed['rows'].items():
@@ -89,7 +118,7 @@ def refresh(previous,day,reader=_read):
         for records,warning in pool.map(one,(u for u in sorted(groups) if not retry or urlsplit(u).hostname in retry)):
             for c,p in records:rows[c].append(p)
             if warning:warnings.append(warning)
-    result=dict(_package(rows,day,warnings),sources=seed['sources'],edition=version)
+    result=dict(_package(rows,day,warnings),sources=seed['sources'],edition=version,feltonEntry=True)
     if retry:result['transientRetry']=day
     if not rows:result['expired']=True
     return result

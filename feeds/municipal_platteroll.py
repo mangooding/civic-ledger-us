@@ -41,7 +41,8 @@ def refresh(previous, day, reader=_read):
         for code in (codes + codes)[first:first + size]:
             try:
                 url = rows[code][0]['url'].split('#')[0]
-                data = reader(url)
+                # Scanned township packets in this edition reach 10 MB.
+                data = reader(url, limit=12_000_000) if reader is _read else reader(url)
                 if _matches(data, seed['digests'][code]):
                     failures.pop(code, None)
                 else:

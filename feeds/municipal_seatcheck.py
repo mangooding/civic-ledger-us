@@ -14,6 +14,34 @@ from .http_client import issue
 from .directory_checks import retry_hosts
 
 
+TIOGA='https://www.tiogacountyny.gov/departments/real-property-assessment-rolls/'
+PREVIOUS_TIOGA='https://www.ph.tiogacountyny.com/departments/real-property-assessment-rolls/'
+# Reviewed local spellings alongside the existing state-record names.
+TIOGA_NAMES={'Catherine Kozemko':'Catherine Kozemko','Denise M. Spaulding':'Denise Spaulding',
+             'Frances J. Butler':'Frances Butler','Terie W. Huseby':'Terie Huseby'}
+
+
+def tioga_offices(raw):
+    """Join town tabs to assessor panels by ID, never by street or postal city."""
+    html=raw.decode('utf8','replace')
+    sections=[s for s in re.findall(r'(?is)<section\b[^>]*>(.*?)</section>',html)
+              if re.search(r'(?i)Town &amp; Village Assessors\s*</h1>',s)]
+    if len(sections)!=1:return {}
+    section=sections[0]
+    tabs=re.findall(r'(?is)<a href="#(tab-\d+)"[^>]*\brole="tab"[^>]*>([^<>]+)</a>',section)
+    panels=re.findall(r'(?is)<div role="tabpanel" class="tab-pane[^"]*" id="(tab-\d+)">(.*?)</div>',section)
+    labels=dict(tabs)
+    if (len(labels)!=len(tabs) or len(set(labels.values()))!=len(tabs)
+            or len(tabs)!=len(panels) or set(labels)!=set(dict(panels))):return {}
+    offices={}
+    for tab,body in panels:
+        # The official Tioga panel splits one name across adjacent <strong> tags.
+        match=re.match(r'(?is)\s*<p>((?:<strong>[^<>]+</strong>)+)</p>',body)
+        if match and not re.search(r'(?i)\b(?:former|vacant|retired|acting|interim|resigned)\b',body):
+            offices[labels[tab]]=re.sub(r'(?i)</?strong>','',match[1]).strip()
+    return offices
+
+
 def in_office(text,p,unit):
     if _key(unit) not in _key(text):return False
     name=r'\s+'.join(map(re.escape,p['name'].split()))
@@ -44,7 +72,14 @@ def refresh(previous,day,reader=_read):
     old=previous or seed
     if day==seed['checked']:return seed
     editions,version=reviewed_pages()
+    # Invalidate the replaced directory only, without re-fetching every
+    # unrelated host on a second same-day run.
+    changed=PREVIOUS_TIOGA in old.get('sources',[])
+    if changed:
+        old=dict(old,sources=sorted(TIOGA if u==PREVIOUS_TIOGA else u for u in old['sources']))
     retry=retry_hosts(old,seed,day,version)
+    if changed and retry is not None:
+        retry.update((urlsplit(PREVIOUS_TIOGA).hostname,urlsplit(TIOGA).hostname))
     if retry==set():return old
     geo=json.loads((ROOT/'data/municipal_geo.json').read_bytes())['rows']
     sites=defaultdict(lambda:defaultdict(list))
@@ -78,11 +113,23 @@ def refresh(previous,day,reader=_read):
             # renewal. No name or role is inferred from a menu by itself.
             specific=office_text(raw,url) if reason=='office review' and not raw.startswith(b'%PDF') and url in editions else text
             reviewed=edition_matches(editions.get(url),specific,group,day)
+            tioga=tioga_offices(raw) if url==TIOGA and reason=='office review' else {}
             unmatched=False
             for c,p in group:
                 historical='.pdf' in url.lower()
                 if historical and day>p['reviewBy']:
                     unmatched=True
+                    continue
+                if url==TIOGA:
+                    if (c.startswith('s36107') and p['role']=='assessor' and p['name'] in TIOGA_NAMES
+                            and tioga.get(geo[c]['stem'])==TIOGA_NAMES[p['name']]):
+                        rows.append((c,dict(p,checked=day,indexedRoll=False,
+                                            reviewBy=(today+timedelta(days=30)).isoformat())))
+                    else:
+                        unmatched=True
+                        prior=held.get((c,p['existing']))
+                        if (not prior or prior['url']==PREVIOUS_TIOGA) and p['reviewBy']>=day:prior=p
+                        if prior and prior['url']==TIOGA:rows.append((c,prior))
                     continue
                 if reviewed:
                     rows.append((c,dict(p,checked=day,indexedRoll=False)))

@@ -154,7 +154,7 @@ function chainInspector(node){
  const partner=p.town&&nextLocal(['muJoint'])
  const seenTowns=new Set([...visited].map(k=>who[k]?.town).filter(Boolean))
  const across=p.county&&edges.find(e=>!visited.has(e.id)&&!who[e.id].evidence&&e.facts.some(f=>f.kind==='muDesk'&&!seenTowns.has(f.town)))?.id
- const targets=[[across,'mu_otherTown'],[partner,'mu_joinLink'],[p.town&&nextLocal(['muLeague']),'mu_leagueJump'],[p.town&&nextLocal(['muPolicy']),'mu_jumpPolicy'],[p.town&&nextLocal(['muPosting','muClerk']),'mu_jumpPost'],[p.town&&nextLocal(['muTransport']),'mu_jumpVote'],[council,'chainToCouncil'],[p.town&&nextLocal(['muDesk']),'mu_jumpDesk'],[county,'chainToCounty'],[stateID,'chainToState'],['us-potus','chainToNational']].filter(([next])=>next&&who[next]&&!visited.has(next))
+ const targets=[[across,'mu_otherTown'],[partner,'mu_joinLink'],[p.town&&nextLocal(['muLeague']),'mu_leagueJump'],[p.town&&nextLocal(['muPolicy']),'mu_jumpPolicy'],[p.town&&nextLocal(['muPosting','muClerk','muRegistry']),'mu_jumpPost'],[p.town&&nextLocal(['muTransport']),'mu_jumpVote'],[council,'chainToCouncil'],[p.town&&nextLocal(['muDesk']),'mu_jumpDesk'],[county,'chainToCounty'],[stateID,'chainToState'],['us-potus','chainToNational']].filter(([next])=>next&&who[next]&&!visited.has(next))
  const jumps=targets.length?`<div class="chainJumps">${targets.map(([next,label])=>`<button type="button" data-ct="chainQuick" data-cgoal="${next}">${t(label)} ${icon('next')}</button>`).join('')}</div>`:''
  const summary=edge?`<div class="chainOrigin">${chainStrength(edge.level)}<button data-cjump="${parent.key}">${h(nfName(who[parent.id]))}</button>${icon('arrow')}</div>`:`<div class="chainOrigin">${bi('chainStart')}</div>`
  const tools=edges.length&&node.count!==0?`<button class="btn dark" data-ca="${key}">${mode==='f'?t('chainTidy'):t('chainFull')} · ${edges.length}</button>`:''
@@ -287,7 +287,7 @@ function mountChains(){
   host.querySelector('[data-ct="chainUndo"]').disabled=!undo.length
   const trailName=(id,i)=>{
    const p=who[id]
-   const adjacent=[ids[i-1],ids[i+1]].some(x=>p.sharedOffices?.includes(x))
+   const adjacent=[ids[i-1],ids[i+1]].some(x=>p.sharedOffices?.includes(x)||p.registryOffices?.includes(x))
    return adjacent&&p.town?nfName(p)+' · '+muText(townById.get(p.town)):nfName(p)
   }
   trail.innerHTML=ids.map((id,i)=>`<button data-cjump="${ids.slice(0,i+1).join('.')}">${h(trailName(id,i))}</button>`).join(icon('next'))

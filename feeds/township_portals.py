@@ -60,7 +60,8 @@ CLERK_HOSTS={
     '46127':'unioncountysd.org',
     '17149':'pikecountyil.org','20013':'brcoks.org','20019':'chautauquacountyks.com',
     '20033':'comanchecoks.org','20047':'edwardscountyks.org','20123':'mitchellcountykansas.com',
-    '20143':'ottawa-county.cichosting.com','20145':'pawneecountykansas.org'
+    '20143':'ottawa-county.cichosting.com','20145':'pawneecountykansas.org',
+    '20089':'jewellcountykansas.net'
 }
 
 

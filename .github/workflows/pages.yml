@@ -46,6 +46,8 @@ jobs:
         run: |
           python tools/test_directory_checks.py
           python tools/test_dickinson.py
+          python tools/test_local_office_entries.py
+          python tools/test_service_directory.py
       - name: Read the previous public coverage report
         id: baseline
         env:

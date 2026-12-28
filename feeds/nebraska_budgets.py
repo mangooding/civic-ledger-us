@@ -10,7 +10,11 @@ INDEX='https://www.nebraska.gov/auditor/reports/index.cgi'
 KINDS=('Townships','Cities and Villages')
 YEAR='2026-2027'
 # Listed by the register, but the actual document was missing on inspection.
-MISSING={'Center_Township_Butler_County_B2627.pdf'}
+MISSING={'Center_Township_Butler_County_B2627.pdf',
+         'Algernon_Township_Custer_County_B2627.pdf',
+         'Bone_Creek_Township_Butler_County_B2627.pdf',
+         'Chester_Township_Saunders_County_B2627.pdf',
+         'Franklin_Township_Butler_County_B2627.pdf'}
 
 @lru_cache(maxsize=1)
 def seed():

@@ -15,6 +15,7 @@ Object.assign(dict,{
  muDepartment:['市镇部门关联','Municipal staff','Personal municipal','Personnel communal'],
  muTerm:['任期重叠','Overlapping terms','Mandatos coincidentes','Mandats concomitants'],
  muElection:['同地同届选举','Same local election','Misma elección local','Même scrutin local'],
+ muRegistry:['同一州名录列为两地主管','Listed for both communities','Figura para ambas localidades','Figure pour les deux communes'],
  muClerk:['同一人跨镇担任书记官或副职','Clerk or deputy in another township','Secretaría o suplencia en otro municipio','Greffier ou adjoint dans une autre commune'],
  muPosting:['同一评估员跨镇任职','Same assessor in another town','Mismo asesor en otra localidad','Même évaluateur dans une autre commune'],
  muLeague:['同为市政联盟董事会成员','Municipal League board members','Miembros de la junta municipal regional','Membres du conseil de la ligue municipale'],
@@ -27,7 +28,7 @@ Object.assign(dict,{
  muDesk:['县选务岗位 · 同辖区','County election office · same jurisdiction','Oficina electoral · misma jurisdicción','Bureau électoral · même territoire'],
  muArea:['辖区关联','Shared jurisdiction','Jurisdicción común','Territoire commun']
 })
-for(const k of ['coDelegation','coBoard','coSame','coSeat','coState','muLead','muBoard','muPlanning','muElection','muTerm','muJoint','muPosting','muClerk','muTransport','muLeague','muPolicy','muMetro','muDepartment','muOffice','muArea','muDesk'])relationKinds[k]=k
+for(const k of ['coDelegation','coBoard','coSame','coSeat','coState','muLead','muBoard','muPlanning','muElection','muTerm','muJoint','muPosting','muClerk','muRegistry','muTransport','muLeague','muPolicy','muMetro','muDepartment','muOffice','muArea','muDesk'])relationKinds[k]=k
 const nfName=(p)=>li()?p.name:p.zh||p.name
 const netOffice=p=>{
  const town=graphTown(p)
@@ -126,7 +127,11 @@ function netSuggestions(q,mode){
 function evidence(f,left,right){
  const a=who[left],b=who[right]
  let headline='',context='',refs=''
- if(['muJoint','muPosting','muClerk','muTransport'].includes(f.kind)){
+ if(f.kind==='muRegistry'){
+  headline=bi('mu_registryPeers')
+  context=[a,b].map(x=>muText(graphTown(x))+' · '+muPosition(x)).join(' / ')
+  refs=external(f.source,t('mu_registry'))
+ }else if(['muJoint','muPosting','muClerk','muTransport'].includes(f.kind)){
   const county=countyById.get(f.county)
   headline=coLink(county)
   context=[a,b].map(x=>muText(graphTown(x))+' · '+muPosition(x)).join(' / ')

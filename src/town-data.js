@@ -77,6 +77,7 @@ mu_prior2022 2022 年选举档案|2022 election archive|Archivo electoral de 202
 mu_priorNote 以下胜选记录仅供查档，不证明现任，也不用于建立现任关系。点击姓名查阅州计票原件，末尾为选举编号。|These results do not establish current service or create links in the current network. Open a name for the state file. The final number is the race ID.|Estos resultados no acreditan el ejercicio actual ni generan vínculos en la red actual. Abra un nombre para ver el archivo estatal. El último número identifica la elección.|Ces résultats ne prouvent pas un mandat en cours et ne créent aucun lien dans le réseau actuel. Ouvrez un nom pour consulter le fichier officiel. Le dernier numéro identifie le scrutin.
 mu_voteCount 票|votes|votos|voix
 mu_indexedRoll 依据已索引文献，原件待复查|Indexed document, original pending review|Documento indexado, original por revisar|Document indexé, original à vérifier
+mu_writeIn 县政府补写票计票原件（PDF）|County write-in tally (PDF)|Recuento oficial de votos por escrito (PDF)|Décompte des votes par inscription (PDF)
 mu_stateTally 州选委会分选区计票表（ZIP）|State precinct totals (ZIP)|Resultados estatales por precinto (ZIP)|Résultats par bureau de vote (ZIP)
 mu_neBudget 内布拉斯加州预算档案（签署人任职待核）|Nebraska budget filing (signatories’ tenure unverified)|Presupuesto de Nebraska (mandatos por verificar)|Budget du Nebraska (mandats à vérifier)
 mu_ksBudget 堪萨斯州预算档案（查签署人）|Kansas budget filing (signatories)|Presupuesto de Kansas (firmantes)|Budget du Kansas (signataires)
@@ -130,6 +131,14 @@ mu_clerk_treasurer 书记官兼司库|Clerk and treasurer|Secretaría y tesorer�
 mu_fiscal 财务官|Fiscal officer|Responsable fiscal|Responsable des finances
 mu_attorney 市镇法律顾问|Municipal attorney|Asesoría jurídica municipal|Conseil juridique municipal
 mu_judge 市镇法院法官|Municipal judge|Juez municipal|Juge municipal
+mu_flood_admin 防洪事务主管|Floodplain administrator|Responsable de zonas inundables|Responsable des zones inondables
+mu_emergency_coord 应急协调员|Emergency coordinator|Coordinador de emergencias|Coordinateur des urgences
+mu_townshipIndex 同县乡镇公职索引|Township officers in this county|Autoridades locales del condado|Responsables des communes du comté
+mu_indexInfo 点击乡镇名查看全部已收录职务，点击姓名进入关系链。标有待核的人员尚无在任确认。|Open a township for its listed offices or select a name to follow the network. Pending entries lack confirmation of current service.|Abre un municipio para consultar cargos o selecciona un nombre para ver su red. Los registros pendientes requieren verificación.|Ouvrez une commune pour consulter les fonctions ou un nom pour explorer le réseau. Les mandats en attente restent à confirmer.
+mu_moDirectory 密苏里州应急与防洪主管名录|Missouri emergency and floodplain directory|Directorio de emergencias e inundaciones de Misuri|Annuaire des urgences et inondations du Missouri
+mu_registry 州政府职务名录|State directory|Directorio estatal|Annuaire de l’État
+mu_registryPeers 同一主管在州名录中的其他辖区|Other communities listed for this administrator|Otras localidades que figuran para este responsable|Autres communes indiquées pour ce responsable
+mu_registryNote 州名录列出的专业岗位。未确认当前任职，也不代表当选市长或议员。|The state directory lists this service role. Current tenure and elected office are unconfirmed.|El directorio estatal indica esta función técnica. No acredita el mandato actual ni un cargo electivo.|L’annuaire de l’État mentionne cette fonction technique. Il ne confirme ni le mandat actuel ni une charge élective.
 mu_fire_chief 消防局长|Fire chief|Jefatura de bomberos|Chef des pompiers
 mu_police_chief 警察局长|Police chief|Jefatura de policía|Chef de la police
 mu_finance 财政主管|Finance director|Dirección financiera|Direction financière
@@ -166,7 +175,7 @@ const muTitle=g=>dual()&&g.zh?pair(g.zh,g.name):h(muText(g))
 const muLink=(g,txt,cls='')=>link('towns',{id:g.id},txt||muTitle(g),cls)
 const muLeader=r=>['mayor','executive','supervisor'].includes(r.role)
 const muNamedBoard=r=>r.role==='town_officer'&&r.currentOffice&&!r.evidence&&['Township Supervisor','Township Board Chair'].includes(r.title)
-const muService=p=>!muNamedBoard(p)&&['recorder','clerk_recorder','clerk','treasurer','clerk_treasurer','fiscal','attorney','judge','fire_chief','police_chief','finance','works','assistant_manager','deputy_clerk','court_clerk','court_admin','engineer','planning','hr','development','parks','library','planning_member','assessor','tax_collector','highways','auditor','town_officer'].includes(p.role)
+const muService=p=>!muNamedBoard(p)&&['recorder','clerk_recorder','clerk','treasurer','clerk_treasurer','fiscal','attorney','judge','fire_chief','police_chief','finance','works','assistant_manager','deputy_clerk','court_clerk','court_admin','engineer','planning','hr','development','parks','library','planning_member','assessor','tax_collector','highways','auditor','town_officer','flood_admin','emergency_coord'].includes(p.role)
 const muBoardRole=r=>muNamedBoard(r)||['chair','vicechair','council','board'].includes(r.role)||r.role==='deputy'&&/pro tem|council/i.test(r.title)
 const muDistrict=(p,i=li())=>p.town&&p.district?['第'+p.district+'区',(['p1714000','p1150000'].includes(p.town)?'Ward ':'District ')+p.district,'Distrito '+p.district,'District '+p.district][i]:''
 const muPosition=p=>[t(office(p)),muDistrict(p)].filter(Boolean).join(' · ')
@@ -248,18 +257,28 @@ function muSharedOffices(p,path=[p.id]){
  if(peers.length)return '<details class="muSources"><summary>'+t('mu_joint')+' · '+peers.length+'</summary><div>'+
   external(p.jointSource,t('mu_joint'))+peers.map(q=>link('network',{person:q.id,layout:'chain'},h(q.name)+' · '+muTitle(townById.get(q.town)),'ext')).join('')+'</div></details>'
 
+ if(p.registryOffices?.length){
+  const listed=muRegistryPeers(p)
+  if(listed.length)return '<details class="muSources"><summary>'+t('mu_registryPeers')+' · '+listed.length+'</summary><div>'+
+   external(p.url,t('mu_registry'))+listed.map(q=>link('network',muBranch(path,q),muTitle(townById.get(q.town)),'ext muRegistryLink')).join('')+'</div></details>'
+ }
  if(!p.sharedOffices?.length||!p.contractSource)return ''
  const others=p.sharedOffices.map(id=>who[id]).filter(q=>q?.town&&q.contractSource===p.contractSource)
  if(!others.length)return ''
  return '<details class="muSources"><summary>'+t(p.postingGroup?'mu_moreClerk':'mu_sharedOffices')+' · '+others.length+'</summary><div>'+
   external(p.contractSource,t('mu_contract'))+others.map(q=>link('network',muBranch(path,q),muTitle(townById.get(q.town)),'ext muPostingLink')).join('')+'</div></details>'
 }
+function muRegistryPeers(p){
+ return (p.registryOffices||[]).map(id=>who[id]).filter(q=>q?.town&&q.town!==p.town&&
+  p.feed==='resilience'&&q.feed===p.feed&&p.url===q.url&&p.role===q.role&&p.name===q.name&&q.registryOffices?.includes(p.id))
+}
 const muCovered=townUnits.filter(g=>g.members.length).length
 for(const list of townsByCounty.values())list.sort((a,b)=>a.name.localeCompare(b.name,'en'))
 const muCountyPeople=c=>c.members.length?c.members:c.reps.filter(p=>['gov','mayor','sen'].includes(p.office))
 function muSupportLink(p){
  if(p?.filingContact)return '<p class="hint">'+bi('mu_reportContact')+'</p>'+external(p.url,h(p.unitCode+' · '+p.asOf))
- if(p?.indexedRoll)return external(p.url,t('mu_indexedRoll'))
+ if(p?.indexedRoll)return external(p.url,t('mu_indexedRoll'))+(p.support?external(p.support.url,t('mu_election')+' · '+p.support.asOf):'')
+ if(p?.feed==='jewell'&&p.contest)return external(p.contest,t('mu_writeIn'))
  if(p?.stateResult&&p.contest)return external(p.contest,t('mu_indianaJSON')+' '+h(String(p.race)))
  if(p?.contest)return external(p.contest,t(p.thirdPartyTally?'mu_countyTally':p.resultOnly?'mu_stateTally':'mu_contest'))
  const s=p?.support
@@ -359,6 +378,7 @@ function townLinks(id){
    add(q,{kind:'muPolicy'})
   if(muVoters.includes(p))for(const q of muVoters)if(p.votingSource===q.votingSource)
    add(q,{kind:'muTransport',county:'36027',source:p.votingSource})
+  if(p.registryOffices)for(const q of muRegistryPeers(p))add(q,{kind:'muRegistry',source:p.url})
   if(!p.evidence&&p.contractSource)for(const office of p.sharedOffices||[]){
    const q=who[office]
    if(q?.town&&q.town!==p.town&&q.contractSource===p.contractSource&&q.name===p.name&&!q.evidence&&q.sharedOffices?.includes(p.id))

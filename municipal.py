@@ -8,14 +8,14 @@ import portal as P
 import localities
 
 ROOT=Path(__file__).resolve().parent
-LOCAL_REPORTS=('platteroll','hancock','sheridan','sunridge','heartlandia','dakotaridge','showme','suncreek','heartfield','dakotafield','sunland','heartwood','dakotaview','hoosier','civicroll','prairieview','blackhills','riverbend','sunrise','cornfield','meadow','carolina','deskroll','flintwest','tallgrass','prairiedog','seatcheck','wheat','harvest','badlands','wyoming','localroll','drift','oak','register','league','hills','piedmont','direct','registers','utica','maple','valley','range','grain','summit','bluffs','bison','wabash','flint','erie','glacier','canal','ohboards','cedar','countyroll','yearbooks','gopher','northstar','lakeside','sunflower','nycheck','adirondack','counsel','countycheck','scioto','catskill','crossroads','bluebook','trustees','illini','sangamon','lincoln','hudson','uplands','frontier','hawkeye','buckeye','heartland','dakota','plains','river','cornbelt','prairiesky')
-REGIONAL=('midwest','north','prairie','empire','lakes')+LOCAL_REPORTS
+LOCAL_REPORTS=('jewell','harvey','meadowview','resilience','platteroll','hancock','sheridan','sunridge','heartlandia','dakotaridge','showme','suncreek','heartfield','dakotafield','sunland','heartwood','dakotaview','hoosier','civicroll','prairieview','blackhills','riverbend','sunrise','cornfield','meadow','carolina','deskroll','flintwest','tallgrass','prairiedog','seatcheck','wheat','harvest','badlands','wyoming','localroll','drift','oak','register','league','hills','piedmont','direct','registers','utica','maple','valley','range','grain','summit','bluffs','bison','wabash','flint','erie','glacier','canal','ohboards','cedar','countyroll','yearbooks','gopher','northstar','lakeside','sunflower','nycheck','adirondack','counsel','countycheck','scioto','catskill','crossroads','bluebook','trustees','illini','sangamon','lincoln','hudson','uplands','frontier','hawkeye','buckeye','heartland','dakota','plains','river','cornbelt','prairiesky')
+REGIONAL=('midwest','north','prairie','empire','lakes','flintcities')+LOCAL_REPORTS
 PARTS=('geo','names','directory','council','mayor','al','minutes','states','offices')+REGIONAL
-SOURCES=('al','mayor','states','midwest','prairie',*LOCAL_REPORTS,'empire','council','directory','offices','north','lakes')
+SOURCES=('al','mayor','states','midwest','prairie',*LOCAL_REPORTS,'empire','council','directory','offices','north','lakes','flintcities')
 LEAD={'mayor','executive','supervisor'}
 BOARD={'council','board','deputy','chair','vicechair'}
 STAFF=('recorder','clerk_recorder','clerk','treasurer','clerk_treasurer','fiscal','attorney','judge','finance','works','fire_chief','police_chief',
-       'assistant_manager','deputy_clerk','court_clerk','court_admin','engineer','planning','hr','development','parks','library','planning_member','assessor','tax_collector','highways','auditor','town_officer')
+       'assistant_manager','deputy_clerk','court_clerk','court_admin','engineer','planning','hr','development','parks','library','planning_member','assessor','tax_collector','highways','auditor','town_officer','flood_admin','emergency_coord')
 ROLES=LEAD|BOARD|{'manager',*STAFF}
 DISTRICTS={'p3651000','p1714000','p0644000'}
 PID=re.compile(r'(?:p\d{7}|s\d{10}|c\d{5})')
@@ -300,14 +300,14 @@ def candidates(b,c,shared):
                         ('treasurer','jessicalarson'):('2025-05','https://www.beltramicountymn.gov/media/wkgpj2od/town-officers-2025.pdf#page=9')}
             old=historical.get((p['role'],key(p['name'])))
             if old:p['historical']=dict(edition=old[0],url=old[1])
-        if p['feed'] in ('platteroll','hancock','sheridan','sunridge','heartlandia','dakotaridge','showme','suncreek','heartfield','dakotafield','sunland','heartwood','dakotaview','hoosier','civicroll','prairieview','blackhills','riverbend','sunrise','cornfield','meadow','carolina','deskroll','flintwest','tallgrass','prairiedog','seatcheck','badlands','wheat','harvest','wyoming','localroll','utica','hills','maple','valley','range','grain','summit','bluffs','canal','glacier','cedar','countyroll','dakota','prairiesky','river','uplands','trustees','frontier','illini','hawkeye','northstar','sunflower','nycheck','adirondack','counsel','countycheck','lakeside','catskill','crossroads','bluebook'):
+        if p['feed'] in ('jewell','harvey','meadowview','resilience','platteroll','hancock','sheridan','sunridge','heartlandia','dakotaridge','showme','suncreek','heartfield','dakotafield','sunland','heartwood','dakotaview','hoosier','civicroll','prairieview','blackhills','riverbend','sunrise','cornfield','meadow','carolina','deskroll','flintwest','tallgrass','prairiedog','seatcheck','badlands','wheat','harvest','wyoming','localroll','utica','hills','maple','valley','range','grain','summit','bluffs','canal','glacier','cedar','countyroll','dakota','prairiesky','river','uplands','trustees','frontier','illini','hawkeye','northstar','sunflower','nycheck','adirondack','counsel','countycheck','lakeside','catskill','crossroads','bluebook'):
             # Same public profile, same unit and spelling. Preserve each
             # additional office while retaining one graph node.
             extra=[{k:q[k] for k in ('role','title','url','checked')}
                    for q in primary if q['feed']==p['feed'] and q['id']==p['id'] and q['role']!=p['role']
                    and q['name'].casefold()==p['name'].casefold()]
             if extra:p['otherOffices']=extra
-        if p['feed'] in ('platteroll','hancock','sheridan','sunridge','heartlandia','dakotaridge','showme','suncreek','heartfield','dakotafield','sunland','heartwood','dakotaview','hoosier','civicroll','prairieview','blackhills','riverbend','sunrise','cornfield','meadow','carolina','deskroll','flintwest','tallgrass','prairiedog','seatcheck','badlands','wheat','harvest','wyoming','localroll','utica','hills','maple','valley','range','grain','summit','bluffs','canal','glacier','cedar','yearbooks','hudson','empire','gopher','sangamon','lincoln','dakota','river','trustees','illini','lakes','uplands','northstar','nycheck','adirondack','counsel','countycheck','lakeside','catskill','crossroads','bluebook'):supporting_record(b,c,p)
+        if p['feed'] in ('jewell','harvey','meadowview','resilience','platteroll','hancock','sheridan','sunridge','heartlandia','dakotaridge','showme','suncreek','heartfield','dakotafield','sunland','heartwood','dakotaview','hoosier','civicroll','prairieview','blackhills','riverbend','sunrise','cornfield','meadow','carolina','deskroll','flintwest','tallgrass','prairiedog','seatcheck','badlands','wheat','harvest','wyoming','localroll','utica','hills','maple','valley','range','grain','summit','bluffs','canal','glacier','cedar','yearbooks','hudson','empire','gopher','sangamon','lincoln','dakota','river','trustees','illini','lakes','uplands','northstar','nycheck','adirondack','counsel','countycheck','lakeside','catskill','crossroads','bluebook'):supporting_record(b,c,p)
         if p['feed']=='localroll':
             for field in ('unitName','directoryType','printed'):p.pop(field,None)
     return chosen,other
@@ -428,6 +428,16 @@ def public(data):
         for p in group:
             p['contractSource']=roster
             p['sharedOffices']=[q['id'] for q in group if q is not p]
+    # Same listing across towns requires reciprocal matches, including
+    # office contact fields verified by the feed. Never match names alone.
+    admins={c:p for c,u in units.items() if u['state']=='OK' for p in u.get('people',[])
+            if p['feed']=='resilience' and p['role']=='flood_admin'}
+    for c,p in admins.items():
+        peers=[admins[x]['id'] for x in p.get('registryPeers',[]) if x in admins
+               and admins[x]['name']==p['name'] and c in admins[x].get('registryPeers',[])
+               and admins[x]['url']==p['url'] and admins[x]['checked']==p['checked']]
+        if peers:p.update(registryOffices=peers)
+    for p in admins.values():p.pop('registryPeers',None)
     # All fifteen township panels in the reviewed county workbook list
     # the same assessor. Do not link a partial, expired or changed edition.
     from feeds.municipal_sheridan import URL as sheridan_url
