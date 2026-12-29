@@ -88,3 +88,23 @@ class MunicipalRosters(unittest.TestCase):
         with self.assertRaises(ValueError):
             list(panels.panel('https://example.gov/',
                               lambda _: b"""import('https://elsewhere.example/api/public/mwjsPeople?x')"""))
+
+    def test_desk_recheck_keeps_unaffected_or_refused_hosts(self):
+        from feeds.municipal_deskroll import review_hosts
+        day='2026-12-29'
+        seed=dict(sources=['a','b','c'])
+        old=dict(checked=day,sources=['c','a','b'],warnings=[
+            'new.gov p1 (office review)', 'refused.gov p2 (office review)',
+            'refused.gov p3 (HTTP 403)', 'paused.gov p4 (HTTP 429)'])
+        self.assertEqual(review_hosts(old,seed,day),{'new.gov'})
+        self.assertIsNone(review_hosts(old,seed,'2026-12-30'))
+        self.assertEqual(review_hosts(dict(old,officeRetry=day),seed,day),set())
+
+    def test_interstitial_is_not_a_roster_change(self):
+        from feeds.municipal_mayor import _access_screen
+        from feeds.directory_checks import failure_reason
+        self.assertTrue(_access_screen(b'<meta http-equiv="refresh" content="/.well-known/sgcaptcha/">'))
+        self.assertTrue(_access_screen(b'<title>Just a moment&hellip;</title> /.within.website/x/cmd/anubis/'))
+        self.assertFalse(_access_screen(b'<title>Office directory</title> Former Clerk'))
+        self.assertEqual(failure_reason('example.gov (DirectoryAccessError)'), 'access_screen')
+        self.assertEqual(failure_reason('example.gov (office review)'), 'content_review')

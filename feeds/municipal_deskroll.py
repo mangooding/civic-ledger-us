@@ -134,11 +134,26 @@ def discover(day,previous,geo,until,reader):
     return new,dict(stats)
 
 
+def review_hosts(old, seed, day):
+    # A reordered source list is not a new edition. Revisit only flagged
+    # hosts on another same-day build. Do not turn a refusal into a retry.
+    if old.get('checked')!=day or set(old.get('sources',()))!=set(seed['sources']):
+        return None
+    if old.get('officeRetry')==day:
+        return set()
+    issues=defaultdict(list)
+    for note in old.get('warnings',[]):
+        issues[note.split(' ')[0]].append(note)
+    return {host for host,notes in issues.items()
+            if all(note.endswith(' (office review)') for note in notes)}
+
+
 def refresh(previous,day,reader=_read):
     seed=json.loads((ROOT/'data/municipal_deskroll.json').read_bytes())
     if day==seed['checked']:return seed
     old=previous or seed
-    if old.get('checked')==day and old.get('sources')==seed['sources']:return old
+    retry=review_hosts(old,seed,day)
+    if retry==set():return old
     geo=json.loads((ROOT/'data/municipal_geo.json').read_bytes())['rows']
     until=(date.fromisoformat(day)+timedelta(days=30)).isoformat()
     buckets=defaultdict(lambda:defaultdict(list))
@@ -163,7 +178,7 @@ def refresh(previous,day,reader=_read):
                     reason='office review'
                 except Exception as exc:
                     reason=issue(exc)
-                    blocked=reason in ('HTTP 401','HTTP 403','HTTP 429')
+                    blocked=reason in ('HTTP 401','HTTP 403','HTTP 429','DirectoryAccessError')
             missing=False
             for c,p in group:
                 if text and locate(text,geo[c]['stem'],p,day):
@@ -175,13 +190,26 @@ def refresh(previous,day,reader=_read):
         return output,problems
     rows=defaultdict(list)
     warnings=[]
+    if retry:
+        retry.intersection_update(buckets)
+        if not retry:return old
+        for c,group in old['rows'].items():
+            for p in group:
+                if urlsplit(p['url']).hostname not in retry and p['reviewBy']>=day:
+                    rows[c].append(p)
+        warnings=[w for w in old.get('warnings',[]) if w.split(' ')[0] not in retry]
+        buckets={host:urls for host,urls in buckets.items() if host in retry}
     with ThreadPoolExecutor(7) as pool:
         for output,problems in pool.map(worker,buckets.items()):
             for c,p in output:rows[c].append(p)
             warnings+=problems
     from .county_documents import download
-    additions,exploration=discover(day,old,geo,until,download if reader is _read else reader)
+    if retry:
+        additions,exploration=[],old.get('exploration',{})
+    else:
+        additions,exploration=discover(day,old,geo,until,download if reader is _read else reader)
     for c,p in additions:rows[c].append(dict(p,extra=True))
     result=dict(_package(rows,day,warnings),sources=seed['sources'],exploration=exploration)
+    if retry:result['officeRetry']=day
     if not rows:result['expired']=True
     return result

@@ -11,8 +11,7 @@ from urllib.parse import urlsplit
 from .municipal_mayor import ROOT, _key, _package, _read
 from .edition_checks import edition_matches, reviewed_pages, page_text, office_text
 from .http_client import issue
-from .directory_checks import retry_hosts
-from .municipal_deskroll import reviewed_section
+from .municipal_deskroll import reviewed_section, review_hosts
 
 
 TIOGA='https://www.tiogacountyny.gov/departments/real-property-assessment-rolls/'
@@ -78,7 +77,9 @@ def refresh(previous,day,reader=_read):
     changed=PREVIOUS_TIOGA in old.get('sources',[])
     if changed:
         old=dict(old,sources=sorted(TIOGA if u==PREVIOUS_TIOGA else u for u in old['sources']))
-    retry=retry_hosts(old,seed,day,version)
+    # Shared edition changes on unrelated hosts do not justify a second
+    # complete fetch. Only revisit office mismatches once on the same date.
+    retry=review_hosts(old,seed,day)
     if changed and retry is not None:
         retry.update((urlsplit(PREVIOUS_TIOGA).hostname,urlsplit(TIOGA).hostname))
     if retry==set():return old
@@ -148,15 +149,27 @@ def refresh(previous,day,reader=_read):
     rows=defaultdict(list)
     warnings=[]
     if retry:
+        # A county may publish several directories. The warning names
+        # the first unit of the affected URL, not all units on the host.
+        flagged=set(old.get('warnings',[]))
+        targets={url for host in retry for url,group in sites.get(host,{}).items()
+                 if host+' '+group[0][0]+' (office review)' in flagged}
+        if changed:targets.update((PREVIOUS_TIOGA,TIOGA))
+        if not targets:return old
+        sites={host:{u:g for u,g in urls.items() if u in targets}
+               for host,urls in sites.items() if host in retry}
         for c,people in old['rows'].items():
             for p in people:
-                if urlsplit(p['url']).hostname not in retry and p['reviewBy']>=day:rows[c].append(p)
-        warnings=[w for w in old.get('warnings',[]) if w.partition(' ')[0] not in retry]
+                if p['url'].partition('#')[0] not in targets and p['reviewBy']>=day:rows[c].append(p)
+        attempted={host+' '+group[0][0]+' (office review)'
+                   for host,urls in sites.items() for group in urls.values()}
+        warnings=[w for w in old.get('warnings',[]) if w not in attempted and
+                  not (changed and w.partition(' ')[0]==urlsplit(PREVIOUS_TIOGA).hostname)]
     with ThreadPoolExecutor(6) as pool:
         for current,errors in pool.map(batch,((host,urls) for host,urls in sites.items() if not retry or host in retry)):
             warnings.extend(errors)
             for c,p in current:rows[c].append(p)
     result=dict(_package(rows,day,warnings),sources=seed['sources'],edition=version)
-    if retry:result['transientRetry']=day
+    if retry:result['officeRetry']=day
     if not rows:result['expired']=True
     return result

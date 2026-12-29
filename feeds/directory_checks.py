@@ -38,6 +38,7 @@ def already_read(feed, day, url, label, records):
 
 
 def failure_reason(issue):
+    if 'DirectoryAccessError' in issue:return 'access_screen'
     if 'retained after host failure' in issue:return 'deferred_host'
     match=re.search(r'HTTP (\d{3})',issue)
     if match:return 'http_'+match[1]
@@ -129,7 +130,7 @@ def reconcile(data,report,day,receipt=None):
                     stopped.add(host)
             matches=[r for r in checked.get(key,[]) if issue.startswith(r['label'])
                      and (not r['label'].startswith('County directory') or issue.endswith(r['source']))]
-            connectivity=re.search(r'HTTPError|HTTP \d{3}|SSLError|Timeout|ConnectionError|ProxyError|ChunkedEncodingError',issue)
+            connectivity=re.search(r'DirectoryAccessError|HTTPError|HTTP \d{3}|SSLError|Timeout|ConnectionError|ProxyError|ChunkedEncodingError',issue)
             label=issue.split(' (')[0]
             if key=='hudson' and '名录读取异常' in issue:label=issue.split(' ')[0]
             if key=='county_people' and issue.startswith('County directory unavailable'):

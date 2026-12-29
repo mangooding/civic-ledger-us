@@ -30,9 +30,22 @@ LA='https://voterportal.sos.la.gov/ElectedOfficials/Parish/Offices?parishId='
 LA_SOURCE='https://voterportal.sos.la.gov/ElectedOfficials?parishId='
 SOURCES=[NJ_SOURCE,TN_SOURCE,CT,LA_SOURCE+'2',PA_SOURCE,NYC,CHI]
 
+class DirectoryAccessError(Exception):
+    """The host returned an access screen instead of a public directory."""
+
+
+def _access_screen(body):
+    head=body[:24000].lower()
+    return ((b'/.well-known/sgcaptcha/' in head and b'http-equiv="refresh"' in head)
+            or (b'/.within.website/x/cmd/anubis/' in head and b'<title>just a moment' in head)
+            or (b'/cdn-cgi/challenge-platform/' in head and b'<title>just a moment' in head))
+
+
 def _read(url,limit=6_000_000):
     response=get(url,timeout=(10,105 if url==PA else 35))
     response.raise_for_status()
+    if response.status_code==202 or _access_screen(response.content):
+        raise DirectoryAccessError()
     if not 400<len(response.content)<=limit:
         raise ValueError('invalid public directory size')
     return response.content

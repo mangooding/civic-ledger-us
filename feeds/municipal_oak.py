@@ -35,6 +35,9 @@ def refresh(previous, day, reader=_read):
     seed = json.loads((ROOT/'data/municipal_oak.json').read_bytes())
     old = previous or seed
     editions,version=reviewed_pages()
+    # Keep this feed's reviewed township pages independent of other readers.
+    local_editions=json.loads((ROOT/'data/oak_editions.json').read_bytes())
+    editions={**editions,**local_editions}
     # A reviewed replacement supersedes an earlier cached roster of this
     # office only. Never copy unrelated archived seats over live updates.
     code='s2713725928'
@@ -53,8 +56,27 @@ def refresh(previous, day, reader=_read):
             sites[host].setdefault(p['url'], []).append((code, p))
 
     from .directory_checks import retry_town_pages
-    retry,kept=retry_town_pages(old,seed,day,version,sites)
-    if retry==set():return old
+    retry,kept=None,[]
+    if old.get('checked')==day and set(old.get('sources',()))==set(seed['sources']):
+        if old.get('officeRetry')==day:return old
+        # Bind an alert to one previously reviewed roster. A missing page,
+        # a challenge or a denied sibling must never trigger a parallel read.
+        warnings=old.get('warnings',[])
+        notes=defaultdict(list)
+        for note in warnings:notes[note.partition(' ')[0]].append(note)
+        by_code=defaultdict(list)
+        for host,group in sites.items():
+            for url,pairs in group.items():by_code[pairs[0][0]].append((host,url))
+        eligible={c for c,issues in notes.items() if len(by_code[c])==1
+                  and all(w.endswith(' (ValueError)') for w in issues)
+                  and by_code[c][0][1] in editions}
+        blocked={host for c in notes.keys()-eligible for host,_ in by_code[c]}
+        eligible={c for c in eligible if by_code[c][0][0] not in blocked}
+        retry={by_code[c][0][1] for c in eligible}
+        kept=[w for w in warnings if w.partition(' ')[0] not in eligible]
+        if not retry:
+            retry,kept=retry_town_pages(old,seed,day,old.get('edition'),sites)
+        if not retry:return old
 
     def update(pages):
         result = []
@@ -73,6 +95,9 @@ def refresh(previous, day, reader=_read):
                         # A reviewed rendering can confirm the listed offices but
                         # must not extend the original term or review window.
                         pairs=[(c,dict(p,checked=day)) for c,p in pairs]
+                    elif url in local_editions:
+                        # Same names on a changed page do not prove unchanged roles.
+                        raise ValueError('review edition')
                     else:
                         renewed = _check(raw, seed['digests'].get(url), pairs)
                 except Exception as exc:
@@ -95,7 +120,7 @@ def refresh(previous, day, reader=_read):
                         p = dict(p, checked=day, reviewBy=cutoff)
                     rows[code].append(p)
     result = dict(_package(rows, day, warnings, seed['digests']), sources=seed['sources'],edition=version)
-    if retry is not None:result['transientRetry']=day
+    if retry is not None:result.update(transientRetry=day,officeRetry=day)
     if not result['rows']:
         result['expired'] = True
     return result

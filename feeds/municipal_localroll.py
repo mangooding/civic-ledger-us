@@ -81,16 +81,23 @@ def refresh(previous,day,reader=_read):
     seed=json.loads((ROOT/'data/municipal_localroll.json').read_bytes())
     old=previous or seed
     editions,version=reviewed_pages()
-    retry=retry_hosts(old,seed,day,version)
-    # One isolated recheck after the Felton layout change. Do not retry a
-    # network denial or replay the entire state when this parser is upgraded.
-    if (retry is not None and not old.get('feltonEntry')
-            and 'cityoffelton.com (office review)' in old.get('warnings',[])):
-        retry.add('cityoffelton.com')
-    if retry==set():return old
     groups=defaultdict(list)
     for c,people in seed['rows'].items():
         for p in people:groups[p['url']].append((c,p))
+    # A new edition elsewhere must not cause a second statewide read. Only
+    # retry unambiguous office errors, never denials or a host's siblings.
+    retry=None
+    if old.get('checked')==day and set(old.get('sources',()))==set(seed['sources']):
+        if old.get('officeRetry')==day:return old
+        notes=defaultdict(list)
+        for warning in old.get('warnings',()):
+            notes[warning.partition(' ')[0]].append(warning)
+        hosts=[urlsplit(u).hostname for u in groups]
+        retry={host for host,issues in notes.items() if hosts.count(host)==1
+               and all(w.endswith((' (ValueError)',' (office review)')) for w in issues)}
+        if not retry:
+            retry=retry_hosts(old,seed,day,old.get('edition')) or set()
+        if not retry:return old
 
     def one(url):
         group=groups[url]
@@ -119,6 +126,6 @@ def refresh(previous,day,reader=_read):
             for c,p in records:rows[c].append(p)
             if warning:warnings.append(warning)
     result=dict(_package(rows,day,warnings),sources=seed['sources'],edition=version,feltonEntry=True)
-    if retry:result['transientRetry']=day
+    if retry:result.update(transientRetry=day,officeRetry=day)
     if not rows:result['expired']=True
     return result
