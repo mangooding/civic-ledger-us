@@ -222,12 +222,12 @@
       "retained": []
     },
     "alert_change": {
-      "baseline": "add39b2f918648cd09aeeae759a6991b9d94fd34",
+      "baseline": "42996ad5d60bee20fdfcb15b3ff2012ee606e62b",
       "deferred": 37,
       "direct_or_review": 322,
-      "from_baseline": 358,
-      "newly_seen": 1,
-      "not_repeated": 74,
+      "from_baseline": 359,
+      "newly_seen": 0,
+      "not_repeated": 0,
       "uncompared": 0,
       "unresolved": 359
     },
@@ -1283,7 +1283,6 @@
       },
       "municipal_civicroll": {
         "issues": [
-          "proctormn.gov p2752630 (ConnectTimeout)",
           "townofchautauqua.gov s3601314069 (HTTP 429)",
           "villageofliverpoolny.gov p3642884 (HTTP 401)",
           "www.asharoken.com p3602737 (ConnectTimeout)",
@@ -1323,10 +1322,8 @@
           "http_429": 3,
           "timeout": 1
         },
-        "same_day_sources": [
-          "https://proctormn.gov/city-council/"
-        ],
-        "source_warnings": 7,
+        "same_day_sources": [],
+        "source_warnings": 6,
         "unresolved": 6
       },
       "municipal_cornfield": {
@@ -1440,7 +1437,6 @@
           "www.townofrotterdam.gov s3609363935 (HTTP 429)",
           "townofargyleny.gov s3611502561 (HTTP 403)",
           "townofargyleny.gov s3611502561 (deferred)",
-          "oldbrookville.gov p3654562 (ReadTimeout)",
           "townoftheresany.gov s3604573528"
         ],
         "remaining": [
@@ -1514,10 +1510,8 @@
           "timeout": 2,
           "transport": 1
         },
-        "same_day_sources": [
-          "https://oldbrookville.gov/"
-        ],
-        "source_warnings": 16,
+        "same_day_sources": [],
+        "source_warnings": 15,
         "unresolved": 15
       },
       "municipal_direct": {
@@ -2359,8 +2353,7 @@
           "www.edenprairiemn.gov (HTTP 403)",
           "www.excelsiormn.org (HTTP 404)",
           "www.newhopemn.gov (HTTP 403)",
-          "www.savannahmo.net (HTTP 403)",
-          "proctormn.gov (ConnectTimeout)"
+          "www.savannahmo.net (HTTP 403)"
         ],
         "remaining": [
           {
@@ -2416,10 +2409,8 @@
           "http_403": 5,
           "http_404": 7
         },
-        "same_day_sources": [
-          "https://proctormn.gov/city-council/"
-        ],
-        "source_warnings": 13,
+        "same_day_sources": [],
+        "source_warnings": 12,
         "unresolved": 12
       },
       "municipal_meadow": {
@@ -2444,18 +2435,6 @@
         "same_day_sources": [],
         "source_warnings": 2,
         "unresolved": 2
-      },
-      "municipal_north": {
-        "issues": [
-          "www.co.dodge.wi.gov 读取失败，保留原记录 (HTTP 403)"
-        ],
-        "remaining": [],
-        "remaining_by_reason": {},
-        "same_day_sources": [
-          "https://www.co.dodge.wi.gov/government/county-clerk/municipal-clerks"
-        ],
-        "source_warnings": 1,
-        "unresolved": 0
       },
       "municipal_northstar": {
         "issues": [
@@ -2496,8 +2475,7 @@
           "s2717113222 (HTTP 406)",
           "s2717140940 (SSLError)",
           "s2717143792 (ValueError)",
-          "s2717155024 (HTTP 465)",
-          "s2713724218 (ConnectTimeout)"
+          "s2717155024 (HTTP 465)"
         ],
         "remaining": [
           {
@@ -2549,10 +2527,8 @@
           "tls": 1,
           "transport": 1
         },
-        "same_day_sources": [
-          "https://gnesen.org/town-board/"
-        ],
-        "source_warnings": 11,
+        "same_day_sources": [],
+        "source_warnings": 10,
         "unresolved": 10
       },
       "municipal_ohboards": {
@@ -2599,18 +2575,6 @@
         "same_day_sources": [],
         "source_warnings": 1,
         "unresolved": 1
-      },
-      "municipal_prairie": {
-        "issues": [
-          "19043 读取失败，保留原记录 (HTTP 403)"
-        ],
-        "remaining": [],
-        "remaining_by_reason": {},
-        "same_day_sources": [
-          "https://elections.claytoncountyia.gov/elected_officials/township/"
-        ],
-        "source_warnings": 1,
-        "unresolved": 0
       },
       "municipal_prairiecities": {
         "issues": [
