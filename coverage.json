@@ -128,12 +128,12 @@
   "counts": {
     "county_offices": 32041,
     "municipal_geo": 37363,
-    "municipal_people": 162289,
+    "municipal_people": 162293,
     "national": 626,
     "towns_with_both": 13502,
-    "towns_with_council": 23649,
+    "towns_with_council": 23650,
     "towns_with_leaders": 18829,
-    "towns_with_people": 33153
+    "towns_with_people": 33154
   },
   "held_county_states": [],
   "parishes_checked": 64,
@@ -173,12 +173,10 @@
     "municipal_lakeside",
     "municipal_localroll",
     "municipal_meadow",
-    "municipal_north",
     "municipal_northstar",
     "municipal_oak",
     "municipal_ohboards",
     "municipal_plainsoffices",
-    "municipal_prairie",
     "municipal_prairiecities",
     "municipal_prairiedog",
     "municipal_prairiesky",
@@ -200,49 +198,48 @@
   ],
   "verification": {
     "alert_breakdown": {
-      "affected": 432,
+      "affected": 359,
       "by_reason": {
-        "content_review": 108,
+        "access_screen": 1,
+        "content_review": 32,
         "deferred_host": 37,
         "http_401": 1,
-        "http_403": 116,
+        "http_403": 120,
         "http_404": 132,
         "http_406": 3,
-        "http_429": 6,
+        "http_429": 5,
         "http_465": 2,
         "http_500": 1,
         "http_502": 1,
         "other": 4,
-        "timeout": 5,
+        "timeout": 4,
         "tls": 6,
         "transport": 10
       },
       "deferred": 37,
-      "groups": 57,
+      "groups": 56,
       "indexed_offices": 190,
-      "retained": [
-        "municipal_summit"
-      ]
+      "retained": []
     },
     "alert_change": {
-      "baseline": "6fd67579e08d233b19394e2d8633ca9cc288ab24",
+      "baseline": "add39b2f918648cd09aeeae759a6991b9d94fd34",
       "deferred": 37,
-      "direct_or_review": 395,
-      "from_baseline": 344,
-      "newly_seen": 88,
-      "not_repeated": 29,
-      "uncompared": 2,
-      "unresolved": 432
+      "direct_or_review": 322,
+      "from_baseline": 358,
+      "newly_seen": 1,
+      "not_repeated": 74,
+      "uncompared": 0,
+      "unresolved": 359
     },
     "alert_flow": {
       "baseline": "3707491",
       "deferred": 37,
-      "direct_or_review": 395,
-      "from_baseline": 344,
-      "newly_seen": 88,
-      "not_repeated": 29,
-      "uncompared": 2,
-      "unresolved": 432
+      "direct_or_review": 322,
+      "from_baseline": 343,
+      "newly_seen": 16,
+      "not_repeated": 32,
+      "uncompared": 0,
+      "unresolved": 359
     },
     "co04_vacancy": false,
     "county_directory_leads": 8981,
@@ -286,12 +283,12 @@
       "bluffs": 37,
       "buckeye": 3,
       "cedar": 6,
-      "civicroll": 18,
+      "civicroll": 6,
       "cornfield": 3,
       "countyroll": 4,
       "crossroads": 1,
       "dakotaverify": 1,
-      "deskroll": 43,
+      "deskroll": 15,
       "direct": 1,
       "drift": 4,
       "empire": 8,
@@ -310,14 +307,12 @@
       "illini": 15,
       "iowaverify": 1,
       "lakeside": 8,
-      "localroll": 20,
+      "localroll": 12,
       "meadow": 2,
-      "north": 1,
       "northstar": 3,
-      "oak": 14,
+      "oak": 10,
       "ohboards": 3,
       "plainsoffices": 1,
-      "prairie": 2,
       "prairiecities": 3,
       "prairiedog": 2,
       "prairiesky": 2,
@@ -326,8 +321,8 @@
       "riverbend": 2,
       "sangamon": 5,
       "scioto": 5,
-      "seatcheck": 94,
-      "summit": 2,
+      "seatcheck": 75,
+      "summit": 1,
       "sunflower": 6,
       "sunrise": 1,
       "tallgrass": 9,
@@ -731,8 +726,8 @@
       },
       "town_transitions": {
         "empty": {
-          "empty": 4210,
-          "listed": 18,
+          "empty": 4209,
+          "listed": 19,
           "mixed": 6,
           "unconfirmed": 504
         },
@@ -1288,87 +1283,26 @@
       },
       "municipal_civicroll": {
         "issues": [
-          "berlinnyus.gov s3608306189 (ValueError)",
-          "jerusalem-ny.gov s3612338583 (ValueError)",
-          "lakegroveny.gov p3640530 (ValueError)",
-          "lakewilsonmn.com p2735198 (HTTP 403)",
-          "proctormn.gov p2752630 (ValueError)",
-          "townofargyleny.gov s3611502561 (HTTP 403)",
-          "townofbeekman.gov s3602705452 (HTTP 403)",
+          "proctormn.gov p2752630 (ConnectTimeout)",
           "townofchautauqua.gov s3601314069 (HTTP 429)",
-          "townofcovertny.gov s3609918663 (ValueError)",
-          "townofulyssesny.gov s3610975990 (ValueError)",
-          "townofveteranny.gov s3601577310 (HTTP 403)",
-          "villageoffloridany.gov p3626319 (ValueError)",
-          "villageofgreenwoodlake.gov p3630752 (HTTP 403)",
           "villageofliverpoolny.gov p3642884 (HTTP 401)",
-          "villageofperryny.gov p3657243 (ValueError)",
-          "villageofstillwaterny.gov p3671322 (ValueError)",
           "www.asharoken.com p3602737 (ConnectTimeout)",
-          "www.cattco.gov s3600912661 (ValueError)",
-          "www.denningny.gov s3611120247 (ValueError)",
           "www.pineplains-ny.gov s3602758156 (HTTP 429)",
-          "www.shandaken.gov s3611166597 (HTTP 403)",
           "www.townofrotterdam.gov s3609363935 (HTTP 429)",
-          "www.townofrotterdam.gov s3609363935 (deferred)",
-          "www.villageofvictory.com p3677431 (ValueError)"
+          "www.townofrotterdam.gov s3609363935 (deferred)"
         ],
         "remaining": [
           {
-            "label": "berlinnyus.gov s3608306189 (ValueError)",
-            "reason": "content_review"
-          },
-          {
-            "label": "jerusalem-ny.gov s3612338583 (ValueError)",
-            "reason": "content_review"
-          },
-          {
-            "label": "lakegroveny.gov p3640530 (ValueError)",
-            "reason": "content_review"
-          },
-          {
-            "label": "proctormn.gov p2752630 (ValueError)",
-            "reason": "content_review"
-          },
-          {
             "label": "townofchautauqua.gov s3601314069 (HTTP 429)",
             "reason": "http_429"
-          },
-          {
-            "label": "townofcovertny.gov s3609918663 (ValueError)",
-            "reason": "content_review"
-          },
-          {
-            "label": "townofulyssesny.gov s3610975990 (ValueError)",
-            "reason": "content_review"
-          },
-          {
-            "label": "villageoffloridany.gov p3626319 (ValueError)",
-            "reason": "content_review"
           },
           {
             "label": "villageofliverpoolny.gov p3642884 (HTTP 401)",
             "reason": "http_401"
           },
           {
-            "label": "villageofperryny.gov p3657243 (ValueError)",
-            "reason": "content_review"
-          },
-          {
-            "label": "villageofstillwaterny.gov p3671322 (ValueError)",
-            "reason": "content_review"
-          },
-          {
             "label": "www.asharoken.com p3602737 (ConnectTimeout)",
             "reason": "timeout"
-          },
-          {
-            "label": "www.cattco.gov s3600912661 (ValueError)",
-            "reason": "content_review"
-          },
-          {
-            "label": "www.denningny.gov s3611120247 (ValueError)",
-            "reason": "content_review"
           },
           {
             "label": "www.pineplains-ny.gov s3602758156 (HTTP 429)",
@@ -1381,29 +1315,19 @@
           {
             "label": "www.townofrotterdam.gov s3609363935 (deferred)",
             "reason": "deferred_host"
-          },
-          {
-            "label": "www.villageofvictory.com p3677431 (ValueError)",
-            "reason": "content_review"
           }
         ],
         "remaining_by_reason": {
-          "content_review": 12,
           "deferred_host": 1,
           "http_401": 1,
           "http_429": 3,
           "timeout": 1
         },
         "same_day_sources": [
-          "https://lakewilsonmn.com/city-officials-staff/",
-          "https://townofargyleny.gov/town-supervisortown-board",
-          "https://townofbeekman.gov/staff-directory/",
-          "https://townofveteranny.gov/town-board/",
-          "https://villageofgreenwoodlake.gov/village-departments-2/",
-          "https://www.shandaken.gov/contact-information/"
+          "https://proctormn.gov/city-council/"
         ],
-        "source_warnings": 24,
-        "unresolved": 18
+        "source_warnings": 7,
+        "unresolved": 6
       },
       "municipal_cornfield": {
         "issues": [
@@ -1437,7 +1361,6 @@
       "municipal_countyroll": {
         "issues": [
           "20057 (HTTP 404)",
-          "20073 (ConnectTimeout)",
           "20151 (HTTP 404)",
           "20197 (HTTP 404)",
           "38071 (HTTP 404)"
@@ -1463,10 +1386,8 @@
         "remaining_by_reason": {
           "http_404": 4
         },
-        "same_day_sources": [
-          "https://www.greenwoodcounty.org/townships/"
-        ],
-        "source_warnings": 5,
+        "same_day_sources": [],
+        "source_warnings": 4,
         "unresolved": 4
       },
       "municipal_crossroads": {
@@ -1505,22 +1426,7 @@
       },
       "municipal_deskroll": {
         "issues": [
-          "cityofavonmn.gov p2703070",
-          "ghentmn.gov p2723660",
-          "goodthundermn.gov p2724506",
-          "goodthundermn.gov p2724506",
-          "cityofkandiyohimn.gov p2732372",
-          "cityofkandiyohimn.gov p2732372",
-          "rothsay.gov p2756014",
-          "villageofgreenwoodlake.gov p3630752 (HTTP 403)",
-          "lakegroveny.gov p3640530",
           "lynbrookvillage.gov p3643874 (HTTP 403)",
-          "oldbrookville.gov p3654562",
-          "villageofperryny.gov p3657243",
-          "upperbrookville.gov p3676331 (HTTP 403)",
-          "rockfordtownshipil.gov s1720165013",
-          "townofveteranny.gov s3601577310 (HTTP 403)",
-          "townofchazyny.gov s3601914113 (HTTP 403)",
           "www.pineplains-ny.gov s3602758156 (HTTP 429)",
           "harrietstown.gov s3603332314 (HTTP 403)",
           "harrietstown.gov s3603332314 (deferred)",
@@ -1529,79 +1435,18 @@
           "townofjewettny.gov s3603938638 (ValueError)",
           "wellsny.gov s3604179059 (HTTP 502)",
           "townofwinfieldny.gov s3604382568 (ConnectionError)",
-          "townoftheresany.gov s3604573528",
-          "ossianny.gov s3605155508",
           "townofcanandaigua.gov s3606912155 (ConnectTimeout)",
           "townofcanandaigua.gov s3606912155 (ConnectTimeout)",
-          "www.townofyates.gov s3607383448",
-          "townofhaverstraw.gov s3608732765",
           "www.townofrotterdam.gov s3609363935 (HTTP 429)",
-          "townofcovertny.gov s3609918663",
-          "www.neversinkny.gov s3610549847",
-          "townofenfieldny.gov s3610924548",
-          "townofenfieldny.gov s3610924548",
-          "www.denningny.gov s3611120247",
-          "townofoliveny.gov s3611154749",
           "townofargyleny.gov s3611502561 (HTTP 403)",
           "townofargyleny.gov s3611502561 (deferred)",
-          "townofwalworthny.gov s3611778102",
-          "townofpelhamny.gov s3611957012 (HTTP 403)",
-          "jerusalem-ny.gov s3612338583",
-          "cityofhamptonmn.gov p2726864",
-          "townofulyssesny.gov s3610975990",
-          "buchananny.gov p3610341",
-          "williamsvilleny.gov p3682084",
-          "vanetten.gov s3601576892",
-          "townofnewbaltimore.gov s3603949935"
+          "oldbrookville.gov p3654562 (ReadTimeout)",
+          "townoftheresany.gov s3604573528"
         ],
         "remaining": [
           {
-            "label": "cityofavonmn.gov p2703070",
-            "reason": "content_review"
-          },
-          {
-            "label": "ghentmn.gov p2723660",
-            "reason": "content_review"
-          },
-          {
-            "label": "goodthundermn.gov p2724506",
-            "reason": "content_review"
-          },
-          {
-            "label": "goodthundermn.gov p2724506",
-            "reason": "content_review"
-          },
-          {
-            "label": "cityofkandiyohimn.gov p2732372",
-            "reason": "content_review"
-          },
-          {
-            "label": "cityofkandiyohimn.gov p2732372",
-            "reason": "content_review"
-          },
-          {
-            "label": "rothsay.gov p2756014",
-            "reason": "content_review"
-          },
-          {
-            "label": "lakegroveny.gov p3640530",
-            "reason": "content_review"
-          },
-          {
             "label": "lynbrookvillage.gov p3643874 (HTTP 403)",
             "reason": "http_403"
-          },
-          {
-            "label": "oldbrookville.gov p3654562",
-            "reason": "content_review"
-          },
-          {
-            "label": "villageofperryny.gov p3657243",
-            "reason": "content_review"
-          },
-          {
-            "label": "rockfordtownshipil.gov s1720165013",
-            "reason": "content_review"
           },
           {
             "label": "www.pineplains-ny.gov s3602758156 (HTTP 429)",
@@ -1636,56 +1481,16 @@
             "reason": "transport"
           },
           {
-            "label": "townoftheresany.gov s3604573528",
-            "reason": "content_review"
-          },
-          {
-            "label": "ossianny.gov s3605155508",
-            "reason": "content_review"
-          },
-          {
             "label": "townofcanandaigua.gov s3606912155 (ConnectTimeout)",
             "reason": "timeout"
           },
           {
             "label": "townofcanandaigua.gov s3606912155 (ConnectTimeout)",
             "reason": "timeout"
-          },
-          {
-            "label": "www.townofyates.gov s3607383448",
-            "reason": "content_review"
-          },
-          {
-            "label": "townofhaverstraw.gov s3608732765",
-            "reason": "content_review"
           },
           {
             "label": "www.townofrotterdam.gov s3609363935 (HTTP 429)",
             "reason": "http_429"
-          },
-          {
-            "label": "townofcovertny.gov s3609918663",
-            "reason": "content_review"
-          },
-          {
-            "label": "www.neversinkny.gov s3610549847",
-            "reason": "content_review"
-          },
-          {
-            "label": "townofenfieldny.gov s3610924548",
-            "reason": "content_review"
-          },
-          {
-            "label": "townofenfieldny.gov s3610924548",
-            "reason": "content_review"
-          },
-          {
-            "label": "www.denningny.gov s3611120247",
-            "reason": "content_review"
-          },
-          {
-            "label": "townofoliveny.gov s3611154749",
-            "reason": "content_review"
           },
           {
             "label": "townofargyleny.gov s3611502561 (HTTP 403)",
@@ -1696,40 +1501,12 @@
             "reason": "deferred_host"
           },
           {
-            "label": "townofwalworthny.gov s3611778102",
-            "reason": "content_review"
-          },
-          {
-            "label": "jerusalem-ny.gov s3612338583",
-            "reason": "content_review"
-          },
-          {
-            "label": "cityofhamptonmn.gov p2726864",
-            "reason": "content_review"
-          },
-          {
-            "label": "townofulyssesny.gov s3610975990",
-            "reason": "content_review"
-          },
-          {
-            "label": "buchananny.gov p3610341",
-            "reason": "content_review"
-          },
-          {
-            "label": "williamsvilleny.gov p3682084",
-            "reason": "content_review"
-          },
-          {
-            "label": "vanetten.gov s3601576892",
-            "reason": "content_review"
-          },
-          {
-            "label": "townofnewbaltimore.gov s3603949935",
+            "label": "townoftheresany.gov s3604573528",
             "reason": "content_review"
           }
         ],
         "remaining_by_reason": {
-          "content_review": 30,
+          "content_review": 2,
           "deferred_host": 3,
           "http_403": 4,
           "http_429": 2,
@@ -1738,14 +1515,10 @@
           "transport": 1
         },
         "same_day_sources": [
-          "https://villageofgreenwoodlake.gov/village-departments-2/",
-          "https://upperbrookville.gov/",
-          "https://townofveteranny.gov/town-board/",
-          "https://townofchazyny.gov/town-clerk-tax-collector/",
-          "https://townofpelhamny.gov/assessor"
+          "https://oldbrookville.gov/"
         ],
-        "source_warnings": 48,
-        "unresolved": 43
+        "source_warnings": 16,
+        "unresolved": 15
       },
       "municipal_direct": {
         "issues": [
@@ -1805,7 +1578,7 @@
           "www.tarrytownny.gov 读取失败，保留原记录 (ValueError)",
           "www.washingtonville-ny.gov 读取失败，保留原记录 (HTTP 403)",
           "www.tuxedogov.org 读取失败，保留原记录 (HTTP 404)",
-          "villageofgreenwichny.gov 读取失败，保留原记录 (HTTP 429)"
+          "villageofgreenwichny.gov 读取失败，保留原记录 (HTTP 403)"
         ],
         "remaining": [
           {
@@ -1837,15 +1610,14 @@
             "reason": "http_404"
           },
           {
-            "label": "villageofgreenwichny.gov 读取失败，保留原记录 (HTTP 429)",
-            "reason": "http_429"
+            "label": "villageofgreenwichny.gov 读取失败，保留原记录 (HTTP 403)",
+            "reason": "http_403"
           }
         ],
         "remaining_by_reason": {
           "content_review": 1,
-          "http_403": 4,
-          "http_404": 2,
-          "http_429": 1
+          "http_403": 5,
+          "http_404": 2
         },
         "same_day_sources": [],
         "source_warnings": 8,
@@ -2576,43 +2348,24 @@
       },
       "municipal_localroll": {
         "issues": [
-          "bellechestermn.com (ValueError)",
-          "cityoffelton.com",
           "cityofmadisonmn.gov (HTTP 403)",
-          "cityofunderwood.com (ValueError)",
           "cityofwestbrookmn.com (HTTP 403)",
           "cityvadnaisheights.com (HTTP 404)",
           "cosmos-mn.com (HTTP 404)",
-          "dassel.com (ValueError)",
-          "dawsonmn.com (ValueError)",
-          "milroy.municipalimpact.com (ValueError)",
-          "proctormn.gov (ValueError)",
           "redwingmn.gov (HTTP 404)",
           "www.anokamn.gov (HTTP 404)",
           "www.ci.litchfield.mn.us (HTTP 404)",
           "www.ci.stcloud.mn.us (HTTP 404)",
-          "www.colognemn.com (ValueError)",
           "www.edenprairiemn.gov (HTTP 403)",
           "www.excelsiormn.org (HTTP 404)",
           "www.newhopemn.gov (HTTP 403)",
-          "www.savannahmo.net (HTTP 403)"
+          "www.savannahmo.net (HTTP 403)",
+          "proctormn.gov (ConnectTimeout)"
         ],
         "remaining": [
           {
-            "label": "bellechestermn.com (ValueError)",
-            "reason": "content_review"
-          },
-          {
-            "label": "cityoffelton.com",
-            "reason": "content_review"
-          },
-          {
             "label": "cityofmadisonmn.gov (HTTP 403)",
             "reason": "http_403"
-          },
-          {
-            "label": "cityofunderwood.com (ValueError)",
-            "reason": "content_review"
           },
           {
             "label": "cityofwestbrookmn.com (HTTP 403)",
@@ -2625,22 +2378,6 @@
           {
             "label": "cosmos-mn.com (HTTP 404)",
             "reason": "http_404"
-          },
-          {
-            "label": "dassel.com (ValueError)",
-            "reason": "content_review"
-          },
-          {
-            "label": "dawsonmn.com (ValueError)",
-            "reason": "content_review"
-          },
-          {
-            "label": "milroy.municipalimpact.com (ValueError)",
-            "reason": "content_review"
-          },
-          {
-            "label": "proctormn.gov (ValueError)",
-            "reason": "content_review"
           },
           {
             "label": "redwingmn.gov (HTTP 404)",
@@ -2657,10 +2394,6 @@
           {
             "label": "www.ci.stcloud.mn.us (HTTP 404)",
             "reason": "http_404"
-          },
-          {
-            "label": "www.colognemn.com (ValueError)",
-            "reason": "content_review"
           },
           {
             "label": "www.edenprairiemn.gov (HTTP 403)",
@@ -2680,25 +2413,14 @@
           }
         ],
         "remaining_by_reason": {
-          "content_review": 8,
           "http_403": 5,
           "http_404": 7
         },
-        "same_day_sources": [],
-        "source_warnings": 20,
-        "unresolved": 20
-      },
-      "municipal_maple": {
-        "issues": [
-          "northfieldcenter.com (HTTP 403)"
-        ],
-        "remaining": [],
-        "remaining_by_reason": {},
         "same_day_sources": [
-          "https://northfieldcenter.com/elected-officials/"
+          "https://proctormn.gov/city-council/"
         ],
-        "source_warnings": 1,
-        "unresolved": 0
+        "source_warnings": 13,
+        "unresolved": 12
       },
       "municipal_meadow": {
         "issues": [
@@ -2725,23 +2447,15 @@
       },
       "municipal_north": {
         "issues": [
-          "www.co.dodge.wi.gov 读取失败，保留原记录 (HTTP 403)",
-          "hamlinco.us 读取失败，保留原记录 (ValueError)"
+          "www.co.dodge.wi.gov 读取失败，保留原记录 (HTTP 403)"
         ],
-        "remaining": [
-          {
-            "label": "hamlinco.us 读取失败，保留原记录 (ValueError)",
-            "reason": "content_review"
-          }
-        ],
-        "remaining_by_reason": {
-          "content_review": 1
-        },
+        "remaining": [],
+        "remaining_by_reason": {},
         "same_day_sources": [
           "https://www.co.dodge.wi.gov/government/county-clerk/municipal-clerks"
         ],
-        "source_warnings": 2,
-        "unresolved": 1
+        "source_warnings": 1,
+        "unresolved": 0
       },
       "municipal_northstar": {
         "issues": [
@@ -2776,18 +2490,14 @@
           "s2703746330 (ValueError)",
           "s2710920132 (HTTP 465)",
           "s2710927692 (ConnectionError)",
-          "s2710940616 (ValueError)",
           "s2710948616 (HTTP 403)",
-          "s2713717018 (ValueError)",
-          "s2713724218 (ValueError)",
-          "s2713725928 (ValueError)",
           "s2714503088 (HTTP 403)",
-          "s2714520294 (HTTP 403)",
           "s2717112448 (ValueError)",
           "s2717113222 (HTTP 406)",
           "s2717140940 (SSLError)",
           "s2717143792 (ValueError)",
-          "s2717155024 (HTTP 465)"
+          "s2717155024 (HTTP 465)",
+          "s2713724218 (ConnectTimeout)"
         ],
         "remaining": [
           {
@@ -2803,24 +2513,8 @@
             "reason": "transport"
           },
           {
-            "label": "s2710940616 (ValueError)",
-            "reason": "content_review"
-          },
-          {
             "label": "s2710948616 (HTTP 403)",
             "reason": "http_403"
-          },
-          {
-            "label": "s2713717018 (ValueError)",
-            "reason": "content_review"
-          },
-          {
-            "label": "s2713724218 (ValueError)",
-            "reason": "content_review"
-          },
-          {
-            "label": "s2713725928 (ValueError)",
-            "reason": "content_review"
           },
           {
             "label": "s2714503088 (HTTP 403)",
@@ -2848,7 +2542,7 @@
           }
         ],
         "remaining_by_reason": {
-          "content_review": 7,
+          "content_review": 3,
           "http_403": 2,
           "http_406": 1,
           "http_465": 2,
@@ -2856,10 +2550,10 @@
           "transport": 1
         },
         "same_day_sources": [
-          "https://fairhaventwpmn.com/staff-directory/"
+          "https://gnesen.org/town-board/"
         ],
-        "source_warnings": 15,
-        "unresolved": 14
+        "source_warnings": 11,
+        "unresolved": 10
       },
       "municipal_ohboards": {
         "issues": [
@@ -2908,29 +2602,15 @@
       },
       "municipal_prairie": {
         "issues": [
-          "17179 读取失败，保留原记录 (ConnectTimeout)",
-          "19043 读取失败，保留原记录 (HTTP 403)",
-          "19101 读取失败，保留原记录 (ValueError)"
+          "19043 读取失败，保留原记录 (HTTP 403)"
         ],
-        "remaining": [
-          {
-            "label": "17179 读取失败，保留原记录 (ConnectTimeout)",
-            "reason": "timeout"
-          },
-          {
-            "label": "19101 读取失败，保留原记录 (ValueError)",
-            "reason": "content_review"
-          }
-        ],
-        "remaining_by_reason": {
-          "content_review": 1,
-          "timeout": 1
-        },
+        "remaining": [],
+        "remaining_by_reason": {},
         "same_day_sources": [
           "https://elections.claytoncountyia.gov/elected_officials/township/"
         ],
-        "source_warnings": 3,
-        "unresolved": 2
+        "source_warnings": 1,
+        "unresolved": 0
       },
       "municipal_prairiecities": {
         "issues": [
@@ -3065,7 +2745,7 @@
           "IL 17099 highways (HTTP 403)",
           "IL 17053 reviewed edition (HTTP 403)",
           "IL 17203 reviewed edition (HTTP 404)",
-          "IL 17037 reviewed edition (ValueError)",
+          "IL 17037 reviewed edition (HTTP 403)",
           "IL 17143 reviewed edition (ValueError)",
           "IL 17077 reviewed edition (HTTP 404)"
         ],
@@ -3079,8 +2759,8 @@
             "reason": "http_404"
           },
           {
-            "label": "IL 17037 reviewed edition (ValueError)",
-            "reason": "content_review"
+            "label": "IL 17037 reviewed edition (HTTP 403)",
+            "reason": "http_403"
           },
           {
             "label": "IL 17143 reviewed edition (ValueError)",
@@ -3092,8 +2772,8 @@
           }
         ],
         "remaining_by_reason": {
-          "content_review": 2,
-          "http_403": 1,
+          "content_review": 1,
+          "http_403": 2,
           "http_404": 2
         },
         "same_day_sources": [
@@ -3143,9 +2823,6 @@
       "municipal_seatcheck": {
         "issues": [
           "www.cottagegrovemn.gov p2713456 (HTTP 404)",
-          "www.hendersonmn.gov p2728394",
-          "hoytlakesmn.gov p2730302",
-          "minnesotalakemn.gov p2743198",
           "winthropmn.gov p2771122 (ValueError)",
           "www.cloquetmn.gov p2712160 (HTTP 403)",
           "www.cityoflaprairiemn.gov p2735648 (HTTP 403)",
@@ -3163,62 +2840,53 @@
           "www.edinamn.gov p2718188 (HTTP 403)",
           "hutchinsonmn.gov p2730644 (HTTP 403)",
           "www.minnesotacitymn.gov p2743144 (HTTP 403)",
-          "mountainiron.gov p2744548",
-          "cityofmountainlakemn.gov p2744566",
           "www.newbrightonmn.gov p2745430 (HTTP 403)",
           "www.oakdalemn.gov p2747680 (HTTP 404)",
-          "www.richfieldmn.gov p2754214",
           "www.rushfordvillagemn.gov p2756302 (HTTP 403)",
           "www.stfrancismn.gov p2756950 (HTTP 404)",
           "shakopeemn.gov p2759350 (HTTP 403)",
           "www.cityofuticamn.gov p2766424 (HTTP 403)",
           "cityofwellsmn.gov p2769106 (ValueError)",
           "www.woodburymn.gov p2771428 (HTTP 403)",
-          "cityofmedfordmn.gov p2741426",
           "www.hibbingmn.gov p2728790 (HTTP 404)",
           "www.winonamn.gov p2771032 (HTTP 404)",
-          "cityofcarlos.com p2709964",
           "www.centervillemn.com p2710648 (HTTP 404)",
           "www.cityoflecenter.com p2736134 (HTTP 403)",
           "www.cityoflindstrom.us p2737304 (HTTP 404)",
           "www.ci.mora.mn.us p2744044 (HTTP 403)",
           "www.cityofmorganmn.com p2744116 (SSLError)",
           "springfieldmn.org p2761816 (HTTP 403)",
-          "www.cityofgilman.org p2723804",
-          "lakewilsonmn.com p2735198 (HTTP 403)",
-          "vestamn.us p2766982",
           "www.cityofcarver.com p2710144 (HTTP 404)",
-          "www.cityofhokah-mn.gov p2729510",
-          "lakeparkmn.com p2734784",
           "www.cityofminnetrista.gov p2743306 (HTTP 403)",
           "www.cityofnya.com p2747520 (HTTP 403)",
           "www.parkersprairie.net p2749732 (ValueError)",
-          "pelicanrapids.com p2750164 (HTTP 403)",
           "www.exploregaylord.org p2723300 (ValueError)",
           "ci.redwood-falls.mn.us p2753656 (HTTP 403)",
-          "www.wabasha.org p2767378",
           "www.trfmn.gov p2764570 (HTTP 404)",
           "www.coonrapidsmn.gov p2713114 (HTTP 404)",
           "www.northfieldmn.gov p2746924 (HTTP 404)",
           "www.ci.stjames.mn.us p2757040 (HTTP 404)",
-          "tocny.org s3602915011"
+          "townofevansny.gov s3602924801 (ValueError)",
+          "www.grandislandny.gov s3602929828 (HTTP 404)",
+          "townofhamburgny.gov s3602931654 (HTTP 404)",
+          "www.townofcamillus.gov s3606711913 (HTTP 403)",
+          "www.dewittny.gov s3606720478 (HTTP 403)",
+          "www.townofmanlius.gov s3606745029 (HTTP 403)",
+          "vanburenny.gov s3606776760 (HTTP 403)",
+          "townofsanfordny.gov s3600765112 (ConnectionError)",
+          "bridgewaterny.gov s3606508180 (ValueError)",
+          "www.rocklandcountyny.gov p3632754 (HTTP 403)",
+          "www.uppernyack.gov p3676386 (HTTP 404)",
+          "www.orangetown.com s3608755211 (HTTP 403)",
+          "www.massena.us s3608946030 (HTTP 404)",
+          "www.orangecountyny.gov s3607115308 (HTTP 403)",
+          "www.cayugacounty.gov s3601103166 (HTTP 403)",
+          "www.cayugacounty.gov s3601128673 (deferred)"
         ],
         "remaining": [
           {
             "label": "www.cottagegrovemn.gov p2713456 (HTTP 404)",
             "reason": "http_404"
-          },
-          {
-            "label": "www.hendersonmn.gov p2728394",
-            "reason": "content_review"
-          },
-          {
-            "label": "hoytlakesmn.gov p2730302",
-            "reason": "content_review"
-          },
-          {
-            "label": "minnesotalakemn.gov p2743198",
-            "reason": "content_review"
           },
           {
             "label": "winthropmn.gov p2771122 (ValueError)",
@@ -3289,24 +2957,12 @@
             "reason": "http_403"
           },
           {
-            "label": "mountainiron.gov p2744548",
-            "reason": "content_review"
-          },
-          {
-            "label": "cityofmountainlakemn.gov p2744566",
-            "reason": "content_review"
-          },
-          {
             "label": "www.newbrightonmn.gov p2745430 (HTTP 403)",
             "reason": "http_403"
           },
           {
             "label": "www.oakdalemn.gov p2747680 (HTTP 404)",
             "reason": "http_404"
-          },
-          {
-            "label": "www.richfieldmn.gov p2754214",
-            "reason": "content_review"
           },
           {
             "label": "www.rushfordvillagemn.gov p2756302 (HTTP 403)",
@@ -3333,20 +2989,12 @@
             "reason": "http_403"
           },
           {
-            "label": "cityofmedfordmn.gov p2741426",
-            "reason": "content_review"
-          },
-          {
             "label": "www.hibbingmn.gov p2728790 (HTTP 404)",
             "reason": "http_404"
           },
           {
             "label": "www.winonamn.gov p2771032 (HTTP 404)",
             "reason": "http_404"
-          },
-          {
-            "label": "cityofcarlos.com p2709964",
-            "reason": "content_review"
           },
           {
             "label": "www.centervillemn.com p2710648 (HTTP 404)",
@@ -3373,24 +3021,8 @@
             "reason": "http_403"
           },
           {
-            "label": "www.cityofgilman.org p2723804",
-            "reason": "content_review"
-          },
-          {
-            "label": "vestamn.us p2766982",
-            "reason": "content_review"
-          },
-          {
             "label": "www.cityofcarver.com p2710144 (HTTP 404)",
             "reason": "http_404"
-          },
-          {
-            "label": "www.cityofhokah-mn.gov p2729510",
-            "reason": "content_review"
-          },
-          {
-            "label": "lakeparkmn.com p2734784",
-            "reason": "content_review"
           },
           {
             "label": "www.cityofminnetrista.gov p2743306 (HTTP 403)",
@@ -3413,10 +3045,6 @@
             "reason": "http_403"
           },
           {
-            "label": "www.wabasha.org p2767378",
-            "reason": "content_review"
-          },
-          {
             "label": "www.trfmn.gov p2764570 (HTTP 404)",
             "reason": "http_404"
           },
@@ -3431,14 +3059,6 @@
           {
             "label": "www.ci.stjames.mn.us p2757040 (HTTP 404)",
             "reason": "http_404"
-          },
-          {
-            "label": "tocny.org s3602915011",
-            "reason": "content_review"
-          },
-          {
-            "label": "www.townofcolden.com s3602916870",
-            "reason": "content_review"
           },
           {
             "label": "townofevansny.gov s3602924801 (ValueError)",
@@ -3457,20 +3077,8 @@
             "reason": "http_403"
           },
           {
-            "label": "townofclayny.gov s3606716067",
-            "reason": "content_review"
-          },
-          {
             "label": "www.dewittny.gov s3606720478 (HTTP 403)",
             "reason": "http_403"
-          },
-          {
-            "label": "townofgeddes.gov s3606728519",
-            "reason": "content_review"
-          },
-          {
-            "label": "lysanderny.gov s3606744039",
-            "reason": "content_review"
           },
           {
             "label": "www.townofmanlius.gov s3606745029 (HTTP 403)",
@@ -3483,18 +3091,6 @@
           {
             "label": "townofsanfordny.gov s3600765112 (ConnectionError)",
             "reason": "transport"
-          },
-          {
-            "label": "townofwindsorny.gov s3600782535",
-            "reason": "content_review"
-          },
-          {
-            "label": "herkimercountyny.gov s3604334132",
-            "reason": "content_review"
-          },
-          {
-            "label": "www.herkimercountyny.gov s3604342752",
-            "reason": "content_review"
           },
           {
             "label": "bridgewaterny.gov s3606508180 (ValueError)",
@@ -3513,14 +3109,6 @@
             "reason": "http_403"
           },
           {
-            "label": "www.ramapo.gov s3608760510",
-            "reason": "content_review"
-          },
-          {
-            "label": "www.delcony.gov s3602570629",
-            "reason": "content_review"
-          },
-          {
             "label": "www.massena.us s3608946030 (HTTP 404)",
             "reason": "http_404"
           },
@@ -3535,10 +3123,6 @@
           {
             "label": "www.cayugacounty.gov s3601128673 (deferred)",
             "reason": "deferred_host"
-          },
-          {
-            "label": "rpts.essexcountyny.gov s3603115330",
-            "reason": "content_review"
           },
           {
             "label": "townofnewarkvalley.gov s3610749913 (HTTP 403)",
@@ -3573,38 +3157,70 @@
             "reason": "http_403"
           },
           {
-            "label": "townofmaltany.gov s3609144743",
+            "label": "www.richfieldmn.gov p2754214",
             "reason": "content_review"
           },
           {
-            "label": "johnsburgny.gov s3611338715",
+            "label": "tocny.org s3602915011",
             "reason": "content_review"
+          },
+          {
+            "label": "herkimercountyny.gov s3604334132",
+            "reason": "content_review"
+          },
+          {
+            "label": "www.herkimercountyny.gov s3604342752",
+            "reason": "content_review"
+          },
+          {
+            "label": "www.delcony.gov s3602570629",
+            "reason": "content_review"
+          },
+          {
+            "label": "rpts.essexcountyny.gov s3603115330",
+            "reason": "content_review"
+          },
+          {
+            "label": "townofmaltany.gov s3609144743 (DirectoryAccessError)",
+            "reason": "access_screen"
           }
         ],
         "remaining_by_reason": {
-          "content_review": 34,
+          "access_screen": 1,
+          "content_review": 14,
           "deferred_host": 1,
           "http_403": 34,
           "http_404": 21,
           "tls": 3,
           "transport": 1
         },
-        "same_day_sources": [
-          "https://lakewilsonmn.com/city-officials-staff/",
-          "https://pelicanrapids.com/city-officials/"
-        ],
-        "source_warnings": 96,
-        "unresolved": 94
+        "same_day_sources": [],
+        "source_warnings": 75,
+        "unresolved": 75
       },
       "municipal_summit": {
-        "retained": true
+        "issues": [
+          "www.hartsgrove.org (HTTP 403)"
+        ],
+        "remaining": [
+          {
+            "label": "www.hartsgrove.org (HTTP 403)",
+            "reason": "http_403"
+          }
+        ],
+        "remaining_by_reason": {
+          "http_403": 1
+        },
+        "same_day_sources": [],
+        "source_warnings": 1,
+        "unresolved": 1
       },
       "municipal_sunflower": {
         "issues": [
           "Butler (HTTP 404)",
           "Clark (HTTP 403)",
           "Franklin (HTTP 404)",
-          "Minnehaha (ValueError)",
+          "Minnehaha (HTTP 403)",
           "McPherson (HTTP 404)",
           "Miami (HTTP 404)"
         ],
@@ -3622,8 +3238,8 @@
             "reason": "http_404"
           },
           {
-            "label": "Minnehaha (ValueError)",
-            "reason": "content_review"
+            "label": "Minnehaha (HTTP 403)",
+            "reason": "http_403"
           },
           {
             "label": "McPherson (HTTP 404)",
@@ -3635,8 +3251,7 @@
           }
         ],
         "remaining_by_reason": {
-          "content_review": 1,
-          "http_403": 1,
+          "http_403": 2,
           "http_404": 4
         },
         "same_day_sources": [],
@@ -3920,7 +3535,7 @@
       "NM": 32,
       "NV": 2,
       "NY": 1,
-      "OH": 297,
+      "OH": 296,
       "OK": 216,
       "OR": 7,
       "PA": 5,
@@ -3939,10 +3554,10 @@
       "county": 14,
       "plantation": 3,
       "town": 1047,
-      "township": 2394,
+      "township": 2393,
       "village": 229
     },
-    "towns_without_roster": 4210,
+    "towns_without_roster": 4209,
     "township_cohort_6102": {
       "counties": 506,
       "counties_index_only": 17,
@@ -4690,7 +4305,7 @@
         "46123",
         "46135"
       ],
-      "newly_listed": 2029,
+      "newly_listed": 2030,
       "no_records_by_state": {
         "IA": 67,
         "IL": 35,
@@ -4700,7 +4315,7 @@
         "MO": 196,
         "ND": 350,
         "NE": 123,
-        "OH": 280,
+        "OH": 279,
         "PA": 3,
         "SD": 518
       },
@@ -5063,7 +4678,7 @@
         "46127": "found",
         "46135": "SSLError"
       },
-      "still_empty": 2394,
+      "still_empty": 2393,
       "tracked": 6102,
       "verified_alternate_hosts": 71
     },
