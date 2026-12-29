@@ -161,7 +161,6 @@
     "municipal_heartlandia",
     "municipal_heartwood",
     "municipal_hills",
-    "municipal_hudson",
     "municipal_illini",
     "municipal_iowaverify",
     "municipal_lakeside",
@@ -187,7 +186,6 @@
     "municipal_sunrise",
     "municipal_tallgrass",
     "municipal_trustees",
-    "municipal_uplands",
     "municipal_valley",
     "municipal_wabash",
     "municipal_wheat",
@@ -195,45 +193,45 @@
   ],
   "verification": {
     "alert_breakdown": {
-      "affected": 378,
+      "affected": 375,
       "by_reason": {
-        "content_review": 33,
+        "content_review": 30,
         "deferred_host": 36,
-        "http_403": 149,
+        "http_403": 150,
         "http_404": 132,
         "http_406": 3,
         "http_465": 2,
         "http_500": 1,
         "http_502": 1,
-        "other": 5,
+        "other": 4,
         "timeout": 2,
         "tls": 6,
         "transport": 8
       },
       "deferred": 36,
-      "groups": 60,
+      "groups": 58,
       "indexed_offices": 190,
       "retained": []
     },
     "alert_change": {
-      "baseline": "f82448bc874089535ade9df81e3bf9369755f5eb",
+      "baseline": "b56e7a43694b4fb287d0ade338c4b1303396c504",
       "deferred": 36,
-      "direct_or_review": 342,
-      "from_baseline": 298,
-      "newly_seen": 80,
-      "not_repeated": 5,
+      "direct_or_review": 339,
+      "from_baseline": 375,
+      "newly_seen": 0,
+      "not_repeated": 3,
       "uncompared": 0,
-      "unresolved": 378
+      "unresolved": 375
     },
     "alert_flow": {
       "baseline": "a483ea8",
       "deferred": 36,
-      "direct_or_review": 342,
+      "direct_or_review": 339,
       "from_baseline": 298,
-      "newly_seen": 80,
+      "newly_seen": 77,
       "not_repeated": 5,
       "uncompared": 0,
-      "unresolved": 378
+      "unresolved": 375
     },
     "co04_vacancy": false,
     "county_directory_leads": 6912,
@@ -285,7 +283,7 @@
       "deskroll": 14,
       "direct": 1,
       "drift": 4,
-      "empire": 9,
+      "empire": 8,
       "erie": 9,
       "flint": 4,
       "flintcities": 1,
@@ -298,7 +296,6 @@
       "heartlandia": 3,
       "heartwood": 3,
       "hills": 1,
-      "hudson": 1,
       "illini": 21,
       "iowaverify": 1,
       "lakeside": 8,
@@ -324,7 +321,6 @@
       "sunrise": 1,
       "tallgrass": 9,
       "trustees": 5,
-      "uplands": 1,
       "valley": 2,
       "wabash": 3,
       "wheat": 4,
@@ -1525,8 +1521,7 @@
           "www.tarrytownny.gov 读取失败，保留原记录 (ValueError)",
           "www.washingtonville-ny.gov 读取失败，保留原记录 (HTTP 403)",
           "www.tuxedogov.org 读取失败，保留原记录 (HTTP 404)",
-          "villageofgreenwichny.gov 读取失败，保留原记录 (HTTP 403)",
-          "NY 1 个地区读取失败，保留原记录"
+          "villageofgreenwichny.gov 读取失败，保留原记录 (HTTP 403)"
         ],
         "remaining": [
           {
@@ -1560,21 +1555,16 @@
           {
             "label": "villageofgreenwichny.gov 读取失败，保留原记录 (HTTP 403)",
             "reason": "http_403"
-          },
-          {
-            "label": "NY 1 个地区读取失败，保留原记录",
-            "reason": "other"
           }
         ],
         "remaining_by_reason": {
           "content_review": 1,
           "http_403": 5,
-          "http_404": 2,
-          "other": 1
+          "http_404": 2
         },
         "same_day_sources": [],
-        "source_warnings": 9,
-        "unresolved": 9
+        "source_warnings": 8,
+        "unresolved": 8
       },
       "municipal_erie": {
         "issues": [
@@ -1821,7 +1811,6 @@
       },
       "municipal_grain": {
         "issues": [
-          "s2704700856 (ConnectionError)",
           "s2706701990 (HTTP 403)",
           "s2715900910 (HTTP 404)",
           "s2715906670 (HTTP 404)",
@@ -1838,13 +1827,10 @@
           "s2715967522 (HTTP 404)",
           "s2715970906 (HTTP 404)",
           "s2716916408 (HTTP 404)",
-          "s2716945592 (HTTP 404)"
+          "s2716945592 (HTTP 404)",
+          "s2704700856 (ConnectionError)"
         ],
         "remaining": [
-          {
-            "label": "s2704700856 (ConnectionError)",
-            "reason": "transport"
-          },
           {
             "label": "s2706701990 (HTTP 403)",
             "reason": "http_403"
@@ -1968,6 +1954,10 @@
           {
             "label": "s2716945592 (HTTP 404)",
             "reason": "http_404"
+          },
+          {
+            "label": "s2704700856 (ConnectionError)",
+            "reason": "transport"
           }
         ],
         "remaining_by_reason": {
@@ -2122,23 +2112,6 @@
         ],
         "remaining_by_reason": {
           "http_403": 1
-        },
-        "same_day_sources": [],
-        "source_warnings": 1,
-        "unresolved": 1
-      },
-      "municipal_hudson": {
-        "issues": [
-          "Allegany (ValueError)"
-        ],
-        "remaining": [
-          {
-            "label": "Allegany (ValueError)",
-            "reason": "content_review"
-          }
-        ],
-        "remaining_by_reason": {
-          "content_review": 1
         },
         "same_day_sources": [],
         "source_warnings": 1,
@@ -2495,14 +2468,14 @@
         "issues": [
           "s2703746330 (HTTP 403)",
           "s2710920132 (HTTP 465)",
-          "s2710927692 (ConnectionError)",
           "s2710948616 (HTTP 403)",
           "s2714503088 (HTTP 403)",
           "s2714520294 (HTTP 403)",
           "s2717113222 (HTTP 406)",
           "s2717140940 (SSLError)",
           "s2717143792 (ValueError)",
-          "s2717155024 (HTTP 465)"
+          "s2717155024 (HTTP 465)",
+          "s2710927692 (ConnectionError)"
         ],
         "remaining": [
           {
@@ -2512,10 +2485,6 @@
           {
             "label": "s2710920132 (HTTP 465)",
             "reason": "http_465"
-          },
-          {
-            "label": "s2710927692 (ConnectionError)",
-            "reason": "transport"
           },
           {
             "label": "s2710948616 (HTTP 403)",
@@ -2544,6 +2513,10 @@
           {
             "label": "s2717155024 (HTTP 465)",
             "reason": "http_465"
+          },
+          {
+            "label": "s2710927692 (ConnectionError)",
+            "reason": "transport"
           }
         ],
         "remaining_by_reason": {
@@ -2743,7 +2716,7 @@
           "IL 17053 reviewed edition (HTTP 403)",
           "IL 17149 reviewed edition (HTTP 403)",
           "IL 17203 reviewed edition (HTTP 404)",
-          "IL 17037 reviewed edition (ValueError)",
+          "IL 17037 reviewed edition (HTTP 403)",
           "IL 17143 reviewed edition (ValueError)",
           "IL 17077 reviewed edition (HTTP 404)"
         ],
@@ -2765,8 +2738,8 @@
             "reason": "http_404"
           },
           {
-            "label": "IL 17037 reviewed edition (ValueError)",
-            "reason": "content_review"
+            "label": "IL 17037 reviewed edition (HTTP 403)",
+            "reason": "http_403"
           },
           {
             "label": "IL 17143 reviewed edition (ValueError)",
@@ -2778,8 +2751,8 @@
           }
         ],
         "remaining_by_reason": {
-          "content_review": 2,
-          "http_403": 3,
+          "content_review": 1,
+          "http_403": 4,
           "http_404": 2
         },
         "same_day_sources": [],
@@ -3395,23 +3368,6 @@
         "same_day_sources": [],
         "source_warnings": 5,
         "unresolved": 5
-      },
-      "municipal_uplands": {
-        "issues": [
-          "Allegany 名录读取异常，保留未过期记录 (ValueError)"
-        ],
-        "remaining": [
-          {
-            "label": "Allegany 名录读取异常，保留未过期记录 (ValueError)",
-            "reason": "content_review"
-          }
-        ],
-        "remaining_by_reason": {
-          "content_review": 1
-        },
-        "same_day_sources": [],
-        "source_warnings": 1,
-        "unresolved": 1
       },
       "municipal_valley": {
         "issues": [
