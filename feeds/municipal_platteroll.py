@@ -17,8 +17,12 @@ def _matches(data, proof):
 
 
 def refresh(previous, day, reader=_read):
+    return check_packets(previous, day, reader, 'platteroll', 5, 12_000_000)
+
+
+def check_packets(previous, day, reader, source, batch, limit):
     today = date.fromisoformat(day)
-    seed = json.loads((ROOT / 'data/municipal_platteroll.json').read_bytes())
+    seed = json.loads((ROOT / f'data/municipal_{source}.json').read_bytes())
     if day == seed['checked']:
         return seed
     old = previous or {}
@@ -35,14 +39,13 @@ def refresh(previous, day, reader=_read):
     failures = {c: message for c, message in old.get('failures', {}).items()
                 if c in rows and old.get('sources') == seed['sources']}
     if codes:
-        size = min(5, len(codes))
+        size = min(batch, len(codes))
         offset = (today - date.fromisoformat(seed['checked'])).days - 1
         first = (size * offset) % len(codes)
         for code in (codes + codes)[first:first + size]:
             try:
                 url = rows[code][0]['url'].split('#')[0]
-                # Scanned township packets in this edition reach 10 MB.
-                data = reader(url, limit=12_000_000) if reader is _read else reader(url)
+                data = reader(url, limit=limit) if reader is _read else reader(url)
                 if _matches(data, seed['digests'][code]):
                     failures.pop(code, None)
                 else:

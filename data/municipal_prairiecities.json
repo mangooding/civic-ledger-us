@@ -1019,6 +1019,177 @@
         "corroborationOnly": true,
         "evidence": "directory"
       }
+    ],
+    "p2045050": [
+      {
+        "name": "Todd Frye",
+        "role": "mayor",
+        "title": "Mayor",
+        "url": "https://www.cityofmarysvilleks.com/contact",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26",
+        "currentOffice": true
+      },
+      {
+        "name": "Joshua Haverkamp",
+        "role": "manager",
+        "title": "City Administrator",
+        "url": "https://www.cityofmarysvilleks.com/contact",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26",
+        "currentOffice": true
+      },
+      {
+        "name": "Samantha Ralph",
+        "role": "clerk",
+        "title": "City Clerk",
+        "url": "https://www.cityofmarysvilleks.com/contact",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26",
+        "currentOffice": true
+      },
+      {
+        "name": "Kristtoffer Schrater",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.cityofmarysvilleks.com/contact",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26",
+        "currentOffice": true,
+        "district": "1"
+      },
+      {
+        "name": "Kyle Goracke",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.cityofmarysvilleks.com/contact",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26",
+        "currentOffice": true,
+        "district": "1"
+      },
+      {
+        "name": "Michelle Reinhart",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.cityofmarysvilleks.com/contact",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26",
+        "currentOffice": true,
+        "district": "2"
+      },
+      {
+        "name": "Keith Beikman",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.cityofmarysvilleks.com/contact",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26",
+        "currentOffice": true,
+        "district": "2"
+      },
+      {
+        "name": "Lori Snellings",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.cityofmarysvilleks.com/contact",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26",
+        "currentOffice": true,
+        "district": "3"
+      },
+      {
+        "name": "Kevin Throm",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.cityofmarysvilleks.com/contact",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26",
+        "currentOffice": true,
+        "district": "3"
+      },
+      {
+        "name": "Cherie Ferris",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.cityofmarysvilleks.com/contact",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26",
+        "currentOffice": true,
+        "district": "4"
+      },
+      {
+        "name": "Jeff Keating",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.cityofmarysvilleks.com/contact",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26",
+        "currentOffice": true,
+        "district": "4"
+      }
+    ],
+    "p2025375": [
+      {
+        "name": "Kevin Hammond",
+        "role": "mayor",
+        "title": "Mayor",
+        "url": "https://gardenplainks.citycode.net/governing-body-and-officials/",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26",
+        "currentOffice": true,
+        "corroborationOnly": true
+      },
+      {
+        "name": "Kelly McElroy",
+        "role": "manager",
+        "title": "City Administrator",
+        "url": "https://gardenplainks.citycode.net/governing-body-and-officials/",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26",
+        "currentOffice": true,
+        "corroborationOnly": true
+      },
+      {
+        "name": "Kimberly McCormick",
+        "role": "clerk",
+        "title": "City Clerk",
+        "url": "https://gardenplainks.citycode.net/governing-body-and-officials/",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26",
+        "currentOffice": true,
+        "corroborationOnly": true
+      },
+      {
+        "name": "Amy Hunter",
+        "role": "council",
+        "title": "Council Member",
+        "url": "https://gardenplainks.citycode.net/governing-body-and-officials/",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26",
+        "currentOffice": true,
+        "corroborationOnly": true
+      },
+      {
+        "name": "Jessica Lyman",
+        "role": "council",
+        "title": "Council Member",
+        "url": "https://gardenplainks.citycode.net/governing-body-and-officials/",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26",
+        "currentOffice": true,
+        "corroborationOnly": true
+      },
+      {
+        "name": "Tracy Thul",
+        "role": "council",
+        "title": "Council Member",
+        "url": "https://gardenplainks.citycode.net/governing-body-and-officials/",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26",
+        "currentOffice": true,
+        "corroborationOnly": true
+      }
     ]
   },
   "checked": "2026-12-28",
@@ -1026,8 +1197,24 @@
     "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
     "https://mcphersoncountyks.us/DocumentCenter/View/3321/Elected-City-Officials?bidId=",
     "https://www.atchisoncountyks.org/126/Third-Class-Cities",
-    "https://southhutchinson.gov/page/city-council"
+    "https://southhutchinson.gov/page/city-council",
+    "https://www.cityofmarysvilleks.com/contact",
+    "https://gardenplainks.citycode.net/governing-body-and-officials/"
   ],
   "warnings": [],
-  "digests": {}
+  "digests": {},
+  "editions": {
+    "https://www.cityofmarysvilleks.com/contact": {
+      "reviewed": "2026-12-29",
+      "until": "2027-01-26",
+      "text": "6f1859dfa585c9f84a8ec9fb60f44f00a29878e5b2c82d7efda840a3f4e9fa1a",
+      "roster": "00b10f0e36935a130f469882d167a63a227a361b460d49fe451324b244576eb1"
+    },
+    "https://gardenplainks.citycode.net/governing-body-and-officials/": {
+      "reviewed": "2026-12-29",
+      "until": "2027-01-26",
+      "text": "93f09006fbc23709e92cb4dea9d4e4ff7eed34a46290afc6a64c890ec240cfab",
+      "roster": "6776eb578d1eee406db2b5c061cb8ca5e3567a0c2af52f284dc9fafad4a8925e"
+    }
+  }
 }

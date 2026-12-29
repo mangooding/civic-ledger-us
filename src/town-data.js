@@ -44,6 +44,7 @@ mu_evidence 公开计票结果不能单独证明已就任，当前职务仍待�
 mu_termWindow 推算任期|Estimated term|Mandato estimado|Mandat estimé
 mu_directoryNote 州名录可能晚于换届，仅凭这份名录无法确认在任。请按 SWIS 代码到州门户复查。|State lists can lag elections. These entries alone do not confirm current service. Use the SWIS code in the state portal.|El directorio estatal puede estar desfasado. No acredita por sí solo el ejercicio actual. Consulte el código SWIS en el portal estatal.|Le répertoire de l’État peut être en retard sur les élections. Il ne suffit pas à confirmer un mandat en cours. Vérifier le code SWIS sur le portail.
 mu_manual 人工核对的县名录，核对日期见下方。|Manually checked county roster. See review date below.|Directorio del condado revisado manualmente. Fecha de revisión abajo.|Répertoire du comté vérifié manuellement. Date de vérification ci-dessous.
+mu_samePublisher 同一机构的另一份材料|Another record from the same authority|Otro documento del mismo organismo|Autre document de la même autorité
 mu_support 两处来源相符|Two sources agree|Coinciden dos fuentes|Deux sources concordent
 mu_supportNote 第二个来源也列出相同辖区、姓名和职务。选举和申报记录仍需在任名册佐证。|Both sources list the same name, place and office. Election and filing records still require a current roster.|Ambas fuentes coinciden en el nombre, la localidad y el cargo. Los resultados y declaraciones aún requieren una lista vigente.|Le nom, la commune et la fonction concordent. Les résultats et déclarations restent à confirmer par une liste à jour.
 mu_supportLink 对照来源|Second source|Segunda fuente|Seconde source
@@ -91,7 +92,7 @@ mu_backupSite 备用县政府网站|Alternate county website|Sitio alternativo d
 mu_routeDesk 县选务岗位|County election office|Oficina electoral del condado|Bureau électoral du comté
 mu_otherTown 查同县其他乡镇|Find another township in this county|Ver otro municipio del condado|Voir une autre commune du comté
 mu_deskTowns 本县乡镇名录|Townships in this county|Municipios del condado|Communes du comté
-mu_deskHint 只表示选务辖区相同。点击乡镇查看全部人员和出处。|Shared election jurisdiction only. Open a township for its roster and sources.|Solo indica la misma jurisdicción electoral. Abre un municipio para ver sus cargos y fuentes.|Seul le territoire électoral est commun. Ouvrez une commune pour consulter les élus et les sources.
+mu_deskHint 只表示选务辖区相同。点击乡镇查看全部人员和出处。|Shared election jurisdiction only. Open a locality for its roster and sources.|Solo indica la misma jurisdicción electoral. Abre un municipio para ver sus cargos y fuentes.|Seul le territoire électoral est commun. Ouvrez une commune pour consulter les élus et les sources.
 mu_jumpDesk 查县选务岗位|Find county election office|Ver oficina electoral|Voir le bureau électoral
 mu_deskNote 联邦指南列出办事岗位，人员来自县级名录。这条线只表示同一辖区。|The federal guide identifies the office. The county roster supplies the name. This link shows a shared jurisdiction only.|La guía federal identifica el cargo y el directorio del condado indica el nombre. Solo comparten jurisdicción.|Le guide fédéral indique le poste et le répertoire du comté fournit le nom. Seul le territoire est commun.
 mu_reviewWhy 待核记录从哪里来|Why records await confirmation|Por qué hay fichas sin confirmar|Pourquoi ces fiches restent à confirmer
@@ -134,8 +135,12 @@ mu_attorney 市镇法律顾问|Municipal attorney|Asesoría jurídica municipal|
 mu_judge 市镇法院法官|Municipal judge|Juez municipal|Juge municipal
 mu_flood_admin 防洪事务主管|Floodplain administrator|Responsable de zonas inundables|Responsable des zones inondables
 mu_emergency_coord 应急协调员|Emergency coordinator|Coordinador de emergencias|Coordinateur des urgences
+mu_placeIndex 同县地方公职索引|Local officers in this county|Cargos municipales del condado|Responsables locaux du comté
+mu_letterNote 州审计署 2026 年 4 月 15 日的公函列出该职务。当前任职待查。|Listed in the state auditor’s letter dated April 15, 2026. Current service is unconfirmed.|Consta en la carta de la auditoría estatal del 15 de abril de 2026. Cargo actual sin confirmar.|Poste cité dans le courrier de l’auditeur du 15 avril 2026. Mandat actuel à vérifier.
+mu_budgetNote 州审计署 2026–27 年预算档案中的职务栏或会议点名记录列出该姓名。此后可能已换届。|Named in the 2026–27 budget officer fields or meeting rolls. Service may have changed since filing.|Figura en el presupuesto 2026–27 o en las actas anexas. El titular puede haber cambiado.|Nom figurant au budget 2026–27 ou dans les procès-verbaux annexés. Le titulaire peut avoir changé.
+mu_moArchive 县政府 2025 年 4 月乡镇名册，待查当前任职。|County township roll from April 2025. Current service unconfirmed.|Lista del condado de abril de 2025. Cargo actual sin confirmar.|Liste du comté d’avril 2025. Mandat actuel non confirmé.
 mu_townshipIndex 同县乡镇公职索引|Township officers in this county|Autoridades locales del condado|Responsables des communes du comté
-mu_indexInfo 点击乡镇名查看全部已收录职务，点击姓名进入关系链。标有待核的人员尚无在任确认。|Open a township for its listed offices or select a name to follow the network. Pending entries lack confirmation of current service.|Abre un municipio para consultar cargos o selecciona un nombre para ver su red. Los registros pendientes requieren verificación.|Ouvrez une commune pour consulter les fonctions ou un nom pour explorer le réseau. Les mandats en attente restent à confirmer.
+mu_indexInfo 点击地方名查看全部已收录职务，点击姓名进入关系链。标有待核的人员尚无在任确认。|Open a locality for its listed offices or select a name to follow the network. Pending entries lack confirmation of current service.|Abre un municipio para consultar cargos o selecciona un nombre para ver su red. Los registros pendientes requieren verificación.|Ouvrez une commune pour consulter les fonctions ou un nom pour explorer le réseau. Les mandats en attente restent à confirmer.
 mu_moDirectory 密苏里州应急与防洪主管名录|Missouri emergency and floodplain directory|Directorio de emergencias e inundaciones de Misuri|Annuaire des urgences et inondations du Missouri
 mu_registry 州政府职务名录|State directory|Directorio estatal|Annuaire de l’État
 mu_registryPeers 同一主管在州名录中的其他辖区|Other communities listed for this administrator|Otras localidades que figuran para este responsable|Autres communes indiquées pour ce responsable
@@ -279,7 +284,7 @@ for(const list of townsByCounty.values())list.sort((a,b)=>a.name.localeCompare(b
 const muCountyPeople=c=>c.members.length?c.members:c.reps.filter(p=>['gov','mayor','sen'].includes(p.office))
 function muSupportLink(p){
  if(p?.filingContact)return '<p class="hint">'+bi('mu_reportContact')+'</p>'+external(p.url,h(p.unitCode+' · '+p.asOf))
- if(p?.indexedRoll)return external(p.url,t('mu_indexedRoll'))+(p.support?external(p.support.url,t('mu_election')+' · '+p.support.asOf):'')
+ if(p?.indexedRoll)return external(p.url,t('mu_indexedRoll'))+(p.support?external(p.support.url,[t(p.support.evidence==='election'?'mu_election':'mu_supportLink'),p.support.asOf].filter(Boolean).join(' · ')):'')
  if(p?.feed==='jewell'&&p.contest)return external(p.contest,t('mu_writeIn'))
  if(p?.stateResult&&p.contest)return external(p.contest,t('mu_indianaJSON')+' '+h(String(p.race)))
  if(p?.contest)return external(p.contest,t(p.thirdPartyTally?'mu_countyTally':p.resultOnly?'mu_stateTally':'mu_contest'))

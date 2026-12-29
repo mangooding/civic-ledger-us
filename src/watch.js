@@ -4,7 +4,11 @@ wtFeature 重点关注|Spotlight|Destacados|À suivre
 wtAll 预计交接|Expected changes|Relevos previstos|Relèves prévues
 wtTerms 任期将满|Terms ending|Fin de mandato|Fins de mandat
 wtPinned 我的关注|Following|Seguimiento|Mon suivi
-wtPast 到期复核|Due for review|Por revisar|À vérifier
+wtPast 已交接与到期复核|Past dates & review|Relevos y revisión|Relèves et vérification
+wtSworn 已宣誓|Sworn in|Juramento prestado|Prestation de serment
+wtResign 辞职决议|Resignation vote|Acuerdo de renuncia|Vote sur la démission
+wtOath 宣誓记录|Oath record|Acta del juramento|Procès-verbal
+wtH 市议会接受原市长辞呈后，议员伊斯基当场宣誓接任市长，空出议员席位。会议记录见第 15–16 页。|The council accepted the mayor’s resignation. Council member Iske took the oath as mayor and vacated his council seat. See minutes, pp. 15–16.|El concejo aceptó la renuncia de la alcaldesa. Iske juró como alcalde y dejó su escaño. Acta, págs. 15–16.|Le conseil a accepté la démission de la maire. Iske a prêté serment et quitté son siège de conseiller. Voir les pages 15–16.
 wtIn 预计上任|Expected to take office|Próxima toma de posesión|Entrée prévue
 wtOut 预计离开现职|Expected to leave this seat|Salida prevista del cargo|Départ prévu de ce siège
 wtInc 现任|Incumbent|Titular|Titulaire
@@ -45,7 +49,14 @@ wtE 地方名册仅列出未来 90 天内的任期结束日期。仍可能续任
 wtF 计划日期已到或来源有变化，尚需查验新任名册。|The date has arrived or the source has changed. Check the new roster.|Llegó la fecha o cambió la fuente. Hay que verificar la lista actual.|Date atteinte ou source modifiée. La nouvelle liste reste à vérifier.
 wtG 在任名册已列出该席位的新任人员。|The current roster names this successor in the office.|El registro actual confirma la sucesión.|Le registre confirme la prise de fonctions.
 wtHold 本次未能重读原文，保留上次核对日期。|Source unavailable on refresh. Last check shown.|Fuente no disponible. Figura la última verificación.|Source indisponible. Dernière vérification affichée.
-wtScope 依据公开交接安排、当选名单和名册差异分级，未做统计概率校准。只判断具体职位，不推断私人原因。|These are evidence-based assessments for individual offices, without calibrated percentages or assumptions about motives.|Evaluaciones por cargo basadas en fuentes públicas, sin porcentajes calibrados ni suposiciones personales.|Évaluation par poste selon les sources publiques, sans pourcentages calibrés ni hypothèses personnelles.
+wtScope 预测该人能否在计划日期所在月结束前接任。若列有前任，百分比同时指前任离开这个席位。转任者可能继续担任其他公职。|The estimate covers the named successor taking the seat by the end of the scheduled month and, where applicable, the predecessor leaving that seat. A move can mean continued public service.|Se estima el relevo al cierre del mes previsto, incluida la salida del anterior titular si lo hay. Este puede ocupar otro cargo.|L’estimation vise la prise de fonction avant la fin du mois prévu et, le cas échéant, le départ du titulaire de ce poste. Il peut exercer ailleurs.
+wtRate 这是按证据等级设定的主观估计，同等级同值。官方已公布就任安排或参院已列为当选人，给 99%，仍可能延迟或放弃。众院名单尚属预备版，留出更正余地，给 95%。仅任期届满、未能重读、来源有变或已到期时不估算。|These are judgment calls by evidence tier. An announced ceremony or a Senate listing earns 99%, allowing for delay or withdrawal. A preliminary House list earns 95% because it may be revised. No estimate for term dates alone, failed checks, changes or due dates already reached.|Son estimaciones subjetivas por nivel. Una ceremonia anunciada o la lista del Senado recibe 99% por posibles demoras o renuncias. La lista provisional de la Cámara recibe 95% por posibles revisiones. Sin estimación por mero vencimiento, fallos, cambios o fechas cumplidas.|Estimations subjectives par niveau. Cérémonie annoncée ou liste du Sénat, 99% en raison des reports ou retraits possibles. Liste provisoire de la Chambre, 95% car elle peut changer. Pas de chiffre en cas de simple fin de mandat, d’échec, de changement ou de date atteinte.
+wtHistory 历史对照|Historical check|Referencia histórica|Repères historiques
+wtSample 六届众院开院点名共 2,607 人次，其中 2,604 人次在同州有当年 1 月 3 至 31 日起始的众议员任期。点名晚于预备名册，且包括连任者。此样本仅作背景，未用于校准个人或其他职位的概率。|Of 2,607 entries on six opening House rolls, 2,604 matched a same-state House term starting January 3–31. Those rolls come later and include returning members. This context does not calibrate individual or other offices’ odds.|De 2.607 registros en seis aperturas de la Cámara, 2.604 coinciden con un mandato en el mismo estado iniciado del 3 al 31 de enero. Son listas posteriores que incluyen reelecciones. No calibran las probabilidades individuales ni de otros cargos.|Sur 2 607 inscriptions à six appels de la Chambre, 2 604 correspondent à un mandat dans le même État débutant du 3 au 31 janvier. Ces listes ultérieures incluent les réélus et ne calibrent aucune probabilité individuelle ni les autres postes.
+wtRecords 任期记录|Term records|Mandatos|Mandats
+wtFrom 查看原席位|Previous seat|Escaño anterior|Siège précédent
+wtEst 交接估计|Estimated handover|Estimación de relevo|Relève estimée
+wtCalc 主观估计 · 查看依据|Judgment estimate · Method|Estimación subjetiva · Método|Estimation subjective · Méthode
 wtFocus 优先展示堪萨斯、艾奥瓦、南达科他，以及州长、市长和跨院转任。|Spotlight on KS, IA and SD, governors, mayors and moves between chambers.|Prioridad a KS, IA y SD, gobernadores, alcaldes y cambios de cámara.|Priorité au KS, à l’IA et au SD, aux gouverneurs, aux maires et aux changements de chambre.
 wtSchedule 预计变动日期|Expected date|Fecha prevista|Date prévue
 wtMunicipal 地方职务|Local offices|Cargos locales|Postes locaux`.split('\n').map(line=>{const n=line.indexOf(' ');return [line.slice(0,n),line.slice(n+1).split('|')]})))
@@ -55,10 +66,11 @@ const watchNames=DB.officeWatch?.rows||[]
 const watchMap=new Map(watchNames.map(p=>[p.id,p]))
 const watchOffice={senator:'sen',rep:'rep',governor:'gov',mayor:'mu_mayor',local:'wtMunicipal'}
 function watchStatus(p){
+ if(p.reason==='oath'&&p.status==='recorded')return 'wtSworn'
  if(p.reason==='term')return 'wtUnclear'
  if(p.date<=asof){
   const matchName=q=>q&&q.name&&normalize(q.name)===normalize(p.incoming)&&q.state===p.state
-  const ok=p.office==='mayor'?townById.get('p0412000')?.members.some(q=>q.role==='mayor'&&matchName(q)&&q.checked>=p.date&&!q.evidence)
+  const ok=p.office==='mayor'?townById.get(p.townId||'p0412000')?.members.some(q=>q.role==='mayor'&&matchName(q)&&q.checked>=p.date&&!q.evidence)
    :people.some(q=>matchName(q)&&q.office===watchOffice[p.office]&&q.since>=p.date&&
      (p.office!=='rep'||Number(q.district)===p.district)&&(p.office!=='senator'||Number(q.seatClass)===2))
   return ok?'wtDone':'wtVerify'
@@ -101,30 +113,42 @@ function watchPerson(p,arriving,status){
  const name=arriving?p.incoming:p.outgoing,zh=arriving?p.incomingZh:p.outgoingZh
  const q=who[arriving?p.inId:p.outId]
  const known=q&&normalize(q.name)===normalize(name)
- const due=['wtVerify','wtDone'].includes(status)
+ const due=['wtVerify','wtDone','wtSworn'].includes(status)
  const caption=arriving?(due?'wtBack':'wtIn'):p.reason==='term'?'wtInc':due?'wtOld':'wtOut'
  if(!name)return `<div class="wtSide"><span>${bi(arriving?'wtUnknown':'wtOpen')}</span></div>`
  const label=zh&&zh!==name?pair(zh,name):h(name)
- const extra=!arriving&&p.nextSeat?link('watch',{seat:p.nextSeat},t('wtMove')+' · '+watchSeat(watchMap.get(p.nextSeat))+icon('arrow'),'wtGoto'):''
+ const move=arriving?p.fromSeat:p.nextSeat
+ const extra=move?link('watch',{seat:move},t(arriving?'wtFrom':'wtMove')+' · '+watchSeat(watchMap.get(move))+icon('arrow'),'wtGoto'):''
  return `<div class="wtSide"><span>${bi(caption)}</span>${known?'<button class="wtPerson" data-person="'+h(q.id)+'">'+label+'</button>':'<strong>'+label+'</strong>'}${extra}
  ${known?link('network',{person:q.id,layout:'chain'},icon('network')+t('wtNetwork'),'wtGo'):''}</div>`
 }
+function wtProbability(p,status){
+ return p.estimatePct&&['wtHigh','wtVery'].includes(status)?p.estimatePct+'%':''
+}
+document.addEventListener('click',e=>{
+ if(!e.target.closest('.wtEstimate'))return
+ const box=document.querySelector('.wtMethod')
+ box.open=true
+ box.querySelector('summary').focus()
+ box.scrollIntoView({block:'center'})
+})
 function watchCard(p){
  const status=watchStatus(p),q=who[p.outId]
- const why=status==='wtVerify'?'wtF':status==='wtDone'?'wtG':p.reason==='term'?'wtE':p.reason==='senate'?'wtA':p.reason==='house'?(p.outgoing?'wtC':'wtD'):'wtB'
- const labels=p.reason==='term'?['wtCurrent']:p.reason==='house'?['wtRoster']:p.reason==='senate'?['wtList','wtSeat','wtCurrent']:['wtOfficial','source']
+ const pct=wtProbability(p,status)
+ const why=status==='wtSworn'?'wtH':status==='wtVerify'?'wtF':status==='wtDone'?'wtG':p.reason==='term'?'wtE':p.reason==='senate'?'wtA':p.reason==='house'?(p.outgoing?'wtC':'wtD'):'wtB'
+ const labels=p.reason==='oath'?['wtResign','wtOath','wtCurrent']:p.reason==='term'?['wtCurrent']:p.reason==='house'?['wtRoster']:p.reason==='senate'?['wtList','wtSeat','wtCurrent']:['wtOfficial','source']
  const refs=p.sources.slice(0,labels.length).map((u,i)=>external(u,h(t(labels[i])))).join('')
  const prior=p.office==='rep'&&q?.url&&normalize(q.name)===normalize(p.outgoing)?external(q.url,t('wtCurrent')):''
  return `<article class="wtCard ${status}">
  <div class="wtTop"><div>${link('watch',{seat:p.id},'<b>'+h(stateText(p.state))+'</b> · '+watchSeat(p),'wtSeat')}</div>
  <time datetime="${h(p.date)}">${h(p.date)}</time>${watchPin(p)}</div>
  <div class="wtPeople">${watchPerson(p,false,status)}<div class="wtArrow">${icon('arrow')}</div>${watchPerson(p,true,status)}
- <div class="wtGrade"><span>${bi('wtOdds')}</span><b>${bi(status)}</b></div></div>
+ <div class="wtGrade">${pct?'<button type="button" class="wtEstimate" aria-label="'+h(pct+' · '+t('wtCalc'))+'"><span>'+bi('wtEst')+'</span><strong>'+pct+'</strong><u>'+bi('wtCalc')+'</u></button>':'<span>'+bi('wtOdds')+'</span><b>'+bi(status)+'</b>'}</div></div>
  <div class="wtReason"><b>${t('wtWhy')}</b><div>${bi(why)}${p.retained?'<small>'+h(t('wtHold'))+'</small>':''}</div></div>
  <div class="wtRefs">${refs+prior}<span>${t('wtAsOf')} · ${h(p.observed||'—')}</span></div></article>`
 }
 function watchPage(){
- const upcoming=watchNames.filter(p=>!['wtDone','wtVerify'].includes(watchStatus(p)))
+ const upcoming=watchNames.filter(p=>['wtVery','wtHigh'].includes(watchStatus(p)))
  const focus=upcoming.filter(watchFocus)
  const terms=watchTerms()
  const past=watchNames.filter(p=>!upcoming.includes(p))
@@ -138,10 +162,11 @@ function watchPage(){
  return `<section class="watchBoard">
  <div class="wtBanner"><div><h1>${bi('wtTitle')}</h1><p>${bi('wtNotice')}</p></div>
  <div class="wtStamp"><span>${t('snap')}</span><b>${h(asof)} ET</b></div></div>
- <details class="wtMethod"><summary>${t('wtHow')}</summary><p>${bi('wtScope')}</p>
+ <details class="wtMethod"><summary>${t('wtHow')}</summary><p>${bi('wtScope')}</p><p>${bi('wtRate')}</p>
+ <div><b>${bi('wtHistory')}</b><span>${bi('wtSample')}<span class="wtRolls">${[2015,2017,2019,2021,2023,2025].map(y=>external('https://clerk.house.gov/evs/'+y+'/roll001.xml',String(y))).join('')}${external('https://unitedstates.github.io/congress-legislators/',h(t('wtRecords')))}</span></span></div>
  ${[['wtVery','wtA'],['wtVery','wtB'],['wtHigh','wtC'],['wtUnclear','wtE']].map(([a,b])=>'<div><b>'+t(a)+'</b><span>'+bi(b)+'</span></div>').join('')}</details>
  ${single?link('watch',{tab:past.includes(single)?'wtPast':single.reason==='term'?'wtTerms':'wtAll'},icon('prev')+bi('wtReturn'),'wtReturn'):`<div class="wtTabs">${tabs}</div>
- <div class="filters">${lookupInput(params.q)}${stateSelect()}${choices('kind','wtAny',Object.keys(watchOffice),k=>watchOffice[k])}${choices('level','wtLevels',['wtVery','wtHigh','wtUnclear','wtVerify','wtDone'])}${link('watch',{tab},t('reset'),'btn')}</div>
+ <div class="filters">${lookupInput(params.q)}${stateSelect()}${choices('kind','wtAny',Object.keys(watchOffice),k=>watchOffice[k])}${choices('level','wtLevels',['wtVery','wtHigh','wtUnclear','wtVerify','wtDone','wtSworn'])}${link('watch',{tab},t('reset'),'btn')}</div>
  <div class="wtCaption"><span>${tab==='wtFeature'?bi('wtFocus'):tab==='wtTerms'?bi('wtE'):tab==='wtPinned'?bi('wtNoPin'):bi(tab)}</span><b>${list.length} / ${sections[tab].length}</b></div>`}
  ${!single&&tab==='wtPinned'&&!pinned.length?'<p class="empty">'+bi('wtNoPin')+'</p>':paginate(list,watchCard,10)}</section>`
 }
@@ -152,8 +177,8 @@ function watchTeaser(){
  return '<div class="wrap">'+link('watch',{},'<b>'+bi('wtFeature')+'</b><span>'+h(stateText(p.state))+' · '+watchSeat(p)+'</span><strong>'+pair(p.outgoingZh,p.outgoing)+'</strong>'+icon('arrow')+'<strong>'+pair(p.incomingZh,p.incoming)+'</strong><em>'+h(p.date)+'</em><span>'+t('wtAll')+' · '+list.length+icon('next')+'</span>','wtTeaser')+'</div>'
 }
 function watchProfile(p){
- const event=watchNames.find(x=>x.outId===p.id&&normalize(x.outgoing)===normalize(p.name)||x.inId===p.id&&normalize(x.incoming)===normalize(p.name))
- if(event)return link('watch',{seat:event.id},bi('watch')+' · '+h(event.date)+icon('next'),'action')
+ const events=watchNames.filter(x=>x.outId===p.id&&normalize(x.outgoing)===normalize(p.name)||x.inId===p.id&&normalize(x.incoming)===normalize(p.name))
+ if(events.length)return events.map(event=>link('watch',{seat:event.id},bi('watch')+' · '+watchSeat(event)+' · '+h(event.date)+' '+wtProbability(event,watchStatus(event))+icon('next'),'action')).join('')
  if(p.town&&p.end&&p.end>asof&&!p.evidence){
   const term=watchTerms().find(x=>x.outId===p.id)
   if(term)return link('watch',{seat:term.id},bi('wtTerms')+' · '+h(term.date)+icon('next'),'action')

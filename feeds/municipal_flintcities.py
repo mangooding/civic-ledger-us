@@ -22,6 +22,19 @@ def refresh(previous,day,reader=_read):
     seed=json.loads((ROOT/'data/municipal_flintcities.json').read_bytes())
     if day==seed['checked'] and reader is _read:return seed
     old=previous or seed
+    # The Jewell final canvass p.1 prints Quentin Jones. The city index
+    # prints Quinten Jones. Withdraw this join even in a same-day cache,
+    # leaving other members and any later independent sources untouched.
+    randall='p2058450'
+    for i,p in enumerate(old['rows'].get(randall,[])):
+        proof=p.get('support',{})
+        if (p['name']=='Quinten Jones' and p['role']=='council' and
+                proof.get('evidence')=='election' and proof.get('asOf')=='2025-11-04'):
+            roster=old['rows'][randall].copy()
+            roster[i]=dict(p,evidence='directory')
+            roster[i].pop('currentOffice',None)
+            roster[i].pop('support')
+            old=dict(old,rows={**old['rows'],randall:roster})
     if old.get('attempted')==day and reader is _read:return old
     geo=json.loads((ROOT/'data/municipal_geo.json').read_bytes())['rows']
     rows=defaultdict(list)

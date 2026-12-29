@@ -61,7 +61,14 @@ CLERK_HOSTS={
     '17149':'pikecountyil.org','20013':'brcoks.org','20019':'chautauquacountyks.com',
     '20033':'comanchecoks.org','20047':'edwardscountyks.org','20123':'mitchellcountykansas.com',
     '20143':'ottawa-county.cichosting.com','20145':'pawneecountykansas.org',
-    '20089':'jewellcountykansas.net'
+    '20089':'jewellcountykansas.net',
+    '29063':'dekalbcountymo.com',
+    '39005':'ashlandcountyoh.us',
+    '38021':'dickeynd.com',
+    '38029':'emmonsnd.com',
+    '38081':'sargentnd.com',
+    '39037':'mydarkecounty.com',
+    '39105':'meigsengineer.org'
 }
 
 
@@ -211,6 +218,17 @@ def check_office_guides(index,day,reader=None):
         return dict(index,stateChecks=dict(zip(urls,pool.map(check,urls))))
 
 
+def independently_read(checks):
+    """Separate HTTPS reads of reviewed county offices, valid only on the read day."""
+    routes=json.loads((ROOT/'data/county_routes.json').read_bytes())
+    proof=json.loads((ROOT/'data/county_route_checks.json').read_bytes())
+    blocked=set(checks.get('unreadable',[]))
+    return {f:item for f,item in proof.items()
+            if f in blocked and item['day']==checks.get('attempted')
+            and item['url'] in routes.get(f,[])
+            and re.fullmatch(r'[a-f0-9]{64}',item['sha256'])}
+
+
 def public(geo):
     doc=catalog()
     seed=json.loads((ROOT/'data/township_portals.json').read_bytes())
@@ -222,6 +240,10 @@ def public(geo):
     roles={f:role for f,role in election_guides.edition()['roles'].items() if f in guides}
     second={f:v for f,v in checks.get('secondary',{}).items()
             if v.get('status')=='found' and v.get('date')==checks.get('attempted')}
+    # Preserve cloud failures in the scan. Independent reads never affect
+    # primary-site status, a township's roster, or an official's tenure.
+    for f,proof in independently_read(checks).items():
+        second.setdefault(f,proof)
     offices={f:entry['links'] for f,entry in checks['entries'].items()}
     for f,v in second.items():
         if v.get('links'):offices[f]=list(dict.fromkeys(v['links']+offices.get(f,[])))[:4]
@@ -235,6 +257,11 @@ def public(geo):
     # failing today's read cannot be counted as a working county directory.
     leads={f:dict(url=entry['url'],towns=sorted(entry['places']))
            for f,entry in county_documents.catalogue().items() if f not in verified}
+    # County archives seen in indexed copies are discovery links only. Do
+    # not include these in checked documents or accessible county sites.
+    archives=json.loads((ROOT/'data/county_archive_leads.json').read_bytes())
+    for f,lead in archives.items():
+        if f not in verified:leads.setdefault(f,lead)
     prior=json.loads((ROOT/'data/indiana_prior.json').read_bytes())
     nebraska=checks.get('nebraska') or nebraska_budgets.seed()
     return dict(nebraskaFiles=nebraska['files'],nebraskaChecked=nebraska['checked'],nebraskaStatus=nebraska.get('status','ok'),
@@ -258,6 +285,7 @@ def coverage(items,geo,websites=None):
     blocked=sorted(examined.intersection(run.get('unreadable',[])))
     secondary=run.get('secondary',{})
     return dict(direct_unreadable_fips=blocked,
+        independent_county_reads=sorted(independently_read(run)),
         roster_document_checks={f:q['status'] for f,q in run.get('documentChecks',{}).items()},
         roster_document_towns=sum(len(q['towns']) for q in links['rosterDocuments'].values()),
         indexed_no_local_or_document=sorted((set(state_offices()) & set(blocked))

@@ -28,13 +28,14 @@ function townProfile(p){
  ${p.historical?`<span>${external(p.historical.url,h(t('mu_historical')+' · '+p.historical.edition))}</span>`:''}
  ${p.manual?'<p class="hint">'+bi('mu_manual')+'</p>':''}
  ${p.unitCode?'<span>'+h(p.unitCode)+'</span>':''}
- ${p.evidence==='directory'&&!p.swis?'<p class="hint">'+bi(p.feed==='resilience'?'mu_registryNote':p.filingContact?'mu_reportContact':p.feed==='prairiesky'?'mu_priorRoster':p.unitConflict?'mu_conflict':'mu_otherNote')+'</p>':''}
+ ${p.evidence==='directory'&&!p.swis?'<p class="hint">'+bi(p.feed==='prairievillages'&&p.url.includes('/APA_Reports/')?'mu_letterNote':p.feed==='prairievillages'?'mu_budgetNote':p.feed==='dekalbmo'?'mu_moArchive':p.feed==='resilience'?'mu_registryNote':p.filingContact?'mu_reportContact':p.feed==='prairiesky'?'mu_priorRoster':p.unitConflict?'mu_conflict':'mu_otherNote')+'</p>':''}
  ${p.evidence==='filing'?'<p class="hint">'+bi('mu_filingNote')+'</p>':''}
  ${p.swis?`<span>${bi('mu_directory')} · SWIS ${h(p.swis)}</span><p class="hint">${bi('mu_directoryNote')}</p>`:''}
  ${p.termEnd||p.endYear||(p.end&&p.evidence!=='election')?`<span>${t('coEnd')} · ${h(p.termEnd||p.endYear||p.end)}</span>`:''}
  <small>${p.asOf&&p.evidence!=='election'?t('coEdition')+' · '+h(p.asOf)+'　':''}${t('note')} · ${h(p.checked)} ET</small>
  ${external(p.url,h(new URL(p.url).hostname))}
  ${p.contest||p.indexedRoll?muSupportLink(p):''}
+ ${p.otherDocument?external(p.otherDocument.url,h([t('mu_samePublisher'),p.otherDocument.asOf].filter(Boolean).join(' · '))):''}
  ${p.support&&!p.contest&&!p.indexedRoll?'<div class="muProof"><b>'+bi('mu_support')+'</b>'+muSupportLink(p)+'<p class="hint">'+bi('mu_supportNote')+'</p></div>':''}</div><p class="hint">${bi('muNote')}</p></div>`
 }
 function muCurrent(){
@@ -144,9 +145,9 @@ function muSources(g,c){
   <div>${links.join('')}</div>${needs?`<p>${bi('mu_searchGuide')}</p>`:''}</details>`
 }
 function muCountyRoster(g){
- if(g.kind!=='township')return ''
+ const township=g.kind==='township'
  return g.counties.map(f=>{
-  const places=(townsByCounty.get(f)||[]).filter(v=>v.kind==='township')
+  const places=(townsByCounty.get(f)||[]).filter(v=>!township||v.kind==='township')
   const known=places.filter(v=>v.members.length)
   if(!known.length||places.length<2)return ''
   const lines=known.map(v=>{
@@ -156,7 +157,7 @@ function muCountyRoster(g){
    return '<div class="muPlaceRow">'+muLink(v,muTitle(v)+' · '+members.length,'ext')+' '+
     link('network',{person:p.id,layout:'chain'},personName(p),'ext muRosterPath')+' <small>'+label+'</small></div>'
   })
-  return '<details class="muSources muCountyRoster"><summary>'+bi('mu_townshipIndex')+' · '+h(countyById.get(f).name)+' · '+known.length+'/'+places.length+'</summary>'+
+  return '<details class="muSources muCountyRoster"><summary>'+bi(township?'mu_townshipIndex':'mu_placeIndex')+' · '+h(countyById.get(f).name)+' · '+known.length+'/'+places.length+'</summary>'+
    '<p>'+bi('mu_indexInfo')+'</p><div>'+lines.join('')+'</div></details>'
  }).join('')
 }
@@ -220,7 +221,7 @@ function towns(){
  ${g.members.some(p=>p.evidence==='election')?`<p class="hint muEvidence">${bi('mu_evidence')}</p>`:''}
  ${g.members.some(p=>p.evidence==='filing')?'<p class="hint muEvidence">'+bi('mu_filingNote')+'</p>':''}
  ${g.members.some(p=>p.unitConflict)?'<p class="hint muEvidence">'+bi('mu_conflict')+'</p>':''}
- ${g.members.some(p=>p.evidence==='directory'&&!p.swis&&!p.unitConflict)?'<p class="hint muEvidence">'+bi(g.members.some(p=>p.feed==='resilience')?'mu_registryNote':'mu_otherNote')+'</p>':''}
+ ${g.members.some(p=>p.evidence==='directory'&&!p.swis&&!p.unitConflict)?'<p class="hint muEvidence">'+bi(g.id==='p3153240'?'mu_letterNote':g.members.some(p=>p.feed==='prairievillages')?'mu_budgetNote':g.members.some(p=>p.feed==='dekalbmo')?'mu_moArchive':g.members.some(p=>p.feed==='resilience')?'mu_registryNote':'mu_otherNote')+'</p>':''}
  ${g.members.some(p=>p.swis)?`<p class="hint muEvidence">${bi('mu_directoryNote')}</p>`:''}
  <div id="muRows">${g.id==='p3675779'&&!g.members.length&&townById.has('s3607175781')?`<div class="coJump">${muLink(townById.get('s3607175781'),bi('mu_consolidated')+icon('arrow'),'more')}${external('https://www.tuxedogov.org/DocumentCenter/View/1209/1pt0144-Summary-of-Status-of-Consolida#page=2',t('mu_consolidation'))}</div>`:muRows(g)}</div>
  ${dates.length?`<p class="hint coAsOf">${t('note')} · ${dates.join(' / ')} ET</p>`:''}

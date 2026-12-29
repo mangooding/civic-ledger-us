@@ -2431,6 +2431,27 @@
       "outgoingZh": "哈丽雅特·哈格曼",
       "outId": "H001096",
       "nextSeat": "senator-WY"
+    },
+    {
+      "id": "mayor-NE-loup",
+      "state": "NE",
+      "office": "mayor",
+      "city": "Loup City",
+      "townId": "p3129470",
+      "incoming": "Andrew Iske",
+      "incomingZh": "安德鲁·伊斯基",
+      "outgoing": "Laura Hart",
+      "outgoingZh": "劳拉·哈特",
+      "date": "2026-09-23",
+      "reason": "oath",
+      "status": "recorded",
+      "inId": "mu-p3129470-b0922df426107db3",
+      "sources": [
+        "https://auditors.nebraska.gov/Budgets_Filed/2027/Loup_City_B2627.pdf#page=15",
+        "https://auditors.nebraska.gov/Budgets_Filed/2027/Loup_City_B2627.pdf#page=16",
+        "https://loupcityne.gov/city-government/"
+      ],
+      "recorded": "2026-12-29"
     }
   ]
 }

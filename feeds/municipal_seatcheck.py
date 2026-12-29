@@ -12,6 +12,7 @@ from .municipal_mayor import ROOT, _key, _package, _read
 from .edition_checks import edition_matches, reviewed_pages, page_text, office_text
 from .http_client import issue
 from .directory_checks import retry_hosts
+from .municipal_deskroll import reviewed_section
 
 
 TIOGA='https://www.tiogacountyny.gov/departments/real-property-assessment-rolls/'
@@ -112,7 +113,8 @@ def refresh(previous,day,reader=_read):
             # Keep the larger reviewed section separate from automatic
             # renewal. No name or role is inferred from a menu by itself.
             specific=office_text(raw,url) if reason=='office review' and not raw.startswith(b'%PDF') and url in editions else text
-            reviewed=edition_matches(editions.get(url),specific,group,day)
+            edition=editions.get(url)
+            reviewed=edition_matches(edition,reviewed_section(specific,edition),group,day)
             tioga=tioga_offices(raw) if url==TIOGA and reason=='office review' else {}
             unmatched=False
             for c,p in group:

@@ -89,8 +89,8 @@ def package(day,refresh=False,reader=_read):
         for u in p['sources']:
             site=urlsplit(u)
             if site.scheme!='https' or not site.hostname.endswith('.gov'):raise ValueError('Public source expected')
-        p['observed']=base['asOf']
-        if p['date']>=day:groups.setdefault(p['sources'][0],[]).append(p)
+        p['observed']=p.get('recorded',base['asOf'])
+        if p['status']!='recorded' and p['date']>=day:groups.setdefault(p['sources'][0],[]).append(p)
     if refresh:
         with ThreadPoolExecutor(max_workers=4)as pool:
             tasks=[(group,pool.submit(check_group,u,group,reader)) for u,group in groups.items()]
@@ -105,4 +105,20 @@ def package(day,refresh=False,reader=_read):
     review={p['id'] for p in rows if p.get('recheck')}
     for p in rows:
         if p.get('nextSeat') in review:p.pop('nextSeat')
+    # Both ends refer to one conditional handover, never two independent
+    # probabilities. These editorial bands are not fitted to individual people.
+    by_id={p['id']:p for p in rows}
+    for p in rows:
+        if day < p['date'] and not p.get('recheck') and not p.get('retained'):
+            band={('rep','preliminary'):95,('senator','scheduled'):99,
+                  ('governor','scheduled'):99,('mayor','scheduled'):99}
+            if (pct:=band.get((p['office'],p['status']))):
+                p['estimatePct']=pct
+        if p.get('nextSeat') and p['id'] not in review:
+            dest=by_id[p['nextSeat']]
+            if not p.get('outId') or dest.get('inId')!=p['outId'] or p['state']!=dest['state'] or dest.get('fromSeat'):
+                raise ValueError('Ambiguous handover')
+            dest['fromSeat']=p['id']
+        elif p.get('recheck'):
+            p.pop('nextSeat',None)
     return base

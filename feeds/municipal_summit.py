@@ -39,7 +39,8 @@ def refresh(previous,day,reader=_read):
     seed=json.loads((ROOT/'data/municipal_summit.json').read_bytes())
     if seed['checked']==day:
         return seed
-    if previous and previous.get('checked')==day and previous.get('sources')==seed['sources']:
+    if (previous and previous.get('checked')==day and previous.get('sources')==seed['sources']
+            and previous.get('digests')==seed['digests']):
         return previous
     grouped=defaultdict(list)
     for code,people in seed['rows'].items():

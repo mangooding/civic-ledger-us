@@ -35,6 +35,20 @@ def clean(body):
     text=body.decode('utf8','replace')
     return _plain(re.sub(r'(?is)<(script|style|nav|noscript|footer)\b.*?</\1>', ' ',text)).replace('’',"'")
 
+
+def reviewed_section(text,edition):
+    """Scope an edition hash to one reviewed office block, excluding live widgets.
+
+    Fail closed on ambiguous boundaries. Keep the page title, intervening
+    role qualifiers, ward labels, and the entire block in the fingerprint.
+    """
+    if not edition or 'section' not in edition:return text
+    heading,start,stop=edition['section']
+    if not text.startswith(heading) or text.count(start)!=1:return ''
+    tail=text.partition(start)[2]
+    if not tail or tail.count(stop)!=1:return ''
+    return heading+' '+start+tail.partition(stop)[0]+stop
+
 def locate(text,unit,p,day=None):
     if p.get('district') or p['role'] not in TITLES or len(text)>230000:return ''
     if not re.search(r'(?<!\w)'+re.escape(unit)+r'(?!\w)',text,re.I):return ''
@@ -50,6 +64,7 @@ def locate(text,unit,p,day=None):
         left=text[max(0,hit.start()-74):hit.start()]
         right=text[hit.end():hit.end()+72]
         bad=BAD.replace('deputy|','') if p['role']=='deputy_clerk' else BAD
+        if p['role']=='clerk' and re.search(r'(?i)\b(?:senior|junior|court|records|account|billing|office) clerk\W*$',left):continue
         if re.search(bad,left[-31:]+' '+right[:22],re.I):continue
         if p['role']=='board' and re.search(r'(?i)(?:road|highway|parks|water|sewer|public works) supervisor\W*$',left):continue
         # Some councils keep previous terms on the same page as a newer roster.

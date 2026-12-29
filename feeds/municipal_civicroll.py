@@ -13,15 +13,16 @@ import json
 
 from .directory_checks import fingerprint
 from .http_client import issue
-from .municipal_deskroll import clean
+from .municipal_deskroll import clean, reviewed_section
 from .municipal_mayor import ROOT, _package, _read
 
 
-def signature(raw):
+def signature(raw,edition=None):
     if raw.startswith(b'%PDF'):
         return sha256(raw).hexdigest()
-    text=clean(raw)
-    if not text or len(text)<100:
+    page=clean(raw)
+    text=reviewed_section(page,edition)
+    if not text or len(page)<100:
         raise ValueError('empty directory')
     return sha256(text.encode()).hexdigest()
 
@@ -50,7 +51,7 @@ def refresh(previous,day,reader=_read):
             if not blocked:
                 try:
                     ok=(fingerprint(roster)==edition['roster'] and
-                        signature(reader(url))==edition['digest'])
+                        signature(reader(url),edition)==edition['digest'])
                     why='edition changed'
                 except Exception as exc:
                     why=issue(exc)
@@ -69,6 +70,10 @@ def refresh(previous,day,reader=_read):
                         warnings.append(host+' '+c+' (edition expired)')
                 else:
                     old=last.get((c,p['url'],p['name'],p['role']))
+                    # A newly reviewed local roster may be absent in the
+                    # previous release. Retain only the original dates.
+                    if old is None and p['checked']==day<=min(p['reviewBy'],edition['until']):
+                        old=p
                     if old and old['reviewBy']>=day:
                         results.append((c,old))
         return results,warnings

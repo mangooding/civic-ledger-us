@@ -83,3 +83,9 @@
  .wtReason{display:block;margin:0 12px;padding:10px 12px;font-size:13px}.wtReason b{display:block;margin-bottom:3px}
  .wtRefs{padding:12px 15px;gap:8px 12px}.wtRefs>span{margin:0;width:100%}
 }
+.wtEstimate{display:grid;justify-items:start;gap:3px;text-align:left;color:var(--wt);font-size:13px;line-height:1.35;padding:0;background:none;border:0}
+.wtEstimate span,.wtEstimate small{color:var(--muted);margin:0}
+.wtEstimate strong{font-size:30px;font-weight:750;line-height:1.2;font-variant-numeric:tabular-nums}
+.wtEstimate u{text-decoration:underline;text-underline-offset:3px;font-size:12px}
+.wtRolls{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+@media(max-width:650px){.wtEstimate{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.wtEstimate strong{font-size:25px}}

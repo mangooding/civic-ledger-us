@@ -1,0 +1,467 @@
+{
+  "rows": {
+    "p0425720": [
+      {
+        "name": "Dirk Ballard",
+        "role": "council",
+        "title": "Councilor",
+        "url": "https://fredoniaaz.gov/mayor-council",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26"
+      },
+      {
+        "name": "Frank Banks",
+        "role": "council",
+        "title": "Councilor",
+        "url": "https://fredoniaaz.gov/mayor-council",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26"
+      },
+      {
+        "name": "Kenny Johnson",
+        "role": "council",
+        "title": "Councilor",
+        "url": "https://fredoniaaz.gov/mayor-council",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26"
+      },
+      {
+        "name": "Cecil Scott",
+        "role": "deputy",
+        "title": "Vice Mayor",
+        "url": "https://fredoniaaz.gov/mayor-council",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26"
+      },
+      {
+        "name": "Don Johnson",
+        "role": "mayor",
+        "title": "Mayor",
+        "url": "https://fredoniaaz.gov/mayor-council",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26"
+      }
+    ],
+    "p2606460": [
+      {
+        "name": "Daniel Heiss",
+        "role": "board",
+        "title": "Village Trustee",
+        "url": "https://villageofbearlakemi.gov/village-staff",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      },
+      {
+        "name": "Janene Gee",
+        "role": "board",
+        "title": "Village Trustee",
+        "url": "https://villageofbearlakemi.gov/village-staff",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      },
+      {
+        "name": "Rodney Gee",
+        "role": "board",
+        "title": "Village Trustee",
+        "url": "https://villageofbearlakemi.gov/village-staff",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      },
+      {
+        "name": "Becky (Rebekah) Cline",
+        "role": "clerk",
+        "title": "Village Clerk",
+        "url": "https://villageofbearlakemi.gov/village-staff",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      },
+      {
+        "name": "Tracy Gary",
+        "role": "treasurer",
+        "title": "Village Treasurer",
+        "url": "https://villageofbearlakemi.gov/village-staff",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      }
+    ],
+    "p2706616": [
+      {
+        "name": "Danielle Robertson",
+        "role": "council",
+        "title": "Councilmember - At Large",
+        "url": "https://bloomingtonmn.gov/cc/city-councilmembers-and-district-maps",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26",
+        "termEnd": "2030-01-01"
+      },
+      {
+        "name": "Dwayne Lowman",
+        "role": "council",
+        "title": "Councilmember - District I",
+        "url": "https://bloomingtonmn.gov/cc/city-councilmembers-and-district-maps",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26",
+        "termEnd": "2030-01-01",
+        "district": "1"
+      },
+      {
+        "name": "Jenna Carter",
+        "role": "council",
+        "title": "Councilmember - At Large",
+        "url": "https://bloomingtonmn.gov/cc/city-councilmembers-and-district-maps",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26",
+        "termEnd": "2028-01-01"
+      },
+      {
+        "name": "Lona Dallessandro",
+        "role": "council",
+        "title": "Councilmember - District III",
+        "url": "https://bloomingtonmn.gov/cc/city-councilmembers-and-district-maps",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26",
+        "termEnd": "2028-01-01",
+        "district": "3"
+      },
+      {
+        "name": "Shawn Nelson",
+        "role": "council",
+        "title": "Councilmember - District II",
+        "url": "https://bloomingtonmn.gov/cc/city-councilmembers-and-district-maps",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26",
+        "termEnd": "2030-01-01",
+        "district": "2"
+      },
+      {
+        "name": "Victor Rivas",
+        "role": "council",
+        "title": "Councilmember - District IV",
+        "url": "https://bloomingtonmn.gov/cc/city-councilmembers-and-district-maps",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26",
+        "termEnd": "2028-01-01",
+        "district": "4"
+      },
+      {
+        "name": "Tim Busse",
+        "role": "mayor",
+        "title": "Mayor",
+        "url": "https://bloomingtonmn.gov/cc/city-councilmembers-and-district-maps",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26",
+        "termEnd": "2028-01-01"
+      }
+    ],
+    "p3024850": [
+      {
+        "name": "Clifton W. Hayden",
+        "role": "attorney",
+        "title": "Town Attorney",
+        "url": "https://www.eureka-mt.gov/towngvt/",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26"
+      },
+      {
+        "name": "Theresa Schmuck",
+        "role": "clerk",
+        "title": "Town Clerk",
+        "url": "https://www.eureka-mt.gov/towngvt/",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26"
+      },
+      {
+        "name": "Doug Davies",
+        "role": "council",
+        "title": "Town Council Member",
+        "url": "https://www.eureka-mt.gov/towngvt/",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26"
+      },
+      {
+        "name": "Jim Monroe",
+        "role": "council",
+        "title": "Town Council Member",
+        "url": "https://www.eureka-mt.gov/towngvt/",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26"
+      },
+      {
+        "name": "Mike O'Neill",
+        "role": "council",
+        "title": "Town Council Member",
+        "url": "https://www.eureka-mt.gov/towngvt/",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26"
+      },
+      {
+        "name": "Victoria Hayes",
+        "role": "council",
+        "title": "Town Council Member",
+        "url": "https://www.eureka-mt.gov/towngvt/",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26"
+      },
+      {
+        "name": "Stormy Langston",
+        "role": "judge",
+        "title": "City Judge",
+        "url": "https://www.eureka-mt.gov/towngvt/",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26"
+      },
+      {
+        "name": "Sonya Richardson",
+        "role": "mayor",
+        "title": "Mayor",
+        "url": "https://www.eureka-mt.gov/towngvt/",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26"
+      },
+      {
+        "name": "Neil Duram",
+        "role": "police_chief",
+        "title": "Chief of Police",
+        "url": "https://www.eureka-mt.gov/towngvt/",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26"
+      }
+    ],
+    "p4011990": [
+      {
+        "name": "Chuck Mai",
+        "role": "board",
+        "title": "Town Trustee",
+        "url": "https://carltonlandingok.gov/Government/Government-Home",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26"
+      },
+      {
+        "name": "Clay Chapman",
+        "role": "board",
+        "title": "Town Trustee",
+        "url": "https://carltonlandingok.gov/Government/Government-Home",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26"
+      },
+      {
+        "name": "Heather Scott",
+        "role": "board",
+        "title": "Town Trustee",
+        "url": "https://carltonlandingok.gov/Government/Government-Home",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26"
+      },
+      {
+        "name": "Joeseph Smietanski",
+        "role": "board",
+        "title": "Town Trustee",
+        "url": "https://carltonlandingok.gov/Government/Government-Home",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26"
+      },
+      {
+        "name": "Greg Buckley",
+        "role": "manager",
+        "title": "Town Administrator",
+        "url": "https://carltonlandingok.gov/Government/Government-Home",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26"
+      },
+      {
+        "name": "Mary Myrick",
+        "role": "mayor",
+        "title": "Mayor",
+        "url": "https://carltonlandingok.gov/Government/Government-Home",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26"
+      }
+    ],
+    "p4078700": [
+      {
+        "name": "James Andrews",
+        "role": "board",
+        "title": "Town Trustee",
+        "url": "https://washingtonok.gov/board-of-trustees",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26",
+        "endYear": 2029
+      },
+      {
+        "name": "Joel Siria",
+        "role": "board",
+        "title": "Town Trustee",
+        "url": "https://washingtonok.gov/board-of-trustees",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26",
+        "endYear": 2027
+      },
+      {
+        "name": "Tony Brennan",
+        "role": "board",
+        "title": "Town Trustee",
+        "url": "https://washingtonok.gov/board-of-trustees",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26",
+        "endYear": 2027
+      },
+      {
+        "name": "Joel Siria",
+        "role": "mayor",
+        "title": "Mayor",
+        "url": "https://washingtonok.gov/board-of-trustees",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26",
+        "endYear": 2027
+      }
+    ],
+    "p4939810": [
+      {
+        "name": "David Darcey",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://kamascityut.gov/o/kamas/page/city-council",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26"
+      },
+      {
+        "name": "Larry Gines",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://kamascityut.gov/o/kamas/page/city-council",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26"
+      },
+      {
+        "name": "Leslie Staples",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://kamascityut.gov/o/kamas/page/city-council",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26"
+      },
+      {
+        "name": "Mike \"MK\" Georgi",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://kamascityut.gov/o/kamas/page/city-council",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26"
+      },
+      {
+        "name": "Monica Blazzard",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://kamascityut.gov/o/kamas/page/city-council",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26"
+      },
+      {
+        "name": "Matt McCormick",
+        "role": "mayor",
+        "title": "Mayor",
+        "url": "https://kamascityut.gov/page/mayor",
+        "checked": "2026-12-29",
+        "reviewBy": "2027-01-26"
+      }
+    ]
+  },
+  "checked": "2026-12-29",
+  "sources": [
+    "https://bloomingtonmn.gov/cc/city-councilmembers-and-district-maps",
+    "https://carltonlandingok.gov/Government/Government-Home",
+    "https://fredoniaaz.gov/mayor-council",
+    "https://kamascityut.gov/o/kamas/page/city-council",
+    "https://kamascityut.gov/page/mayor",
+    "https://villageofbearlakemi.gov/village-staff",
+    "https://washingtonok.gov/board-of-trustees",
+    "https://www.eureka-mt.gov/towngvt/"
+  ],
+  "warnings": [],
+  "digests": {},
+  "editions": {
+    "https://carltonlandingok.gov/Government/Government-Home": {
+      "reviewed": "2026-12-29",
+      "until": "2027-01-26",
+      "section": [
+        "Town of Carlton Landing, OK > Government > Government Home",
+        "Meeting Archive Town Officials ",
+        "In This Section"
+      ],
+      "text": "2082d4b4fc89e1fc133835b1dfde154945883fe96311958b5342eefbffae2c8c",
+      "roster": "900008d9b474b9cdd8fc737ddfb5f273ec94fc586e10b871249b44dde9f41c27"
+    },
+    "https://www.eureka-mt.gov/towngvt/": {
+      "reviewed": "2026-12-29",
+      "until": "2027-01-26",
+      "section": [
+        "Town Government – EUREKA MT",
+        "Eureka Montana is governed",
+        "Town Engineers:"
+      ],
+      "text": "1d54cd77b3226c7e67409d18e9517eadfcd081d235cf39a517a09e6df6f6744c",
+      "roster": "4d42fb32c807e56d636ab2c30cc44263955e2753b520dbc10c60ff7ff65e81e0"
+    },
+    "https://fredoniaaz.gov/mayor-council": {
+      "reviewed": "2026-12-29",
+      "until": "2027-01-26",
+      "section": [
+        "Mayor & Council - Town of Fredonia",
+        "please contact the Town Office at least one day before the meeting.",
+        "Forms & Documents"
+      ],
+      "text": "b52a746b009ee3e7469f7e05f351069455eb78192d0991c388ee46f23744d479",
+      "roster": "aa60317cc218b0c1149688ccb814d52cb8a98142ddd68270efc2c0be044ec0e0"
+    },
+    "https://washingtonok.gov/board-of-trustees": {
+      "reviewed": "2026-12-29",
+      "until": "2027-01-26",
+      "section": [
+        "Board of Trustees | Town of Washington",
+        "integral participants in our community. Board Members ",
+        "Related Links"
+      ],
+      "text": "84e75e4a320bdcdf2fe47b0955a315baf8166a745fa88029ce582763ab6140a9",
+      "roster": "131be7b5087deb3e54ee5de6fd27cf96b3f06150e0573233075e96719630858a"
+    },
+    "https://bloomingtonmn.gov/cc/city-councilmembers-and-district-maps": {
+      "reviewed": "2026-12-29",
+      "until": "2027-01-26",
+      "section": [
+        "City Councilmembers and district maps | City of Bloomington MN",
+        "Email all City Councilmembers:",
+        "City Council districts Legislative districts"
+      ],
+      "text": "c54810a05eb7071c3aa6b8977ac46f5ba39430519b1aa27f1114ed9efb0c1a9d",
+      "roster": "25e59fcc47c4a80a8c281679f76a069d7969d8e4eaca73a2243a294ed523988a"
+    },
+    "https://villageofbearlakemi.gov/village-staff": {
+      "reviewed": "2026-12-29",
+      "until": "2027-01-26",
+      "section": [
+        "Village Staff Water Emergencies",
+        "Village Council Representatives Village Officials",
+        "Other Village Staff"
+      ],
+      "text": "f4579787ceb16b2152c5526a931ba81fd08dcc9cb0c7a5818bee7c3c2cd8b292",
+      "roster": "4c2e134e3c73059262c3c3466556903ffb1a207e4e979b54dd1584f948b28e2f"
+    },
+    "https://kamascityut.gov/page/mayor": {
+      "reviewed": "2026-12-29",
+      "until": "2027-01-26",
+      "text": "c361425b8ca6773e58647b9580879b43a856c0d405bc723c3abfb21abe445090",
+      "roster": "c653c0a2ce76e360779415d07f7f64d3c343d57dc1d1a87f433cc67da2ec6dc6"
+    },
+    "https://kamascityut.gov/o/kamas/page/city-council": {
+      "reviewed": "2026-12-29",
+      "until": "2027-01-26",
+      "text": "846276b2c65c71859f955592e65bd8e49b44ced3f2eb806ef75e83988db378a0",
+      "roster": "a91d0dbb35dfbf0f54db379d7b8bf59d47c70255d3dc6199b7df2063cf1b2296"
+    }
+  }
+}

@@ -10,6 +10,12 @@ A local, multilingual directory of U.S. public offices. Explore a municipality, 
 
 从市镇、县、州到联邦，按姓名、职务、地名、选区或地理编号查找公职人员。在关系链中点任一人旁的「＋」即可继续展开，选择两个人也可以查看最短路径。点连线查看任职、委员会、表决或辖区依据。支持中英对照、简体中文、英语、西班牙语和法语。
 
+### [Office changes · 人事观察](https://mangooding.github.io/civic-ledger-us/#watch)
+
+The percentages are judgments about the named handover by the end of the scheduled month. A preliminary House list receives 95% and a Senate election listing or published inauguration receives 99%. These tiers are subjective. The opening House rolls provide historical context only. A failed check, conflicting source or reached date removes the estimate. A term end alone never earns a percentage. See [a documented municipal handover](https://mangooding.github.io/civic-ledger-us/#watch?seat=mayor-NE-loup).
+
+百分比表示预计当月内完成该席位交接的可能性。众院预备名单给 95%，参院当选名单或正式就职安排给 99%。这些数值按材料类型主观分级，历史点名记录仅供对照。来源失效、内容冲突或到期后停止估算。仅有任期终止日期时不推断离任。点开百分比可查方法和原始记录。
+
 ### [Explore a chain · 展开关系链](https://mangooding.github.io/civic-ledger-us/#network?person=mu-s3907907090-ede05817f9663044)
 
 Use **+** on any person to branch, or select **Show all** for all direct neighbors. The side panel lets you search for a specific connection. Select a line for its evidence. You can expand a path between two people, isolate a branch and share the current view. Repeated ancestors link back to their existing position.
