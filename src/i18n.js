@@ -55,6 +55,7 @@ MP 北马里亚纳群岛 Northern Mariana Islands
 PR 波多黎各 Puerto Rico
 VI 美属维尔京群岛 U.S. Virgin Islands`.split('\n').map(row=>{let [k,c,...e]=row.split(' ');return [k,[c,e.join(' ')]]}))
 const dict=Object.fromEntries(`home 总览|Overview|Inicio|Accueil
+watch 人事观察|Transitions|Relevos|Relèves
 plaza 三维广场|3D Plaza|Plaza 3D|Place 3D
 people 人物名录|Directory|Directorio|Annuaire
 network 关系网络|Networks|Redes|Réseaux

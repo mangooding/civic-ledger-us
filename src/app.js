@@ -100,7 +100,7 @@ function paginate(list,fn,size=12){
  if(!max)return `<p class="empty">${t(page==='book'&&saved.size===0?'noSave':'empty')}</p>`
  return list.slice((p-1)*size,p*size).map(fn).join('')+(max>1?`<div class="pager"><button data-pg="${p-1}" ${p===1?'disabled':''} aria-label="${t('prev')}">${icon('prev')}</button><span>${p} / ${max}</span><button data-pg="${p+1}" ${p===max?'disabled':''} aria-label="${t('next')}">${icon('next')}</button></div>`:'')
 }
-const pages=['home','plaza','people','network','regions',...(DB.counties?['counties']:[]),...(DB.municipal?['towns']:[]),'history']
+const pages=['home','plaza','watch','people','network','regions',...(DB.counties?['counties']:[]),...(DB.municipal?['towns']:[]),'history']
 function nav(){
  document.documentElement.lang=['zh-CN','en','es','fr'][li()]
  document.documentElement.classList.toggle('dual',dual())
@@ -165,7 +165,7 @@ function feed(){
  <div>${paginate(list,eventRow,9)}</div>`
 }
 function overview(){
- return hero()+`<div class="wrap layout"><section class="paper feed">${feed()}</section>
+ return hero()+watchTeaser()+`<div class="wrap layout"><section class="paper feed">${feed()}</section>
  <aside><section class="paper chamber">${chamber()}</section>
  <section class="paper">${head('map',link('regions',{},t('more')+icon('next'),'more'))}${mapSvg()}<div class="legend">${['D','R','I'].filter(govCount).map(k=>link('people',{group:'local',party:k,statesOnly:1},partyDot(k)+t(k)+' <b>'+govCount(k)+'</b>')).join('')}</div>
  ${countyUnits.length?link('counties',{},icon('local')+'<b>'+countyUnits.length+'</b><span>'+bi('countyUnits')+'</span>'+icon('arrow'),'coArea'):''}

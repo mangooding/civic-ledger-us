@@ -11,7 +11,7 @@ function render(){
   main.innerHTML='<div id="plaza"></div>'
   cleanup=mountPlaza($('#plaza'),params.id)
  }else if(page==='home')main.innerHTML=overview()
- else main.innerHTML=`<div class="wrap inner">${({people:directory,book:directory,network,regions,counties,towns,history:seatView,sources})[page]()}</div>`
+ else main.innerHTML=`<div class="wrap inner">${({people:directory,book:directory,watch:watchPage,network,regions,counties,towns,history:seatView,sources})[page]()}</div>`
  if(page==='network'&&$('#chainCanvas'))cleanup=mountChains()
 }
 function update(key,value){
@@ -46,6 +46,7 @@ document.addEventListener('click',e=>{
  if(!a)return
  const d=a.dataset
  if(a.matches('a[href^="#"]')){lookup.close();detail.close();if(a.hash===location.hash){e.preventDefault();render();scrollTo(0,0)}return}
+ if(d.pinwatch)return toggleWatch(a)
  if(d.person)return showPerson(d.person)
  if(d.region)return page==='regions'?update('state',d.region):to('regions',{state:d.region})
  if(d.key)return update(d.key,d.val)

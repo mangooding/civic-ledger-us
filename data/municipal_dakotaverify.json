@@ -1,0 +1,485 @@
+{
+  "checked": "2026-12-28",
+  "sources": [
+    "https://day.sdcounties.org/files/2026/05/Bristol.pdf",
+    "https://day.sdcounties.org/files/2026/05/Racine.pdf",
+    "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf"
+  ],
+  "rows": {
+    "s4613523940": [
+      {
+        "name": "Rex Bye",
+        "title": "Township Chairman",
+        "role": "chair",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      },
+      {
+        "name": "Connie Jensen",
+        "title": "Township Clerk",
+        "role": "clerk",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      },
+      {
+        "name": "Marvin Jensen",
+        "title": "Township Treasurer",
+        "role": "treasurer",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      },
+      {
+        "name": "Barry Van Osdel",
+        "title": "Township Board Member",
+        "role": "board",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      },
+      {
+        "name": "Jim Ryken",
+        "title": "Township Board Member",
+        "role": "board",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      }
+    ],
+    "s4613532380": [
+      {
+        "name": "Ordell Munkvold",
+        "title": "Township Chairman",
+        "role": "chair",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      },
+      {
+        "name": "Kevin Kirschenman",
+        "title": "Township Clerk",
+        "role": "clerk",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      },
+      {
+        "name": "Eric Nielson",
+        "title": "Township Treasurer",
+        "role": "treasurer",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      },
+      {
+        "name": "Russell Buchanan",
+        "title": "Township Board Member",
+        "role": "board",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      },
+      {
+        "name": "Darwin Kirschenman",
+        "title": "Township Board Member",
+        "role": "board",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      }
+    ],
+    "s4613540820": [
+      {
+        "name": "Zane Williams",
+        "title": "Township Chairman",
+        "role": "chair",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      },
+      {
+        "name": "Dean Morman",
+        "title": "Township Clerk",
+        "role": "clerk",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      },
+      {
+        "name": "Laura Nystrup",
+        "title": "Township Treasurer",
+        "role": "treasurer",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      },
+      {
+        "name": "Dean Gustad",
+        "title": "Township Board Member",
+        "role": "board",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      },
+      {
+        "name": "Terry Jensen",
+        "title": "Township Board Member",
+        "role": "board",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      }
+    ],
+    "s4613541540": [
+      {
+        "name": "Cory Hlavac",
+        "title": "Township Chairman",
+        "role": "chair",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      },
+      {
+        "name": "Dan Leber",
+        "title": "Township Clerk",
+        "role": "clerk",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      },
+      {
+        "name": "Robert Lucas",
+        "title": "Township Treasurer",
+        "role": "treasurer",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      },
+      {
+        "name": "Brian Nielson",
+        "title": "Township Board Member",
+        "role": "board",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      }
+    ],
+    "s4613564460": [
+      {
+        "name": "Lyle Larsen",
+        "title": "Township Clerk",
+        "role": "clerk",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      },
+      {
+        "name": "Pete VanDriel",
+        "title": "Township Treasurer",
+        "role": "treasurer",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      },
+      {
+        "name": "Scott Sorensen",
+        "title": "Township Board Member",
+        "role": "board",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      }
+    ],
+    "s4613565820": [
+      {
+        "name": "Robert Cap",
+        "title": "Township Chairman",
+        "role": "chair",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      },
+      {
+        "name": "Renee Becker",
+        "title": "Township Clerk",
+        "role": "clerk",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      },
+      {
+        "name": "Nate Hicks",
+        "title": "Township Treasurer",
+        "role": "treasurer",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      },
+      {
+        "name": "Jeff Barkl",
+        "title": "Township Board Member",
+        "role": "board",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      },
+      {
+        "name": "Daniel Schenkel",
+        "title": "Township Board Member",
+        "role": "board",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      }
+    ],
+    "s4613567820": [
+      {
+        "name": "Raymon Epp",
+        "title": "Township Chairman",
+        "role": "chair",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      },
+      {
+        "name": "Pam Epp",
+        "title": "Township Clerk",
+        "role": "clerk",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      },
+      {
+        "name": "Betty Highland",
+        "title": "Township Treasurer",
+        "role": "treasurer",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      }
+    ],
+    "s4613568540": [
+      {
+        "name": "Robert Lyngstad",
+        "title": "Township Chairman",
+        "role": "chair",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      },
+      {
+        "name": "Gerald Keeley",
+        "title": "Township Clerk",
+        "role": "clerk",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      },
+      {
+        "name": "George Sees",
+        "title": "Township Treasurer",
+        "role": "treasurer",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      },
+      {
+        "name": "Larry Sees",
+        "title": "Township Board Member",
+        "role": "board",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      },
+      {
+        "name": "Robert Habeck",
+        "title": "Township Board Member",
+        "role": "board",
+        "checked": "2026-12-28",
+        "asOf": "2025",
+        "url": "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory"
+      }
+    ],
+    "s4603707340": [
+      {
+        "name": "Jon Raap",
+        "title": "Township Chairman",
+        "role": "chair",
+        "checked": "2026-12-28",
+        "asOf": "2026",
+        "url": "https://day.sdcounties.org/files/2026/05/Bristol.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory",
+        "indexedRoll": true
+      },
+      {
+        "name": "Aaron Johnson",
+        "title": "Township Supervisor",
+        "role": "board",
+        "checked": "2026-12-28",
+        "asOf": "2026",
+        "url": "https://day.sdcounties.org/files/2026/05/Bristol.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory",
+        "indexedRoll": true
+      },
+      {
+        "name": "Jarett Olson",
+        "title": "Township Supervisor",
+        "role": "board",
+        "checked": "2026-12-28",
+        "asOf": "2026",
+        "url": "https://day.sdcounties.org/files/2026/05/Bristol.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory",
+        "indexedRoll": true
+      },
+      {
+        "name": "Jason Richie",
+        "title": "Township Clerk",
+        "role": "clerk",
+        "checked": "2026-12-28",
+        "asOf": "2026",
+        "url": "https://day.sdcounties.org/files/2026/05/Bristol.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory",
+        "indexedRoll": true
+      }
+    ],
+    "s4603752660": [
+      {
+        "name": "Vinson Dargatz",
+        "title": "Township Supervisor",
+        "role": "board",
+        "checked": "2026-12-28",
+        "asOf": "2026",
+        "url": "https://day.sdcounties.org/files/2026/05/Racine.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory",
+        "indexedRoll": true
+      },
+      {
+        "name": "Justin Niles",
+        "title": "Township Supervisor",
+        "role": "board",
+        "checked": "2026-12-28",
+        "asOf": "2026",
+        "url": "https://day.sdcounties.org/files/2026/05/Racine.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory",
+        "indexedRoll": true
+      },
+      {
+        "name": "Dennis Zenk",
+        "title": "Township Chairman",
+        "role": "chair",
+        "checked": "2026-12-28",
+        "asOf": "2026",
+        "url": "https://day.sdcounties.org/files/2026/05/Racine.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory",
+        "indexedRoll": true
+      },
+      {
+        "name": "Karlene Gollnick",
+        "title": "Township Clerk",
+        "role": "clerk",
+        "checked": "2026-12-28",
+        "asOf": "2026",
+        "url": "https://day.sdcounties.org/files/2026/05/Racine.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory",
+        "indexedRoll": true
+      },
+      {
+        "name": "Michael Gollnick",
+        "title": "Township Treasurer",
+        "role": "treasurer",
+        "checked": "2026-12-28",
+        "asOf": "2026",
+        "url": "https://day.sdcounties.org/files/2026/05/Racine.pdf#page=1",
+        "reviewBy": "2027-01-26",
+        "evidence": "directory",
+        "indexedRoll": true
+      }
+    ]
+  },
+  "digests": {
+    "https://intuviosolutions.blob.core.windows.net/templator-uploads/Uploads/documents/25/TOWNSHIP%20OFFICERS%202025.pdf": "e97c3b6303e52bb00099559505725122700efebc490935af1cadb7497f73a04a"
+  },
+  "warnings": [
+    "Day County (HTTP 403)"
+  ]
+}

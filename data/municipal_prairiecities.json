@@ -1,0 +1,1033 @@
+{
+  "rows": {
+    "p2010475": [
+      {
+        "name": "Morgan Morgan",
+        "role": "clerk",
+        "title": "City Clerk",
+        "url": "https://mcphersoncountyks.us/DocumentCenter/View/3321/Elected-City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-02-12",
+        "corroborationOnly": true,
+        "evidence": "directory"
+      },
+      {
+        "name": "Crystal Wilson",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://mcphersoncountyks.us/DocumentCenter/View/3321/Elected-City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-02-12",
+        "corroborationOnly": true,
+        "evidence": "directory"
+      },
+      {
+        "name": "Mary C. Jowers",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://mcphersoncountyks.us/DocumentCenter/View/3321/Elected-City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-02-12",
+        "corroborationOnly": true,
+        "evidence": "directory",
+        "existing": "mu-p2010475-57b5867b475cf03e"
+      }
+    ],
+    "p2020025": [
+      {
+        "name": "Adam Ernzen",
+        "role": "clerk",
+        "title": "City Clerk",
+        "url": "https://www.atchisoncountyks.org/126/Third-Class-Cities",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "corroborationOnly": true,
+        "evidence": "directory"
+      },
+      {
+        "name": "Cathy Martin",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.atchisoncountyks.org/126/Third-Class-Cities",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "corroborationOnly": true,
+        "evidence": "directory"
+      },
+      {
+        "name": "Jenna Hawk-Porter",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.atchisoncountyks.org/126/Third-Class-Cities",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "corroborationOnly": true,
+        "evidence": "directory"
+      },
+      {
+        "name": "Jessie Oswald",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.atchisoncountyks.org/126/Third-Class-Cities",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "corroborationOnly": true,
+        "evidence": "directory"
+      },
+      {
+        "name": "Richard Bomberger",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.atchisoncountyks.org/126/Third-Class-Cities",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "corroborationOnly": true,
+        "evidence": "directory"
+      },
+      {
+        "name": "Cheryl Moon",
+        "role": "mayor",
+        "title": "Mayor",
+        "url": "https://www.atchisoncountyks.org/126/Third-Class-Cities",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "corroborationOnly": true,
+        "evidence": "directory"
+      }
+    ],
+    "p2022025": [
+      {
+        "name": "Amanda Olson",
+        "role": "clerk",
+        "title": "City Clerk",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      },
+      {
+        "name": "Diana Lanter",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      },
+      {
+        "name": "Jacob Gaskell",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      },
+      {
+        "name": "Jesse Kimmi",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      },
+      {
+        "name": "Patrick Streeter",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      },
+      {
+        "name": "Steven Welch",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      },
+      {
+        "name": "Alfred Kimmi",
+        "role": "mayor",
+        "title": "Mayor",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      }
+    ],
+    "p2025200": [
+      {
+        "name": "Lori Tector",
+        "role": "clerk",
+        "title": "City Clerk",
+        "url": "https://mcphersoncountyks.us/DocumentCenter/View/3321/Elected-City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-02-12",
+        "corroborationOnly": true,
+        "evidence": "directory"
+      },
+      {
+        "name": "George Andreas",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://mcphersoncountyks.us/DocumentCenter/View/3321/Elected-City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-02-12",
+        "corroborationOnly": true,
+        "evidence": "directory"
+      },
+      {
+        "name": "Joe Larson",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://mcphersoncountyks.us/DocumentCenter/View/3321/Elected-City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-02-12",
+        "corroborationOnly": true,
+        "evidence": "directory"
+      },
+      {
+        "name": "Justin Reynolds",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://mcphersoncountyks.us/DocumentCenter/View/3321/Elected-City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-02-12",
+        "corroborationOnly": true,
+        "evidence": "directory"
+      },
+      {
+        "name": "Sandy Blair",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://mcphersoncountyks.us/DocumentCenter/View/3321/Elected-City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-02-12",
+        "corroborationOnly": true,
+        "evidence": "directory"
+      },
+      {
+        "name": "Scott A. Unruh",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://mcphersoncountyks.us/DocumentCenter/View/3321/Elected-City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-02-12",
+        "corroborationOnly": true,
+        "evidence": "directory",
+        "existing": "mu-p2025200-02abadd21bb0a5c2"
+      },
+      {
+        "name": "Myrna D. Walline",
+        "role": "mayor",
+        "title": "Mayor",
+        "url": "https://mcphersoncountyks.us/DocumentCenter/View/3321/Elected-City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-02-12",
+        "corroborationOnly": true,
+        "evidence": "directory",
+        "existing": "mu-p2025200-345f515ab07e4cb1"
+      }
+    ],
+    "p2029700": [
+      {
+        "name": "Marc Belden",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      },
+      {
+        "name": "Michele L Belden",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      },
+      {
+        "name": "Russell Richardson",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      },
+      {
+        "name": "Kenneth H Belden Jr",
+        "role": "mayor",
+        "title": "Mayor",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      }
+    ],
+    "p2031675": [
+      {
+        "name": "Brian Shefferd",
+        "role": "board",
+        "title": "City Commissioner",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "corroborationOnly": true,
+        "evidence": "directory"
+      },
+      {
+        "name": "David L Middendorf",
+        "role": "board",
+        "title": "City Commissioner",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "corroborationOnly": true,
+        "evidence": "directory",
+        "existing": "mu-p2031675-7845037425eb3fb2"
+      },
+      {
+        "name": "Laura Tollefson",
+        "role": "board",
+        "title": "City Commissioner",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "corroborationOnly": true,
+        "evidence": "directory"
+      },
+      {
+        "name": "Dawn Boyles",
+        "role": "clerk",
+        "title": "City Clerk",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "corroborationOnly": true,
+        "evidence": "directory"
+      }
+    ],
+    "p2044925": [
+      {
+        "name": "Derek Graham",
+        "role": "clerk",
+        "title": "City Clerk",
+        "url": "https://mcphersoncountyks.us/DocumentCenter/View/3321/Elected-City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-02-12",
+        "corroborationOnly": true,
+        "evidence": "directory"
+      },
+      {
+        "name": "Autum Lustfield",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://mcphersoncountyks.us/DocumentCenter/View/3321/Elected-City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-02-12",
+        "corroborationOnly": true,
+        "evidence": "directory"
+      },
+      {
+        "name": "Joe Modrow",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://mcphersoncountyks.us/DocumentCenter/View/3321/Elected-City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-02-12",
+        "corroborationOnly": true,
+        "evidence": "directory"
+      },
+      {
+        "name": "LaVonna Shafer",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://mcphersoncountyks.us/DocumentCenter/View/3321/Elected-City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-02-12",
+        "corroborationOnly": true,
+        "evidence": "directory"
+      },
+      {
+        "name": "Tom Buffington",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://mcphersoncountyks.us/DocumentCenter/View/3321/Elected-City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-02-12",
+        "corroborationOnly": true,
+        "evidence": "directory"
+      },
+      {
+        "name": "Hank Kugelman",
+        "role": "mayor",
+        "title": "Mayor",
+        "url": "https://mcphersoncountyks.us/DocumentCenter/View/3321/Elected-City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-02-12",
+        "corroborationOnly": true,
+        "evidence": "directory"
+      }
+    ],
+    "p2048300": [
+      {
+        "name": "Rachel Stolzenberger",
+        "role": "clerk",
+        "title": "City Clerk",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      },
+      {
+        "name": "Chad Youde",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      },
+      {
+        "name": "Duane P. Perry",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory",
+        "existing": "mu-p2048300-7a705bbe4bdc7ea2"
+      },
+      {
+        "name": "Gage Becker",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      },
+      {
+        "name": "Griffen Huning",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      },
+      {
+        "name": "Linda Wymer",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      },
+      {
+        "name": "Kenneth Beckner",
+        "role": "mayor",
+        "title": "Mayor",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      },
+      {
+        "name": "Jim McKim",
+        "role": "treasurer",
+        "title": "City Treasurer",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      }
+    ],
+    "p2048800": [
+      {
+        "name": "Jay D. Kessler",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://mcphersoncountyks.us/DocumentCenter/View/3321/Elected-City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-02-12",
+        "corroborationOnly": true,
+        "evidence": "directory",
+        "existing": "mu-p2048800-db489be26cae974a"
+      },
+      {
+        "name": "Ryan L. Durst",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://mcphersoncountyks.us/DocumentCenter/View/3321/Elected-City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-02-12",
+        "corroborationOnly": true,
+        "evidence": "directory",
+        "existing": "mu-p2048800-087feea92cde9404"
+      },
+      {
+        "name": "Sheri Parker",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://mcphersoncountyks.us/DocumentCenter/View/3321/Elected-City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-02-12",
+        "corroborationOnly": true,
+        "evidence": "directory"
+      }
+    ],
+    "p2049325": [
+      {
+        "name": "Dale W. Small",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.atchisoncountyks.org/126/Third-Class-Cities",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "corroborationOnly": true,
+        "evidence": "directory",
+        "existing": "mu-p2049325-4dda6448a3951323"
+      },
+      {
+        "name": "Darryl J. Hundley",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.atchisoncountyks.org/126/Third-Class-Cities",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "corroborationOnly": true,
+        "evidence": "directory",
+        "existing": "mu-p2049325-abacbceed3135eb8"
+      },
+      {
+        "name": "Margaret Jacobs",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.atchisoncountyks.org/126/Third-Class-Cities",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "corroborationOnly": true,
+        "evidence": "directory"
+      },
+      {
+        "name": "Pam Coffman",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.atchisoncountyks.org/126/Third-Class-Cities",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "corroborationOnly": true,
+        "evidence": "directory"
+      },
+      {
+        "name": "Susan J. Higley",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.atchisoncountyks.org/126/Third-Class-Cities",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "corroborationOnly": true,
+        "evidence": "directory",
+        "existing": "mu-p2049325-c6faecba13bbec4e"
+      },
+      {
+        "name": "Brian Higley",
+        "role": "mayor",
+        "title": "Mayor",
+        "url": "https://www.atchisoncountyks.org/126/Third-Class-Cities",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "corroborationOnly": true,
+        "evidence": "directory"
+      }
+    ],
+    "p2057350": [
+      {
+        "name": "Casey Frey",
+        "role": "clerk",
+        "title": "City Clerk",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      },
+      {
+        "name": "Elizabeth Pollock",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      },
+      {
+        "name": "Luke Pollock",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      },
+      {
+        "name": "Lyle Chadwell",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      },
+      {
+        "name": "Sharon Willey",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      },
+      {
+        "name": "James D. Hazlett II",
+        "role": "mayor",
+        "title": "Mayor",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      },
+      {
+        "name": "Michelle Dodge",
+        "role": "treasurer",
+        "title": "City Treasurer",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      }
+    ],
+    "p2059050": [
+      {
+        "name": "Linda Grimm",
+        "role": "clerk",
+        "title": "City Clerk",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      },
+      {
+        "name": "Amie Hart",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      },
+      {
+        "name": "Jerry Sanders",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      },
+      {
+        "name": "John Ross",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      },
+      {
+        "name": "Roslyn Ross",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      },
+      {
+        "name": "Thad Harms",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      },
+      {
+        "name": "Courtney Adamson",
+        "role": "mayor",
+        "title": "Mayor",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      },
+      {
+        "name": "Linda Grimm",
+        "role": "treasurer",
+        "title": "City Treasurer",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      }
+    ],
+    "p2060325": [
+      {
+        "name": "Arthur Malott",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "corroborationOnly": true,
+        "evidence": "directory"
+      },
+      {
+        "name": "Kelly Griswold",
+        "role": "mayor",
+        "title": "Mayor",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "corroborationOnly": true,
+        "evidence": "directory"
+      }
+    ],
+    "p2066750": [
+      {
+        "name": "Heather Gaines",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://southhutchinson.gov/page/city-council",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-04",
+        "currentOffice": true
+      },
+      {
+        "name": "Joshua Pettay",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://southhutchinson.gov/page/city-council",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-04",
+        "currentOffice": true
+      },
+      {
+        "name": "Matthew Elliott",
+        "role": "council",
+        "title": "Council President",
+        "url": "https://southhutchinson.gov/page/city-council",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-04",
+        "currentOffice": true
+      },
+      {
+        "name": "Valerie Griffin",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://southhutchinson.gov/page/city-council",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-04",
+        "currentOffice": true
+      },
+      {
+        "name": "Kyle Cokeley",
+        "role": "mayor",
+        "title": "Mayor",
+        "url": "https://southhutchinson.gov/page/city-council",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-04",
+        "currentOffice": true
+      }
+    ],
+    "p2079400": [
+      {
+        "name": "Bonnie Jacobson",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      },
+      {
+        "name": "Charline I Branch",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      },
+      {
+        "name": "David W. Hartley",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory",
+        "existing": "mu-p2079400-20f75b95a06a1ea3"
+      },
+      {
+        "name": "Lamar Shoemaker",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      },
+      {
+        "name": "Nancy Rutland",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      },
+      {
+        "name": "Branden Thomas",
+        "role": "mayor",
+        "title": "Mayor",
+        "url": "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-08-19",
+        "evidence": "directory"
+      }
+    ],
+    "p2079850": [
+      {
+        "name": "Lisa McNichols",
+        "role": "clerk",
+        "title": "City Clerk",
+        "url": "https://mcphersoncountyks.us/DocumentCenter/View/3321/Elected-City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-02-12",
+        "corroborationOnly": true,
+        "evidence": "directory"
+      },
+      {
+        "name": "Alice Jo Taylor",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://mcphersoncountyks.us/DocumentCenter/View/3321/Elected-City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-02-12",
+        "corroborationOnly": true,
+        "evidence": "directory"
+      },
+      {
+        "name": "Debbie Gadberry",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://mcphersoncountyks.us/DocumentCenter/View/3321/Elected-City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-02-12",
+        "corroborationOnly": true,
+        "evidence": "directory"
+      },
+      {
+        "name": "Dennis Holmquist",
+        "role": "council",
+        "title": "City Council Member",
+        "url": "https://mcphersoncountyks.us/DocumentCenter/View/3321/Elected-City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-02-12",
+        "corroborationOnly": true,
+        "evidence": "directory"
+      },
+      {
+        "name": "Janis Bernd",
+        "role": "mayor",
+        "title": "Mayor",
+        "url": "https://mcphersoncountyks.us/DocumentCenter/View/3321/Elected-City-Officials?bidId=",
+        "checked": "2026-12-28",
+        "reviewBy": "2027-01-26",
+        "indexedRoll": true,
+        "asOf": "2026-02-12",
+        "corroborationOnly": true,
+        "evidence": "directory"
+      }
+    ]
+  },
+  "checked": "2026-12-28",
+  "sources": [
+    "https://www.brcoks.org/DocumentCenter/View/1719/City-Officials?bidId=",
+    "https://mcphersoncountyks.us/DocumentCenter/View/3321/Elected-City-Officials?bidId=",
+    "https://www.atchisoncountyks.org/126/Third-Class-Cities",
+    "https://southhutchinson.gov/page/city-council"
+  ],
+  "warnings": [],
+  "digests": {}
+}

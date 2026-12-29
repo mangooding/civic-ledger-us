@@ -21,7 +21,7 @@ function townProfile(p){
  return `<div class="dHead"><b>${bi('record')}</b>${button('close',icon('close'),'iconBtn',t('close'))}</div>
  <div class="body"><div class="profileTop"><h1>${personName(p)}</h1>${button('save',icon('book')+t(saved.has(p.id)?'saved':'save'),'btn'+(saved.has(p.id)?' on':''))}</div>
  <div class="coJump">${muLink(g,icon('local')+' '+muTitle(g),'ext')}${g.counties.map(f=>coLink(countyById.get(f),null,'coTag')).join('')}${link('regions',{state:g.state},st(g.state),'ext')}</div>
- ${muSharedOffices(p)}${muOtherPosts(p)}${muCountyPaths(p)}${summaryNetwork(p)}${link('plaza',{town:g.id,id:p.id},icon('cube')+bi('here'),'ext')}
+ ${watchProfile(p)}${muSharedOffices(p)}${muOtherPosts(p)}${muCountyPaths(p)}${summaryNetwork(p)}${link('plaza',{town:g.id,id:p.id},icon('cube')+bi('here'),'ext')}
  <div class="coPost"><b>${h(muPosition(p))}</b><span>${h(p.title)} ${h(muDistrict(p,1))}</span>
  ${p.evidence==='election'?`<span>${bi(p.thirdPartyTally?'mu_tallyPending':'mu_election')} · ${h(p.asOf)}</span>${p.resultOnly?'':'<span>'+bi('mu_termWindow')+' · '+h(p.since)+' – '+h(p.end)+'</span>'}<p class="hint">${bi('mu_evidence')}</p>`:''}
  ${(p.otherOffices||[]).map(r=>'<span>'+bi(muOfficeKey(g,r))+' · '+external(r.url,h(r.title))+'</span>').join('')}

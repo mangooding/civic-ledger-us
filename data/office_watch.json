@@ -1,0 +1,2436 @@
+{
+  "asOf": "2026-12-28",
+  "houseEdition": "2026-12-17",
+  "rows": [
+    {
+      "state": "IA",
+      "office": "senator",
+      "incoming": "Josh Turek",
+      "outgoing": "Joni Ernst",
+      "date": "2027-01-03",
+      "reason": "senate",
+      "status": "scheduled",
+      "sources": [
+        "https://www.dailypress.senate.gov/2027-senators-elect/",
+        "https://www.senate.gov/senators/Class_II.htm",
+        "https://www.senate.gov/states/IA/senators.htm",
+        "https://employment.senate.gov/2026-senators-elect-resume-collection/"
+      ],
+      "incomingZh": "乔什·图雷克",
+      "outId": "E000295",
+      "outgoingZh": "乔尼·恩斯特",
+      "id": "senator-IA"
+    },
+    {
+      "state": "KS",
+      "office": "senator",
+      "incoming": "Adam Hamilton",
+      "outgoing": "Roger Marshall",
+      "date": "2027-01-03",
+      "reason": "senate",
+      "status": "scheduled",
+      "sources": [
+        "https://www.dailypress.senate.gov/2027-senators-elect/",
+        "https://www.senate.gov/senators/Class_II.htm",
+        "https://www.senate.gov/states/KS/senators.htm",
+        "https://employment.senate.gov/2026-senators-elect-resume-collection/"
+      ],
+      "incomingZh": "亚当·汉密尔顿",
+      "outId": "M001198",
+      "outgoingZh": "罗杰·马歇尔",
+      "id": "senator-KS"
+    },
+    {
+      "state": "AL",
+      "office": "senator",
+      "incoming": "Barry Moore",
+      "outgoing": "Tommy Tuberville",
+      "date": "2027-01-03",
+      "reason": "senate",
+      "status": "scheduled",
+      "sources": [
+        "https://www.dailypress.senate.gov/2027-senators-elect/",
+        "https://www.senate.gov/senators/Class_II.htm",
+        "https://www.senate.gov/states/AL/senators.htm",
+        "https://employment.senate.gov/2026-senators-elect-resume-collection/"
+      ],
+      "incomingZh": "巴里·摩尔",
+      "outId": "T000278",
+      "outgoingZh": "汤米·图伯维尔",
+      "inId": "M001212",
+      "id": "senator-AL"
+    },
+    {
+      "state": "IL",
+      "office": "senator",
+      "incoming": "Juliana Stratton",
+      "outgoing": "Richard J. Durbin",
+      "date": "2027-01-03",
+      "reason": "senate",
+      "status": "scheduled",
+      "sources": [
+        "https://www.dailypress.senate.gov/2027-senators-elect/",
+        "https://www.senate.gov/senators/Class_II.htm",
+        "https://www.senate.gov/states/IL/senators.htm",
+        "https://employment.senate.gov/2026-senators-elect-resume-collection/"
+      ],
+      "incomingZh": "朱莉安娜·斯特拉顿",
+      "outId": "D000563",
+      "outgoingZh": "迪克·德宾",
+      "id": "senator-IL"
+    },
+    {
+      "state": "KY",
+      "office": "senator",
+      "incoming": "Andy Barr",
+      "outgoing": "Mitch McConnell",
+      "date": "2027-01-03",
+      "reason": "senate",
+      "status": "scheduled",
+      "sources": [
+        "https://www.dailypress.senate.gov/2027-senators-elect/",
+        "https://www.senate.gov/senators/Class_II.htm",
+        "https://www.senate.gov/states/KY/senators.htm",
+        "https://employment.senate.gov/2026-senators-elect-resume-collection/"
+      ],
+      "incomingZh": "安迪·巴尔",
+      "outId": "M000355",
+      "outgoingZh": "米奇·麦康奈尔",
+      "inId": "B001282",
+      "id": "senator-KY"
+    },
+    {
+      "state": "LA",
+      "office": "senator",
+      "incoming": "Julia Letlow",
+      "outgoing": "Bill Cassidy",
+      "date": "2027-01-03",
+      "reason": "senate",
+      "status": "scheduled",
+      "sources": [
+        "https://www.dailypress.senate.gov/2027-senators-elect/",
+        "https://www.senate.gov/senators/Class_II.htm",
+        "https://www.senate.gov/states/LA/senators.htm",
+        "https://employment.senate.gov/2026-senators-elect-resume-collection/"
+      ],
+      "incomingZh": "朱莉娅·莱特洛",
+      "outId": "C001075",
+      "outgoingZh": "比尔·卡西迪",
+      "inId": "L000595",
+      "id": "senator-LA"
+    },
+    {
+      "state": "ME",
+      "office": "senator",
+      "incoming": "Troy Jackson",
+      "outgoing": "Susan M. Collins",
+      "date": "2027-01-03",
+      "reason": "senate",
+      "status": "scheduled",
+      "sources": [
+        "https://www.dailypress.senate.gov/2027-senators-elect/",
+        "https://www.senate.gov/senators/Class_II.htm",
+        "https://www.senate.gov/states/ME/senators.htm",
+        "https://employment.senate.gov/2026-senators-elect-resume-collection/"
+      ],
+      "incomingZh": "特洛伊·杰克逊",
+      "outId": "C001035",
+      "outgoingZh": "苏珊·柯林斯",
+      "id": "senator-ME"
+    },
+    {
+      "state": "MI",
+      "office": "senator",
+      "incoming": "Abdul El-Sayed",
+      "outgoing": "Gary C. Peters",
+      "date": "2027-01-03",
+      "reason": "senate",
+      "status": "scheduled",
+      "sources": [
+        "https://www.dailypress.senate.gov/2027-senators-elect/",
+        "https://www.senate.gov/senators/Class_II.htm",
+        "https://www.senate.gov/states/MI/senators.htm",
+        "https://employment.senate.gov/2026-senators-elect-resume-collection/"
+      ],
+      "incomingZh": "阿卜杜勒·萨义德",
+      "outId": "P000595",
+      "outgoingZh": "加里·彼得斯",
+      "id": "senator-MI"
+    },
+    {
+      "state": "MN",
+      "office": "senator",
+      "incoming": "Peggy Flanagan",
+      "outgoing": "Tina Smith",
+      "date": "2027-01-03",
+      "reason": "senate",
+      "status": "scheduled",
+      "sources": [
+        "https://www.dailypress.senate.gov/2027-senators-elect/",
+        "https://www.senate.gov/senators/Class_II.htm",
+        "https://www.senate.gov/states/MN/senators.htm",
+        "https://employment.senate.gov/2026-senators-elect-resume-collection/"
+      ],
+      "incomingZh": "佩吉·弗拉纳根",
+      "outId": "S001203",
+      "outgoingZh": "蒂娜·史密斯",
+      "id": "senator-MN"
+    },
+    {
+      "state": "MS",
+      "office": "senator",
+      "incoming": "Scott Colom",
+      "outgoing": "Cindy Hyde-Smith",
+      "date": "2027-01-03",
+      "reason": "senate",
+      "status": "scheduled",
+      "sources": [
+        "https://www.dailypress.senate.gov/2027-senators-elect/",
+        "https://www.senate.gov/senators/Class_II.htm",
+        "https://www.senate.gov/states/MS/senators.htm",
+        "https://employment.senate.gov/2026-senators-elect-resume-collection/"
+      ],
+      "incomingZh": "斯科特·科洛姆",
+      "outId": "H001079",
+      "outgoingZh": "辛迪·海德-史密斯",
+      "id": "senator-MS"
+    },
+    {
+      "state": "MT",
+      "office": "senator",
+      "incoming": "Kurt Alme",
+      "outgoing": "Steve Daines",
+      "date": "2027-01-03",
+      "reason": "senate",
+      "status": "scheduled",
+      "sources": [
+        "https://www.dailypress.senate.gov/2027-senators-elect/",
+        "https://www.senate.gov/senators/Class_II.htm",
+        "https://www.senate.gov/states/MT/senators.htm",
+        "https://employment.senate.gov/2026-senators-elect-resume-collection/"
+      ],
+      "incomingZh": "库尔特·阿尔姆",
+      "outId": "D000618",
+      "outgoingZh": "史蒂夫·戴恩斯",
+      "id": "senator-MT"
+    },
+    {
+      "state": "NC",
+      "office": "senator",
+      "incoming": "Roy Cooper",
+      "outgoing": "Thom Tillis",
+      "date": "2027-01-03",
+      "reason": "senate",
+      "status": "scheduled",
+      "sources": [
+        "https://www.dailypress.senate.gov/2027-senators-elect/",
+        "https://www.senate.gov/senators/Class_II.htm",
+        "https://www.senate.gov/states/NC/senators.htm",
+        "https://employment.senate.gov/2026-senators-elect-resume-collection/"
+      ],
+      "incomingZh": "罗伊·库珀",
+      "outId": "T000476",
+      "outgoingZh": "汤姆·蒂利斯",
+      "id": "senator-NC"
+    },
+    {
+      "state": "NH",
+      "office": "senator",
+      "incoming": "Chris Pappas",
+      "outgoing": "Jeanne Shaheen",
+      "date": "2027-01-03",
+      "reason": "senate",
+      "status": "scheduled",
+      "sources": [
+        "https://www.dailypress.senate.gov/2027-senators-elect/",
+        "https://www.senate.gov/senators/Class_II.htm",
+        "https://www.senate.gov/states/NH/senators.htm",
+        "https://employment.senate.gov/2026-senators-elect-resume-collection/"
+      ],
+      "incomingZh": "克里斯·帕帕斯",
+      "outId": "S001181",
+      "outgoingZh": "珍妮·沙欣",
+      "inId": "P000614",
+      "id": "senator-NH"
+    },
+    {
+      "state": "SC",
+      "office": "senator",
+      "incoming": "Annie Andrews",
+      "outgoing": "Darline Graham",
+      "date": "2027-01-03",
+      "reason": "senate",
+      "status": "scheduled",
+      "sources": [
+        "https://www.dailypress.senate.gov/2027-senators-elect/",
+        "https://www.senate.gov/senators/Class_II.htm",
+        "https://www.senate.gov/states/SC/senators.htm",
+        "https://employment.senate.gov/2026-senators-elect-resume-collection/"
+      ],
+      "incomingZh": "安妮·安德鲁斯",
+      "outId": "G000608",
+      "outgoingZh": "达琳·格雷厄姆",
+      "id": "senator-SC"
+    },
+    {
+      "state": "TX",
+      "office": "senator",
+      "incoming": "James Talarico",
+      "outgoing": "John Cornyn",
+      "date": "2027-01-03",
+      "reason": "senate",
+      "status": "scheduled",
+      "sources": [
+        "https://www.dailypress.senate.gov/2027-senators-elect/",
+        "https://www.senate.gov/senators/Class_II.htm",
+        "https://www.senate.gov/states/TX/senators.htm",
+        "https://employment.senate.gov/2026-senators-elect-resume-collection/"
+      ],
+      "incomingZh": "詹姆斯·塔拉里科",
+      "outId": "C001056",
+      "outgoingZh": "约翰·科宁",
+      "id": "senator-TX"
+    },
+    {
+      "state": "WY",
+      "office": "senator",
+      "incoming": "Harriet Hageman",
+      "outgoing": "Cynthia M. Lummis",
+      "date": "2027-01-03",
+      "reason": "senate",
+      "status": "scheduled",
+      "sources": [
+        "https://www.dailypress.senate.gov/2027-senators-elect/",
+        "https://www.senate.gov/senators/Class_II.htm",
+        "https://www.senate.gov/states/WY/senators.htm",
+        "https://employment.senate.gov/2026-senators-elect-resume-collection/"
+      ],
+      "incomingZh": "哈丽雅特·哈格曼",
+      "outId": "L000571",
+      "outgoingZh": "辛西娅·卢米斯",
+      "inId": "H001096",
+      "id": "senator-WY"
+    },
+    {
+      "state": "WY",
+      "office": "governor",
+      "incoming": "Eric Barlow",
+      "outgoing": "Mark Gordon",
+      "date": "2027-01-04",
+      "reason": "inauguration",
+      "status": "scheduled",
+      "sources": [
+        "https://governor-elect.wyo.gov/inauguration",
+        "https://governor-elect.wyo.gov/news/gov-gordon-and-gov-elect-barlow-statement-opposing-proposed-seminoe-pumped-storage-project"
+      ],
+      "incomingZh": "埃里克·巴洛",
+      "outId": "gov-wy",
+      "outgoingZh": "马克·戈登",
+      "id": "governor-WY"
+    },
+    {
+      "state": "GA",
+      "office": "governor",
+      "incoming": "Keisha Lance Bottoms",
+      "outgoing": "Brian Kemp",
+      "date": "2027-01-12",
+      "reason": "inauguration",
+      "status": "scheduled",
+      "sources": [
+        "https://georgia.gov/georgias-2027-government-transition"
+      ],
+      "incomingZh": "凯莎·兰斯·博顿斯",
+      "outId": "gov-ga",
+      "outgoingZh": "布赖恩·肯普",
+      "id": "governor-GA"
+    },
+    {
+      "state": "AZ",
+      "office": "mayor",
+      "city": "Chandler",
+      "incoming": "Matt Orlando",
+      "outgoing": "Kevin Hartke",
+      "date": "2027-01-14",
+      "reason": "inauguration",
+      "status": "scheduled",
+      "sources": [
+        "https://www.chandleraz.gov/events/city-council-installation-and-farewell-ceremony",
+        "https://www.chandleraz.gov/news-center/city-chandler-final-primary-election-results"
+      ],
+      "incomingZh": "马特·奥兰多",
+      "outId": "mu-p0412000-6856ce9ce26b0b06",
+      "outgoingZh": "凯文·哈特克",
+      "id": "mayor-AZ"
+    },
+    {
+      "id": "rep-AL-1",
+      "office": "rep",
+      "state": "AL",
+      "district": 1,
+      "date": "2027-01-03",
+      "incoming": "Jerry L. Carl",
+      "incomingZh": "杰里·卡尔",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Barry Moore",
+      "outgoingZh": "巴里·摩尔",
+      "outId": "M001212",
+      "nextSeat": "senator-AL"
+    },
+    {
+      "id": "rep-AZ-1",
+      "office": "rep",
+      "state": "AZ",
+      "district": 1,
+      "date": "2027-01-03",
+      "incoming": "Amish Shah",
+      "incomingZh": "阿米什·沙阿",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "David Schweikert",
+      "outgoingZh": "戴维·施魏克特",
+      "outId": "S001183"
+    },
+    {
+      "id": "rep-AZ-5",
+      "office": "rep",
+      "state": "AZ",
+      "district": 5,
+      "date": "2027-01-03",
+      "incoming": "Mark Lamb",
+      "incomingZh": "马克·兰姆",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Andy Biggs",
+      "outgoingZh": "安迪·比格斯",
+      "outId": "B001302"
+    },
+    {
+      "id": "rep-AZ-6",
+      "office": "rep",
+      "state": "AZ",
+      "district": 6,
+      "date": "2027-01-03",
+      "incoming": "JoAnna Mendoza",
+      "incomingZh": "乔安娜·门多萨",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Juan Ciscomani",
+      "outgoingZh": "胡安·西斯科马尼",
+      "outId": "C001133"
+    },
+    {
+      "id": "rep-CA-1",
+      "office": "rep",
+      "state": "CA",
+      "district": 1,
+      "date": "2027-01-03",
+      "incoming": "Mike McGuire",
+      "incomingZh": "迈克·麦圭尔",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "James Gallagher",
+      "outgoingZh": "詹姆斯·加拉格尔",
+      "outId": "G000607"
+    },
+    {
+      "id": "rep-CA-11",
+      "office": "rep",
+      "state": "CA",
+      "district": 11,
+      "date": "2027-01-03",
+      "incoming": "Scott Wiener",
+      "incomingZh": "斯科特·维纳",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Nancy Pelosi",
+      "outgoingZh": "南希·佩洛西",
+      "outId": "P000197"
+    },
+    {
+      "id": "rep-CA-22",
+      "office": "rep",
+      "state": "CA",
+      "district": 22,
+      "date": "2027-01-03",
+      "incoming": "Randy Villegas",
+      "incomingZh": "兰迪·比列加斯",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "David G. Valadao",
+      "outgoingZh": "戴维·瓦拉道",
+      "outId": "V000129"
+    },
+    {
+      "id": "rep-CA-26",
+      "office": "rep",
+      "state": "CA",
+      "district": 26,
+      "date": "2027-01-03",
+      "incoming": "Jacqui V. Irwin",
+      "incomingZh": "雅基·欧文",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Julia Brownley",
+      "outgoingZh": "朱莉娅·布朗利",
+      "outId": "B001285"
+    },
+    {
+      "id": "rep-CA-3",
+      "office": "rep",
+      "state": "CA",
+      "district": 3,
+      "date": "2027-01-03",
+      "incoming": "Ami Bera",
+      "incomingZh": "阿米·贝拉",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Kevin Kiley",
+      "outgoingZh": "凯文·凯利",
+      "outId": "K000401",
+      "inId": "B001287"
+    },
+    {
+      "id": "rep-CA-34",
+      "office": "rep",
+      "state": "CA",
+      "district": 34,
+      "date": "2027-01-03",
+      "incoming": "Angela Gonzales-Torres",
+      "incomingZh": "安吉拉·冈萨雷斯-托雷斯",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house"
+    },
+    {
+      "id": "rep-CA-38",
+      "office": "rep",
+      "state": "CA",
+      "district": 38,
+      "date": "2027-01-03",
+      "incoming": "Hilda L. Solis",
+      "incomingZh": "希尔达·索利斯",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Linda T. Sánchez",
+      "outgoingZh": "琳达·桑切斯",
+      "outId": "S001156",
+      "nextSeat": "rep-CA-41"
+    },
+    {
+      "id": "rep-CA-4",
+      "office": "rep",
+      "state": "CA",
+      "district": 4,
+      "date": "2027-01-03",
+      "incoming": "Eric Jones",
+      "incomingZh": "埃里克·琼斯",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Mike Thompson",
+      "outgoingZh": "迈克·汤普森",
+      "outId": "T000460"
+    },
+    {
+      "id": "rep-CA-40",
+      "office": "rep",
+      "state": "CA",
+      "district": 40,
+      "date": "2027-01-03",
+      "incoming": "Ken Calvert",
+      "incomingZh": "肯·卡尔弗特",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Young Kim",
+      "outgoingZh": "金映玉",
+      "outId": "K000397",
+      "inId": "C000059"
+    },
+    {
+      "id": "rep-CA-41",
+      "office": "rep",
+      "state": "CA",
+      "district": 41,
+      "date": "2027-01-03",
+      "incoming": "Linda T. Sánchez",
+      "incomingZh": "琳达·桑切斯",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Ken Calvert",
+      "outgoingZh": "肯·卡尔弗特",
+      "outId": "C000059",
+      "inId": "S001156",
+      "nextSeat": "rep-CA-40"
+    },
+    {
+      "id": "rep-CA-48",
+      "office": "rep",
+      "state": "CA",
+      "district": 48,
+      "date": "2027-01-03",
+      "incoming": "Marni von Wilpert",
+      "incomingZh": "马妮·冯·维尔珀特",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Darrell Issa",
+      "outgoingZh": "达雷尔·伊萨",
+      "outId": "I000056"
+    },
+    {
+      "id": "rep-CA-6",
+      "office": "rep",
+      "state": "CA",
+      "district": 6,
+      "date": "2027-01-03",
+      "incoming": "Richard J. Pan",
+      "incomingZh": "理查德·潘",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Ami Bera",
+      "outgoingZh": "阿米·贝拉",
+      "outId": "B001287",
+      "nextSeat": "rep-CA-3"
+    },
+    {
+      "id": "rep-CO-1",
+      "office": "rep",
+      "state": "CO",
+      "district": 1,
+      "date": "2027-01-03",
+      "incoming": "Melat Kiros",
+      "incomingZh": "梅拉特·基罗斯",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Diana DeGette",
+      "outgoingZh": "戴安娜·德盖特",
+      "outId": "D000197"
+    },
+    {
+      "id": "rep-CO-4",
+      "office": "rep",
+      "state": "CO",
+      "district": 4,
+      "date": "2027-01-03",
+      "incoming": "Eileen Laubacher",
+      "incomingZh": "艾琳·劳巴赫",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house"
+    },
+    {
+      "id": "rep-CO-5",
+      "office": "rep",
+      "state": "CO",
+      "district": 5,
+      "date": "2027-01-03",
+      "incoming": "Jessica Killin",
+      "incomingZh": "杰西卡·基林",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Jeff Crank",
+      "outgoingZh": "杰夫·克兰克",
+      "outId": "C001137"
+    },
+    {
+      "id": "rep-CO-8",
+      "office": "rep",
+      "state": "CO",
+      "district": 8,
+      "date": "2027-01-03",
+      "incoming": "Manny Rutinel",
+      "incomingZh": "曼尼·鲁蒂内尔",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Gabe Evans",
+      "outgoingZh": "加布·埃文斯",
+      "outId": "E000300"
+    },
+    {
+      "id": "rep-CT-1",
+      "office": "rep",
+      "state": "CT",
+      "district": 1,
+      "date": "2027-01-03",
+      "incoming": "Luke Bronin",
+      "incomingZh": "卢克·布罗宁",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "John B. Larson",
+      "outgoingZh": "约翰·拉森",
+      "outId": "L000557"
+    },
+    {
+      "id": "rep-FL-11",
+      "office": "rep",
+      "state": "FL",
+      "district": 11,
+      "date": "2027-01-03",
+      "incoming": "Joe Strada",
+      "incomingZh": "乔·斯特拉达",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Daniel Webster",
+      "outgoingZh": "丹尼尔·韦伯斯特",
+      "outId": "W000806"
+    },
+    {
+      "id": "rep-FL-16",
+      "office": "rep",
+      "state": "FL",
+      "district": 16,
+      "date": "2027-01-03",
+      "incoming": "Sydney Gruters",
+      "incomingZh": "悉尼·格鲁特斯",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Vern Buchanan",
+      "outgoingZh": "弗恩·布坎南",
+      "outId": "B001260"
+    },
+    {
+      "id": "rep-FL-19",
+      "office": "rep",
+      "state": "FL",
+      "district": 19,
+      "date": "2027-01-03",
+      "incoming": "Jim Schwartzel",
+      "incomingZh": "吉姆·施瓦策尔",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Byron Donalds",
+      "outgoingZh": "拜伦·唐纳兹",
+      "outId": "D000032"
+    },
+    {
+      "id": "rep-FL-2",
+      "office": "rep",
+      "state": "FL",
+      "district": 2,
+      "date": "2027-01-03",
+      "incoming": "Austin J. Rogers",
+      "incomingZh": "奥斯汀·罗杰斯",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Neal P. Dunn",
+      "outgoingZh": "尼尔·邓恩",
+      "outId": "D000628"
+    },
+    {
+      "id": "rep-FL-20",
+      "office": "rep",
+      "state": "FL",
+      "district": 20,
+      "date": "2027-01-03",
+      "incoming": "Debbie Wasserman Schultz",
+      "incomingZh": "黛比·沃瑟曼·舒尔茨",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "inId": "W000797"
+    },
+    {
+      "id": "rep-FL-22",
+      "office": "rep",
+      "state": "FL",
+      "district": 22,
+      "date": "2027-01-03",
+      "incoming": "Pia P. Dandiya",
+      "incomingZh": "皮娅·丹迪亚",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Lois Frankel",
+      "outgoingZh": "洛伊丝·弗兰克尔",
+      "outId": "F000462",
+      "nextSeat": "rep-FL-23"
+    },
+    {
+      "id": "rep-FL-23",
+      "office": "rep",
+      "state": "FL",
+      "district": 23,
+      "date": "2027-01-03",
+      "incoming": "Lois Frankel",
+      "incomingZh": "洛伊丝·弗兰克尔",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Jared Moskowitz",
+      "outgoingZh": "贾里德·莫斯科维茨",
+      "outId": "M001217",
+      "inId": "F000462",
+      "nextSeat": "rep-FL-25"
+    },
+    {
+      "id": "rep-FL-24",
+      "office": "rep",
+      "state": "FL",
+      "district": 24,
+      "date": "2027-01-03",
+      "incoming": "Oliver G. Gilbert III",
+      "incomingZh": "奥利弗·吉尔伯特三世",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Frederica S. Wilson",
+      "outgoingZh": "弗雷德丽卡·威尔逊",
+      "outId": "W000808"
+    },
+    {
+      "id": "rep-FL-25",
+      "office": "rep",
+      "state": "FL",
+      "district": 25,
+      "date": "2027-01-03",
+      "incoming": "Jared Moskowitz",
+      "incomingZh": "贾里德·莫斯科维茨",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Debbie Wasserman Schultz",
+      "outgoingZh": "黛比·沃瑟曼·舒尔茨",
+      "outId": "W000797",
+      "inId": "M001217",
+      "nextSeat": "rep-FL-20"
+    },
+    {
+      "id": "rep-FL-7",
+      "office": "rep",
+      "state": "FL",
+      "district": 7,
+      "date": "2027-01-03",
+      "incoming": "Ryan Elijah",
+      "incomingZh": "瑞安·伊莱贾",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Cory Mills",
+      "outgoingZh": "科里·米尔斯",
+      "outId": "M001216"
+    },
+    {
+      "id": "rep-GA-1",
+      "office": "rep",
+      "state": "GA",
+      "district": 1,
+      "date": "2027-01-03",
+      "incoming": "Jim Kingston",
+      "incomingZh": "吉姆·金斯顿",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Earl L. \"Buddy\" Carter",
+      "outgoingZh": "巴迪·卡特",
+      "outId": "C001103"
+    },
+    {
+      "id": "rep-GA-10",
+      "office": "rep",
+      "state": "GA",
+      "district": 10,
+      "date": "2027-01-03",
+      "incoming": "Houston Gaines",
+      "incomingZh": "休斯敦·盖恩斯",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Mike Collins",
+      "outgoingZh": "迈克·柯林斯",
+      "outId": "C001129"
+    },
+    {
+      "id": "rep-GA-11",
+      "office": "rep",
+      "state": "GA",
+      "district": 11,
+      "date": "2027-01-03",
+      "incoming": "John A. Cowan Jr.",
+      "incomingZh": "小约翰·考恩",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Barry Loudermilk",
+      "outgoingZh": "巴里·劳德米尔克",
+      "outId": "L000583"
+    },
+    {
+      "id": "rep-GA-13",
+      "office": "rep",
+      "state": "GA",
+      "district": 13,
+      "date": "2027-01-03",
+      "incoming": "Jasmine Clark",
+      "incomingZh": "贾丝明·克拉克",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Everton Blair Jr.",
+      "outgoingZh": "小埃弗顿·布莱尔",
+      "outId": "B001328"
+    },
+    {
+      "id": "rep-IA-1",
+      "office": "rep",
+      "state": "IA",
+      "district": 1,
+      "date": "2027-01-03",
+      "incoming": "Christina Bohannan",
+      "incomingZh": "克里斯蒂娜·博汉南",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Mariannette Miller-Meeks",
+      "outgoingZh": "玛丽安内特·米勒-米克斯",
+      "outId": "M001215"
+    },
+    {
+      "id": "rep-IA-2",
+      "office": "rep",
+      "state": "IA",
+      "district": 2,
+      "date": "2027-01-03",
+      "incoming": "Lindsay James",
+      "incomingZh": "林赛·詹姆斯",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Ashley Hinson",
+      "outgoingZh": "阿什莉·欣森",
+      "outId": "H001091"
+    },
+    {
+      "id": "rep-IA-3",
+      "office": "rep",
+      "state": "IA",
+      "district": 3,
+      "date": "2027-01-03",
+      "incoming": "Sarah Trone Garriott",
+      "incomingZh": "萨拉·特龙·加里奥特",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Zachary Nunn",
+      "outgoingZh": "扎克·纳恩",
+      "outId": "N000193"
+    },
+    {
+      "id": "rep-IA-4",
+      "office": "rep",
+      "state": "IA",
+      "district": 4,
+      "date": "2027-01-03",
+      "incoming": "Chris McGowan",
+      "incomingZh": "克里斯·麦高恩",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Randy Feenstra",
+      "outgoingZh": "兰迪·芬斯特拉",
+      "outId": "F000446"
+    },
+    {
+      "id": "rep-IL-2",
+      "office": "rep",
+      "state": "IL",
+      "district": 2,
+      "date": "2027-01-03",
+      "incoming": "Donna Black Miller",
+      "incomingZh": "唐娜·布莱克·米勒",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Robin L. Kelly",
+      "outgoingZh": "罗宾·凯利",
+      "outId": "K000385"
+    },
+    {
+      "id": "rep-IL-4",
+      "office": "rep",
+      "state": "IL",
+      "district": 4,
+      "date": "2027-01-03",
+      "incoming": "Patty García",
+      "incomingZh": "帕蒂·加西亚",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Jesús G. \"Chuy\" García",
+      "outgoingZh": "赫苏斯·加西亚",
+      "outId": "G000586"
+    },
+    {
+      "id": "rep-IL-7",
+      "office": "rep",
+      "state": "IL",
+      "district": 7,
+      "date": "2027-01-03",
+      "incoming": "La Shawn K. Ford",
+      "incomingZh": "拉肖恩·福特",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Danny K. Davis",
+      "outgoingZh": "丹尼·戴维斯",
+      "outId": "D000096"
+    },
+    {
+      "id": "rep-IL-8",
+      "office": "rep",
+      "state": "IL",
+      "district": 8,
+      "date": "2027-01-03",
+      "incoming": "Melissa L. Bean",
+      "incomingZh": "梅利莎·比恩",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Raja Krishnamoorthi",
+      "outgoingZh": "拉贾·克里希纳穆尔蒂",
+      "outId": "K000391"
+    },
+    {
+      "id": "rep-IL-9",
+      "office": "rep",
+      "state": "IL",
+      "district": 9,
+      "date": "2027-01-03",
+      "incoming": "Daniel Biss",
+      "incomingZh": "丹尼尔·比斯",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Janice D. Schakowsky",
+      "outgoingZh": "简·夏科夫斯基",
+      "outId": "S001145"
+    },
+    {
+      "id": "rep-IN-5",
+      "office": "rep",
+      "state": "IN",
+      "district": 5,
+      "date": "2027-01-03",
+      "incoming": "J. D. Ford",
+      "incomingZh": "杰伊·迪·福特",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Victoria Spartz",
+      "outgoingZh": "维多利亚·斯帕茨",
+      "outId": "S000929"
+    },
+    {
+      "id": "rep-KY-4",
+      "office": "rep",
+      "state": "KY",
+      "district": 4,
+      "date": "2027-01-03",
+      "incoming": "Ed Gallrein",
+      "incomingZh": "埃德·加尔赖因",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Thomas Massie",
+      "outgoingZh": "托马斯·马西",
+      "outId": "M001184"
+    },
+    {
+      "id": "rep-KY-6",
+      "office": "rep",
+      "state": "KY",
+      "district": 6,
+      "date": "2027-01-03",
+      "incoming": "Zach Dembo",
+      "incomingZh": "扎克·登博",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Andy Barr",
+      "outgoingZh": "安迪·巴尔",
+      "outId": "B001282",
+      "nextSeat": "senator-KY"
+    },
+    {
+      "id": "rep-LA-5",
+      "office": "rep",
+      "state": "LA",
+      "district": 5,
+      "date": "2027-01-03",
+      "incoming": "Gabe Firment",
+      "incomingZh": "加布·菲尔门特",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Julia Letlow",
+      "outgoingZh": "朱莉娅·莱特洛",
+      "outId": "L000595",
+      "nextSeat": "senator-LA"
+    },
+    {
+      "id": "rep-LA-6",
+      "office": "rep",
+      "state": "LA",
+      "district": 6,
+      "date": "2027-01-03",
+      "incoming": "Blake Miguez",
+      "incomingZh": "布莱克·米格斯",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Cleo Fields",
+      "outgoingZh": "克利奥·菲尔兹",
+      "outId": "F000110"
+    },
+    {
+      "id": "rep-MA-6",
+      "office": "rep",
+      "state": "MA",
+      "district": 6,
+      "date": "2027-01-03",
+      "incoming": "Dan Arrigg Koh",
+      "incomingZh": "丹·科",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Seth Moulton",
+      "outgoingZh": "塞思·莫尔顿",
+      "outId": "M001196"
+    },
+    {
+      "id": "rep-MD-5",
+      "office": "rep",
+      "state": "MD",
+      "district": 5,
+      "date": "2027-01-03",
+      "incoming": "Adrian Boafo",
+      "incomingZh": "阿德里安·博阿福",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Steny H. Hoyer",
+      "outgoingZh": "斯坦尼·霍耶",
+      "outId": "H000874"
+    },
+    {
+      "id": "rep-ME-2",
+      "office": "rep",
+      "state": "ME",
+      "district": 2,
+      "date": "2027-01-03",
+      "incoming": "Paul R. LePage",
+      "incomingZh": "保罗·勒佩奇",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Jared F. Golden",
+      "outgoingZh": "贾里德·戈尔登",
+      "outId": "G000592"
+    },
+    {
+      "id": "rep-MI-10",
+      "office": "rep",
+      "state": "MI",
+      "district": 10,
+      "date": "2027-01-03",
+      "incoming": "Christina Hines",
+      "incomingZh": "克里斯蒂娜·海因斯",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "John James",
+      "outgoingZh": "约翰·詹姆斯",
+      "outId": "J000307"
+    },
+    {
+      "id": "rep-MI-11",
+      "office": "rep",
+      "state": "MI",
+      "district": 11,
+      "date": "2027-01-03",
+      "incoming": "Jeremy Moss",
+      "incomingZh": "杰里米·莫斯",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Haley M. Stevens",
+      "outgoingZh": "黑莉·史蒂文斯",
+      "outId": "S001215"
+    },
+    {
+      "id": "rep-MI-13",
+      "office": "rep",
+      "state": "MI",
+      "district": 13,
+      "date": "2027-01-03",
+      "incoming": "Donavan McKinney",
+      "incomingZh": "唐纳万·麦金尼",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Shri Thanedar",
+      "outgoingZh": "什里·塔内达尔",
+      "outId": "T000488"
+    },
+    {
+      "id": "rep-MI-4",
+      "office": "rep",
+      "state": "MI",
+      "district": 4,
+      "date": "2027-01-03",
+      "incoming": "Sean McCann",
+      "incomingZh": "肖恩·麦卡恩",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Bill Huizenga",
+      "outgoingZh": "比尔·休伊曾加",
+      "outId": "H001058"
+    },
+    {
+      "id": "rep-MI-7",
+      "office": "rep",
+      "state": "MI",
+      "district": 7,
+      "date": "2027-01-03",
+      "incoming": "William Lawrence",
+      "incomingZh": "威廉·劳伦斯",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Tom Barrett",
+      "outgoingZh": "汤姆·巴雷特",
+      "outId": "B001321"
+    },
+    {
+      "id": "rep-MN-1",
+      "office": "rep",
+      "state": "MN",
+      "district": 1,
+      "date": "2027-01-03",
+      "incoming": "Jake Johnson",
+      "incomingZh": "杰克·约翰逊",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Brad Finstad",
+      "outgoingZh": "布拉德·芬斯塔德",
+      "outId": "F000475"
+    },
+    {
+      "id": "rep-MN-2",
+      "office": "rep",
+      "state": "MN",
+      "district": 2,
+      "date": "2027-01-03",
+      "incoming": "Matt Little",
+      "incomingZh": "马特·利特尔",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Angie Craig",
+      "outgoingZh": "安吉·克雷格",
+      "outId": "C001119"
+    },
+    {
+      "id": "rep-MO-2",
+      "office": "rep",
+      "state": "MO",
+      "district": 2,
+      "date": "2027-01-03",
+      "incoming": "Fred Wellman",
+      "incomingZh": "弗雷德·韦尔曼",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Ann Wagner",
+      "outgoingZh": "安·瓦格纳",
+      "outId": "W000812"
+    },
+    {
+      "id": "rep-MO-6",
+      "office": "rep",
+      "state": "MO",
+      "district": 6,
+      "date": "2027-01-03",
+      "incoming": "Chris Stigall",
+      "incomingZh": "克里斯·斯蒂格尔",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Sam Graves",
+      "outgoingZh": "萨姆·格雷夫斯",
+      "outId": "G000546"
+    },
+    {
+      "id": "rep-MT-1",
+      "office": "rep",
+      "state": "MT",
+      "district": 1,
+      "date": "2027-01-03",
+      "incoming": "Sam Forstag",
+      "incomingZh": "萨姆·福斯塔格",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Ryan K. Zinke",
+      "outgoingZh": "瑞安·津克",
+      "outId": "Z000018"
+    },
+    {
+      "id": "rep-NC-11",
+      "office": "rep",
+      "state": "NC",
+      "district": 11,
+      "date": "2027-01-03",
+      "incoming": "Jamie Ager",
+      "incomingZh": "杰米·艾格",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Chuck Edwards",
+      "outgoingZh": "查克·爱德华兹",
+      "outId": "E000246"
+    },
+    {
+      "id": "rep-NC-13",
+      "office": "rep",
+      "state": "NC",
+      "district": 13,
+      "date": "2027-01-03",
+      "incoming": "Paul Barringer",
+      "incomingZh": "保罗·巴林杰",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Brad Knott",
+      "outgoingZh": "布拉德·诺特",
+      "outId": "K000405"
+    },
+    {
+      "id": "rep-NC-14",
+      "office": "rep",
+      "state": "NC",
+      "district": 14,
+      "date": "2027-01-03",
+      "incoming": "LaKesha Womack",
+      "incomingZh": "拉基莎·沃马克",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Tim Moore",
+      "outgoingZh": "蒂姆·摩尔",
+      "outId": "M001236"
+    },
+    {
+      "id": "rep-NC-3",
+      "office": "rep",
+      "state": "NC",
+      "district": 3,
+      "date": "2027-01-03",
+      "incoming": "Raymond E. Smith Jr.",
+      "incomingZh": "小雷蒙德·史密斯",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Gregory F. Murphy",
+      "outgoingZh": "格雷格·墨菲",
+      "outId": "M001210"
+    },
+    {
+      "id": "rep-NC-5",
+      "office": "rep",
+      "state": "NC",
+      "district": 5,
+      "date": "2027-01-03",
+      "incoming": "Chuck Hubbard",
+      "incomingZh": "查克·哈伯德",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Virginia Foxx",
+      "outgoingZh": "弗吉尼亚·福克斯",
+      "outId": "F000450"
+    },
+    {
+      "id": "rep-NC-6",
+      "office": "rep",
+      "state": "NC",
+      "district": 6,
+      "date": "2027-01-03",
+      "incoming": "Cyril Jefferson",
+      "incomingZh": "西里尔·杰斐逊",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Addison P. McDowell",
+      "outgoingZh": "艾迪生·麦克道尔",
+      "outId": "M001240"
+    },
+    {
+      "id": "rep-NC-9",
+      "office": "rep",
+      "state": "NC",
+      "district": 9,
+      "date": "2027-01-03",
+      "incoming": "Richard Ojeda II",
+      "incomingZh": "理查德·奥赫达二世",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Richard Hudson",
+      "outgoingZh": "理查德·哈德森",
+      "outId": "H001067"
+    },
+    {
+      "id": "rep-NE-2",
+      "office": "rep",
+      "state": "NE",
+      "district": 2,
+      "date": "2027-01-03",
+      "incoming": "Denise Powell",
+      "incomingZh": "丹妮丝·鲍威尔",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Don Bacon",
+      "outgoingZh": "唐·培根",
+      "outId": "B001298"
+    },
+    {
+      "id": "rep-NH-1",
+      "office": "rep",
+      "state": "NH",
+      "district": 1,
+      "date": "2027-01-03",
+      "incoming": "Stefany Shaheen",
+      "incomingZh": "斯特凡妮·沙欣",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Chris Pappas",
+      "outgoingZh": "克里斯·帕帕斯",
+      "outId": "P000614",
+      "nextSeat": "senator-NH"
+    },
+    {
+      "id": "rep-NJ-12",
+      "office": "rep",
+      "state": "NJ",
+      "district": 12,
+      "date": "2027-01-03",
+      "incoming": "Adam Hamawy",
+      "incomingZh": "亚当·哈马维",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Bonnie Watson Coleman",
+      "outgoingZh": "邦妮·沃森·科尔曼",
+      "outId": "W000822"
+    },
+    {
+      "id": "rep-NJ-2",
+      "office": "rep",
+      "state": "NJ",
+      "district": 2,
+      "date": "2027-01-03",
+      "incoming": "Zack Mullock",
+      "incomingZh": "扎克·马洛克",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Jefferson Van Drew",
+      "outgoingZh": "杰夫·范德鲁",
+      "outId": "V000133"
+    },
+    {
+      "id": "rep-NJ-7",
+      "office": "rep",
+      "state": "NJ",
+      "district": 7,
+      "date": "2027-01-03",
+      "incoming": "Rebecca A. Bennett",
+      "incomingZh": "丽贝卡·贝内特",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Thomas H. Kean, Jr.",
+      "outgoingZh": "小托马斯·基恩",
+      "outId": "K000398"
+    },
+    {
+      "id": "rep-NV-2",
+      "office": "rep",
+      "state": "NV",
+      "district": 2,
+      "date": "2027-01-03",
+      "incoming": "Teresa Benitez-Thompson",
+      "incomingZh": "特雷莎·贝尼特斯-汤普森",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Mark E. Amodei",
+      "outgoingZh": "马克·阿莫代",
+      "outId": "A000369"
+    },
+    {
+      "id": "rep-NY-10",
+      "office": "rep",
+      "state": "NY",
+      "district": 10,
+      "date": "2027-01-03",
+      "incoming": "Brad Lander",
+      "incomingZh": "布拉德·兰德",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Daniel S. Goldman",
+      "outgoingZh": "丹尼尔·戈德曼",
+      "outId": "G000599"
+    },
+    {
+      "id": "rep-NY-12",
+      "office": "rep",
+      "state": "NY",
+      "district": 12,
+      "date": "2027-01-03",
+      "incoming": "Micah Lasher",
+      "incomingZh": "迈卡·拉舍",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Jerrold Nadler",
+      "outgoingZh": "杰里·纳德勒",
+      "outId": "N000002"
+    },
+    {
+      "id": "rep-NY-13",
+      "office": "rep",
+      "state": "NY",
+      "district": 13,
+      "date": "2027-01-03",
+      "incoming": "Darializa Avila Chevalier",
+      "incomingZh": "达里亚利萨·阿维拉·舍瓦利耶",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Adriano Espaillat",
+      "outgoingZh": "阿德里亚诺·埃斯派亚特",
+      "outId": "E000297"
+    },
+    {
+      "id": "rep-NY-17",
+      "office": "rep",
+      "state": "NY",
+      "district": 17,
+      "date": "2027-01-03",
+      "incoming": "Cait Conley",
+      "incomingZh": "凯特·康利",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Michael Lawler",
+      "outgoingZh": "迈克·劳勒",
+      "outId": "L000599"
+    },
+    {
+      "id": "rep-NY-21",
+      "office": "rep",
+      "state": "NY",
+      "district": 21,
+      "date": "2027-01-03",
+      "incoming": "Anthony Thomas Constantino",
+      "incomingZh": "安东尼·康斯坦蒂诺",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Elise M. Stefanik",
+      "outgoingZh": "埃莉斯·斯特凡尼克",
+      "outId": "S001196"
+    },
+    {
+      "id": "rep-NY-7",
+      "office": "rep",
+      "state": "NY",
+      "district": 7,
+      "date": "2027-01-03",
+      "incoming": "Claire Valdez",
+      "incomingZh": "克莱尔·巴尔德斯",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Nydia M. Velázquez",
+      "outgoingZh": "尼迪娅·贝拉斯克斯",
+      "outId": "V000081"
+    },
+    {
+      "id": "rep-OH-10",
+      "office": "rep",
+      "state": "OH",
+      "district": 10,
+      "date": "2027-01-03",
+      "incoming": "Kristina Knickerbocker",
+      "incomingZh": "克里斯蒂娜·尼克博克",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Michael R. Turner",
+      "outgoingZh": "迈克·特纳",
+      "outId": "T000463"
+    },
+    {
+      "id": "rep-OH-15",
+      "office": "rep",
+      "state": "OH",
+      "district": 15,
+      "date": "2027-01-03",
+      "incoming": "Don R. Leonard",
+      "incomingZh": "唐·伦纳德",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Mike Carey",
+      "outgoingZh": "迈克·凯里",
+      "outId": "C001126"
+    },
+    {
+      "id": "rep-OH-7",
+      "office": "rep",
+      "state": "OH",
+      "district": 7,
+      "date": "2027-01-03",
+      "incoming": "Brian Poindexter",
+      "incomingZh": "布赖恩·波因德克斯特",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Max L. Miller",
+      "outgoingZh": "马克斯·米勒",
+      "outId": "M001222"
+    },
+    {
+      "id": "rep-PA-1",
+      "office": "rep",
+      "state": "PA",
+      "district": 1,
+      "date": "2027-01-03",
+      "incoming": "Bob Harvie",
+      "incomingZh": "鲍勃·哈维",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Brian K. Fitzpatrick",
+      "outgoingZh": "布赖恩·菲茨帕特里克",
+      "outId": "F000466"
+    },
+    {
+      "id": "rep-PA-10",
+      "office": "rep",
+      "state": "PA",
+      "district": 10,
+      "date": "2027-01-03",
+      "incoming": "Janelle Stelson",
+      "incomingZh": "贾内尔·斯特尔森",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Scott Perry",
+      "outgoingZh": "斯科特·佩里",
+      "outId": "P000605"
+    },
+    {
+      "id": "rep-PA-3",
+      "office": "rep",
+      "state": "PA",
+      "district": 3,
+      "date": "2027-01-03",
+      "incoming": "Christopher M. Rabb",
+      "incomingZh": "克里斯托弗·拉布",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Dwight Evans",
+      "outgoingZh": "德怀特·埃文斯",
+      "outId": "E000296"
+    },
+    {
+      "id": "rep-PA-7",
+      "office": "rep",
+      "state": "PA",
+      "district": 7,
+      "date": "2027-01-03",
+      "incoming": "Robert R. Brooks",
+      "incomingZh": "罗伯特·布鲁克斯",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Ryan Mackenzie",
+      "outgoingZh": "瑞安·麦肯齐",
+      "outId": "M001230"
+    },
+    {
+      "id": "rep-PA-8",
+      "office": "rep",
+      "state": "PA",
+      "district": 8,
+      "date": "2027-01-03",
+      "incoming": "Paige G. Cognetti",
+      "incomingZh": "佩奇·科涅蒂",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Robert P. Bresnahan, Jr.",
+      "outgoingZh": "小罗伯特·布雷斯纳汉",
+      "outId": "B001327"
+    },
+    {
+      "id": "rep-SC-1",
+      "office": "rep",
+      "state": "SC",
+      "district": 1,
+      "date": "2027-01-03",
+      "incoming": "Nancy Lacore",
+      "incomingZh": "南希·拉科尔",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Nancy Mace",
+      "outgoingZh": "南希·梅斯",
+      "outId": "M000194"
+    },
+    {
+      "id": "rep-SC-5",
+      "office": "rep",
+      "state": "SC",
+      "district": 5,
+      "date": "2027-01-03",
+      "incoming": "Wes Climer",
+      "incomingZh": "韦斯·克莱默",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Ralph Norman",
+      "outgoingZh": "拉尔夫·诺曼",
+      "outId": "N000190"
+    },
+    {
+      "id": "rep-SD-0",
+      "office": "rep",
+      "state": "SD",
+      "district": 0,
+      "date": "2027-01-03",
+      "incoming": "Marty J. Jackley",
+      "incomingZh": "马蒂·杰克利",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Dusty Johnson",
+      "outgoingZh": "达斯蒂·约翰逊",
+      "outId": "J000301"
+    },
+    {
+      "id": "rep-TN-4",
+      "office": "rep",
+      "state": "TN",
+      "district": 4,
+      "date": "2027-01-03",
+      "incoming": "Victoria Broderick",
+      "incomingZh": "维多利亚·布罗德里克",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Scott DesJarlais",
+      "outgoingZh": "斯科特·德贾莱",
+      "outId": "D000616"
+    },
+    {
+      "id": "rep-TN-5",
+      "office": "rep",
+      "state": "TN",
+      "district": 5,
+      "date": "2027-01-03",
+      "incoming": "Charlie Hatcher",
+      "incomingZh": "查理·哈彻",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Andrew Ogles",
+      "outgoingZh": "安迪·奥格尔斯",
+      "outId": "O000175"
+    },
+    {
+      "id": "rep-TN-6",
+      "office": "rep",
+      "state": "TN",
+      "district": 6,
+      "date": "2027-01-03",
+      "incoming": "Johnny Garrett",
+      "incomingZh": "约翰尼·加勒特",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "John W. Rose",
+      "outgoingZh": "约翰·罗斯",
+      "outId": "R000612"
+    },
+    {
+      "id": "rep-TN-9",
+      "office": "rep",
+      "state": "TN",
+      "district": 9,
+      "date": "2027-01-03",
+      "incoming": "Brent Taylor",
+      "incomingZh": "布伦特·泰勒",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Steve Cohen",
+      "outgoingZh": "史蒂夫·科恩",
+      "outId": "C001068"
+    },
+    {
+      "id": "rep-TX-10",
+      "office": "rep",
+      "state": "TX",
+      "district": 10,
+      "date": "2027-01-03",
+      "incoming": "Chris Gober",
+      "incomingZh": "克里斯·戈伯",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Michael T. McCaul",
+      "outgoingZh": "迈克尔·麦考尔",
+      "outId": "M001157"
+    },
+    {
+      "id": "rep-TX-15",
+      "office": "rep",
+      "state": "TX",
+      "district": 15,
+      "date": "2027-01-03",
+      "incoming": "Bobby Pulido",
+      "incomingZh": "博比·普利多",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Monica De La Cruz",
+      "outgoingZh": "莫妮卡·德拉克鲁斯",
+      "outId": "D000594"
+    },
+    {
+      "id": "rep-TX-19",
+      "office": "rep",
+      "state": "TX",
+      "district": 19,
+      "date": "2027-01-03",
+      "incoming": "Tom Sell",
+      "incomingZh": "汤姆·塞尔",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Jodey C. Arrington",
+      "outgoingZh": "乔迪·阿灵顿",
+      "outId": "A000375"
+    },
+    {
+      "id": "rep-TX-2",
+      "office": "rep",
+      "state": "TX",
+      "district": 2,
+      "date": "2027-01-03",
+      "incoming": "Steve Toth",
+      "incomingZh": "史蒂夫·托特",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Dan Crenshaw",
+      "outgoingZh": "丹·克伦肖",
+      "outId": "C001120"
+    },
+    {
+      "id": "rep-TX-21",
+      "office": "rep",
+      "state": "TX",
+      "district": 21,
+      "date": "2027-01-03",
+      "incoming": "Mark Teixeira",
+      "incomingZh": "马克·特谢拉",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Chip Roy",
+      "outgoingZh": "奇普·罗伊",
+      "outId": "R000614"
+    },
+    {
+      "id": "rep-TX-23",
+      "office": "rep",
+      "state": "TX",
+      "district": 23,
+      "date": "2027-01-03",
+      "incoming": "Katy Padilla Stout",
+      "incomingZh": "凯蒂·帕迪利亚·斯托特",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house"
+    },
+    {
+      "id": "rep-TX-30",
+      "office": "rep",
+      "state": "TX",
+      "district": 30,
+      "date": "2027-01-03",
+      "incoming": "Frederick Douglas Haynes III",
+      "incomingZh": "弗雷德里克·海恩斯三世",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Jasmine Crockett",
+      "outgoingZh": "贾斯明·克罗克特",
+      "outId": "C001130"
+    },
+    {
+      "id": "rep-TX-32",
+      "office": "rep",
+      "state": "TX",
+      "district": 32,
+      "date": "2027-01-03",
+      "incoming": "Jace Yarbrough",
+      "incomingZh": "杰斯·亚伯勒",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Julie Johnson",
+      "outgoingZh": "朱莉·约翰逊",
+      "outId": "J000310"
+    },
+    {
+      "id": "rep-TX-33",
+      "office": "rep",
+      "state": "TX",
+      "district": 33,
+      "date": "2027-01-03",
+      "incoming": "Colin Z. Allred",
+      "incomingZh": "科林·奥尔雷德",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Marc A. Veasey",
+      "outgoingZh": "马克·维西",
+      "outId": "V000131"
+    },
+    {
+      "id": "rep-TX-35",
+      "office": "rep",
+      "state": "TX",
+      "district": 35,
+      "date": "2027-01-03",
+      "incoming": "Johnny C. Garcia",
+      "incomingZh": "约翰尼·加西亚",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Greg Casar",
+      "outgoingZh": "格雷格·卡萨尔",
+      "outId": "C001131",
+      "nextSeat": "rep-TX-37"
+    },
+    {
+      "id": "rep-TX-37",
+      "office": "rep",
+      "state": "TX",
+      "district": 37,
+      "date": "2027-01-03",
+      "incoming": "Greg Casar",
+      "incomingZh": "格雷格·卡萨尔",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Lloyd Doggett",
+      "outgoingZh": "劳埃德·多格特",
+      "outId": "D000399",
+      "inId": "C001131"
+    },
+    {
+      "id": "rep-TX-38",
+      "office": "rep",
+      "state": "TX",
+      "district": 38,
+      "date": "2027-01-03",
+      "incoming": "Jon Bonck",
+      "incomingZh": "乔恩·邦克",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Wesley Hunt",
+      "outgoingZh": "韦斯利·亨特",
+      "outId": "H001095"
+    },
+    {
+      "id": "rep-TX-8",
+      "office": "rep",
+      "state": "TX",
+      "district": 8,
+      "date": "2027-01-03",
+      "incoming": "Jessica Steinmann",
+      "incomingZh": "杰西卡·斯坦曼",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Morgan Luttrell",
+      "outgoingZh": "摩根·勒特雷尔",
+      "outId": "L000603"
+    },
+    {
+      "id": "rep-TX-9",
+      "office": "rep",
+      "state": "TX",
+      "district": 9,
+      "date": "2027-01-03",
+      "incoming": "Leticia Gutierrez",
+      "incomingZh": "莱蒂西亚·古铁雷斯",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Al Green",
+      "outgoingZh": "阿尔·格林",
+      "outId": "G000553"
+    },
+    {
+      "id": "rep-UT-1",
+      "office": "rep",
+      "state": "UT",
+      "district": 1,
+      "date": "2027-01-03",
+      "incoming": "Ben McAdams",
+      "incomingZh": "本·麦克亚当斯",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Blake D. Moore",
+      "outgoingZh": "布莱克·摩尔",
+      "outId": "M001213",
+      "nextSeat": "rep-UT-2"
+    },
+    {
+      "id": "rep-UT-2",
+      "office": "rep",
+      "state": "UT",
+      "district": 2,
+      "date": "2027-01-03",
+      "incoming": "Blake D. Moore",
+      "incomingZh": "布莱克·摩尔",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Celeste Maloy",
+      "outgoingZh": "塞莱斯特·马洛伊",
+      "outId": "M001228",
+      "inId": "M001213",
+      "nextSeat": "rep-UT-3"
+    },
+    {
+      "id": "rep-UT-3",
+      "office": "rep",
+      "state": "UT",
+      "district": 3,
+      "date": "2027-01-03",
+      "incoming": "Celeste Maloy",
+      "incomingZh": "塞莱斯特·马洛伊",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Mike Kennedy",
+      "outgoingZh": "迈克·肯尼迪",
+      "outId": "K000403",
+      "inId": "M001228",
+      "nextSeat": "rep-UT-4"
+    },
+    {
+      "id": "rep-UT-4",
+      "office": "rep",
+      "state": "UT",
+      "district": 4,
+      "date": "2027-01-03",
+      "incoming": "Mike Kennedy",
+      "incomingZh": "迈克·肯尼迪",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Burgess Owens",
+      "outgoingZh": "伯吉斯·欧文斯",
+      "outId": "O000086",
+      "inId": "K000403"
+    },
+    {
+      "id": "rep-VA-1",
+      "office": "rep",
+      "state": "VA",
+      "district": 1,
+      "date": "2027-01-03",
+      "incoming": "Shannon L. Taylor",
+      "incomingZh": "香农·泰勒",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Robert J. Wittman",
+      "outgoingZh": "罗布·威特曼",
+      "outId": "W000804"
+    },
+    {
+      "id": "rep-VA-2",
+      "office": "rep",
+      "state": "VA",
+      "district": 2,
+      "date": "2027-01-03",
+      "incoming": "Elaine G. Luria",
+      "incomingZh": "伊莱恩·卢里亚",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Jennifer A. Kiggans",
+      "outgoingZh": "珍·基根斯",
+      "outId": "K000399"
+    },
+    {
+      "id": "rep-WA-4",
+      "office": "rep",
+      "state": "WA",
+      "district": 4,
+      "date": "2027-01-03",
+      "incoming": "Amanda McKinney",
+      "incomingZh": "阿曼达·麦金尼",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Dan Newhouse",
+      "outgoingZh": "丹·纽豪斯",
+      "outId": "N000189"
+    },
+    {
+      "id": "rep-WI-1",
+      "office": "rep",
+      "state": "WI",
+      "district": 1,
+      "date": "2027-01-03",
+      "incoming": "Mitchell Berman",
+      "incomingZh": "米切尔·伯曼",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Bryan Steil",
+      "outgoingZh": "布赖恩·斯泰尔",
+      "outId": "S001213"
+    },
+    {
+      "id": "rep-WI-3",
+      "office": "rep",
+      "state": "WI",
+      "district": 3,
+      "date": "2027-01-03",
+      "incoming": "Rebecca J. Cooke",
+      "incomingZh": "丽贝卡·库克",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Derrick Van Orden",
+      "outgoingZh": "德里克·范奥登",
+      "outId": "V000135"
+    },
+    {
+      "id": "rep-WI-7",
+      "office": "rep",
+      "state": "WI",
+      "district": 7,
+      "date": "2027-01-03",
+      "incoming": "Michael Alfonso",
+      "incomingZh": "迈克尔·阿方索",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Thomas P. Tiffany",
+      "outgoingZh": "汤姆·蒂法尼",
+      "outId": "T000165"
+    },
+    {
+      "id": "rep-WY-0",
+      "office": "rep",
+      "state": "WY",
+      "district": 0,
+      "date": "2027-01-03",
+      "incoming": "Chuck Gray",
+      "incomingZh": "查克·格雷",
+      "status": "preliminary",
+      "sources": [
+        "https://clerk.house.gov/member_info/UTTD-120.pdf"
+      ],
+      "reason": "house",
+      "outgoing": "Harriet M. Hageman",
+      "outgoingZh": "哈丽雅特·哈格曼",
+      "outId": "H001096",
+      "nextSeat": "senator-WY"
+    }
+  ]
+}

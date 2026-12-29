@@ -53,12 +53,15 @@ def frontend(name,public_site):
     if '// local-only:' in source:raise ValueError('Unbalanced local code markers')
     return source
 
-def render(data,*,public_site=False):
+def render(data,*,public_site=False,watch=None):
     if data.get('municipal'):
         import municipal
         data=municipal.public(data)
     # The inaugural committee roster supplies dated evidence for former members.
-    data=dict(data,pastCommittees=json.loads(read('data/committees.json')))
+    if watch is None:
+        from feeds.office_watch import package
+        watch=package(data['meta']['date'])
+    data=dict(data,officeWatch=watch,pastCommittees=json.loads(read('data/committees.json')))
     # Compress local rosters for the standalone build, then parse them as data.
     regional={k:data.pop(k) for k in ('counties','municipal') if k in data}
     payload=json.dumps(regional,ensure_ascii=False,separators=(',',':')).encode()
@@ -79,10 +82,10 @@ console.error(error)
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>公职图谱 · Civic Ledger US</title>
 <link rel="icon" href="data:image/svg+xml;base64,'''+b64('assets/mark.svg')+'''">
-<style>:root{--vista:url(data:image/webp;base64,'''+b64('assets/washington.webp')+''')}'''+read('src/style.css').replace('url(washington.webp)','var(--vista)')+read('src/relations.css')+read('src/chains.css')+read('src/counties.css')+read('src/towns.css')+'''</style></head>
+<style>:root{--vista:url(data:image/webp;base64,'''+b64('assets/washington.webp')+''')}'''+read('src/style.css').replace('url(washington.webp)','var(--vista)')+read('src/relations.css')+read('src/chains.css')+read('src/counties.css')+read('src/towns.css')+read('src/watch.css')+'''</style></head>
 <body><header id="top"></header><main><p class="empty">公职图谱　·　Civic Ledger US</p></main><script type="application/octet-stream" id="regional">'''+archive+'''</script><footer></footer>
 <dialog id="detail"></dialog><dialog id="lookup"></dialog>
-'''+script('const DB='+json.dumps(dict(data,shapes=shapes),ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')+';\nconst mark='+json.dumps(read('assets/mark.svg'))+';')+script(vendor)+script(loader+'\n'.join(frontend(f,public_site) for f in ['i18n','app','county-data','town-data','views','connections','relations','chains','counties','towns','plaza','events'])+after)+'</body></html>'
+'''+script('const DB='+json.dumps(dict(data,shapes=shapes),ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')+';\nconst mark='+json.dumps(read('assets/mark.svg'))+';')+script(vendor)+script(loader+'\n'.join(frontend(f,public_site) for f in ['i18n','app','county-data','town-data','views','connections','relations','chains','counties','towns','watch','plaza','events'])+after)+'</body></html>'
     return out.encode("utf8")
 if __name__=='__main__':
     import sys

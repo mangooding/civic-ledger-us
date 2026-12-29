@@ -72,7 +72,7 @@ def review_cohort(bundle, shared,filename='review_cohort.json'):
 def review_flow(items):
     """Keep denominator changes separate from loss or gain of evidence."""
     start={}
-    for state,number in [('empty',5678),('unconfirmed',4120),('mixed',1390)]:
+    for state,number in [('empty',4837),('unconfirmed',4943),('mixed',1726)]:
         codes=json.loads((ROOT/'data'/f'review_{number}.json').read_bytes())
         P.require(len(codes)==number and start.keys().isdisjoint(codes),'Overlapping review cohorts')
         start.update(dict.fromkeys(codes,state))
@@ -86,7 +86,7 @@ def review_flow(items):
         reasons['filing']+=item['filing']
         reasons['local_directory']+=item['localContact']
         reasons['state_directory']+=p-item['election']-item['filing']-item['localContact']
-    return dict(baseline='19b5572',town_transitions=flows,pending_records=reasons)
+    return dict(baseline='a483ea8',town_transitions=flows,pending_records=reasons)
 
 
 def county_publishers(data):
@@ -134,6 +134,8 @@ def coverage(data):
                 'county_publishers':county_publishers(data),
                 'township_cohort_6102':township_portals.coverage(items,b['geo'],data['counties']['people'].get('websites')),
                 'review_flow':review_flow(items),
+                'review_cohort_1726':review_cohort(b,shared,'review_1726.json'),
+                'review_cohort_4943':review_cohort(b,shared,'review_4943.json'),
                 'review_cohort_1390':review_cohort(b,shared,'review_1390.json'),
                 'review_cohort_4120':review_cohort(b,shared,'review_4120.json'),
                 'review_cohort_1386':review_cohort(b,shared,'review_1386.json'),
@@ -248,8 +250,8 @@ def refresh(old,source_status=None):
     return data
 
 
-def page(data):
-    raw=build.render(public_input(data),public_site=True)
+def page(data,watch=None):
+    raw=build.render(public_input(data),public_site=True,watch=watch)
     # Only the three generated scripts may execute. No fetch, service worker or form submission.
     scripts=re.findall(rb'<script>(.*?)</script>',raw,re.S)
     P.require(len(scripts)==3,'Unexpected script count')
@@ -303,7 +305,12 @@ def main():
             reference=dict(commit=os.environ.get('PREVIOUS_COVERAGE',prior['as_of']),
                            labels={k:[x['label'] for x in v.get('remaining',[])] for k,v in labels.items()})
             metrics['verification']['alert_change']=compare_failures(directory_status,reference)
-    html=page(data)
+    from feeds.office_watch import package
+    watch=package(data['meta']['date'],args.refresh)
+    metrics['verification']['office_watch']=dict(
+        named=len(watch['rows']),retained=sum(bool(p.get('retained')) for p in watch['rows']),
+        recheck=sum(bool(p.get('recheck')) for p in watch['rows']))
+    html=page(data,watch)
     OUT.mkdir(exist_ok=True)
     P.require(not OUT.is_symlink() and all(p.name=='index.html' and not p.is_symlink() for p in OUT.iterdir()),
               'Publish directory must contain only the public page')

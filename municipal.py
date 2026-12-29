@@ -8,7 +8,7 @@ import portal as P
 import localities
 
 ROOT=Path(__file__).resolve().parent
-LOCAL_REPORTS=('councilreview','jewell','harvey','meadowview','resilience','platteroll','hancock','sheridan','sunridge','heartlandia','dakotaridge','showme','suncreek','heartfield','dakotafield','sunland','heartwood','dakotaview','hoosier','civicroll','prairieview','blackhills','riverbend','sunrise','cornfield','meadow','carolina','deskroll','flintwest','tallgrass','prairiedog','seatcheck','wheat','harvest','badlands','wyoming','localroll','drift','oak','register','league','hills','piedmont','direct','registers','utica','maple','valley','range','grain','summit','bluffs','bison','wabash','flint','erie','glacier','canal','ohboards','cedar','countyroll','yearbooks','gopher','northstar','lakeside','sunflower','nycheck','adirondack','counsel','countycheck','scioto','catskill','crossroads','bluebook','trustees','illini','sangamon','lincoln','hudson','uplands','frontier','hawkeye','buckeye','heartland','dakota','plains','river','cornbelt','prairiesky')
+LOCAL_REPORTS=('prairiecities','iowaverify','dakotaverify','kansasverify','councilreview','jewell','harvey','meadowview','resilience','platteroll','hancock','sheridan','sunridge','heartlandia','dakotaridge','showme','suncreek','heartfield','dakotafield','sunland','heartwood','dakotaview','hoosier','civicroll','prairieview','blackhills','riverbend','sunrise','cornfield','meadow','carolina','deskroll','flintwest','tallgrass','prairiedog','seatcheck','wheat','harvest','badlands','wyoming','localroll','drift','oak','register','league','hills','piedmont','direct','registers','utica','maple','valley','range','grain','summit','bluffs','bison','wabash','flint','erie','glacier','canal','ohboards','cedar','countyroll','yearbooks','gopher','northstar','lakeside','sunflower','nycheck','adirondack','counsel','countycheck','scioto','catskill','crossroads','bluebook','trustees','illini','sangamon','lincoln','hudson','uplands','frontier','hawkeye','buckeye','heartland','dakota','plains','river','cornbelt','prairiesky')
 REGIONAL=('midwest','north','prairie','empire','lakes','flintcities')+LOCAL_REPORTS
 PARTS=('geo','names','directory','council','mayor','al','minutes','states','offices')+REGIONAL
 SOURCES=('al','mayor','states','midwest','prairie',*LOCAL_REPORTS,'empire','council','directory','offices','north','lakes','flintcities')
@@ -123,7 +123,7 @@ def same_office(a,b):
 
 def supporting_record(b,c,p):
     tag=p['feed']
-    peer={'councilreview':'north','hancock':'hoosier','blackhills':'countyroll','civicroll':{'27':'north','36':'empire','17':'lakes','37':'carolina'}.get(c[1:3]),'deskroll':{'27':'north','36':'empire','17':'lakes'}.get(c[1:3]),'seatcheck':'north' if c.startswith('p27') or c.startswith('s27') else 'empire','badlands':'countyroll','localroll':'north' if c.startswith('p27') else 'empire','hills':'empire','utica':'empire','bluffs':'north','grain':'north','maple':'erie','valley':'erie','summit':'erie','yearbooks':'empire','canal':'empire','glacier':'north','cedar':'north','counsel':'empire','countycheck':'lincoln','adirondack':'empire','lakeside':'north','bluebook':'lincoln','nycheck':'empire','crossroads':'lakes','catskill':'empire','northstar':'north','trustees':'lakes','illini':'lincoln' if p.get('currentOffice') else 'lakes',
+    peer={'prairiecities':'flintcities','councilreview':'north','hancock':'hoosier','blackhills':'countyroll','civicroll':{'27':'north','36':'empire','17':'lakes','37':'carolina'}.get(c[1:3]),'deskroll':{'27':'north','36':'empire','17':'lakes'}.get(c[1:3]),'seatcheck':'north' if c.startswith('p27') or c.startswith('s27') else 'empire','badlands':'countyroll','localroll':'north' if c.startswith('p27') else 'empire','hills':'empire','utica':'empire','bluffs':'north','grain':'north','maple':'erie','valley':'erie','summit':'erie','yearbooks':'empire','canal':'empire','glacier':'north','cedar':'north','counsel':'empire','countycheck':'lincoln','adirondack':'empire','lakeside':'north','bluebook':'lincoln','nycheck':'empire','crossroads':'lakes','catskill':'empire','northstar':'north','trustees':'lakes','illini':'lincoln' if p.get('currentOffice') else 'lakes',
           'uplands':'empire','lakes':'illini','hudson':'empire','empire':'hudson','gopher':'north','river':'north','lincoln':'lakes','sangamon':'lakes',
           'dakota':'directory'}.get(tag)
     if not peer:return
@@ -131,6 +131,7 @@ def supporting_record(b,c,p):
     if tag=='empire':
         group=[q for k in ('hudson','catskill') for q in b.get(k,{}).get('rows',{}).get(c,[]) if q.get('corroborationOnly')]
     if not group:return
+    if tag=='prairiecities':group=[q for q in group if q['role']==p['role']]
     if tag=='lakes':group=[q for q in group if q.get('corroborationOnly') and not q.get('currentOffice')]
     if tag in ('hudson','uplands','catskill','nycheck','adirondack','counsel','yearbooks','canal','utica'):group=[q for q in group if q.get('swis')]
     matches=[q for q in group if same_office(p,q) and p['url'].split('/')[2]!=q['url'].split('/')[2]]
@@ -267,8 +268,9 @@ def candidates(b,c,shared):
         primary.extend(selected.values())
     # A local official can be corroborated individually even when the source
     # is not a complete board roster. Never replace the rest of that board.
-    for source,prior in {'IN':(('hancock','hoosier'),),'SD':(('blackhills','countyroll'),('badlands','countyroll')),'IL':(('civicroll','lakes'),('deskroll','lakes'),('illini','lincoln'),('countycheck','lincoln'),('yearbooks','lincoln')),'MN':(('councilreview','north'),('gopher','north'),('civicroll','north'),('deskroll','north'),('seatcheck','north'),('localroll','north'),('grain','north'),('bluffs','north'),('northstar','north'),('lakeside','north'),('glacier','north'),('cedar','north')),'NY':(('civicroll','empire'),('deskroll','empire'),('seatcheck','empire'),('localroll','empire'),('hills','empire'),('nycheck','empire'),('adirondack','empire'),('counsel','empire'),('yearbooks','empire'),('canal','empire'))}.get(geo['state'],()):
-        roster=[q for q in b.get(source,{}).get('rows',{}).get(c,[]) if q.get('currentOffice')]
+    for source,prior in {'KS':(('prairiecities','flintcities'),),'IN':(('hancock','hoosier'),),'SD':(('blackhills','countyroll'),('badlands','countyroll')),'IL':(('civicroll','lakes'),('deskroll','lakes'),('illini','lincoln'),('countycheck','lincoln'),('yearbooks','lincoln')),'MN':(('councilreview','north'),('gopher','north'),('civicroll','north'),('deskroll','north'),('seatcheck','north'),('localroll','north'),('grain','north'),('bluffs','north'),('northstar','north'),('lakeside','north'),('glacier','north'),('cedar','north')),'NY':(('civicroll','empire'),('deskroll','empire'),('seatcheck','empire'),('localroll','empire'),('hills','empire'),('nycheck','empire'),('adirondack','empire'),('counsel','empire'),('yearbooks','empire'),('canal','empire'))}.get(geo['state'],()):
+        roster=[q for q in b.get(source,{}).get('rows',{}).get(c,[]) if q.get('currentOffice')
+                or (source=='prairiecities' and q.get('corroborationOnly'))]
         if not roster:continue
         for i,p in enumerate(primary):
             if p['feed']!=prior or not p.get('evidence'):continue
@@ -308,6 +310,17 @@ def candidates(b,c,shared):
                    and q['name'].casefold()==p['name'].casefold()]
             if extra:p['otherOffices']=extra
         if p['feed'] in ('councilreview','jewell','harvey','meadowview','resilience','platteroll','hancock','sheridan','sunridge','heartlandia','dakotaridge','showme','suncreek','heartfield','dakotafield','sunland','heartwood','dakotaview','hoosier','civicroll','prairieview','blackhills','riverbend','sunrise','cornfield','meadow','carolina','deskroll','flintwest','tallgrass','prairiedog','seatcheck','badlands','wheat','harvest','wyoming','localroll','utica','hills','maple','valley','range','grain','summit','bluffs','canal','glacier','cedar','yearbooks','hudson','empire','gopher','sangamon','lincoln','dakota','river','trustees','illini','lakes','uplands','northstar','nycheck','adirondack','counsel','countycheck','lakeside','catskill','crossroads','bluebook'):supporting_record(b,c,p)
+        if p['feed']=='prairiecities':
+            supporting_record(b,c,p)
+            if p.get('indexedRoll'):
+                # An indexed county row cannot certify itself. Resolve only
+                # a unique, role-specific match with the independent roll.
+                if p.get('support'):
+                    p.pop('evidence',None)
+                    p['currentOffice']=True
+                else:
+                    p.pop('currentOffice',None)
+                    p['evidence']='directory'
         if p['feed']=='localroll':
             for field in ('unitName','directoryType','printed'):p.pop(field,None)
     return chosen,other

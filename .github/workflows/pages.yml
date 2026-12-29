@@ -48,6 +48,7 @@ jobs:
           python tools/test_dickinson.py
           python tools/test_local_office_entries.py
           python tools/test_service_directory.py
+          python tools/test_office_watch.py
       - name: Read the previous public coverage report
         id: baseline
         env:

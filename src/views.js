@@ -116,7 +116,7 @@ function showPerson(id){
  ${coProfileLinks(p)}
  ${p.end?`<p>${p.end} · ${bi(p.why)}</p>`:`<p>${t('term')}　${p.since}</p>`}
  ${p.appointedBy?`<p>${t('nom')}　${h(p.appointedBy)}</p>`:''}${about}
- <div class="links">${external(p.url)}${p.end?'':link('plaza',{id:p.id},icon('cube')+bi('here'),'ext')}</div>
+ ${watchProfile(p)}<div class="links">${external(p.url)}${p.end?'':link('plaza',{id:p.id},icon('cube')+bi('here'),'ext')}</div>
  ${prev&&!p.end?`<div class="recordBox"><b>${period-1} · ${DB.meta.previousDate} · ${shortSeat(p)}</b>${external(prev.url,personName(prev))}${link('history',{state:p.state,type:'all',group:p.group},t('history')+icon('next'),'more')}</div>`:''}
 ${DB.news.filter(n=>n.person===id).map(n=>external(n.url,'<span>'+n.date+' · '+newsName(n)+'</span>')).join('')}
  ${v?`<h3>${bi('vote')}</h3>${voteLink(v,`${v.date}　${score(v)}　#${v.number||v.num}`)}`:''}
