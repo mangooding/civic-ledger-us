@@ -113,17 +113,17 @@ jobs:
       - name: Record published counts and dates on pages-data
         env:
           GH_TOKEN: ${{ github.token }}
-          COVERAGE: ${{ needs.build.outputs.coverage }}
+          COVERAGE_GZ: ${{ needs.build.outputs.coverage }}
           PREVIOUS: ${{ needs.build.outputs.previous }}
         run: |
           set -euo pipefail
           api="repos/$GITHUB_REPOSITORY"
-          report=$(jq -eS '{as_of,checked,counts,held_county_states,parishes_checked,stale,review,verification} | select(.counts.national > 0)' <<< "$COVERAGE")
+          report=$(printf '%s' "$COVERAGE_GZ" | base64 --decode | gzip --decompress | jq -eS '{as_of,checked,counts,held_county_states,parishes_checked,stale,review,verification} | select(.counts.national > 0)')
           if [[ -n "$PREVIOUS" ]]; then
             before=$(gh api "$api/contents/coverage.json?ref=$PREVIOUS" --jq .content | base64 -d)
             if [[ "$before" == "$report" ]]; then exit 0; fi
           fi
-          tree=$(jq -n --arg content "$report" '{tree:[{path:"coverage.json",mode:"100644",type:"blob",content:$content}]}' | gh api -X POST "$api/git/trees" --input - --jq .sha)
+          tree=$(printf '%s' "$report" | jq -Rs '{tree:[{path:"coverage.json",mode:"100644",type:"blob",content:.}]}' | gh api -X POST "$api/git/trees" --input - --jq .sha)
           commit=$(jq -n --arg tree "$tree" --arg prev "$PREVIOUS" --arg msg "Record published coverage for run $GITHUB_RUN_ID" '{tree:$tree,message:$msg,parents:([$prev]|map(select(length>0)))}' | gh api -X POST "$api/git/commits" --input - --jq .sha)
           if [[ -n "$PREVIOUS" ]]; then
             gh api --silent -X PATCH "$api/git/refs/heads/pages-data" -f sha="$commit"

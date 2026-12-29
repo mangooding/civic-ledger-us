@@ -321,7 +321,9 @@ def main():
     print('Page bytes',len(html),'public coverage',status)
     if os.environ.get('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf8') as out:
-            out.write('coverage='+status+'\n')
+            # Avoid the per-argument/environment limit on Linux runners.
+            encoded=base64.b64encode(gzip.compress(status.encode(),mtime=0)).decode('ascii')
+            out.write('coverage='+encoded+'\n')
     if os.environ.get('GITHUB_STEP_SUMMARY'):
         with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf8') as out:
             out.write('## Published data candidate\n\n| Group | Records |\n| --- | ---: |\n')
